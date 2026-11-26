@@ -20,12 +20,14 @@ interface CreateDebtFormProps {
 	) => void;
 	onCancel: () => void;
 	isSubmitting?: boolean;
+	initialValues?: Partial<CreateDebtFormData>;
 }
 
 export default function CreateDebtForm({
 	onSubmit,
 	onCancel,
 	isSubmitting = false,
+	initialValues,
 }: CreateDebtFormProps) {
 	const t = useTranslations();
 	const tv = useTranslations("validation");
@@ -50,6 +52,7 @@ export default function CreateDebtForm({
 			number_of_payments: undefined,
 			final_payment: undefined,
 			final_payment_date: "",
+			...initialValues,
 		},
 	});
 

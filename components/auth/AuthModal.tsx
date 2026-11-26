@@ -1,17 +1,26 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
 
 interface AuthModalProps {
 	isOpen: boolean;
 	onClose: () => void;
+	initialMode?: "login" | "register";
 }
 
-export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
-	const [isLoginMode, setIsLoginMode] = useState(true);
+export default function AuthModal({
+	isOpen,
+	onClose,
+	initialMode = "login",
+}: AuthModalProps) {
+	const [isLoginMode, setIsLoginMode] = useState(initialMode === "login");
+
+	useEffect(() => {
+		if (isOpen) setIsLoginMode(initialMode === "login");
+	}, [isOpen, initialMode]);
 	const tLogin = useTranslations("auth.login");
 	const tRegister = useTranslations("auth.register");
 

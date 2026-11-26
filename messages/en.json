@@ -127,7 +127,8 @@
 		"title": "💰 Debt Detox",
 		"addDebt": "Add Debt",
 		"profile": "Profile",
-		"metrics": "Metrics"
+		"metrics": "Metrics",
+		"simulator": "Simulator"
 	},
 	"dashboard": {
 		"title": "Your Financing",
@@ -303,7 +304,8 @@
 		"hero": {
 			"tagline": "Track debts, loans and monthly payments",
 			"subtitle": "Keep your debts, payments, and progress in one place.",
-			"features": "Free to use • No hidden fees • Your data stays private"
+			"features": "Free to use • No hidden fees • Your data stays private",
+			"simulate": "Simulate a loan"
 		},
 		"features": {
 			"heading": "Key features",
@@ -986,5 +988,72 @@
 			"tae": "Average APR",
 			"taeHint": "Weighted by financed amount"
 		}
+	},
+	"financingSimulator": {
+		"title": "Financing simulator",
+		"metaTitle": "Loan and financing simulator",
+		"subtitle": "Compare loan offers before you sign: installment, interest, APR and real cost.",
+		"addScenario": "Add scenario",
+		"maxScenarios": "Up to {max} scenarios",
+		"defaultName": "Scenario {number}",
+		"name": "Scenario name",
+		"duplicate": "Duplicate",
+		"remove": "Remove",
+		"signIn": "Sign in",
+		"fields": {
+			"price": "Price",
+			"downPayment": "Down payment",
+			"tin": "Nominal rate (TIN)",
+			"months": "Term (months)",
+			"openingFee": "Opening fee",
+			"finalPayment": "Final payment",
+			"firstPaymentDate": "First payment date"
+		},
+		"invalid": "Check the inputs: the financed amount and the term must be greater than 0.",
+		"results": {
+			"monthly": "Monthly payment",
+			"monthlyDetail": "{months} payments · {total} in total",
+			"financed": "Financed amount",
+			"months": "Payments",
+			"interest": "Interest",
+			"totalCost": "Financing cost",
+			"totalPaid": "Total to pay",
+			"tae": "APR",
+			"costPercent": "Cost over financed",
+			"lastPayment": "Last payment"
+		},
+		"comparison": {
+			"title": "Comparison",
+			"subtitle": "The best option in each row is highlighted.",
+			"best": "Best option"
+		},
+		"charts": {
+			"balanceTitle": "Outstanding capital",
+			"balanceSubtitle": "How the debt goes down month by month in each scenario.",
+			"monthTick": "M{month}",
+			"monthLabel": "Month {month}",
+			"costTitle": "What do you really pay?",
+			"costSubtitle": "Breakdown of the total: down payment, capital, interest and fees.",
+			"downPayment": "Down payment",
+			"capital": "Capital",
+			"interest": "Interest",
+			"fee": "Fees",
+			"interestShare": "Costs you {amount} ({percent}% of the financed amount)"
+		},
+		"schedule": {
+			"title": "Amortization schedule"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Scenario",
+				"period": "Month",
+				"payment": "Payment",
+				"interest": "Interest",
+				"capital": "Capital",
+				"balance": "Balance"
+			}
+		},
+		"createDebt": "Create financing with these figures",
+		"disclaimer": "Indicative simulation using fixed-rate French amortization. Actual terms are set by each lender."
 	}
 }

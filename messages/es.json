@@ -127,7 +127,8 @@
 		"title": "💰 Debt Detox",
 		"addDebt": "Añadir Deuda",
 		"profile": "Perfil",
-		"metrics": "Métricas"
+		"metrics": "Métricas",
+		"simulator": "Simulador"
 	},
 	"dashboard": {
 		"title": "Tus Financiaciones",
@@ -303,7 +304,8 @@
 		"hero": {
 			"tagline": "Controla deudas, préstamos y cuotas",
 			"subtitle": "Organiza tus financiaciones, pagos y progreso en un solo lugar.",
-			"features": "Gratuito • Sin tarifas ocultas • Tus datos permanecen privados"
+			"features": "Gratuito • Sin tarifas ocultas • Tus datos permanecen privados",
+			"simulate": "Simular una financiación"
 		},
 		"features": {
 			"heading": "Características principales",
@@ -986,5 +988,72 @@
 			"tae": "TAE media",
 			"taeHint": "Ponderada por importe financiado"
 		}
+	},
+	"financingSimulator": {
+		"title": "Simulador de financiaciones",
+		"metaTitle": "Simulador de financiaciones y préstamos",
+		"subtitle": "Compara ofertas de préstamo antes de firmar: cuota, intereses, TAE y coste real.",
+		"addScenario": "Añadir escenario",
+		"maxScenarios": "Máximo {max} escenarios",
+		"defaultName": "Escenario {number}",
+		"name": "Nombre del escenario",
+		"duplicate": "Duplicar",
+		"remove": "Eliminar",
+		"signIn": "Iniciar sesión",
+		"fields": {
+			"price": "Precio",
+			"downPayment": "Entrada",
+			"tin": "TIN",
+			"months": "Plazo (meses)",
+			"openingFee": "Comisión apertura",
+			"finalPayment": "Última cuota",
+			"firstPaymentDate": "Fecha primera cuota"
+		},
+		"invalid": "Revisa los datos: el importe financiado y el plazo deben ser mayores que 0.",
+		"results": {
+			"monthly": "Cuota mensual",
+			"monthlyDetail": "{months} cuotas · {total} en total",
+			"financed": "Importe financiado",
+			"months": "Nº de cuotas",
+			"interest": "Intereses",
+			"totalCost": "Coste de la financiación",
+			"totalPaid": "Total a pagar",
+			"tae": "TAE",
+			"costPercent": "Coste sobre financiado",
+			"lastPayment": "Última cuota"
+		},
+		"comparison": {
+			"title": "Comparativa",
+			"subtitle": "La mejor opción de cada fila aparece destacada.",
+			"best": "Mejor opción"
+		},
+		"charts": {
+			"balanceTitle": "Capital pendiente",
+			"balanceSubtitle": "Cómo baja la deuda mes a mes en cada escenario.",
+			"monthTick": "M{month}",
+			"monthLabel": "Mes {month}",
+			"costTitle": "¿Cuánto pagas en realidad?",
+			"costSubtitle": "Desglose del total: entrada, capital, intereses y comisiones.",
+			"downPayment": "Entrada",
+			"capital": "Capital",
+			"interest": "Intereses",
+			"fee": "Comisiones",
+			"interestShare": "Te cuesta {amount} ({percent} % de lo financiado)"
+		},
+		"schedule": {
+			"title": "Cuadro de amortización"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Escenario",
+				"period": "Mes",
+				"payment": "Cuota",
+				"interest": "Intereses",
+				"capital": "Capital",
+				"balance": "Pendiente"
+			}
+		},
+		"createDebt": "Crear financiación con estos datos",
+		"disclaimer": "Simulación orientativa con sistema de amortización francés a tipo fijo. Las condiciones reales las fija cada entidad."
 	}
 }

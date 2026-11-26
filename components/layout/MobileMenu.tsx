@@ -1,6 +1,10 @@
 "use client";
 
-import { ShareNetwork, SignOutIcon } from "@phosphor-icons/react";
+import {
+	CalculatorIcon,
+	ShareNetwork,
+	SignOutIcon,
+} from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "@/components/LanguageSelector";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -130,6 +134,15 @@ export default function MobileMenu({
 								{t("nav.metrics")}
 							</Link>
 
+							<Link
+								href="/simulator"
+								className="btn btn-outline w-full gap-2"
+								onClick={onClose}
+							>
+								<CalculatorIcon className="w-4 h-4" />
+								{t("nav.simulator")}
+							</Link>
+
 							<button
 								className="btn btn-outline w-full gap-2"
 								onClick={handleShareProfileModalOpen}
@@ -150,12 +163,22 @@ export default function MobileMenu({
 							</button>
 						</div>
 					) : (
-						<button
-							className="btn btn-primary w-full"
-							onClick={handleAuthModalOpen}
-						>
-							{t("auth.loginButton")}
-						</button>
+						<div className="space-y-3">
+							<button
+								className="btn btn-primary w-full"
+								onClick={handleAuthModalOpen}
+							>
+								{t("auth.loginButton")}
+							</button>
+							<Link
+								href="/simulator"
+								className="btn btn-outline w-full gap-2"
+								onClick={onClose}
+							>
+								<CalculatorIcon className="w-4 h-4" />
+								{t("nav.simulator")}
+							</Link>
+						</div>
 					)}
 				</div>
 			</div>

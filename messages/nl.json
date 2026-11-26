@@ -127,7 +127,8 @@
 		"title": "💰 Debt Detox",
 		"addDebt": "Schuld Toevoegen",
 		"profile": "Profiel",
-		"metrics": "Statistieken"
+		"metrics": "Statistieken",
+		"simulator": "Simulator"
 	},
 	"dashboard": {
 		"title": "Uw Financieringen",
@@ -303,7 +304,8 @@
 		"hero": {
 			"tagline": "Beheer schulden, leningen en maandlasten",
 			"subtitle": "Beheer schulden, betalingen en voortgang op één plek.",
-			"features": "Gratis • Geen verborgen kosten • Uw gegevens blijven privé"
+			"features": "Gratis • Geen verborgen kosten • Uw gegevens blijven privé",
+			"simulate": "Financiering simuleren"
 		},
 		"features": {
 			"heading": "Belangrijkste functies",
@@ -986,5 +988,72 @@
 			"tae": "Gemiddeld JKP",
 			"taeHint": "Gewogen naar gefinancierd bedrag"
 		}
+	},
+	"financingSimulator": {
+		"title": "Financieringssimulator",
+		"metaTitle": "Lening- en financieringssimulator",
+		"subtitle": "Vergelijk leningaanbiedingen voordat je tekent: termijn, rente, JKP en echte kosten.",
+		"addScenario": "Scenario toevoegen",
+		"maxScenarios": "Maximaal {max} scenario's",
+		"defaultName": "Scenario {number}",
+		"name": "Naam van het scenario",
+		"duplicate": "Dupliceren",
+		"remove": "Verwijderen",
+		"signIn": "Inloggen",
+		"fields": {
+			"price": "Prijs",
+			"downPayment": "Aanbetaling",
+			"tin": "Nominale rente",
+			"months": "Looptijd (maanden)",
+			"openingFee": "Afsluitkosten",
+			"finalPayment": "Slottermijn",
+			"firstPaymentDate": "Datum eerste termijn"
+		},
+		"invalid": "Controleer de gegevens: het gefinancierde bedrag en de looptijd moeten groter dan 0 zijn.",
+		"results": {
+			"monthly": "Maandtermijn",
+			"monthlyDetail": "{months} termijnen · {total} in totaal",
+			"financed": "Gefinancierd bedrag",
+			"months": "Aantal termijnen",
+			"interest": "Rente",
+			"totalCost": "Financieringskosten",
+			"totalPaid": "Totaal te betalen",
+			"tae": "JKP",
+			"costPercent": "Kosten t.o.v. gefinancierd",
+			"lastPayment": "Laatste termijn"
+		},
+		"comparison": {
+			"title": "Vergelijking",
+			"subtitle": "De beste optie per rij is gemarkeerd.",
+			"best": "Beste optie"
+		},
+		"charts": {
+			"balanceTitle": "Openstaand kapitaal",
+			"balanceSubtitle": "Hoe de schuld per scenario maand na maand daalt.",
+			"monthTick": "M{month}",
+			"monthLabel": "Maand {month}",
+			"costTitle": "Wat betaal je echt?",
+			"costSubtitle": "Opbouw van het totaal: aanbetaling, kapitaal, rente en kosten.",
+			"downPayment": "Aanbetaling",
+			"capital": "Kapitaal",
+			"interest": "Rente",
+			"fee": "Kosten",
+			"interestShare": "Kost je {amount} ({percent}% van het gefinancierde bedrag)"
+		},
+		"schedule": {
+			"title": "Aflossingsschema"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Scenario",
+				"period": "Maand",
+				"payment": "Termijn",
+				"interest": "Rente",
+				"capital": "Aflossing",
+				"balance": "Openstaand"
+			}
+		},
+		"createDebt": "Financiering met deze gegevens aanmaken",
+		"disclaimer": "Indicatieve simulatie met annuïteitenaflossing tegen vaste rente. De werkelijke voorwaarden bepaalt elke kredietverstrekker."
 	}
 }

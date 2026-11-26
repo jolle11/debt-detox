@@ -127,7 +127,8 @@
 		"title": "💰 Debt Detox",
 		"addDebt": "Adicionar Dívida",
 		"profile": "Perfil",
-		"metrics": "Métricas"
+		"metrics": "Métricas",
+		"simulator": "Simulador"
 	},
 	"dashboard": {
 		"title": "Seus Financiamentos",
@@ -303,7 +304,8 @@
 		"hero": {
 			"tagline": "Controle dívidas, empréstimos e parcelas",
 			"subtitle": "Organize as suas dívidas, pagamentos e progresso num só lugar.",
-			"features": "Gratuito • Sem taxas ocultas • Seus dados permanecem privados"
+			"features": "Gratuito • Sem taxas ocultas • Seus dados permanecem privados",
+			"simulate": "Simular um financiamento"
 		},
 		"features": {
 			"heading": "Principais funcionalidades",
@@ -986,5 +988,72 @@
 			"tae": "TAEG média",
 			"taeHint": "Ponderada pelo valor financiado"
 		}
+	},
+	"financingSimulator": {
+		"title": "Simulador de financiamentos",
+		"metaTitle": "Simulador de créditos e financiamentos",
+		"subtitle": "Compare ofertas de crédito antes de assinar: prestação, juros, TAEG e custo real.",
+		"addScenario": "Adicionar cenário",
+		"maxScenarios": "Máximo de {max} cenários",
+		"defaultName": "Cenário {number}",
+		"name": "Nome do cenário",
+		"duplicate": "Duplicar",
+		"remove": "Remover",
+		"signIn": "Iniciar sessão",
+		"fields": {
+			"price": "Preço",
+			"downPayment": "Entrada",
+			"tin": "TAN",
+			"months": "Prazo (meses)",
+			"openingFee": "Comissão de abertura",
+			"finalPayment": "Última prestação",
+			"firstPaymentDate": "Data da primeira prestação"
+		},
+		"invalid": "Revê os dados: o montante financiado e o prazo devem ser maiores que 0.",
+		"results": {
+			"monthly": "Prestação mensal",
+			"monthlyDetail": "{months} prestações · {total} no total",
+			"financed": "Montante financiado",
+			"months": "Nº de prestações",
+			"interest": "Juros",
+			"totalCost": "Custo do financiamento",
+			"totalPaid": "Total a pagar",
+			"tae": "TAEG",
+			"costPercent": "Custo sobre o financiado",
+			"lastPayment": "Última prestação"
+		},
+		"comparison": {
+			"title": "Comparação",
+			"subtitle": "A melhor opção de cada linha aparece destacada.",
+			"best": "Melhor opção"
+		},
+		"charts": {
+			"balanceTitle": "Capital em dívida",
+			"balanceSubtitle": "Como a dívida desce mês a mês em cada cenário.",
+			"monthTick": "M{month}",
+			"monthLabel": "Mês {month}",
+			"costTitle": "Quanto pagas realmente?",
+			"costSubtitle": "Decomposição do total: entrada, capital, juros e comissões.",
+			"downPayment": "Entrada",
+			"capital": "Capital",
+			"interest": "Juros",
+			"fee": "Comissões",
+			"interestShare": "Custa-te {amount} ({percent} % do financiado)"
+		},
+		"schedule": {
+			"title": "Plano de amortização"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Cenário",
+				"period": "Mês",
+				"payment": "Prestação",
+				"interest": "Juros",
+				"capital": "Capital",
+				"balance": "Em dívida"
+			}
+		},
+		"createDebt": "Criar financiamento com estes dados",
+		"disclaimer": "Simulação indicativa com amortização francesa a taxa fixa. As condições reais são definidas por cada entidade."
 	}
 }

@@ -127,7 +127,8 @@
 		"title": "💰 Debt Detox",
 		"addDebt": "Schuld Hinzufügen",
 		"profile": "Profil",
-		"metrics": "Kennzahlen"
+		"metrics": "Kennzahlen",
+		"simulator": "Rechner"
 	},
 	"dashboard": {
 		"title": "Ihre Finanzierungen",
@@ -305,7 +306,8 @@
 		"hero": {
 			"tagline": "Verwalte Schulden, Kredite und Monatsraten",
 			"subtitle": "Verwalte Schulden, Zahlungen und Fortschritt an einem Ort.",
-			"features": "Kostenlos • Keine versteckten Gebühren • Ihre Daten bleiben privat"
+			"features": "Kostenlos • Keine versteckten Gebühren • Ihre Daten bleiben privat",
+			"simulate": "Finanzierung simulieren"
 		},
 		"features": {
 			"heading": "Wichtigste Funktionen",
@@ -990,5 +992,72 @@
 			"tae": "Mittlerer Effektivzins",
 			"taeHint": "Gewichtet nach Finanzierungsbetrag"
 		}
+	},
+	"financingSimulator": {
+		"title": "Finanzierungsrechner",
+		"metaTitle": "Kredit- und Finanzierungsrechner",
+		"subtitle": "Vergleiche Kreditangebote vor der Unterschrift: Rate, Zinsen, Effektivzins und echte Kosten.",
+		"addScenario": "Szenario hinzufügen",
+		"maxScenarios": "Maximal {max} Szenarien",
+		"defaultName": "Szenario {number}",
+		"name": "Name des Szenarios",
+		"duplicate": "Duplizieren",
+		"remove": "Entfernen",
+		"signIn": "Anmelden",
+		"fields": {
+			"price": "Preis",
+			"downPayment": "Anzahlung",
+			"tin": "Sollzins",
+			"months": "Laufzeit (Monate)",
+			"openingFee": "Bearbeitungsgebühr",
+			"finalPayment": "Schlussrate",
+			"firstPaymentDate": "Datum der ersten Rate"
+		},
+		"invalid": "Prüfe die Eingaben: Finanzierungsbetrag und Laufzeit müssen größer als 0 sein.",
+		"results": {
+			"monthly": "Monatliche Rate",
+			"monthlyDetail": "{months} Raten · {total} insgesamt",
+			"financed": "Finanzierter Betrag",
+			"months": "Anzahl Raten",
+			"interest": "Zinsen",
+			"totalCost": "Finanzierungskosten",
+			"totalPaid": "Gesamtbetrag",
+			"tae": "Effektivzins",
+			"costPercent": "Kosten zum Finanzierten",
+			"lastPayment": "Letzte Rate"
+		},
+		"comparison": {
+			"title": "Vergleich",
+			"subtitle": "Die beste Option jeder Zeile ist hervorgehoben.",
+			"best": "Beste Option"
+		},
+		"charts": {
+			"balanceTitle": "Restschuld",
+			"balanceSubtitle": "Wie die Schuld in jedem Szenario Monat für Monat sinkt.",
+			"monthTick": "M{month}",
+			"monthLabel": "Monat {month}",
+			"costTitle": "Was zahlst du wirklich?",
+			"costSubtitle": "Aufteilung der Gesamtsumme: Anzahlung, Kapital, Zinsen und Gebühren.",
+			"downPayment": "Anzahlung",
+			"capital": "Kapital",
+			"interest": "Zinsen",
+			"fee": "Gebühren",
+			"interestShare": "Kostet dich {amount} ({percent} % des finanzierten Betrags)"
+		},
+		"schedule": {
+			"title": "Tilgungsplan"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Szenario",
+				"period": "Monat",
+				"payment": "Rate",
+				"interest": "Zinsen",
+				"capital": "Tilgung",
+				"balance": "Restschuld"
+			}
+		},
+		"createDebt": "Finanzierung mit diesen Daten anlegen",
+		"disclaimer": "Unverbindliche Simulation mit Annuitätentilgung zu festem Zins. Die tatsächlichen Konditionen legt jeder Anbieter fest."
 	}
 }

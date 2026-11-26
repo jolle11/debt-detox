@@ -127,7 +127,8 @@
 		"title": "💰 Debt Detox",
 		"addDebt": "Ajouter Dette",
 		"profile": "Profil",
-		"metrics": "Statistiques"
+		"metrics": "Statistiques",
+		"simulator": "Simulateur"
 	},
 	"dashboard": {
 		"title": "Vos Financements",
@@ -305,7 +306,8 @@
 		"hero": {
 			"tagline": "Suivez vos dettes, prêts et mensualités",
 			"subtitle": "Retrouvez vos dettes, paiements et progrès au même endroit.",
-			"features": "Gratuit • Aucuns frais cachés • Vos données restent privées"
+			"features": "Gratuit • Aucuns frais cachés • Vos données restent privées",
+			"simulate": "Simuler un financement"
 		},
 		"features": {
 			"heading": "Fonctionnalités principales",
@@ -990,5 +992,72 @@
 			"tae": "TAEG moyen",
 			"taeHint": "Pondéré par le montant financé"
 		}
+	},
+	"financingSimulator": {
+		"title": "Simulateur de financement",
+		"metaTitle": "Simulateur de prêts et de financements",
+		"subtitle": "Comparez les offres de prêt avant de signer : mensualité, intérêts, TAEG et coût réel.",
+		"addScenario": "Ajouter un scénario",
+		"maxScenarios": "{max} scénarios maximum",
+		"defaultName": "Scénario {number}",
+		"name": "Nom du scénario",
+		"duplicate": "Dupliquer",
+		"remove": "Supprimer",
+		"signIn": "Se connecter",
+		"fields": {
+			"price": "Prix",
+			"downPayment": "Apport",
+			"tin": "Taux nominal",
+			"months": "Durée (mois)",
+			"openingFee": "Frais de dossier",
+			"finalPayment": "Dernière échéance",
+			"firstPaymentDate": "Date de la première échéance"
+		},
+		"invalid": "Vérifiez les données : le montant financé et la durée doivent être supérieurs à 0.",
+		"results": {
+			"monthly": "Mensualité",
+			"monthlyDetail": "{months} échéances · {total} au total",
+			"financed": "Montant financé",
+			"months": "Nombre d'échéances",
+			"interest": "Intérêts",
+			"totalCost": "Coût du financement",
+			"totalPaid": "Total à payer",
+			"tae": "TAEG",
+			"costPercent": "Coût sur le financé",
+			"lastPayment": "Dernière échéance"
+		},
+		"comparison": {
+			"title": "Comparatif",
+			"subtitle": "La meilleure option de chaque ligne est mise en avant.",
+			"best": "Meilleure option"
+		},
+		"charts": {
+			"balanceTitle": "Capital restant dû",
+			"balanceSubtitle": "Comment la dette diminue mois après mois dans chaque scénario.",
+			"monthTick": "M{month}",
+			"monthLabel": "Mois {month}",
+			"costTitle": "Combien payez-vous vraiment ?",
+			"costSubtitle": "Répartition du total : apport, capital, intérêts et frais.",
+			"downPayment": "Apport",
+			"capital": "Capital",
+			"interest": "Intérêts",
+			"fee": "Frais",
+			"interestShare": "Vous coûte {amount} ({percent} % du montant financé)"
+		},
+		"schedule": {
+			"title": "Tableau d'amortissement"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Scénario",
+				"period": "Mois",
+				"payment": "Échéance",
+				"interest": "Intérêts",
+				"capital": "Capital",
+				"balance": "Restant dû"
+			}
+		},
+		"createDebt": "Créer le financement avec ces données",
+		"disclaimer": "Simulation indicative, amortissement à la française à taux fixe. Les conditions réelles sont fixées par chaque organisme."
 	}
 }

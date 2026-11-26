@@ -1,6 +1,10 @@
 "use client";
 
-import { ShareNetwork, SignOutIcon } from "@phosphor-icons/react";
+import {
+	CalculatorIcon,
+	ShareNetwork,
+	SignOutIcon,
+} from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import AuthModal from "@/components/auth/AuthModal";
@@ -53,6 +57,14 @@ export default function Header() {
 									<ShareNetwork className="w-4 h-4" />
 									{t("shareProfile.button")}
 								</button>
+								<Link
+									href="/simulator"
+									className="btn btn-ghost btn-sm btn-square"
+									title={t("nav.simulator")}
+									aria-label={t("nav.simulator")}
+								>
+									<CalculatorIcon className="w-4 h-4" />
+								</Link>
 								<button
 									className="btn btn-primary btn-sm"
 									onClick={() => setShowCreateDebtModal(true)}
@@ -89,6 +101,14 @@ export default function Header() {
 												className="font-medium hover:bg-primary hover:text-white active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
 											>
 												{t("nav.metrics")}
+											</Link>
+										</li>
+										<li>
+											<Link
+												href="/simulator"
+												className="font-medium hover:bg-primary hover:text-white active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
+											>
+												{t("nav.simulator")}
 											</Link>
 										</li>
 										<li>

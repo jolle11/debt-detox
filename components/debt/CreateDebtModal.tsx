@@ -8,6 +8,7 @@ import {
 	useCreateDebt,
 } from "@/hooks/useCreateDebt";
 import { useToast } from "@/hooks/useToast";
+import type { CreateDebtFormData } from "@/lib/schemas";
 import type { Debt } from "@/lib/types";
 import ConfirmHistoricalPaymentsModal from "./ConfirmHistoricalPaymentsModal";
 import CreateDebtForm from "./CreateDebtForm";
@@ -16,12 +17,14 @@ interface CreateDebtModalProps {
 	isOpen: boolean;
 	onClose: () => void;
 	onSuccess?: () => void;
+	initialValues?: Partial<CreateDebtFormData>;
 }
 
 export default function CreateDebtModal({
 	isOpen,
 	onClose,
 	onSuccess,
+	initialValues,
 }: CreateDebtModalProps) {
 	const t = useTranslations();
 	const toast = useToast();
@@ -80,6 +83,7 @@ export default function CreateDebtModal({
 							onSubmit={handleSubmit}
 							onCancel={onClose}
 							isSubmitting={isLoading}
+							initialValues={initialValues}
 						/>
 					</div>
 					{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
