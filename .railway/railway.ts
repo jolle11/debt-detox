@@ -38,10 +38,13 @@ export default defineRailway(() => {
 		},
 		deploy: {
 			startCommand: "HOSTNAME=0.0.0.0 node .next/standalone/server.js",
+			healthcheckPath: "/api/health",
+			healthcheckTimeout: 60,
 		},
 		variables: {
 			NEXT_PUBLIC_POCKETBASE_URL: preserve(),
 			NEXT_PUBLIC_SITE_URL: preserve(),
+			POCKETBASE_URL: "http://pocketbase.railway.internal:8080",
 		},
 	});
 
@@ -62,7 +65,7 @@ export default defineRailway(() => {
 			healthcheckTimeout: 30,
 		},
 		variables: {
-			PB_ALLOWED_ORIGINS: preserve(),
+			PB_ALLOWED_ORIGINS: "https://debtdetox.up.railway.app",
 			PORT: preserve(),
 		},
 		volumeMounts: { "/pb/pb_data": pocketbaseVolume },
