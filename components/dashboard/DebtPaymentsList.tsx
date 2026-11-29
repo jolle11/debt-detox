@@ -18,7 +18,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/useToast";
-import { parseDateOnly } from "@/lib/dateOnly";
+import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
 import { calculateDebtStatus } from "@/lib/format";
 import type { Debt, Payment } from "@/lib/types";
 
@@ -69,16 +69,16 @@ export default function DebtPaymentsList({
 		if (!startDate) return expectedPayments;
 
 		for (let i = 0; i < debt.number_of_payments; i++) {
-			const paymentDate = new Date(startDate);
-			paymentDate.setMonth(paymentDate.getMonth() + i);
+			// Clamp to the last day of shorter months (Oct 31 + 1 = Nov 30, not Dec 1)
+			const dueDate = parseDateOnly(
+				addMonthsToDateOnly(debt.first_payment_date, i),
+			) as Date;
 
-			const month = paymentDate.getMonth() + 1;
-			const year = paymentDate.getFullYear();
+			const month = dueDate.getMonth() + 1;
+			const year = dueDate.getFullYear();
 
 			// Determine if this payment is overdue (past due date and not paid)
 			// A payment is overdue only after its due date has passed (not on the same day)
-			const dueDate = new Date(paymentDate);
-			dueDate.setDate(startDate.getDate());
 			const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 			const dueDateOnly = new Date(
 				dueDate.getFullYear(),

@@ -8,7 +8,7 @@ import type { HistoricalPaymentInfo } from "@/hooks/useCreateDebt";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/useToast";
-import { parseDateOnly } from "@/lib/dateOnly";
+import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
 
 interface ConfirmHistoricalPaymentsModalProps {
 	info: HistoricalPaymentInfo | null;
@@ -33,7 +33,6 @@ export default function ConfirmHistoricalPaymentsModal({
 
 	// Generar la lista de meses históricos con la fecha de pago correspondiente
 	const startDate = parseDateOnly(info.firstPaymentDate);
-	const paymentDay = startDate?.getDate() ?? 1;
 	const historicalMonths: Array<{
 		month: number;
 		year: number;
@@ -41,19 +40,9 @@ export default function ConfirmHistoricalPaymentsModal({
 	}> = [];
 	if (startDate) {
 		for (let i = 0; i < info.count; i++) {
-			const paymentDate = new Date(startDate);
-			paymentDate.setMonth(paymentDate.getMonth() + i);
-			// Ajustar el día de pago (por si el mes tiene menos días)
-			paymentDate.setDate(
-				Math.min(
-					paymentDay,
-					new Date(
-						paymentDate.getFullYear(),
-						paymentDate.getMonth() + 1,
-						0,
-					).getDate(),
-				),
-			);
+			const paymentDate = parseDateOnly(
+				addMonthsToDateOnly(info.firstPaymentDate, i),
+			) as Date;
 			historicalMonths.push({
 				month: paymentDate.getMonth() + 1,
 				year: paymentDate.getFullYear(),

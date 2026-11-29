@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
 import {
 	calculatePaymentProgressWithPayments,
 	calculateTotalAmount,
@@ -76,18 +77,17 @@ function generateExpectedPayments(debt: Debt, payments: Payment[]) {
 		totalActualAmount: number;
 	}> = [];
 
-	const startDate = new Date(debt.first_payment_date);
 	const now = new Date();
+	const hasStartDate = Boolean(parseDateOnly(debt.first_payment_date));
 
-	for (let i = 0; i < debt.number_of_payments; i++) {
-		const paymentDate = new Date(startDate);
-		paymentDate.setMonth(paymentDate.getMonth() + i);
+	for (let i = 0; hasStartDate && i < debt.number_of_payments; i++) {
+		const dueDate = parseDateOnly(
+			addMonthsToDateOnly(debt.first_payment_date, i),
+		) as Date;
 
-		const month = paymentDate.getMonth() + 1;
-		const year = paymentDate.getFullYear();
+		const month = dueDate.getMonth() + 1;
+		const year = dueDate.getFullYear();
 
-		const dueDate = new Date(paymentDate);
-		dueDate.setDate(startDate.getDate());
 		const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 		const dueDateOnly = new Date(
 			dueDate.getFullYear(),
