@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import LandingPage from "@/components/landing/LandingPage";
 import {
-	DEFAULT_OG_IMAGE,
 	getLanguageAlternates,
 	getLocaleSeo,
 	getLocalizedUrl,
+	getOpenGraphAlternateLocales,
 	SITE_NAME,
 } from "@/lib/seo";
 
@@ -29,14 +29,13 @@ export async function generateMetadata({
 			description: seo.description,
 			url,
 			locale: seo.openGraphLocale,
+			alternateLocale: getOpenGraphAlternateLocales(locale),
 			type: "website",
-			images: [DEFAULT_OG_IMAGE],
 		},
 		twitter: {
 			card: "summary_large_image",
 			title: seo.title,
 			description: seo.description,
-			images: [DEFAULT_OG_IMAGE.url],
 		},
 	};
 }

@@ -6,7 +6,11 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import ClientLayout from "@/components/layout/ClientLayout";
 import { routing } from "@/i18n/routing";
-import { DEFAULT_OG_IMAGE, getLocaleSeo, SITE_NAME } from "@/lib/seo";
+import {
+	getLocaleSeo,
+	getOpenGraphAlternateLocales,
+	SITE_NAME,
+} from "@/lib/seo";
 
 const inconsolata = Inconsolata({
 	variable: "--font-inconsolata",
@@ -31,12 +35,11 @@ export async function generateMetadata({
 			title: SITE_NAME,
 			description: seo.description,
 			locale: seo.openGraphLocale,
-			images: [DEFAULT_OG_IMAGE],
+			alternateLocale: getOpenGraphAlternateLocales(locale),
 		},
 		twitter: {
 			title: SITE_NAME,
 			description: seo.description,
-			images: [DEFAULT_OG_IMAGE.url],
 		},
 	};
 }

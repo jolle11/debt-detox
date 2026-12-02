@@ -60,8 +60,18 @@ function AppLayout({ children }: ClientLayoutProps) {
 	useAuthSync();
 	useCollaborationSync();
 
+	const isPublicToolRoute =
+		pathname !== null &&
+		/^\/(?:(es|en|fr|de|pt|nl)\/)?simulator\/?$/.test(pathname);
+
 	// Keep the landing indexable and visible while auth initializes.
 	if (isPublicLandingRoute) {
+		return <>{children}</>;
+	}
+
+	// Public tools render their guest view while auth initializes, so the
+	// server HTML contains real content instead of a spinner.
+	if (loading && isPublicToolRoute) {
 		return <>{children}</>;
 	}
 
