@@ -122,11 +122,19 @@ export default function DebtHeader({
 							</div>
 							{/* Mobile Dropdown Menu */}
 							<div className="dropdown dropdown-end md:hidden flex-shrink-0">
-								<button type="button" className="btn btn-ghost btn-sm">
+								{/* biome-ignore lint/a11y/useSemanticElements: iOS Safari does not focus <button> on tap, which DaisyUI focus dropdowns need */}
+								<div
+									tabIndex={0}
+									role="button"
+									className="btn btn-ghost btn-sm"
+								>
 									<DotsThree className="w-5 h-5" weight="bold" />
-								</button>
+								</div>
 								<ul
 									tabIndex={-1}
+									onClick={() =>
+										(document.activeElement as HTMLElement | null)?.blur()
+									}
 									className="dropdown-content z-50 menu p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-300"
 								>
 									{status !== "completed" && (
