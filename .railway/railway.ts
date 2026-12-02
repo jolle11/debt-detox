@@ -43,7 +43,7 @@ export default defineRailway(() => {
 		},
 		variables: {
 			NEXT_PUBLIC_POCKETBASE_URL: preserve(),
-			NEXT_PUBLIC_SITE_URL: preserve(),
+			NEXT_PUBLIC_SITE_URL: "https://debtdetox.app",
 			POCKETBASE_URL: "http://pocketbase.railway.internal:8080",
 		},
 	});
@@ -65,7 +65,8 @@ export default defineRailway(() => {
 			healthcheckTimeout: 30,
 		},
 		variables: {
-			PB_ALLOWED_ORIGINS: "https://debtdetox.up.railway.app",
+			PB_ALLOWED_ORIGINS:
+				"https://debtdetox.app,https://debtdetox.up.railway.app",
 			PORT: preserve(),
 		},
 		volumeMounts: { "/pb/pb_data": pocketbaseVolume },
