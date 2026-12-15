@@ -33,20 +33,29 @@ export default function LanguageSelector() {
 
 	return (
 		<div className="dropdown dropdown-start">
-			<button type="button" className="btn btn-ghost btn-sm gap-2">
+			{/* biome-ignore lint/a11y/useSemanticElements: iOS Safari does not focus <button> on tap, which DaisyUI focus dropdowns need */}
+			<div
+				tabIndex={0}
+				role="button"
+				aria-haspopup="menu"
+				aria-label={currentLanguage?.nativeName}
+				className="btn btn-ghost btn-sm gap-2"
+			>
 				<TranslateIcon size={16} />
 				<span className="hidden sm:inline">{currentLanguage?.nativeName}</span>
 				<span className="sm:hidden">{currentLanguage?.flag}</span>
 				<CaretDownIcon size={12} />
-			</button>
+			</div>
 
 			<ul
 				tabIndex={-1}
-				className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-48 mt-1 border border-base-300"
+				onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
+				className="dropdown-content menu z-50 p-2 shadow bg-base-100 rounded-box w-48 mt-1 border border-base-300 max-h-[70vh] overflow-y-auto flex-nowrap"
 			>
 				{languages.map((language) => (
 					<li key={language.code}>
 						<button
+							type="button"
 							onClick={() => handleLanguageChange(language.code)}
 							className={`flex items-center w-full gap-3 ${
 								locale === language.code
