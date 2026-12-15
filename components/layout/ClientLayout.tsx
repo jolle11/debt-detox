@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { DebtsProvider } from "@/contexts/DebtsContext";
 import { useAuthSync } from "@/hooks/useAuthSync";
 import { useCollaborationSync } from "@/hooks/useCollaborationSync";
+import { routing } from "@/i18n/routing";
 import { makeQueryClient } from "@/lib/query-client";
 
 interface ClientLayoutProps {
@@ -50,20 +51,21 @@ function AppToaster() {
 	);
 }
 
+const LOCALE_PATTERN = routing.locales.join("|");
+const LANDING_ROUTE = new RegExp(`^/(?:(${LOCALE_PATTERN}))?/?$`);
+const SIMULATOR_ROUTE = new RegExp(`^/(?:(${LOCALE_PATTERN})/)?simulator/?$`);
+
 function AppLayout({ children }: ClientLayoutProps) {
 	const { user, loading } = useAuth();
 	const pathname = usePathname();
 	const isPublicLandingRoute =
-		pathname !== null &&
-		/^\/(?:(es|en|fr|de|pt|nl|it|ca|gl|eu))?\/?$/.test(pathname);
+		pathname !== null && LANDING_ROUTE.test(pathname);
 
 	// Sync queries with auth state changes
 	useAuthSync();
 	useCollaborationSync();
 
-	const isPublicToolRoute =
-		pathname !== null &&
-		/^\/(?:(es|en|fr|de|pt|nl|it|ca|gl|eu)\/)?simulator\/?$/.test(pathname);
+	const isPublicToolRoute = pathname !== null && SIMULATOR_ROUTE.test(pathname);
 
 	// Keep the landing indexable and visible while auth initializes.
 	if (isPublicLandingRoute) {
