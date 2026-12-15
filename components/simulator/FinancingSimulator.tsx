@@ -208,16 +208,20 @@ export default function FinancingSimulator() {
 		<div className={isGuest ? "min-h-screen bg-base-200" : undefined}>
 			{isGuest && (
 				<header className="bg-base-100/80 backdrop-blur border-b border-base-300 sticky top-0 z-30">
-					<div className="container mx-auto px-4 h-14 flex items-center gap-2">
-						<Link href="/" className="btn btn-ghost text-lg font-bold px-2">
-							💰 Debt Detox
+					<div className="container mx-auto px-2 sm:px-4 h-14 flex items-center gap-1 sm:gap-2">
+						<Link
+							href="/"
+							className="btn btn-ghost text-lg font-bold px-2 shrink-0"
+							aria-label="Debt Detox"
+						>
+							💰<span className="hidden sm:inline">Debt Detox</span>
 						</Link>
-						<div className="flex-1" />
+						<div className="flex-1 min-w-0" />
 						<LanguageSelector />
 						<ThemeToggle />
 						<button
 							type="button"
-							className="btn btn-primary btn-sm"
+							className="btn btn-primary btn-sm whitespace-nowrap"
 							onClick={() => {
 								setPendingDebt(null);
 								writePending(null);
