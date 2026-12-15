@@ -165,11 +165,12 @@ el resto del proyecto y dejando la puerta abierta a traducir después.
 Estas páginas son estáticas y **no deben depender de `AuthContext`**. Al no
 usar hooks de cliente, pueden ser Server Components puros y prerenderizarse.
 
-Ojo: `ClientLayout` (`components/layout/ClientLayout.tsx`) tiene una regex que
+Ojo: `ClientLayout` (`components/layout/ClientLayout.tsx`) tiene una regex (`LANDING_ROUTE`, generada a partir de `routing.locales`) que
 identifica la landing pública:
 
 ```
-/^\/(?:(es|en|fr|de|pt|nl))?\/?$/
+new RegExp(`^/(?:(${LOCALE_PATTERN}))?/?$`)
+// LOCALE_PATTERN = routing.locales.join("|")
 ```
 
 Solo hace match con la raíz. **Habrá que extenderla** para que estas rutas no

@@ -15,7 +15,7 @@ Producción: [debtdetox.app](https://debtdetox.app)
 - **Colaboración**: invitar a otra cuenta registrada a una financiación; ambos ven el historial y el dashboard reparte el importe a mitades. Ver [`docs/FINANCING-COLLABORATION.md`](docs/FINANCING-COLLABORATION.md).
 - **Enlaces públicos temporales** para una deuda o un perfil resumido, con opciones de privacidad y revocación.
 - **Perfil**: nombre, email, contraseña y moneda preferida. Exportación de deudas.
-- **i18n**: `es`, `en`, `fr`, `de`, `pt`, `nl`.
+- **i18n**: `es`, `en`, `fr`, `de`, `pt`, `nl`, `it`, `ca`, `gl`, `eu`.
 - **SEO**: metadata, Open Graph localizado, datos estructurados, FAQ, sitemap y `robots`.
 - **PWA**: manifest y caché básica del app shell en producción.
 
