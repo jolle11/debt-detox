@@ -88,6 +88,54 @@ const localeSeo: Record<SupportedLocale, LocaleSeo> = {
 			"Privé gedeelde overzichten",
 		],
 	},
+	it: {
+		title: "Gestisci debiti, prestiti e rate",
+		description:
+			"Gestisci debiti, prestiti e pagamenti mensili in un'unica app. Segui i progressi, controlla le scadenze e condividi viste private quando serve.",
+		openGraphLocale: "it_IT",
+		features: [
+			"Monitoraggio di debiti e prestiti",
+			"Controllo delle rate e delle scadenze",
+			"Visualizzazione dell'avanzamento",
+			"Viste condivise con link privati",
+		],
+	},
+	ca: {
+		title: "Controla deutes, préstecs i quotes",
+		description:
+			"Gestiona deutes, préstecs i pagaments mensuals en una app senzilla. Segueix el teu progrés, controla les dates de les quotes i comparteix vistes quan ho necessitis.",
+		openGraphLocale: "ca_ES",
+		features: [
+			"Seguiment de deutes i préstecs",
+			"Control de quotes i dates de pagament",
+			"Visualització del progrés d'amortització",
+			"Vistes compartides amb enllaços privats",
+		],
+	},
+	gl: {
+		title: "Controla débedas, préstamos e cotas",
+		description:
+			"Xestiona débedas, préstamos e pagamentos mensuais nunha app sinxela. Segue o teu progreso, controla as datas das cotas e comparte vistas cando o necesites.",
+		openGraphLocale: "gl_ES",
+		features: [
+			"Seguimento de débedas e préstamos",
+			"Control de cotas e datas de pagamento",
+			"Visualización do progreso de amortización",
+			"Vistas compartidas con ligazóns privadas",
+		],
+	},
+	eu: {
+		title: "Kontrolatu zorrak, maileguak eta kuotak",
+		description:
+			"Kudeatu zorrak, maileguak eta hileko ordainketak app erraz batean. Jarraitu zure aurrerapena, kontrolatu kuoten datak eta partekatu ikuspegiak behar duzunean.",
+		openGraphLocale: "eu_ES",
+		features: [
+			"Zorren eta maileguen jarraipena",
+			"Kuoten eta ordainketa-daten kontrola",
+			"Amortizazioaren aurrerapenaren bistaratzea",
+			"Esteka pribatuekin partekatutako ikuspegiak",
+		],
+	},
 };
 
 export const DEFAULT_OG_IMAGE = {
@@ -321,6 +369,118 @@ const simulatorSeo: Record<SupportedLocale, SimulatorSeo> = {
 				question: "Is de calculator gratis?",
 				answer:
 					"Ja, zonder registratie. Met een gratis account kun je de lening opslaan en de betalingen maand voor maand volgen.",
+			},
+		],
+	},
+	it: {
+		title: "Simulatore di prestiti gratuito: rata, TAEG e interessi",
+		description:
+			"Simula e confronta gratuitamente prestiti e finanziamenti. Calcola la rata mensile, gli interessi totali, il TAEG e il costo reale prima di firmare.",
+		faqTitle: "Domande frequenti",
+		faq: [
+			{
+				question: "Che differenza c'è tra TAN e TAEG?",
+				answer:
+					"Il TAN è il tasso nominale applicato al capitale. Il TAEG include anche spese e frequenza dei pagamenti, quindi riflette meglio il costo reale e serve a confrontare le offerte.",
+			},
+			{
+				question: "Come si calcola la rata mensile di un prestito?",
+				answer:
+					"Con l'ammortamento alla francese la rata è costante e dipende da importo, tasso mensile e numero di rate. All'inizio paghi soprattutto interessi, alla fine più capitale.",
+			},
+			{
+				question: "Come confronto due offerte di finanziamento?",
+				answer:
+					"Aggiungi ogni offerta come scenario e confronta rata, interessi totali e costo finale. La rata più bassa non è sempre la più conveniente se la durata è più lunga.",
+			},
+			{
+				question: "Il simulatore è gratuito?",
+				answer:
+					"Sì, e non serve registrarsi. Con un account gratuito puoi salvare il finanziamento e seguire i pagamenti mese per mese.",
+			},
+		],
+	},
+	ca: {
+		title: "Simulador de préstecs gratuït: calcula quota, TAE i interessos",
+		description:
+			"Simula i compara préstecs i finançaments gratis. Calcula la quota mensual, els interessos totals, la TAE i el cost real abans de signar.",
+		faqTitle: "Preguntes freqüents",
+		faq: [
+			{
+				question: "Quina diferència hi ha entre TIN i TAE?",
+				answer:
+					"El TIN és el tipus d'interès nominal que s'aplica al capital. La TAE inclou també comissions i la freqüència de pagament, per això reflecteix millor el cost real i serveix per comparar ofertes.",
+			},
+			{
+				question: "Com es calcula la quota mensual d'un préstec?",
+				answer:
+					"Amb el sistema francès la quota és constant: depèn de l'import, el tipus d'interès mensual i el nombre de quotes. Al principi pagues més interessos i al final amortitzes més capital.",
+			},
+			{
+				question: "Com comparo dues ofertes de finançament?",
+				answer:
+					"Afegeix cada oferta com un escenari i compara quota, interessos totals i cost final. L'oferta amb la quota més baixa no sempre és la més barata si el termini és més llarg.",
+			},
+			{
+				question: "El simulador és gratuït?",
+				answer:
+					"Sí. Pots fer-lo servir sense registrar-te. Si crees un compte gratuït pots desar el finançament i seguir-ne els pagaments mes a mes.",
+			},
+		],
+	},
+	gl: {
+		title: "Simulador de préstamos gratuíto: calcula cota, TAE e xuros",
+		description:
+			"Simula e compara préstamos e financiamentos de balde. Calcula a cota mensual, os xuros totais, a TAE e o custo real antes de asinar.",
+		faqTitle: "Preguntas frecuentes",
+		faq: [
+			{
+				question: "Que diferenza hai entre TIN e TAE?",
+				answer:
+					"O TIN é o tipo de xuro nominal que se aplica ao capital. A TAE inclúe ademais comisións e a frecuencia de pagamento, polo que reflicte mellor o custo real e serve para comparar ofertas.",
+			},
+			{
+				question: "Como se calcula a cota mensual dun préstamo?",
+				answer:
+					"Co sistema francés a cota é constante: depende do importe, do tipo de xuro mensual e do número de cotas. Ao principio pagas máis xuros e ao final amortizas máis capital.",
+			},
+			{
+				question: "Como comparo dúas ofertas de financiamento?",
+				answer:
+					"Engade cada oferta como un escenario e compara cota, xuros totais e custo final. A oferta coa cota máis baixa non sempre é a máis barata se o prazo é máis longo.",
+			},
+			{
+				question: "O simulador é gratuíto?",
+				answer:
+					"Si. Podes usalo sen rexistrarte. Se creas unha conta gratuíta podes gardar o financiamento e seguir os seus pagamentos mes a mes.",
+			},
+		],
+	},
+	eu: {
+		title: "Mailegu-simulagailu doakoa: kalkulatu kuota, TAE eta interesak",
+		description:
+			"Simulatu eta alderatu maileguak eta finantziazioak doan. Kalkulatu hileko kuota, interes osoak, TAE eta benetako kostua sinatu aurretik.",
+		faqTitle: "Ohiko galderak",
+		faq: [
+			{
+				question: "Zer desberdintasun dago TIN eta TAEren artean?",
+				answer:
+					"TIN kapitalari aplikatzen zaion interes-tasa nominala da. TAEk komisioak eta ordainketa-maiztasuna ere hartzen ditu kontuan; horregatik benetako kostua hobeto islatzen du eta eskaintzak alderatzeko balio du.",
+			},
+			{
+				question: "Nola kalkulatzen da mailegu baten hileko kuota?",
+				answer:
+					"Sistema frantsesarekin kuota konstantea da: zenbatekoaren, hileko interes-tasaren eta kuota kopuruaren araberakoa da. Hasieran interes gehiago ordaintzen duzu eta amaieran kapital gehiago amortizatzen duzu.",
+			},
+			{
+				question: "Nola alderatu bi finantziazio-eskaintza?",
+				answer:
+					"Gehitu eskaintza bakoitza agertoki gisa eta alderatu kuota, interes osoak eta azken kostua. Kuota baxuena duen eskaintza ez da beti merkeena, epea luzeagoa bada.",
+			},
+			{
+				question: "Simulagailua doakoa da?",
+				answer:
+					"Bai. Erregistratu gabe erabil dezakezu. Doako kontu bat sortzen baduzu, finantziazioa gorde eta haren ordainketak hilez hil jarraitu ditzakezu.",
 			},
 		],
 	},

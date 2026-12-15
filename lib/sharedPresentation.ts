@@ -12,6 +12,10 @@ const FORMAT_LOCALES: Record<SupportedLocale, string> = {
 	de: "de-DE",
 	pt: "pt-PT",
 	nl: "nl-NL",
+	it: "it-IT",
+	ca: "ca-ES",
+	gl: "gl-ES",
+	eu: "eu-ES",
 };
 
 function matchSupportedLocale(value?: string | null): SupportedLocale | null {

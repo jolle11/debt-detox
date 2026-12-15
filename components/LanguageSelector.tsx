@@ -12,6 +12,10 @@ const languages = [
 	{ code: "de", name: "Deutsch", flag: "🇩🇪", nativeName: "Deutsch" },
 	{ code: "pt", name: "Português", flag: "🇵🇹", nativeName: "Português" },
 	{ code: "nl", name: "Nederlands", flag: "🇳🇱", nativeName: "Nederlands" },
+	{ code: "it", name: "Italiano", flag: "🇮🇹", nativeName: "Italiano" },
+	{ code: "ca", name: "Català", flag: "CA", nativeName: "Català" },
+	{ code: "gl", name: "Galego", flag: "GL", nativeName: "Galego" },
+	{ code: "eu", name: "Euskara", flag: "EU", nativeName: "Euskara" },
 ];
 
 export default function LanguageSelector() {

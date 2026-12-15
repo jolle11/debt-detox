@@ -1,0 +1,1059 @@
+{
+	"collaboration": {
+		"title": "Condividi con una persona",
+		"invitations": "Inviti ai finanziamenti",
+		"acceptHelp": "Accettando vedrai il finanziamento e tutto il suo storico. Tutti potrete registrare e correggere le rate; il creatore gestirà le condizioni, la ripartizione e l'accesso.",
+		"from": "Invito da {name} · la tua parte: {percent} %",
+		"accept": "Accetta",
+		"reject": "Rifiuta",
+		"accepted": "Invito accettato",
+		"rejected": "Invito rifiutato",
+		"with": "Condiviso con {name}",
+		"member": "Partecipante",
+		"paymentHelp": "Gli importi del dettaglio sono i totali del finanziamento. Segnare una rata registra il pagamento completo all'ente per tutti; non registra trasferimenti tra di voi.",
+		"removeHelp": "Questa persona perderà l'accesso e la sua percentuale passerà a te. I pagamenti e chi li ha registrati verranno conservati.",
+		"remove": "Revoca accesso",
+		"cancel": "Annulla",
+		"pending": "Invito in sospeso per {name} · scade il {date}",
+		"cancelInvitation": "Annulla invito",
+		"email": "Email di una persona registrata",
+		"optionalEmail": "Invita una persona registrata (facoltativo)",
+		"invite": "Invita al 50 %",
+		"inviteHelp": "L'invito compare nella sua dashboard e scade dopo 7 giorni. Finché non accetta non avrà accesso e i suoi totali non cambieranno.",
+		"sent": "Invito inviato",
+		"inviteError": "Impossibile invitare. Verifica che l'email appartenga a un altro account registrato e che non ci sia un invito in sospeso.",
+		"actionError": "Impossibile eseguire l'azione. Aggiorna e riprova.",
+		"loadError": "Impossibile caricare gli inviti.",
+		"yourRemaining": "Il tuo importo residuo",
+		"yourMonthly": "La tua rata mensile",
+		"totalMonthly": "Rata totale",
+		"recordedBy": "Registrato da {name}",
+		"fullAmounts": "Importi totali del finanziamento (la tua parte: {percent} %)",
+		"inviteFormHelp": "L'invito compare nella sua dashboard e scade dopo 7 giorni. Finché non accetta non avrà accesso e i suoi totali non cambieranno. Puoi lasciare l'email vuota e continuare a usare l'opzione condivisa senza collegamento.",
+		"activity": {
+			"title": "Attività recente",
+			"loading": "Caricamento attività…",
+			"loadError": "Impossibile caricare l'attività.",
+			"empty": "Ancora nessuna attività.",
+			"actions": {
+				"payment_marked": "ha segnato come pagata la rata di {period}",
+				"payment_unmarked": "ha deselezionato la rata di {period}",
+				"amount_changed": "ha corretto l'importo della rata di {period}",
+				"extra_added": "ha aggiunto un pagamento extra",
+				"extra_deleted": "ha eliminato un pagamento extra",
+				"debt_completed": "ha completato il finanziamento",
+				"debt_reactivated": "ha riattivato il finanziamento",
+				"debt_edited": "ha modificato le condizioni",
+				"historical_confirmed": "ha confermato le rate precedenti",
+				"split_changed": "ha cambiato la ripartizione della rata"
+			}
+		},
+		"split": {
+			"invite": "La paghi con qualcun altro?",
+			"edit": "Modifica ripartizione",
+			"start": "Ripartisci la rata",
+			"title": "Ripartizione della rata",
+			"help": "Vale solo per i pagamenti registrati da ora in poi.",
+			"you": "Tu",
+			"guestName": "Nome",
+			"addGuest": "Aggiungi una persona senza account",
+			"remove": "Rimuovi",
+			"total": "Totale: {total} %",
+			"mustTotal": "Le percentuali devono sommare 100 %.",
+			"useIncomes": "Calcola in base agli stipendi",
+			"income": "Stipendio",
+			"apply": "Applica proporzione",
+			"incomesPrivate": "Gli stipendi non vengono salvati.",
+			"save": "Salva ripartizione",
+			"cancel": "Annulla",
+			"saved": "Ripartizione salvata",
+			"error": "Impossibile salvare la ripartizione. Aggiorna e riprova."
+		}
+	},
+	"debtSort": {
+		"label": "Ordina per",
+		"direction": "Direzione",
+		"saving": "Salvataggio ordine",
+		"saveError": "Impossibile salvare l'ordine. Riprova.",
+		"criteria": {
+			"pending": "Da pagare questo mese",
+			"remaining": "Importo residuo",
+			"monthly": "Rata mensile",
+			"end_date": "Data di fine",
+			"progress": "Avanzamento",
+			"created": "Data di creazione",
+			"name": "Nome"
+		},
+		"directions": {
+			"pending": {
+				"asc": "Da pagare prima",
+				"desc": "Pagate prima"
+			},
+			"remaining": {
+				"asc": "Dal minore al maggiore",
+				"desc": "Dal maggiore al minore"
+			},
+			"end_date": {
+				"asc": "Più vicine",
+				"desc": "Più lontane"
+			},
+			"progress": {
+				"asc": "Meno avanzati",
+				"desc": "Più avanzati"
+			},
+			"created": {
+				"asc": "Meno recenti",
+				"desc": "Più recenti"
+			},
+			"monthly": {
+				"asc": "Dal minore al maggiore",
+				"desc": "Dal maggiore al minore"
+			},
+			"name": {
+				"asc": "A–Z",
+				"desc": "Z–A"
+			}
+		}
+	},
+	"privacy": {
+		"title": "Privacy degli importi",
+		"hide": "Nascondi importi",
+		"show": "Mostra importi",
+		"hiddenAmount": "Importo nascosto",
+		"description": "Nasconde gli importi con dei puntini nel riepilogo, nei debiti e nei pagamenti. Viene salvato nel tuo account e mantenuto su tutti i dispositivi. I campi di modifica restano visibili per poterli controllare.",
+		"saveError": "Impossibile salvare la preferenza. Riprova."
+	},
+	"nav": {
+		"title": "💰 Debt Detox",
+		"addDebt": "Aggiungi debito",
+		"profile": "Profilo",
+		"metrics": "Metriche",
+		"simulator": "Simulatore"
+	},
+	"dashboard": {
+		"title": "I tuoi finanziamenti",
+		"stats": {
+			"totalDebt": "Debito totale",
+			"monthlyPayment": "Pagamento mensile",
+			"completed": "Completati",
+			"averageProgress": "Avanzamento medio",
+			"activeDebts": "{count, plural, =0 {Nessun debito attivo} =1 {# debito attivo} other {# debiti attivi}}",
+			"monthlyTotal": "Totale mensile",
+			"paidOff": "Debiti estinti",
+			"ofAllDebts": "Di tutti i debiti"
+		},
+		"customize": {
+			"button": "Personalizza riepilogo",
+			"addWidgets": "Aggiungi widget",
+			"title": "Personalizza riepilogo",
+			"description": "Aggiungi, rimuovi e ordina gli indicatori della schermata principale.",
+			"selected": "Widget selezionati",
+			"available": "Widget disponibili",
+			"empty": "Non verrà mostrato alcun widget. Puoi aggiungerne uno dal catalogo.",
+			"allAdded": "Hai già aggiunto tutti i widget disponibili.",
+			"restore": "Ripristina predefiniti",
+			"cancel": "Annulla",
+			"save": "Salva",
+			"close": "Chiudi",
+			"saved": "Riepilogo aggiornato",
+			"saveError": "Impossibile salvare la configurazione",
+			"moveUp": "Sposta su {name}",
+			"moveDown": "Sposta giù {name}",
+			"remove": "Rimuovi {name}"
+		},
+		"widgets": {
+			"remainingDebt": {
+				"title": "Debito residuo",
+				"description": "{count, plural, =0 {Nessun debito attivo} =1 {# debito attivo} other {# debiti attivi}}",
+				"catalogDescription": "Importo che resta ancora da pagare."
+			},
+			"monthlyPayment": {
+				"title": "Pagamento mensile",
+				"description": "Totale mensile",
+				"catalogDescription": "Somma delle rate mensili attive."
+			},
+			"completedDebts": {
+				"title": "Completati",
+				"description": "Debiti estinti",
+				"catalogDescription": "Numero di finanziamenti conclusi."
+			},
+			"averageProgress": {
+				"title": "Avanzamento medio",
+				"description": "Di tutti i debiti attivi",
+				"catalogDescription": "Percentuale media completata."
+			},
+			"originalDebt": {
+				"title": "Totale finanziato",
+				"description": "Importo originale accumulato",
+				"catalogDescription": "Valore originale di tutti i finanziamenti."
+			},
+			"totalPaid": {
+				"title": "Totale pagato",
+				"description": "Capitale già rimborsato",
+				"catalogDescription": "Importo totale che hai già pagato."
+			},
+			"activeDebts": {
+				"title": "Attivi",
+				"description": "Finanziamenti in corso",
+				"catalogDescription": "Numero di finanziamenti ancora attivi."
+			},
+			"paidThisMonth": {
+				"title": "Pagato questo mese",
+				"description": "Pagamenti registrati questo mese",
+				"catalogDescription": "Importo versato nel mese corrente."
+			},
+			"extraPayments": {
+				"title": "Versamenti extra",
+				"description": "Totale straordinario",
+				"catalogDescription": "Totale dei pagamenti straordinari effettuati."
+			},
+			"nextCompletion": {
+				"title": "Il prossimo a concludersi",
+				"description": "Nessuna data prevista",
+				"empty": "Nessuno",
+				"catalogDescription": "Il finanziamento che terminerà per primo."
+			}
+		},
+		"tabs": {
+			"all": "Tutti",
+			"active": "Attivi",
+			"completed": "Completati"
+		},
+		"debt": {
+			"totalAmount": "Importo totale",
+			"paidAmount": "Importo pagato",
+			"remainingAmount": "Importo residuo",
+			"expand": "Mostra dettagli",
+			"collapse": "Nascondi dettagli",
+			"monthlyAmount": "Rata mensile",
+			"finalPayment": "Rata finale",
+			"finalPaymentDate": "Data ultima rata",
+			"progress": "Avanzamento",
+			"paymentsProgress": "Rate pagate",
+			"status": {
+				"active": "Attivo",
+				"completed": "Completato"
+			},
+			"actions": {
+				"label": "Azioni",
+				"viewDetails": "Vedi dettagli",
+				"recordPayment": "Registra pagamento",
+				"edit": "Modifica",
+				"delete": "Elimina",
+				"complete": "Completa finanziamento"
+			}
+		},
+		"empty": {
+			"title": "Non hai finanziamenti registrati",
+			"description": "Aggiungi il tuo primo debito o prestito per iniziare a monitorarlo",
+			"addButton": "Aggiungi il primo debito"
+		}
+	},
+	"notFound": {
+		"title": "404 - Pagina non trovata",
+		"description": "Spiacenti, la pagina che cerchi non esiste.",
+		"backHome": "Torna alla home"
+	},
+	"auth": {
+		"login": {
+			"title": "Bentornato!",
+			"subtitle": "Accedi al tuo account per gestire i tuoi debiti",
+			"email": "Email",
+			"password": "Password",
+			"submit": "Accedi",
+			"submitting": "Accesso in corso...",
+			"noAccount": "Non hai un account?",
+			"signUpLink": "Registrati qui",
+			"error": "Errore di accesso",
+			"tooManyAttempts": "Troppi tentativi falliti. Attendi {seconds}s prima di riprovare."
+		},
+		"register": {
+			"title": "Crea un account",
+			"subtitle": "Unisciti per prendere il controllo delle tue finanze",
+			"name": "Nome",
+			"nameOptional": "facoltativo",
+			"email": "Email",
+			"password": "Password",
+			"confirmPassword": "Conferma password",
+			"submit": "Crea account",
+			"submitting": "Creazione account...",
+			"hasAccount": "Hai già un account?",
+			"signInLink": "Accedi",
+			"error": "Errore durante la registrazione",
+			"passwordMismatch": "Le password non coincidono"
+		},
+		"logout": "Esci",
+		"loginButton": "Accedi",
+		"loginRegisterButton": "Accedi / Registrati",
+		"restricted": {
+			"title": "Accesso limitato",
+			"message": "Devi accedere per visualizzare questa pagina."
+		},
+		"welcome": {
+			"title": "Benvenuto in Debt Detox!",
+			"message": "Prendi il controllo dei tuoi impegni finanziari. Accedi per iniziare a gestire debiti e prestiti."
+		},
+		"session": {
+			"expired": "La tua sessione è scaduta. Accedi di nuovo.",
+			"checking": "Verifica della sessione...",
+			"invalid": "Sessione non valida",
+			"close": "Chiudi"
+		}
+	},
+	"landing": {
+		"hero": {
+			"tagline": "Gestisci debiti, prestiti e rate",
+			"subtitle": "Organizza finanziamenti, pagamenti e progressi in un unico posto.",
+			"features": "Gratuito • Nessun costo nascosto • I tuoi dati restano privati",
+			"simulate": "Simula un finanziamento"
+		},
+		"features": {
+			"heading": "Funzionalità principali",
+			"trackProgress": {
+				"title": "Segui i progressi",
+				"description": "Monitora i pagamenti dei tuoi debiti e scopri quanto sei vicino alla libertà"
+			},
+			"managePayments": {
+				"title": "Gestisci i pagamenti",
+				"description": "Controlla date e importi di ogni rata mensile"
+			},
+			"stayMotivated": {
+				"title": "Resta motivato",
+				"description": "Il monitoraggio visivo dei progressi ti mantiene motivato lungo il percorso"
+			},
+			"customDashboard": {
+				"title": "Dashboard su misura",
+				"description": "Scegli gli indicatori che vuoi vedere: debito residuo, rate, avanzamento e altro."
+			},
+			"sharedDebts": {
+				"title": "Debiti condivisi",
+				"description": "Invita un'altra persona e consulta la tua metà della rata e dell'importo residuo."
+			},
+			"extraPayments": {
+				"title": "Pagamenti extra",
+				"description": "Anticipa denaro e decidi se ridurre il numero di rate o l'importo mensile."
+			}
+		},
+		"details": {
+			"title": "Tutto ciò che ti serve",
+			"subtitle": "Funzionalità potenti per aiutarti a liberarti dai debiti",
+			"amountTracking": {
+				"title": "Monitoraggio degli importi",
+				"description": "Tieni traccia degli importi iniziali e finali con calcoli automatici"
+			},
+			"dateManagement": {
+				"title": "Gestione delle date",
+				"description": "Imposta date di inizio e fine per restare sulla strada giusta"
+			},
+			"progressVisualization": {
+				"title": "Visualizzazione dei progressi",
+				"description": "Guarda i tuoi progressi con grafici e percentuali"
+			},
+			"entityDetails": {
+				"title": "Dettagli dell'ente",
+				"description": "Salva le informazioni sull'ente erogatore e i dettagli finanziari"
+			},
+			"sortFilter": {
+				"title": "Trova ogni finanziamento",
+				"description": "Filtra per stato e ordina per pagamento in sospeso, importo, data o avanzamento."
+			},
+			"monthlyPayments": {
+				"title": "Rate sempre in ordine",
+				"description": "Segna la rata del mese e consulta lo storico dei pagamenti di ogni finanziamento."
+			},
+			"privacy": {
+				"title": "Privacy con un tocco",
+				"description": "Nascondi gli importi quando consulti la dashboard davanti ad altre persone."
+			}
+		},
+		"cta": {
+			"title": "Pronto a iniziare?",
+			"subtitle": "Crea il tuo account gratuito e inizia a organizzare i tuoi finanziamenti."
+		},
+		"demo": {
+			"title": "Anteprima interattiva",
+			"subtitle": "Prova la dashboard aggiornata con dati di esempio: filtra, ordina e apri un finanziamento.",
+			"cta": "Crea il mio account",
+			"bottomCta": {
+				"title": "Ti piace quello che vedi?",
+				"subtitle": "Crea il tuo account gratuito e inizia a gestire i tuoi debiti reali",
+				"button": "Inizia gratis"
+			},
+			"readOnly": "Questa è una demo. Crea un account per gestire i tuoi finanziamenti.",
+			"sample": {
+				"laptop": {
+					"name": "Portatile",
+					"entity": "Negozio di elettronica"
+				},
+				"mobile": {
+					"name": "Smartphone condiviso",
+					"entity": "Operatore telefonico"
+				},
+				"sofa": {
+					"name": "Divano",
+					"entity": "Negozio di mobili"
+				}
+			}
+		},
+		"footer": {
+			"rights": "Tutti i diritti riservati.",
+			"website": "Sito web personale"
+		}
+	},
+	"common": {
+		"currency": "€",
+		"loading": "Caricamento...",
+		"error": "Errore",
+		"save": "Salva",
+		"cancel": "Annulla",
+		"delete": "Elimina",
+		"edit": "Modifica",
+		"back": "Indietro"
+	},
+	"debt": {
+		"create": {
+			"title": "Nuovo finanziamento",
+			"name": "Nome del prodotto",
+			"namePlaceholder": "Es.: Mutuo casa",
+			"entity": "Ente finanziatore",
+			"entityPlaceholder": "Es.: Intesa Sanpaolo",
+			"downPayment": "Anticipo (facoltativo)",
+			"firstPaymentDate": "Data della prima rata",
+			"finalPaymentDate": "Data dell'ultima rata",
+			"monthlyAmount": "Importo mensile",
+			"numberOfPayments": "Numero di rate",
+			"finalPayment": "Importo dell'ultima rata (facoltativo)",
+			"submit": "Crea finanziamento",
+			"submitting": "Creazione...",
+			"success": "Finanziamento creato correttamente!",
+			"error": "Errore durante la creazione del finanziamento",
+			"shared": "Finanziamento condiviso",
+			"sharedDescription": "Solo il 50 % della rata verrà sommato al totale mensile che paghi.",
+			"financing": {
+				"title": "Dati finanziari (facoltativo)",
+				"help": "Li trovi nel contratto. Con l'importo finanziato calcoliamo interessi, TAN e TAEG anche se non hai gli altri dati.",
+				"financed": "Importo finanziato",
+				"fee": "Spese di istruttoria",
+				"tin": "TAN (%)",
+				"tae": "TAEG (%)",
+				"suggested": "Rata suggerita: {amount}",
+				"useSuggested": "Usa questa rata"
+			}
+		},
+		"shared": {
+			"badge": "Condiviso"
+		},
+		"edit": {
+			"title": "Modifica finanziamento",
+			"submit": "Salva modifiche",
+			"submitting": "Salvataggio...",
+			"success": "Finanziamento aggiornato correttamente!",
+			"error": "Errore durante l'aggiornamento del finanziamento"
+		},
+		"delete": {
+			"title": "Elimina finanziamento",
+			"confirmation": "Vuoi davvero eliminare questo finanziamento?",
+			"description": "Il finanziamento \"{name}\" e tutti i dati associati verranno eliminati definitivamente.",
+			"warning": "Questa azione non può essere annullata.",
+			"confirm": "Sì, elimina",
+			"cancel": "Annulla",
+			"success": "Finanziamento eliminato correttamente!",
+			"error": "Errore durante l'eliminazione del finanziamento"
+		},
+		"complete": {
+			"title": "Completa finanziamento",
+			"confirmMessage": "Vuoi davvero completare il finanziamento \"{name}\" con {entity}?",
+			"remainingAmount": "Importo residuo che verrà registrato come ultimo pagamento:",
+			"finalPaymentNote": "Verrà creato automaticamente un pagamento finale con questo importo e il debito verrà segnato come completato.",
+			"confirm": "Completa",
+			"success": "Finanziamento completato correttamente"
+		},
+		"extraPayment": {
+			"title": "Aggiungi pagamento personalizzato",
+			"amountLabel": "Importo del pagamento extra",
+			"amountPlaceholder": "0.00",
+			"description": "Riduce il saldo residuo senza segnare rate come pagate",
+			"maxAmount": "Massimo: {amount}",
+			"exceedsMaxAmount": "L'importo non può superare il saldo residuo ({maxAmount})",
+			"noRemainingAmount": "Non c'è saldo residuo. Il debito è già stato interamente pagato.",
+			"confirm": "Aggiungi pagamento",
+			"invalidAmount": "Inserisci un importo valido",
+			"error": "Errore durante l'aggiunta del pagamento extra",
+			"success": "Pagamento extra aggiunto correttamente",
+			"strategyLabel": "Cosa vuoi fare con le rate?",
+			"strategyNone": "Registra solo il versamento",
+			"strategyNoneDesc": "Le rate non cambiano, finirai prima del previsto",
+			"strategyReduceInstallments": "Stesso importo, meno rate",
+			"strategyReduceInstallmentsDesc": "Paghi lo stesso ogni mese ma per meno tempo",
+			"strategyReduceAmount": "Stesse rate, importo minore",
+			"strategyReduceAmountDesc": "Paghi meno ogni mese ma per lo stesso tempo",
+			"previewInstallments": "{amount} × {count} rate restanti",
+			"originalValues": "Valori originali: {amount} × {count} rate"
+		},
+		"historicalPayments": {
+			"title": "Rate precedenti",
+			"description": "Questo finanziamento ha {count} {count, plural, =1 {rata} other {rate}} dei mesi precedenti per un totale di {amount}. Vuoi segnarle come pagate?",
+			"confirm": "Segna {count} {count, plural, =1 {rata} other {rate}} come pagate",
+			"skip": "No, le segnerò io"
+		},
+		"reactivate": {
+			"title": "Riattiva finanziamento",
+			"description": "Questo finanziamento è segnato come completato. Se deselezioni un pagamento, tornerà in corso. Vuoi continuare?",
+			"confirm": "Sì, riattiva",
+			"cancel": "Annulla"
+		}
+	},
+	"profile": {
+		"groups": {
+			"personal": "Dati personali",
+			"preferences": "Preferenze",
+			"security": "Sicurezza",
+			"account": "Dati e account"
+		},
+		"edit": "Modifica",
+		"title": "Profilo utente",
+		"subtitle": "Gestisci le impostazioni del tuo account",
+		"profileInfo": "Informazioni del profilo",
+		"name": "Nome",
+		"email": "Email",
+		"password": "Password",
+		"currency": "Valuta",
+		"editCurrency": "Modifica valuta",
+		"noName": "Nessun nome impostato",
+		"editProfile": "Modifica profilo",
+		"namePlaceholder": "Inserisci il tuo nome",
+		"emailPlaceholder": "Inserisci la tua email",
+		"save": "Salva",
+		"cancel": "Annulla",
+		"changePassword": "Cambia password",
+		"resetPassword": "Reimposta password",
+		"currentPassword": "Password attuale",
+		"newPassword": "Nuova password",
+		"confirmPassword": "Conferma nuova password",
+		"passwordDescription": "Cambia la tua password attuale",
+		"profileUpdated": "Profilo aggiornato correttamente!",
+		"updateError": "Errore durante l'aggiornamento del profilo",
+		"passwordChanged": "Password cambiata correttamente!",
+		"passwordError": "Errore durante il cambio della password",
+		"passwordMismatch": "Le password non coincidono",
+		"currencyUpdated": "Valuta aggiornata correttamente!",
+		"currencyError": "Errore durante l'aggiornamento della valuta",
+		"amountFormat": "Formato degli importi",
+		"editAmountFormat": "Modifica formato",
+		"amountFormatUpdated": "Formato degli importi aggiornato!",
+		"amountFormatError": "Errore durante l'aggiornamento del formato degli importi",
+		"numberFormat": "Separatori",
+		"amountFormatPreview": "Anteprima",
+		"numberFormatOptions": {
+			"locale": "In base alla lingua",
+			"comma_decimal": "1.234,56",
+			"dot_decimal": "1,234.56"
+		},
+		"amountFormatOptions": {
+			"automatic": "Decimali automatici",
+			"two_decimals": "Sempre due decimali",
+			"no_decimals": "Senza decimali"
+		},
+		"editName": "Modifica nome",
+		"notLoggedIn": "Non hai effettuato l'accesso",
+		"loginRequired": "Accedi per vedere il tuo profilo",
+		"memberSince": "Membro dal {date}",
+		"shareProfile": "Condividi",
+		"saved": "Salvato",
+		"autosaveHint": "si salva quando cambi",
+		"numberFormatShort": "Lingua",
+		"change": "Cambia",
+		"changeEmail": "Cambia email",
+		"newEmail": "Nuova email",
+		"emailChangeRequested": "Controlla la tua nuova email per confermare la modifica",
+		"emailChangeError": "Impossibile richiedere il cambio di email",
+		"emailChangeHint": "Ti invieremo un link di conferma al nuovo indirizzo.",
+		"exportData": "Esporta i miei debiti",
+		"exportDescription": "Scarica i tuoi debiti e pagamenti",
+		"exportError": "Impossibile esportare i tuoi dati",
+		"signOut": "Esci",
+		"delete": "Elimina",
+		"deleteAccount": "Elimina account",
+		"deleteAccountDescription": "Cancella definitivamente debiti, pagamenti e dati",
+		"deleteAccountConfirmTitle": "Eliminare il tuo account?",
+		"deleteAccountConfirmText": "Non si può annullare. Scrivi {email} per confermare.",
+		"deleteAccountError": "Impossibile eliminare l'account"
+	},
+	"theme": {
+		"light": "Chiaro",
+		"dark": "Scuro",
+		"system": "Sistema",
+		"changeTheme": "Cambia tema"
+	},
+	"paymentStatus": {
+		"completed": "Completato",
+		"pendingStart": "In attesa di inizio",
+		"monthlyPaid": "Mensilità pagata",
+		"payInstallment": "Paga rata",
+		"markAsPaid": "Segna come pagata",
+		"allPaymentsCompleted": "Tutti i pagamenti completati",
+		"nextPayment": "Prossima rata",
+		"paymentsCompleted": "rate completate"
+	},
+	"debtDetail": {
+		"title": "Dettaglio del debito",
+		"fullyPaidAlert": {
+			"title": "Finanziamento interamente pagato!",
+			"description": "Hai pagato l'importo totale. Segna il finanziamento come completato per chiuderlo.",
+			"completeButton": "Completa ora"
+		},
+		"notFound": {
+			"title": "Finanziamento non trovato",
+			"description": "Impossibile trovare il finanziamento richiesto.",
+			"backButton": "Indietro"
+		},
+		"navigation": {
+			"back": "Indietro"
+		},
+		"actions": {
+			"edit": "Modifica",
+			"delete": "Elimina"
+		},
+		"status": {
+			"completed": "Completato",
+			"active": "Attivo",
+			"pending": "In sospeso"
+		},
+		"summary": {
+			"total": "Totale",
+			"paid": "Pagato",
+			"payments": "Rate",
+			"monthly": "Mensile"
+		},
+		"sections": {
+			"progress": "Avanzamento e pagamenti",
+			"paymentDetails": "Dettagli di pagamento",
+			"structure": "Struttura",
+			"product": "Prodotto",
+			"dates": "Date"
+		},
+		"paymentDetails": {
+			"paidPayments": "Rate pagate",
+			"of": "di",
+			"pending": "Da pagare",
+			"remaining": "restanti",
+			"paidAmount": "Importo pagato",
+			"toPay": "Da pagare"
+		},
+		"structure": {
+			"downPayment": "Anticipo",
+			"monthlyPayment": "Rata mensile",
+			"duration": "Durata",
+			"finalPayment": "Rata finale",
+			"total": "Totale",
+			"months": "mesi",
+			"notApplicable": "Non applicabile"
+		},
+		"dates": {
+			"firstPayment": "Prima rata",
+			"lastPayment": "Ultima rata",
+			"notSpecified": "Non specificata"
+		},
+		"simulator": {
+			"title": "Simulatore e se…?",
+			"description": "Prova l'effetto di pagare di più senza registrare nulla.",
+			"lumpSum": "Pagamento extra una tantum",
+			"reduceInstallments": "Riduci le rate",
+			"reduceAmount": "Riduci l'importo",
+			"installmentsLeft": "{count, plural, =1 {# rata restante} other {# rate restanti}}",
+			"perMonth": "/mese",
+			"monthlyExtra": "Extra ogni mese",
+			"payoffIn": "Estinto in {count, plural, =1 {# mese} other {# mesi}} ({date})",
+			"monthsSaved": "{count, plural, =1 {# mese prima} other {# mesi prima}} del previsto",
+			"disclaimer": "Stima senza interessi: il tuo ente potrebbe calcolarla diversamente.",
+			"interestSaved": "Risparmio sugli interessi:",
+			"disclaimerInterest": "Stima a tasso fisso: il tuo ente potrebbe calcolarla diversamente."
+		},
+		"savings": {
+			"title": "Calcolatore di risparmio",
+			"description": "Pianifica quanto mettere da parte ogni mese per estinguere il residuo.",
+			"descriptionFinal": "Pianifica quanto mettere da parte ogni mese per la rata finale.",
+			"goal": "Obiettivo",
+			"saved": "Risparmiato",
+			"targetDate": "Data obiettivo",
+			"progress": "Avanzamento",
+			"reached": "Obiettivo raggiunto!",
+			"monthlyNeeded": "Risparmio mensile necessario",
+			"stillToSave": "Ancora da risparmiare",
+			"monthsLeft": "{count, plural, =0 {Scade questo mese} =1 {Manca # mese} other {Mancano # mesi}}"
+		},
+		"financing": {
+			"title": "Costo del finanziamento",
+			"assumption": "Stima a tasso fisso e rata costante.",
+			"tin": "TAN",
+			"tae": "TAEG",
+			"tinImplied": "TAN (calcolato)",
+			"taeImplied": "TAEG (calcolato)",
+			"financed": "Importo finanziato",
+			"interest": "Interessi",
+			"fee": "Spese",
+			"totalCost": "Costo totale",
+			"capitalOutstanding": "Capitale residuo",
+			"ratesDiffer": "Il TAN o il TAEG del contratto non corrispondono alle tue rate. Di solito dipende da assicurazioni o spese incluse nella rata.",
+			"inconsistent": "L'importo finanziato è maggiore di tutto ciò che pagherai. Controlla i dati.",
+			"addData": "Aggiungi l'importo finanziato per vedere il costo.",
+			"showTable": "Vedi piano di ammortamento",
+			"month": "Mese",
+			"payment": "Rata",
+			"capital": "Capitale",
+			"balance": "Capitale residuo"
+		}
+	},
+	"paymentsList": {
+		"title": "Elenco dei pagamenti",
+		"paymentsCompleted": "pagamenti effettuati",
+		"statsPaid": "Pagati",
+		"statsOverdue": "Scaduti",
+		"statsPending": "Da pagare",
+		"extraPaymentsTitle": "Pagamenti personalizzati",
+		"extraPaymentsTotalLabel": "Totale pagamenti extra",
+		"extraPayment": "pagamento extra",
+		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagamento extra)} other {(+ # pagamenti extra)}}",
+		"headers": {
+			"period": "Periodo",
+			"status": "Stato",
+			"plannedAmount": "Importo previsto",
+			"actualAmount": "Importo effettivo",
+			"paymentDate": "Data di pagamento"
+		},
+		"statusPaid": "Pagato",
+		"statusOverdue": "Scaduto",
+		"statusPending": "Da pagare",
+		"totalLabel": "Totale",
+		"noPayments": "Nessun pagamento registrato per questo finanziamento."
+	},
+	"debtProgress": {
+		"paymentsLabel": "Rate",
+		"remaining": "restanti"
+	},
+	"error": {
+		"title": "Qualcosa è andato storto",
+		"description": "Si è verificato un errore imprevisto.",
+		"retry": "Riprova",
+		"backHome": "Torna alla home",
+		"debtNotLoaded": "Impossibile caricare il finanziamento.",
+		"back": "Indietro"
+	},
+	"share": {
+		"title": "Condividi",
+		"description": "Genera un link temporaneo per condividere l'avanzamento di questo finanziamento.",
+		"visibleFields": "Campi visibili",
+		"fields": {
+			"name": "Nome del prodotto",
+			"progress": "Avanzamento (sempre visibile)",
+			"entity": "Ente finanziatore",
+			"amounts": "Importi e quantità",
+			"dates": "Date di pagamento"
+		},
+		"expiration": "Scadenza del link",
+		"expiresIn": {
+			"24h": "24 ore",
+			"7d": "7 giorni",
+			"30d": "30 giorni",
+			"never": "Mai"
+		},
+		"generate": "Genera link",
+		"error": "Errore durante la generazione del link",
+		"activeLinks": "Link attivi",
+		"expiresAt": "Scade:",
+		"neverExpires": "Non scade",
+		"revoke": "Revoca",
+		"metaTitle": "Vista condivisa",
+		"brand": "Debt Detox",
+		"sharedWithBrand": "Condiviso con Debt Detox",
+		"expired": {
+			"title": "Link scaduto",
+			"description": "Questo link è scaduto o non è valido. Chiedi al proprietario di generarne uno nuovo."
+		},
+		"unavailable": {
+			"title": "Link non disponibile",
+			"description": "Il link esiste, ma non è stato possibile caricare il contenuto condiviso. Controlla le impostazioni di accesso o riprova più tardi."
+		},
+		"common": {
+			"notSpecified": "Non specificata"
+		},
+		"debt": {
+			"remainingToPay": "Da pagare",
+			"remainingInstallments": "{count, plural, =1 {# rata restante} other {# rate restanti}}",
+			"outOfTotal": "su un totale di",
+			"progress": "Avanzamento",
+			"installmentsProgress": "Rate: {paid}/{total}",
+			"remainingCount": "{count, plural, =1 {# restante} other {# restanti}}",
+			"paid": "Pagato",
+			"installments": "Rate",
+			"monthly": "Mensile",
+			"paymentDetails": "Dettagli di pagamento",
+			"installmentsPaid": "Rate pagate",
+			"ofInstallments": "di {count}",
+			"pending": "Da pagare",
+			"remainingWord": "restanti",
+			"amountPaid": "Importo pagato",
+			"amountToPay": "Da pagare",
+			"structure": "Struttura",
+			"downPayment": "Anticipo",
+			"monthlyInstallment": "Rata mensile",
+			"duration": "Durata",
+			"durationMonths": "{count, plural, =1 {# mese} other {# mesi}}",
+			"finalInstallment": "Rata finale",
+			"total": "Totale",
+			"dates": "Date",
+			"firstInstallment": "Prima rata",
+			"lastInstallment": "Ultima rata",
+			"paymentsList": "Elenco dei pagamenti",
+			"paymentsMade": "{paid}/{total} pagamenti effettuati",
+			"paidShort": "Pagati",
+			"overdueShort": "Scaduti",
+			"pendingShort": "Da pagare",
+			"customPayments": "Pagamenti personalizzati",
+			"totalExtraPayments": "Totale pagamenti extra: {amount}",
+			"period": "Periodo",
+			"status": "Stato",
+			"plannedAmount": "Importo previsto",
+			"actualAmount": "Importo effettivo",
+			"paymentDate": "Data di pagamento",
+			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamenti extra}})"
+		},
+		"profile": {
+			"titleFallback": "Riepilogo finanziario",
+			"activeSummary": "{count, plural, =0 {Nessun finanziamento attivo} =1 {# finanziamento attivo} other {# finanziamenti attivi}}",
+			"completedSummary": "{count, plural, =1 {# completato} other {# completati}}",
+			"globalProgress": "Avanzamento globale",
+			"averageProgressDescription": "Avanzamento medio di tutti i finanziamenti attivi",
+			"pendingDebt": "Debito residuo",
+			"monthlyPayment": "Pagamento mensile",
+			"totalPaid": "Totale pagato",
+			"originalDebt": "Debito originale",
+			"active": "Attivi",
+			"completed": "Completati",
+			"completedBannerTitle": "{count, plural, =1 {# finanziamento completato} other {# finanziamenti completati}}",
+			"totalLiquidated": "Totale estinto: {amount}",
+			"activeFinancing": "Finanziamenti attivi",
+			"completedFinancing": "Completati",
+			"pendingShort": "residuo",
+			"perMonth": "{amount}/mese",
+			"installmentsProgress": "{paid}/{total} rate"
+		}
+	},
+	"shareProfile": {
+		"title": "Condividi riepilogo",
+		"button": "Condividi",
+		"description": "Genera un link temporaneo per condividere il tuo riepilogo finanziario globale.",
+		"visibleFields": "Campi visibili",
+		"fields": {
+			"stats": "Statistiche generali (sempre visibili)",
+			"progress": "Avanzamento globale (sempre visibile)",
+			"debtList": "Elenco dei finanziamenti",
+			"amounts": "Importi e quantità",
+			"completed": "Finanziamenti completati"
+		},
+		"error": "Errore durante la generazione del link"
+	},
+	"toast": {
+		"debtCreated": "Finanziamento creato correttamente",
+		"debtUpdated": "Finanziamento aggiornato correttamente",
+		"debtDeleted": "Finanziamento eliminato correttamente",
+		"debtCompleted": "Finanziamento completato correttamente",
+		"debtReactivated": "Finanziamento riattivato correttamente",
+		"extraPaymentAdded": "Pagamento extra aggiunto correttamente",
+		"extraPaymentDeleteOrder": "Elimina prima i pagamenti extra più recenti che hanno modificato il piano",
+		"historicalPaymentsMarked": "Rate precedenti segnate come pagate",
+		"linkGenerated": "Link di condivisione generato",
+		"linkCopied": "Link copiato negli appunti",
+		"linkRevoked": "Link revocato",
+		"profileUpdated": "Profilo aggiornato correttamente",
+		"passwordChanged": "Password cambiata correttamente",
+		"currencyUpdated": "Valuta aggiornata correttamente",
+		"loginSuccess": "Bentornato!",
+		"registerSuccess": "Account creato correttamente!",
+		"logoutSuccess": "Disconnessione effettuata",
+		"sessionExpired": "La tua sessione è scaduta. Accedi di nuovo.",
+		"paymentMarkedPaid": "Pagamento segnato come pagato",
+		"paymentMarkedUnpaid": "Pagamento deselezionato",
+		"genericError": "Qualcosa è andato storto. Riprova.",
+		"networkError": "Errore di connessione. Controlla la tua connessione internet.",
+		"clipboardError": "Impossibile copiare negli appunti"
+	},
+	"validation": {
+		"required": "Questo campo è obbligatorio",
+		"email": "Inserisci un indirizzo email valido",
+		"minLength": "Deve contenere almeno {min} caratteri",
+		"maxLength": "Deve contenere al massimo {max} caratteri",
+		"positive": "Deve essere un numero positivo",
+		"integer": "Deve essere un numero intero",
+		"passwordMismatch": "Le password non coincidono",
+		"invalidAmount": "Inserisci un importo valido",
+		"paymentPlanRequired": "Indica il numero di rate o la data dell'ultima rata",
+		"paymentPlanMismatch": "Il numero di rate non corrisponde alle date",
+		"finalDateAfterFirst": "La data dell'ultima rata deve essere successiva alla prima"
+	},
+	"emptyStates": {
+		"active": {
+			"title": "Non hai finanziamenti attivi",
+			"description": "Tutti i tuoi finanziamenti sono completati oppure non ne hai registrato nessuno",
+			"buttonText": "Aggiungi finanziamento"
+		},
+		"completed": {
+			"title": "Non hai finanziamenti completati",
+			"description": "Non hai ancora completato nessun finanziamento"
+		}
+	},
+	"export": {
+		"button": "Esporta",
+		"csv": "Pagamenti (CSV)",
+		"pdf": "Report (PDF)",
+		"reportTitle": "Report dei debiti",
+		"labels": {
+			"generated": "Generato il",
+			"debt": "Debito",
+			"entity": "Ente",
+			"period": "Periodo",
+			"type": "Tipo",
+			"installment": "Rata",
+			"extra": "Extra",
+			"planned": "Previsto",
+			"paid": "Pagato",
+			"paidDate": "Data di pagamento",
+			"status": "Pagata",
+			"yes": "Sì",
+			"no": "No",
+			"total": "Totale",
+			"remaining": "Residuo",
+			"progress": "Avanzamento",
+			"annualSummary": "Riepilogo annuale",
+			"year": "Anno",
+			"installments": "Rate",
+			"extras": "Extra",
+			"payments": "Pagamenti"
+		}
+	},
+	"metrics": {
+		"title": "Metriche",
+		"subtitle": "Come evolve il tuo debito e dove sta andando",
+		"empty": "Aggiungi un debito per vedere le tue metriche.",
+		"backToDashboard": "Torna alla dashboard",
+		"viewMetrics": "Vedi metriche",
+		"kpi": {
+			"debtFree": "Libero dai debiti",
+			"monthsLeft": "{count, plural, =0 {questo mese} =1 {tra # mese} other {tra # mesi}}",
+			"debtFreeNow": "Nessun debito",
+			"debtFreeDone": "Completato",
+			"remaining": "Residuo",
+			"changeFromLastMonth": "{amount} rispetto al mese scorso",
+			"yearChange": "Variazione in 12 mesi",
+			"yearChangeHint": "Saldo residuo rispetto a un anno fa",
+			"paidPercent": "Rimborsato",
+			"paidPercentHint": "Di tutto ciò che hai finanziato",
+			"noHistory": "Storico insufficiente"
+		},
+		"evolution": {
+			"title": "Evoluzione del debito",
+			"subtitle": "Debito residuo alla fine di ogni mese, reale e previsto secondo il piano",
+			"actual": "Reale",
+			"projected": "Previsto",
+			"showTable": "Vedi come tabella",
+			"month": "Mese",
+			"remaining": "Residuo",
+			"newDebt": "Nuovo debito",
+			"range1y": "1A",
+			"range3y": "3A",
+			"rangeAll": "Tutto",
+			"newDebtNames": "Nuovo: {names}"
+		},
+		"load": {
+			"title": "Prossimi pagamenti",
+			"subtitle": "Quanto pagherai ogni mese secondo il piano",
+			"relief": "Da {date} paghi {amount} in meno al mese",
+			"empty": "Nessun pagamento in arrivo.",
+			"showTable": "Vedi come tabella",
+			"month": "Mese",
+			"amount": "Da pagare"
+		},
+		"breakdown": {
+			"title": "Dove si trova il tuo debito",
+			"subtitle": "Saldo residuo e peso sul totale",
+			"debt": "Debito",
+			"entity": "Ente",
+			"noEntity": "Senza ente",
+			"empty": "Niente da pagare."
+		},
+		"financing": {
+			"cost": "Costo del finanziamento",
+			"costHint": "Interessi e spese, la tua parte",
+			"missing": "{count, plural, =1 {Manca l'importo finanziato in # debito} other {Manca l'importo finanziato in # debiti}}",
+			"tae": "TAEG medio",
+			"taeHint": "Ponderato per importo finanziato"
+		}
+	},
+	"financingSimulator": {
+		"title": "Simulatore di finanziamenti",
+		"metaTitle": "Simulatore di finanziamenti e prestiti",
+		"subtitle": "Confronta le offerte di prestito prima di firmare: rata, interessi, TAEG e costo reale.",
+		"addScenario": "Aggiungi scenario",
+		"maxScenarios": "Massimo {max} scenari",
+		"defaultName": "Scenario {number}",
+		"name": "Nome dello scenario",
+		"duplicate": "Duplica",
+		"remove": "Elimina",
+		"signIn": "Accedi",
+		"fields": {
+			"price": "Prezzo",
+			"downPayment": "Anticipo",
+			"tin": "TAN",
+			"months": "Durata (mesi)",
+			"openingFee": "Spese di istruttoria",
+			"finalPayment": "Ultima rata",
+			"firstPaymentDate": "Data prima rata"
+		},
+		"invalid": "Controlla i dati: l'importo finanziato e la durata devono essere maggiori di 0.",
+		"results": {
+			"monthly": "Rata mensile",
+			"monthlyDetail": "{months} rate · {total} in totale",
+			"financed": "Importo finanziato",
+			"months": "N. di rate",
+			"interest": "Interessi",
+			"totalCost": "Costo del finanziamento",
+			"totalPaid": "Totale da pagare",
+			"tae": "TAEG",
+			"costPercent": "Costo sul finanziato",
+			"lastPayment": "Ultima rata"
+		},
+		"comparison": {
+			"title": "Confronto",
+			"subtitle": "L'opzione migliore di ogni riga è evidenziata.",
+			"best": "Opzione migliore"
+		},
+		"charts": {
+			"balanceTitle": "Capitale residuo",
+			"balanceSubtitle": "Come scende il debito mese dopo mese in ogni scenario.",
+			"monthTick": "M{month}",
+			"monthLabel": "Mese {month}",
+			"costTitle": "Quanto paghi davvero?",
+			"costSubtitle": "Ripartizione del totale: anticipo, capitale, interessi e spese.",
+			"downPayment": "Anticipo",
+			"capital": "Capitale",
+			"interest": "Interessi",
+			"fee": "Spese",
+			"interestShare": "Ti costa {amount} ({percent} % del finanziato)"
+		},
+		"schedule": {
+			"title": "Piano di ammortamento"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Scenario",
+				"period": "Mese",
+				"payment": "Rata",
+				"interest": "Interessi",
+				"capital": "Capitale",
+				"balance": "Residuo"
+			}
+		},
+		"createDebt": "Crea un finanziamento con questi dati",
+		"disclaimer": "Simulazione indicativa con ammortamento alla francese a tasso fisso. Le condizioni reali sono stabilite da ciascun ente."
+	}
+}

@@ -1,0 +1,1059 @@
+{
+	"collaboration": {
+		"title": "Pertsona batekin partekatu",
+		"invitations": "Finantziazioetarako gonbidapenak",
+		"acceptHelp": "Onartzean, finantziazioa eta haren historia osoa ikusiko dituzu. Denok erregistratu eta zuzendu ahal izango dituzue kuotak; sortzaileak kudeatuko ditu baldintzak, banaketa eta sarbidea.",
+		"from": "{name}(r)en gonbidapena · zure zatia: % {percent}",
+		"accept": "Onartu",
+		"reject": "Baztertu",
+		"accepted": "Gonbidapena onartuta",
+		"rejected": "Gonbidapena baztertuta",
+		"with": "{name}(r)ekin partekatua",
+		"member": "Parte-hartzailea",
+		"paymentHelp": "Xehetasuneko zenbatekoak finantziazioaren guztizkoak dira. Kuota bat markatzeak erakundeari egindako ordainketa osoa erregistratzen du guztientzat; ez ditu zuen arteko transferentziak erregistratzen.",
+		"removeHelp": "Pertsona honek sarbidea galduko du eta bere ehunekoa zuretzat izango da. Ordainketak eta nork erregistratu zituen gordeko dira.",
+		"remove": "Kendu sarbidea",
+		"cancel": "Utzi",
+		"pending": "{name}(r)entzako gonbidapena zain · {date}(e)an iraungiko da",
+		"cancelInvitation": "Bertan behera utzi gonbidapena",
+		"email": "Erregistratutako pertsona baten posta",
+		"optionalEmail": "Gonbidatu erregistratutako pertsona bat (aukerakoa)",
+		"invite": "Gonbidatu % 50ean",
+		"inviteHelp": "Gonbidapena bere panelean agertuko da eta 7 egunean iraungiko da. Onartu arte ez du sarbiderik izango eta ez dira bere guztizkoak aldatuko.",
+		"sent": "Gonbidapena bidalita",
+		"inviteError": "Ezin izan da gonbidatu. Egiaztatu posta erregistratutako beste kontu batena dela eta ez dagoela gonbidapenik zain.",
+		"actionError": "Ezin izan da ekintza egin. Eguneratu eta saiatu berriro.",
+		"loadError": "Ezin izan dira gonbidapenak kargatu.",
+		"yourRemaining": "Zure zenbateko zorra",
+		"yourMonthly": "Zure hileko kuota",
+		"totalMonthly": "Kuota osoa",
+		"recordedBy": "{name}(e)k erregistratua",
+		"fullAmounts": "Finantziazioaren zenbateko osoak (zure zatia: % {percent})",
+		"inviteFormHelp": "Gonbidapena bere panelean agertuko da eta 7 egunean iraungiko da. Onartu arte ez du sarbiderik izango eta ez dira bere guztizkoak aldatuko. Posta hutsik utz dezakezu eta lotu gabeko aukera partekatua erabiltzen jarraitu.",
+		"activity": {
+			"title": "Azken jarduera",
+			"loading": "Jarduera kargatzen…",
+			"loadError": "Ezin izan da jarduera kargatu.",
+			"empty": "Oraindik ez dago jarduerarik.",
+			"actions": {
+				"payment_marked": "{period} kuota ordainduta bezala markatu du",
+				"payment_unmarked": "{period} kuotaren marka kendu du",
+				"amount_changed": "{period} kuotaren zenbatekoa zuzendu du",
+				"extra_added": "ordainketa gehigarri bat gehitu du",
+				"extra_deleted": "ordainketa gehigarri bat ezabatu du",
+				"debt_completed": "finantziazioa osatu du",
+				"debt_reactivated": "finantziazioa berraktibatu du",
+				"debt_edited": "baldintzak editatu ditu",
+				"historical_confirmed": "aurreko kuotak berretsi ditu",
+				"split_changed": "kuotaren banaketa aldatu du"
+			}
+		},
+		"split": {
+			"invite": "Beste norbaitekin ordaintzen duzu?",
+			"edit": "Editatu banaketa",
+			"start": "Banatu kuota",
+			"title": "Kuotaren banaketa",
+			"help": "Hemendik aurrera erregistratzen diren ordainketei bakarrik eragiten die.",
+			"you": "Zu",
+			"guestName": "Izena",
+			"addGuest": "Gehitu konturik gabeko pertsona bat",
+			"remove": "Kendu",
+			"total": "Guztira: % {total}",
+			"mustTotal": "Ehunekoek % 100 egin behar dute guztira.",
+			"useIncomes": "Kalkulatu soldaten arabera",
+			"income": "Soldata",
+			"apply": "Aplikatu proportzioa",
+			"incomesPrivate": "Soldatak ez dira gordetzen.",
+			"save": "Gorde banaketa",
+			"cancel": "Utzi",
+			"saved": "Banaketa gordeta",
+			"error": "Ezin izan da banaketa gorde. Eguneratu eta saiatu berriro."
+		}
+	},
+	"debtSort": {
+		"label": "Ordenatu honen arabera",
+		"direction": "Norabidea",
+		"saving": "Ordena gordetzen",
+		"saveError": "Ezin izan da ordena gorde. Saiatu berriro.",
+		"criteria": {
+			"pending": "Hilabete honetan ordaintzeko",
+			"remaining": "Ordaintzeko zenbatekoa",
+			"monthly": "Hileko kuota",
+			"end_date": "Amaiera-data",
+			"progress": "Aurrerapena",
+			"created": "Sortze-data",
+			"name": "Izena"
+		},
+		"directions": {
+			"pending": {
+				"asc": "Ordaintzekoak lehenik",
+				"desc": "Ordaindutakoak lehenik"
+			},
+			"remaining": {
+				"asc": "Txikitik handira",
+				"desc": "Handitik txikira"
+			},
+			"end_date": {
+				"asc": "Hurbilenak",
+				"desc": "Urrunenak"
+			},
+			"progress": {
+				"asc": "Gutxien aurreratuak",
+				"desc": "Gehien aurreratuak"
+			},
+			"created": {
+				"asc": "Zaharrenak",
+				"desc": "Berrienak"
+			},
+			"monthly": {
+				"asc": "Txikitik handira",
+				"desc": "Handitik txikira"
+			},
+			"name": {
+				"asc": "A–Z",
+				"desc": "Z–A"
+			}
+		}
+	},
+	"privacy": {
+		"title": "Zenbatekoen pribatutasuna",
+		"hide": "Ezkutatu zenbatekoak",
+		"show": "Erakutsi zenbatekoak",
+		"hiddenAmount": "Zenbateko ezkutua",
+		"description": "Zenbatekoak puntuekin ezkutatzen ditu laburpenean, zorretan eta ordainketetan. Zure kontuan gordetzen da eta gailu guztietan mantentzen da. Edizio-eremuak ikusgai jarraitzen dute, berrikusi ahal izateko.",
+		"saveError": "Ezin izan da hobespena gorde. Saiatu berriro."
+	},
+	"nav": {
+		"title": "💰 Debt Detox",
+		"addDebt": "Gehitu zorra",
+		"profile": "Profila",
+		"metrics": "Metrikak",
+		"simulator": "Simulagailua"
+	},
+	"dashboard": {
+		"title": "Zure finantziazioak",
+		"stats": {
+			"totalDebt": "Zor osoa",
+			"monthlyPayment": "Hileko ordainketa",
+			"completed": "Osatuak",
+			"averageProgress": "Batez besteko aurrerapena",
+			"activeDebts": "{count, plural, =0 {Ez dago zor aktiborik} =1 {Zor aktibo #} other {# zor aktibo}}",
+			"monthlyTotal": "Hileko guztizkoa",
+			"paidOff": "Kitatutako zorrak",
+			"ofAllDebts": "Zor guztietatik"
+		},
+		"customize": {
+			"button": "Pertsonalizatu laburpena",
+			"addWidgets": "Gehitu widgetak",
+			"title": "Pertsonalizatu laburpena",
+			"description": "Gehitu, kendu eta ordenatu pantaila nagusiko adierazleak.",
+			"selected": "Hautatutako widgetak",
+			"available": "Widget erabilgarriak",
+			"empty": "Ez da widgetik erakutsiko. Katalogotik gehi dezakezu bat.",
+			"allAdded": "Widget erabilgarri guztiak gehitu dituzu dagoeneko.",
+			"restore": "Berrezarri lehenetsiak",
+			"cancel": "Utzi",
+			"save": "Gorde",
+			"close": "Itxi",
+			"saved": "Laburpena eguneratuta",
+			"saveError": "Ezin izan da konfigurazioa gorde",
+			"moveUp": "Igo {name}",
+			"moveDown": "Jaitsi {name}",
+			"remove": "Kendu {name}"
+		},
+		"widgets": {
+			"remainingDebt": {
+				"title": "Ordaintzeko zorra",
+				"description": "{count, plural, =0 {Ez dago zor aktiborik} =1 {Zor aktibo #} other {# zor aktibo}}",
+				"catalogDescription": "Oraindik ordaintzeke dagoen zenbatekoa."
+			},
+			"monthlyPayment": {
+				"title": "Hileko ordainketa",
+				"description": "Hileko guztizkoa",
+				"catalogDescription": "Hileko kuota aktiboen batura."
+			},
+			"completedDebts": {
+				"title": "Osatuak",
+				"description": "Kitatutako zorrak",
+				"catalogDescription": "Amaitutako finantziazioen kopurua."
+			},
+			"averageProgress": {
+				"title": "Batez besteko aurrerapena",
+				"description": "Zor aktibo guztietatik",
+				"catalogDescription": "Osatutako batez besteko ehunekoa."
+			},
+			"originalDebt": {
+				"title": "Finantzatutakoa guztira",
+				"description": "Jatorrizko zenbateko metatua",
+				"catalogDescription": "Finantziazio guztien jatorrizko balioa."
+			},
+			"totalPaid": {
+				"title": "Ordaindutakoa guztira",
+				"description": "Dagoeneko kitatutako kapitala",
+				"catalogDescription": "Dagoeneko ordaindu duzun zenbateko osoa."
+			},
+			"activeDebts": {
+				"title": "Aktiboak",
+				"description": "Martxan dauden finantziazioak",
+				"catalogDescription": "Oraindik aktibo dauden finantziazioen kopurua."
+			},
+			"paidThisMonth": {
+				"title": "Hilabete honetan ordaindua",
+				"description": "Hilabete honetan erregistratutako ordainketak",
+				"catalogDescription": "Uneko hilabetean ordaindutako zenbatekoa."
+			},
+			"extraPayments": {
+				"title": "Ekarpen gehigarriak",
+				"description": "Ezohiko metatua",
+				"catalogDescription": "Egindako ezohiko ordainketen guztizkoa."
+			},
+			"nextCompletion": {
+				"title": "Hurrengo osatuko dena",
+				"description": "Aurreikusitako datarik gabe",
+				"empty": "Bat ere ez",
+				"catalogDescription": "Lehenik amaituko den finantziazioa."
+			}
+		},
+		"tabs": {
+			"all": "Denak",
+			"active": "Aktiboak",
+			"completed": "Osatuak"
+		},
+		"debt": {
+			"totalAmount": "Zenbateko osoa",
+			"paidAmount": "Ordaindutako zenbatekoa",
+			"remainingAmount": "Ordaintzeko zenbatekoa",
+			"expand": "Erakutsi xehetasunak",
+			"collapse": "Ezkutatu xehetasunak",
+			"monthlyAmount": "Hileko kuota",
+			"finalPayment": "Azken kuota",
+			"finalPaymentDate": "Azken kuotaren data",
+			"progress": "Aurrerapena",
+			"paymentsProgress": "Ordaindutako kuotak",
+			"status": {
+				"active": "Aktiboa",
+				"completed": "Osatua"
+			},
+			"actions": {
+				"label": "Ekintzak",
+				"viewDetails": "Ikusi xehetasunak",
+				"recordPayment": "Erregistratu ordainketa",
+				"edit": "Editatu",
+				"delete": "Ezabatu",
+				"complete": "Osatu finantziazioa"
+			}
+		},
+		"empty": {
+			"title": "Ez duzu finantziaziorik erregistratuta",
+			"description": "Gehitu zure lehen zorra edo mailegua jarraipena egiten hasteko",
+			"addButton": "Gehitu lehen zorra"
+		}
+	},
+	"notFound": {
+		"title": "404 - Ez da orria aurkitu",
+		"description": "Sentitzen dugu, bilatzen ari zaren orria ez dago.",
+		"backHome": "Itzuli hasierara"
+	},
+	"auth": {
+		"login": {
+			"title": "Ongi etorri!",
+			"subtitle": "Sartu zure kontuan zure zorrak kudeatzeko",
+			"email": "Posta elektronikoa",
+			"password": "Pasahitza",
+			"submit": "Hasi saioa",
+			"submitting": "Saioa hasten...",
+			"noAccount": "Ez duzu konturik?",
+			"signUpLink": "Erregistratu hemen",
+			"error": "Errorea saioa hastean",
+			"tooManyAttempts": "Huts egindako saiakera gehiegi. Itxaron {seconds}s berriro saiatu aurretik."
+		},
+		"register": {
+			"title": "Sortu kontua",
+			"subtitle": "Batu zaitez zure finantzen kontrola hartzeko",
+			"name": "Izena",
+			"nameOptional": "aukerakoa",
+			"email": "Posta elektronikoa",
+			"password": "Pasahitza",
+			"confirmPassword": "Berretsi pasahitza",
+			"submit": "Sortu kontua",
+			"submitting": "Kontua sortzen...",
+			"hasAccount": "Baduzu konturik?",
+			"signInLink": "Hasi saioa",
+			"error": "Errorea erregistratzean",
+			"passwordMismatch": "Pasahitzak ez datoz bat"
+		},
+		"logout": "Itxi saioa",
+		"loginButton": "Hasi saioa",
+		"loginRegisterButton": "Hasi saioa / Erregistratu",
+		"restricted": {
+			"title": "Sarbide mugatua",
+			"message": "Saioa hasi behar duzu orri honetara sartzeko."
+		},
+		"welcome": {
+			"title": "Ongi etorri Debt Detox-era!",
+			"message": "Hartu zure konpromiso finantzarioen kontrola. Hasi saioa zure zorrak eta maileguak kudeatzen hasteko."
+		},
+		"session": {
+			"expired": "Zure saioa iraungi da. Hasi saioa berriro.",
+			"checking": "Saioa egiaztatzen...",
+			"invalid": "Saio baliogabea",
+			"close": "Itxi"
+		}
+	},
+	"landing": {
+		"hero": {
+			"tagline": "Kontrolatu zorrak, maileguak eta kuotak",
+			"subtitle": "Antolatu zure finantziazioak, ordainketak eta aurrerapena leku bakarrean.",
+			"features": "Doakoa • Ezkutuko tarifarik gabe • Zure datuak pribatuak dira",
+			"simulate": "Simulatu finantziazio bat"
+		},
+		"features": {
+			"heading": "Ezaugarri nagusiak",
+			"trackProgress": {
+				"title": "Jarraitu aurrerapena",
+				"description": "Kontrolatu zure zorren ordainketak eta ikusi zein gertu zauden askatasunetik"
+			},
+			"managePayments": {
+				"title": "Kudeatu ordainketak",
+				"description": "Kontrolatu hileko kuota bakoitzaren datak eta zenbatekoak"
+			},
+			"stayMotivated": {
+				"title": "Mantendu motibazioa",
+				"description": "Aurrerapenaren jarraipen bisualak motibatuta mantentzen zaitu bidean"
+			},
+			"customDashboard": {
+				"title": "Zure neurrirako panela",
+				"description": "Aukeratu ikusi nahi dituzun adierazleak: ordaintzeko zorra, kuotak, aurrerapena eta gehiago."
+			},
+			"sharedDebts": {
+				"title": "Zor partekatuak",
+				"description": "Gonbidatu beste pertsona bat eta kontsultatu kuotaren eta ordaintzeko zenbatekoaren zure erdia."
+			},
+			"extraPayments": {
+				"title": "Ordainketa gehigarriak",
+				"description": "Aurreratu dirua eta erabaki kuotak edo hileko zenbatekoa murriztu nahi dituzun."
+			}
+		},
+		"details": {
+			"title": "Behar duzun guztia",
+			"subtitle": "Funtzionalitate ahaltsuak zorretatik askatzen laguntzeko",
+			"amountTracking": {
+				"title": "Zenbatekoen jarraipena",
+				"description": "Egin hasierako eta amaierako zenbatekoen jarraipena kalkulu automatikoekin"
+			},
+			"dateManagement": {
+				"title": "Daten kudeaketa",
+				"description": "Ezarri hasiera- eta amaiera-datak bide onetik jarraitzeko"
+			},
+			"progressVisualization": {
+				"title": "Aurrerapenaren bistaratzea",
+				"description": "Ikusi zure aurrerapena grafiko eta ehunekoekin"
+			},
+			"entityDetails": {
+				"title": "Erakundearen xehetasunak",
+				"description": "Gorde erakunde kontratatzailearen informazioa eta xehetasun finantzarioak"
+			},
+			"sortFilter": {
+				"title": "Aurkitu finantziazio bakoitza",
+				"description": "Iragazi egoeraren arabera eta ordenatu ordainketa zain, zenbateko, data edo aurrerapenaren arabera."
+			},
+			"monthlyPayments": {
+				"title": "Kuotak egunean",
+				"description": "Markatu hilabeteko kuota eta berrikusi finantziazio bakoitzaren ordainketa-historia."
+			},
+			"privacy": {
+				"title": "Pribatutasuna ukitu batean",
+				"description": "Ezkutatu zenbatekoak beste pertsona batzuen aurrean panela kontsultatzean."
+			}
+		},
+		"cta": {
+			"title": "Hasteko prest?",
+			"subtitle": "Sortu zure doako kontua eta hasi zure finantziazioak antolatzen."
+		},
+		"demo": {
+			"title": "Aurrebista interaktiboa",
+			"subtitle": "Probatu panel eguneratua adibide-datuekin: iragazi, ordenatu eta ireki finantziazio bat.",
+			"cta": "Sortu nire kontua",
+			"bottomCta": {
+				"title": "Gustatzen zaizu ikusten duzuna?",
+				"subtitle": "Sortu zure doako kontua eta hasi zure benetako zorrak kudeatzen",
+				"button": "Hasi doan"
+			},
+			"readOnly": "Hau demo bat da. Sortu kontu bat zure finantziazioak kudeatzeko.",
+			"sample": {
+				"laptop": {
+					"name": "Eramangarria",
+					"entity": "Teknologia-denda"
+				},
+				"mobile": {
+					"name": "Mugikor partekatua",
+					"entity": "Operadorea"
+				},
+				"sofa": {
+					"name": "Sofa",
+					"entity": "Altzari-denda"
+				}
+			}
+		},
+		"footer": {
+			"rights": "Eskubide guztiak erreserbatuta.",
+			"website": "Webgune pertsonala"
+		}
+	},
+	"common": {
+		"currency": "€",
+		"loading": "Kargatzen...",
+		"error": "Errorea",
+		"save": "Gorde",
+		"cancel": "Utzi",
+		"delete": "Ezabatu",
+		"edit": "Editatu",
+		"back": "Itzuli"
+	},
+	"debt": {
+		"create": {
+			"title": "Finantziazio berria",
+			"name": "Produktuaren izena",
+			"namePlaceholder": "Adib.: Hipoteka-mailegua",
+			"entity": "Finantza-erakundea",
+			"entityPlaceholder": "Adib.: Kutxabank",
+			"downPayment": "Sarrera / hasierako ordainketa (aukerakoa)",
+			"firstPaymentDate": "Lehen kuotaren data",
+			"finalPaymentDate": "Azken kuotaren data",
+			"monthlyAmount": "Hileko zenbatekoa",
+			"numberOfPayments": "Kuota kopurua",
+			"finalPayment": "Azken kuotaren zenbatekoa (aukerakoa)",
+			"submit": "Sortu finantziazioa",
+			"submitting": "Sortzen...",
+			"success": "Finantziazioa behar bezala sortu da!",
+			"error": "Errorea finantziazioa sortzean",
+			"shared": "Finantziazio partekatua",
+			"sharedDescription": "Kuotaren % 50 bakarrik gehituko zaio ordaintzen duzun hileko guztizkoari.",
+			"financing": {
+				"title": "Datu finantzarioak (aukerakoa)",
+				"help": "Zure kontratuan daude. Finantzatutako zenbatekoarekin interesak, TIN eta TAE kalkulatzen ditugu, gainerakoak ez badituzu ere.",
+				"financed": "Finantzatutako zenbatekoa",
+				"fee": "Irekiera-komisioa",
+				"tin": "TIN (%)",
+				"tae": "TAE (%)",
+				"suggested": "Iradokitako kuota: {amount}",
+				"useSuggested": "Erabili kuota hau"
+			}
+		},
+		"shared": {
+			"badge": "Partekatua"
+		},
+		"edit": {
+			"title": "Editatu finantziazioa",
+			"submit": "Gorde aldaketak",
+			"submitting": "Gordetzen...",
+			"success": "Finantziazioa behar bezala eguneratu da!",
+			"error": "Errorea finantziazioa eguneratzean"
+		},
+		"delete": {
+			"title": "Ezabatu finantziazioa",
+			"confirmation": "Ziur zaude finantziazio hau ezabatu nahi duzula?",
+			"description": "\"{name}\" finantziazioa eta lotutako datu guztiak betiko ezabatuko dira.",
+			"warning": "Ekintza hau ezin da desegin.",
+			"confirm": "Bai, ezabatu",
+			"cancel": "Utzi",
+			"success": "Finantziazioa behar bezala ezabatu da!",
+			"error": "Errorea finantziazioa ezabatzean"
+		},
+		"complete": {
+			"title": "Osatu finantziazioa",
+			"confirmMessage": "Ziur zaude \"{name}\" finantziazioa {entity}(r)ekin osatu nahi duzula?",
+			"remainingAmount": "Azken ordainketa gisa erregistratuko den zenbateko zorra:",
+			"finalPaymentNote": "Zenbateko honekin azken ordainketa bat sortuko da automatikoki eta zorra osatutzat markatuko da.",
+			"confirm": "Osatu",
+			"success": "Finantziazioa behar bezala osatu da"
+		},
+		"extraPayment": {
+			"title": "Gehitu ordainketa pertsonalizatua",
+			"amountLabel": "Ordainketa gehigarriaren zenbatekoa",
+			"amountPlaceholder": "0.00",
+			"description": "Ordaintzeko saldoa murrizten du kuotak ordaindutzat markatu gabe",
+			"maxAmount": "Gehienez: {amount}",
+			"exceedsMaxAmount": "Zenbatekoak ezin du ordaintzeko saldoa gainditu ({maxAmount})",
+			"noRemainingAmount": "Ez dago ordaintzeko saldorik. Zorra guztiz ordainduta dago.",
+			"confirm": "Gehitu ordainketa",
+			"invalidAmount": "Sartu baliozko zenbateko bat",
+			"error": "Errorea ordainketa gehigarria gehitzean",
+			"success": "Ordainketa gehigarria behar bezala gehitu da",
+			"strategyLabel": "Zer egin nahi duzu kuotekin?",
+			"strategyNone": "Ekarpena bakarrik erregistratu",
+			"strategyNoneDesc": "Kuotak ez dira aldatzen; aurreikusitakoa baino lehen amaituko duzu",
+			"strategyReduceInstallments": "Zenbatekoa mantendu, kuota gutxiago",
+			"strategyReduceInstallmentsDesc": "Hilero gauza bera ordaintzen duzu, baina denbora gutxiagoz",
+			"strategyReduceAmount": "Kuotak mantendu, zenbateko txikiagoa",
+			"strategyReduceAmountDesc": "Hilero gutxiago ordaintzen duzu, baina denbora berean",
+			"previewInstallments": "{amount} × {count} kuota falta dira",
+			"originalValues": "Jatorrizko balioak: {amount} × {count} kuota"
+		},
+		"historicalPayments": {
+			"title": "Aurreko kuotak",
+			"description": "Finantziazio honek aurreko hilabeteetako {count} {count, plural, =1 {kuota} other {kuota}} ditu, guztira {amount}. Ordaindutzat markatu nahi dituzu?",
+			"confirm": "Markatu {count} {count, plural, =1 {kuota} other {kuota}} ordaindutzat",
+			"skip": "Ez, nik markatuko ditut"
+		},
+		"reactivate": {
+			"title": "Berraktibatu finantziazioa",
+			"description": "Finantziazio hau osatutzat markatuta dago. Ordainketa baten marka kentzen baduzu, berriro martxan egongo da. Jarraitu nahi duzu?",
+			"confirm": "Bai, berraktibatu",
+			"cancel": "Utzi"
+		}
+	},
+	"profile": {
+		"groups": {
+			"personal": "Datu pertsonalak",
+			"preferences": "Hobespenak",
+			"security": "Segurtasuna",
+			"account": "Datuak eta kontua"
+		},
+		"edit": "Editatu",
+		"title": "Erabiltzailearen profila",
+		"subtitle": "Kudeatu zure kontuaren ezarpenak",
+		"profileInfo": "Profilaren informazioa",
+		"name": "Izena",
+		"email": "Posta elektronikoa",
+		"password": "Pasahitza",
+		"currency": "Txanpona",
+		"editCurrency": "Editatu txanpona",
+		"noName": "Izenik ezarri gabe",
+		"editProfile": "Editatu profila",
+		"namePlaceholder": "Sartu zure izena",
+		"emailPlaceholder": "Sartu zure posta elektronikoa",
+		"save": "Gorde",
+		"cancel": "Utzi",
+		"changePassword": "Aldatu pasahitza",
+		"resetPassword": "Berrezarri pasahitza",
+		"currentPassword": "Uneko pasahitza",
+		"newPassword": "Pasahitz berria",
+		"confirmPassword": "Berretsi pasahitz berria",
+		"passwordDescription": "Aldatu zure uneko pasahitza",
+		"profileUpdated": "Profila behar bezala eguneratu da!",
+		"updateError": "Errorea profila eguneratzean",
+		"passwordChanged": "Pasahitza behar bezala aldatu da!",
+		"passwordError": "Errorea pasahitza aldatzean",
+		"passwordMismatch": "Pasahitzak ez datoz bat",
+		"currencyUpdated": "Txanpona behar bezala eguneratu da!",
+		"currencyError": "Errorea txanpona eguneratzean",
+		"amountFormat": "Zenbatekoen formatua",
+		"editAmountFormat": "Editatu formatua",
+		"amountFormatUpdated": "Zenbatekoen formatua eguneratu da!",
+		"amountFormatError": "Errorea zenbatekoen formatua eguneratzean",
+		"numberFormat": "Bereizleak",
+		"amountFormatPreview": "Aurrebista",
+		"numberFormatOptions": {
+			"locale": "Hizkuntzaren arabera",
+			"comma_decimal": "1.234,56",
+			"dot_decimal": "1,234.56"
+		},
+		"amountFormatOptions": {
+			"automatic": "Hamartar automatikoak",
+			"two_decimals": "Beti bi hamartar",
+			"no_decimals": "Hamartarrik gabe"
+		},
+		"editName": "Editatu izena",
+		"notLoggedIn": "Ez duzu saioa hasi",
+		"loginRequired": "Hasi saioa zure profila ikusteko",
+		"memberSince": "Kidea {date} geroztik",
+		"shareProfile": "Partekatu",
+		"saved": "Gordeta",
+		"autosaveHint": "aldatzean gordetzen da",
+		"numberFormatShort": "Hizkuntza",
+		"change": "Aldatu",
+		"changeEmail": "Aldatu posta elektronikoa",
+		"newEmail": "Posta elektroniko berria",
+		"emailChangeRequested": "Begiratu zure posta berria aldaketa berresteko",
+		"emailChangeError": "Ezin izan da posta elektronikoaren aldaketa eskatu",
+		"emailChangeHint": "Berrespen-esteka bat bidaliko dizugu helbide berrira.",
+		"exportData": "Esportatu nire zorrak",
+		"exportDescription": "Deskargatu zure zorrak eta ordainketak",
+		"exportError": "Ezin izan dira zure datuak esportatu",
+		"signOut": "Irten",
+		"delete": "Ezabatu",
+		"deleteAccount": "Ezabatu kontua",
+		"deleteAccountDescription": "Ezabatu betiko zure zorrak, ordainketak eta datuak",
+		"deleteAccountConfirmTitle": "Zure kontua ezabatu?",
+		"deleteAccountConfirmText": "Ezin da desegin. Idatzi {email} berresteko.",
+		"deleteAccountError": "Ezin izan da kontua ezabatu"
+	},
+	"theme": {
+		"light": "Argia",
+		"dark": "Iluna",
+		"system": "Sistema",
+		"changeTheme": "Aldatu gaia"
+	},
+	"paymentStatus": {
+		"completed": "Osatua",
+		"pendingStart": "Hasteko zain",
+		"monthlyPaid": "Hilekoa ordainduta",
+		"payInstallment": "Ordaindu kuota",
+		"markAsPaid": "Markatu ordaindutzat",
+		"allPaymentsCompleted": "Ordainketa guztiak osatuta",
+		"nextPayment": "Hurrengo kuota",
+		"paymentsCompleted": "kuota osatuta"
+	},
+	"debtDetail": {
+		"title": "Zorraren xehetasuna",
+		"fullyPaidAlert": {
+			"title": "Finantziazioa guztiz ordainduta!",
+			"description": "Zenbateko osoa ordaindu duzu. Markatu finantziazioa osatutzat amaitzeko.",
+			"completeButton": "Osatu orain"
+		},
+		"notFound": {
+			"title": "Ez da finantziazioa aurkitu",
+			"description": "Ezin izan da eskatutako finantziazioa aurkitu.",
+			"backButton": "Itzuli"
+		},
+		"navigation": {
+			"back": "Itzuli"
+		},
+		"actions": {
+			"edit": "Editatu",
+			"delete": "Ezabatu"
+		},
+		"status": {
+			"completed": "Osatua",
+			"active": "Aktiboa",
+			"pending": "Zain"
+		},
+		"summary": {
+			"total": "Guztira",
+			"paid": "Ordaindua",
+			"payments": "Kuotak",
+			"monthly": "Hilekoa"
+		},
+		"sections": {
+			"progress": "Aurrerapena eta ordainketak",
+			"paymentDetails": "Ordainketaren xehetasunak",
+			"structure": "Egitura",
+			"product": "Produktua",
+			"dates": "Datak"
+		},
+		"paymentDetails": {
+			"paidPayments": "Ordaindutako kuotak",
+			"of": "/",
+			"pending": "Ordaintzeko",
+			"remaining": "falta dira",
+			"paidAmount": "Ordaindutako zenbatekoa",
+			"toPay": "Ordaintzeko"
+		},
+		"structure": {
+			"downPayment": "Sarrera",
+			"monthlyPayment": "Hileko kuota",
+			"duration": "Iraupena",
+			"finalPayment": "Azken kuota",
+			"total": "Guztira",
+			"months": "hilabete",
+			"notApplicable": "Ez dagokio"
+		},
+		"dates": {
+			"firstPayment": "Lehen kuota",
+			"lastPayment": "Azken kuota",
+			"notSpecified": "Zehaztu gabe"
+		},
+		"simulator": {
+			"title": "Eta baldin eta…? simulagailua",
+			"description": "Probatu gehiago ordaintzearen eragina ezer erregistratu gabe.",
+			"lumpSum": "Behin betiko ordainketa gehigarria",
+			"reduceInstallments": "Murriztu kuotak",
+			"reduceAmount": "Murriztu zenbatekoa",
+			"installmentsLeft": "{count, plural, =1 {Kuota # falta da} other {# kuota falta dira}}",
+			"perMonth": "/hil",
+			"monthlyExtra": "Gehigarria hilero",
+			"payoffIn": "{count, plural, =1 {Hilabete #ean} other {# hilabetetan}} kitatua ({date})",
+			"monthsSaved": "Aurreikusitakoa baino {count, plural, =1 {hilabete # lehenago} other {# hilabete lehenago}}",
+			"disclaimer": "Interesik gabeko estimazioa: zure erakundeak beste modu batera kalkula dezake.",
+			"interestSaved": "Interesetan aurreztua:",
+			"disclaimerInterest": "Interes finkoko estimazioa: zure erakundeak beste modu batera kalkula dezake."
+		},
+		"savings": {
+			"title": "Aurrezki-kalkulagailua",
+			"description": "Planifikatu hilero zenbat aldendu ordaintzeko dagoena kitatzeko.",
+			"descriptionFinal": "Planifikatu hilero zenbat aldendu azken ordainketarako.",
+			"goal": "Helburua",
+			"saved": "Aurreztua",
+			"targetDate": "Helburu-data",
+			"progress": "Aurrerapena",
+			"reached": "Helburua lortuta!",
+			"monthlyNeeded": "Beharrezko hileko aurrezkia",
+			"stillToSave": "Aurrezteko falta dena",
+			"monthsLeft": "{count, plural, =0 {Hilabete honetan amaitzen da} =1 {Hilabete # falta da} other {# hilabete falta dira}}"
+		},
+		"financing": {
+			"title": "Finantziazioaren kostua",
+			"assumption": "Interes finko eta kuota konstanteko estimazioa.",
+			"tin": "TIN",
+			"tae": "TAE",
+			"tinImplied": "TIN (kalkulatua)",
+			"taeImplied": "TAE (kalkulatua)",
+			"financed": "Finantzatutako zenbatekoa",
+			"interest": "Interesak",
+			"fee": "Komisioa",
+			"totalCost": "Kostu osoa",
+			"capitalOutstanding": "Ordaintzeko kapitala",
+			"ratesDiffer": "Kontratuko TIN edo TAE ez datoz bat zure kuotekin. Normalean kuotan sartutako aseguru edo komisioengatik izaten da.",
+			"inconsistent": "Finantzatutako zenbatekoa ordainduko duzun guztia baino handiagoa da. Berrikusi datuak.",
+			"addData": "Gehitu finantzatutako zenbatekoa kostua ikusteko.",
+			"showTable": "Ikusi amortizazio-taula",
+			"month": "Hilabetea",
+			"payment": "Kuota",
+			"capital": "Kapitala",
+			"balance": "Ordaintzeko kapitala"
+		}
+	},
+	"paymentsList": {
+		"title": "Ordainketen zerrenda",
+		"paymentsCompleted": "ordainketa eginda",
+		"statsPaid": "Ordainduak",
+		"statsOverdue": "Epez kanpo",
+		"statsPending": "Ordaintzeko",
+		"extraPaymentsTitle": "Ordainketa pertsonalizatuak",
+		"extraPaymentsTotalLabel": "Ordainketa gehigarriak guztira",
+		"extraPayment": "ordainketa gehigarria",
+		"hasExtraPayments": "{count, plural, =1 {(+ ordainketa gehigarri 1)} other {(+ # ordainketa gehigarri)}}",
+		"headers": {
+			"period": "Aldia",
+			"status": "Egoera",
+			"plannedAmount": "Aurreikusitako zenbatekoa",
+			"actualAmount": "Benetako zenbatekoa",
+			"paymentDate": "Ordainketa-data"
+		},
+		"statusPaid": "Ordaindua",
+		"statusOverdue": "Epez kanpo",
+		"statusPending": "Ordaintzeko",
+		"totalLabel": "Guztira",
+		"noPayments": "Ez dago ordainketarik erregistratuta finantziazio honetarako."
+	},
+	"debtProgress": {
+		"paymentsLabel": "Kuotak",
+		"remaining": "falta dira"
+	},
+	"error": {
+		"title": "Zerbait gaizki joan da",
+		"description": "Ustekabeko errore bat gertatu da.",
+		"retry": "Saiatu berriro",
+		"backHome": "Itzuli hasierara",
+		"debtNotLoaded": "Ezin izan da finantziazioa kargatu.",
+		"back": "Itzuli"
+	},
+	"share": {
+		"title": "Partekatu",
+		"description": "Sortu aldi baterako esteka bat finantziazio honen aurrerapena partekatzeko.",
+		"visibleFields": "Eremu ikusgaiak",
+		"fields": {
+			"name": "Produktuaren izena",
+			"progress": "Aurrerapena (beti ikusgai)",
+			"entity": "Finantza-erakundea",
+			"amounts": "Zenbatekoak eta kopuruak",
+			"dates": "Ordainketa-datak"
+		},
+		"expiration": "Estekaren iraungitzea",
+		"expiresIn": {
+			"24h": "24 ordu",
+			"7d": "7 egun",
+			"30d": "30 egun",
+			"never": "Inoiz ez"
+		},
+		"generate": "Sortu esteka",
+		"error": "Errorea esteka sortzean",
+		"activeLinks": "Esteka aktiboak",
+		"expiresAt": "Iraungitzea:",
+		"neverExpires": "Ez da iraungitzen",
+		"revoke": "Baliogabetu",
+		"metaTitle": "Ikuspegi partekatua",
+		"brand": "Debt Detox",
+		"sharedWithBrand": "Debt Detox-ekin partekatua",
+		"expired": {
+			"title": "Esteka iraungita",
+			"description": "Esteka hau iraungita dago edo ez da baliozkoa. Eskatu jabeari berri bat sortzeko."
+		},
+		"unavailable": {
+			"title": "Esteka ez dago erabilgarri",
+			"description": "Esteka badago, baina ezin izan da partekatutako edukia kargatu. Berrikusi sarbide-ezarpenak edo saiatu berriro geroago."
+		},
+		"common": {
+			"notSpecified": "Zehaztu gabe"
+		},
+		"debt": {
+			"remainingToPay": "Ordaintzeko",
+			"remainingInstallments": "{count, plural, =1 {Kuota # falta da} other {# kuota falta dira}}",
+			"outOfTotal": "guztira",
+			"progress": "Aurrerapena",
+			"installmentsProgress": "Kuotak: {paid}/{total}",
+			"remainingCount": "{count, plural, =1 {# falta da} other {# falta dira}}",
+			"paid": "Ordaindua",
+			"installments": "Kuotak",
+			"monthly": "Hilekoa",
+			"paymentDetails": "Ordainketaren xehetasunak",
+			"installmentsPaid": "Ordaindutako kuotak",
+			"ofInstallments": "/ {count}",
+			"pending": "Ordaintzeko",
+			"remainingWord": "falta dira",
+			"amountPaid": "Ordaindutako zenbatekoa",
+			"amountToPay": "Ordaintzeko",
+			"structure": "Egitura",
+			"downPayment": "Sarrera",
+			"monthlyInstallment": "Hileko kuota",
+			"duration": "Iraupena",
+			"durationMonths": "{count, plural, =1 {hilabete #} other {# hilabete}}",
+			"finalInstallment": "Azken kuota",
+			"total": "Guztira",
+			"dates": "Datak",
+			"firstInstallment": "Lehen kuota",
+			"lastInstallment": "Azken kuota",
+			"paymentsList": "Ordainketen zerrenda",
+			"paymentsMade": "{paid}/{total} ordainketa eginda",
+			"paidShort": "Ordainduak",
+			"overdueShort": "Epez kanpo",
+			"pendingShort": "Ordaintzeko",
+			"customPayments": "Ordainketa pertsonalizatuak",
+			"totalExtraPayments": "Ordainketa gehigarriak guztira: {amount}",
+			"period": "Aldia",
+			"status": "Egoera",
+			"plannedAmount": "Aurreikusitako zenbatekoa",
+			"actualAmount": "Benetako zenbatekoa",
+			"paymentDate": "Ordainketa-data",
+			"extraPaymentsCount": "(+ {count, plural, =1 {ordainketa gehigarri #} other {# ordainketa gehigarri}})"
+		},
+		"profile": {
+			"titleFallback": "Finantza-laburpena",
+			"activeSummary": "{count, plural, =0 {Ez dago finantziazio aktiborik} =1 {Finantziazio aktibo #} other {# finantziazio aktibo}}",
+			"completedSummary": "{count, plural, =1 {# osatua} other {# osatuak}}",
+			"globalProgress": "Aurrerapen orokorra",
+			"averageProgressDescription": "Finantziazio aktibo guztien batez besteko aurrerapena",
+			"pendingDebt": "Ordaintzeko zorra",
+			"monthlyPayment": "Hileko ordainketa",
+			"totalPaid": "Ordaindutakoa guztira",
+			"originalDebt": "Jatorrizko zorra",
+			"active": "Aktiboak",
+			"completed": "Osatuak",
+			"completedBannerTitle": "{count, plural, =1 {Finantziazio # osatuta} other {# finantziazio osatuta}}",
+			"totalLiquidated": "Kitatutakoa guztira: {amount}",
+			"activeFinancing": "Finantziazio aktiboak",
+			"completedFinancing": "Osatuak",
+			"pendingShort": "ordaintzeko",
+			"perMonth": "{amount}/hil",
+			"installmentsProgress": "{paid}/{total} kuota"
+		}
+	},
+	"shareProfile": {
+		"title": "Partekatu laburpena",
+		"button": "Partekatu",
+		"description": "Sortu aldi baterako esteka bat zure finantza-laburpen orokorra partekatzeko.",
+		"visibleFields": "Eremu ikusgaiak",
+		"fields": {
+			"stats": "Estatistika orokorrak (beti ikusgai)",
+			"progress": "Aurrerapen orokorra (beti ikusgai)",
+			"debtList": "Finantziazioen zerrenda",
+			"amounts": "Zenbatekoak eta kopuruak",
+			"completed": "Osatutako finantziazioak"
+		},
+		"error": "Errorea esteka sortzean"
+	},
+	"toast": {
+		"debtCreated": "Finantziazioa behar bezala sortu da",
+		"debtUpdated": "Finantziazioa behar bezala eguneratu da",
+		"debtDeleted": "Finantziazioa behar bezala ezabatu da",
+		"debtCompleted": "Finantziazioa behar bezala osatu da",
+		"debtReactivated": "Finantziazioa behar bezala berraktibatu da",
+		"extraPaymentAdded": "Ordainketa gehigarria behar bezala gehitu da",
+		"extraPaymentDeleteOrder": "Ezabatu lehenik plana aldatu zuten ordainketa gehigarri berrienak",
+		"historicalPaymentsMarked": "Aurreko kuotak ordaindutzat markatu dira",
+		"linkGenerated": "Partekatzeko esteka sortu da",
+		"linkCopied": "Esteka arbelera kopiatu da",
+		"linkRevoked": "Esteka baliogabetu da",
+		"profileUpdated": "Profila behar bezala eguneratu da",
+		"passwordChanged": "Pasahitza behar bezala aldatu da",
+		"currencyUpdated": "Txanpona behar bezala eguneratu da",
+		"loginSuccess": "Ongi etorri berriro!",
+		"registerSuccess": "Kontua behar bezala sortu da!",
+		"logoutSuccess": "Saioa behar bezala itxi da",
+		"sessionExpired": "Zure saioa iraungi da. Hasi saioa berriro.",
+		"paymentMarkedPaid": "Ordainketa ordaindutzat markatu da",
+		"paymentMarkedUnpaid": "Ordainketaren marka kendu da",
+		"genericError": "Zerbait gaizki joan da. Saiatu berriro.",
+		"networkError": "Konexio-errorea. Egiaztatu zure Interneteko konexioa.",
+		"clipboardError": "Ezin izan da arbelera kopiatu"
+	},
+	"validation": {
+		"required": "Eremu hau derrigorrezkoa da",
+		"email": "Sartu baliozko helbide elektroniko bat",
+		"minLength": "Gutxienez {min} karaktere izan behar ditu",
+		"maxLength": "Gehienez {max} karaktere izan ditzake",
+		"positive": "Zenbaki positiboa izan behar du",
+		"integer": "Zenbaki osoa izan behar du",
+		"passwordMismatch": "Pasahitzak ez datoz bat",
+		"invalidAmount": "Sartu baliozko zenbateko bat",
+		"paymentPlanRequired": "Adierazi kuota kopurua edo azken kuotaren data",
+		"paymentPlanMismatch": "Kuota kopurua ez dator bat datekin",
+		"finalDateAfterFirst": "Azken kuotaren datak lehenengoaren ondorengoa izan behar du"
+	},
+	"emptyStates": {
+		"active": {
+			"title": "Ez duzu finantziazio aktiborik",
+			"description": "Zure finantziazio guztiak osatuta daude edo ez duzu bat ere erregistratuta",
+			"buttonText": "Gehitu finantziazioa"
+		},
+		"completed": {
+			"title": "Ez duzu osatutako finantziaziorik",
+			"description": "Oraindik ez duzu finantziaziorik osatu"
+		}
+	},
+	"export": {
+		"button": "Esportatu",
+		"csv": "Ordainketak (CSV)",
+		"pdf": "Txostena (PDF)",
+		"reportTitle": "Zorren txostena",
+		"labels": {
+			"generated": "Sortze-data",
+			"debt": "Zorra",
+			"entity": "Erakundea",
+			"period": "Aldia",
+			"type": "Mota",
+			"installment": "Kuota",
+			"extra": "Gehigarria",
+			"planned": "Aurreikusia",
+			"paid": "Ordaindua",
+			"paidDate": "Ordainketa-data",
+			"status": "Ordainduta",
+			"yes": "Bai",
+			"no": "Ez",
+			"total": "Guztira",
+			"remaining": "Ordaintzeko",
+			"progress": "Aurrerapena",
+			"annualSummary": "Urteko laburpena",
+			"year": "Urtea",
+			"installments": "Kuotak",
+			"extras": "Gehigarriak",
+			"payments": "Ordainketak"
+		}
+	},
+	"metrics": {
+		"title": "Metrikak",
+		"subtitle": "Nola eboluzionatzen den zure zorra eta nora doan",
+		"empty": "Gehitu zor bat zure metrikak ikusteko.",
+		"backToDashboard": "Itzuli panelera",
+		"viewMetrics": "Ikusi metrikak",
+		"kpi": {
+			"debtFree": "Zorrik gabe",
+			"monthsLeft": "{count, plural, =0 {hilabete honetan} =1 {hilabete # barru} other {# hilabete barru}}",
+			"debtFreeNow": "Zorrik gabe",
+			"debtFreeDone": "Osatua",
+			"remaining": "Ordaintzeko",
+			"changeFromLastMonth": "{amount} joan den hilabetearekin alderatuta",
+			"yearChange": "12 hilabeteko aldaketa",
+			"yearChangeHint": "Ordaintzeko saldoa duela urtebetekoarekin alderatuta",
+			"paidPercent": "Amortizatua",
+			"paidPercentHint": "Finantzatu duzun guztitik",
+			"noHistory": "Ez dago historia nahikorik"
+		},
+		"evolution": {
+			"title": "Zorraren bilakaera",
+			"subtitle": "Hilabete bakoitzaren amaierako zorra, benetakoa eta planaren araberako proiekzioa",
+			"actual": "Benetakoa",
+			"projected": "Proiektatua",
+			"showTable": "Ikusi taula gisa",
+			"month": "Hilabetea",
+			"remaining": "Ordaintzeko",
+			"newDebt": "Zor berria",
+			"range1y": "1U",
+			"range3y": "3U",
+			"rangeAll": "Dena",
+			"newDebtNames": "Berria: {names}"
+		},
+		"load": {
+			"title": "Hurrengo ordainketak",
+			"subtitle": "Planaren arabera hilero ordainduko duzuna",
+			"relief": "{date}(e)tik aurrera hilero {amount} gutxiago ordaintzen duzu",
+			"empty": "Ez dago hurrengo ordainketarik.",
+			"showTable": "Ikusi taula gisa",
+			"month": "Hilabetea",
+			"amount": "Ordaintzeko"
+		},
+		"breakdown": {
+			"title": "Non dago zure zorra",
+			"subtitle": "Ordaintzeko saldoa eta guztizkoaren gaineko pisua",
+			"debt": "Zorra",
+			"entity": "Erakundea",
+			"noEntity": "Erakunderik gabe",
+			"empty": "Ez dago ezer ordaintzeko."
+		},
+		"financing": {
+			"cost": "Finantziazioaren kostua",
+			"costHint": "Interesak eta komisioak, zure zatia",
+			"missing": "{count, plural, =1 {Finantzatutako zenbatekoa falta da zor #ean} other {Finantzatutako zenbatekoa falta da # zorretan}}",
+			"tae": "Batez besteko TAE",
+			"taeHint": "Finantzatutako zenbatekoaren arabera haztatua"
+		}
+	},
+	"financingSimulator": {
+		"title": "Finantziazio-simulagailua",
+		"metaTitle": "Finantziazio eta maileguen simulagailua",
+		"subtitle": "Alderatu mailegu-eskaintzak sinatu aurretik: kuota, interesak, TAE eta benetako kostua.",
+		"addScenario": "Gehitu agertokia",
+		"maxScenarios": "Gehienez {max} agertoki",
+		"defaultName": "{number}. agertokia",
+		"name": "Agertokiaren izena",
+		"duplicate": "Bikoiztu",
+		"remove": "Ezabatu",
+		"signIn": "Hasi saioa",
+		"fields": {
+			"price": "Prezioa",
+			"downPayment": "Sarrera",
+			"tin": "TIN",
+			"months": "Epea (hilabeteak)",
+			"openingFee": "Irekiera-komisioa",
+			"finalPayment": "Azken kuota",
+			"firstPaymentDate": "Lehen kuotaren data"
+		},
+		"invalid": "Berrikusi datuak: finantzatutako zenbatekoak eta epeak 0 baino handiagoak izan behar dute.",
+		"results": {
+			"monthly": "Hileko kuota",
+			"monthlyDetail": "{months} kuota · {total} guztira",
+			"financed": "Finantzatutako zenbatekoa",
+			"months": "Kuota kopurua",
+			"interest": "Interesak",
+			"totalCost": "Finantziazioaren kostua",
+			"totalPaid": "Ordaintzeko guztira",
+			"tae": "TAE",
+			"costPercent": "Kostua finantzatutakoaren gainean",
+			"lastPayment": "Azken kuota"
+		},
+		"comparison": {
+			"title": "Alderaketa",
+			"subtitle": "Errenkada bakoitzeko aukerarik onena nabarmenduta agertzen da.",
+			"best": "Aukerarik onena"
+		},
+		"charts": {
+			"balanceTitle": "Ordaintzeko kapitala",
+			"balanceSubtitle": "Nola jaisten den zorra hilez hil agertoki bakoitzean.",
+			"monthTick": "H{month}",
+			"monthLabel": "{month}. hilabetea",
+			"costTitle": "Zenbat ordaintzen duzu benetan?",
+			"costSubtitle": "Guztizkoaren banakapena: sarrera, kapitala, interesak eta komisioak.",
+			"downPayment": "Sarrera",
+			"capital": "Kapitala",
+			"interest": "Interesak",
+			"fee": "Komisioak",
+			"interestShare": "{amount} kostatzen zaizu (finantzatutakoaren % {percent})"
+		},
+		"schedule": {
+			"title": "Amortizazio-taula"
+		},
+		"export": {
+			"columns": {
+				"scenario": "Agertokia",
+				"period": "Hilabetea",
+				"payment": "Kuota",
+				"interest": "Interesak",
+				"capital": "Kapitala",
+				"balance": "Ordaintzeko"
+			}
+		},
+		"createDebt": "Sortu finantziazioa datu hauekin",
+		"disclaimer": "Simulazio orientagarria, interes finkoko amortizazio-sistema frantsesarekin. Benetako baldintzak erakunde bakoitzak ezartzen ditu."
+	}
+}

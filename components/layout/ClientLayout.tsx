@@ -54,7 +54,8 @@ function AppLayout({ children }: ClientLayoutProps) {
 	const { user, loading } = useAuth();
 	const pathname = usePathname();
 	const isPublicLandingRoute =
-		pathname !== null && /^\/(?:(es|en|fr|de|pt|nl))?\/?$/.test(pathname);
+		pathname !== null &&
+		/^\/(?:(es|en|fr|de|pt|nl|it|ca|gl|eu))?\/?$/.test(pathname);
 
 	// Sync queries with auth state changes
 	useAuthSync();
@@ -62,7 +63,7 @@ function AppLayout({ children }: ClientLayoutProps) {
 
 	const isPublicToolRoute =
 		pathname !== null &&
-		/^\/(?:(es|en|fr|de|pt|nl)\/)?simulator\/?$/.test(pathname);
+		/^\/(?:(es|en|fr|de|pt|nl|it|ca|gl|eu)\/)?simulator\/?$/.test(pathname);
 
 	// Keep the landing indexable and visible while auth initializes.
 	if (isPublicLandingRoute) {
