@@ -8,7 +8,7 @@ export default function DetailsSection() {
 	const tLanding = useTranslations("landing");
 
 	return (
-		<section className="py-20 bg-base-200" aria-labelledby="details-title">
+		<section className="py-20 bg-base-100" aria-labelledby="details-title">
 			<div className="container mx-auto px-4">
 				<header className="text-center mb-16">
 					<h2 id="details-title" className="text-4xl font-bold mb-4">

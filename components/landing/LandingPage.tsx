@@ -28,7 +28,7 @@ export default function LandingPage() {
 	}
 
 	return (
-		<main className="min-h-screen bg-gradient-to-br from-primary/10 to-secondary/10">
+		<main className="min-h-screen bg-base-200">
 			{/* Header with Language and Theme Selectors */}
 			<div className="absolute top-4 left-4 z-10">
 				<LanguageSelector />

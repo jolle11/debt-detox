@@ -1,12 +1,21 @@
+import {
+	CalendarCheckIcon,
+	HandshakeIcon,
+	type Icon,
+	LightningIcon,
+	LockSimpleIcon,
+	MagnifyingGlassIcon,
+	SquaresFourIcon,
+} from "@phosphor-icons/react";
+
 export interface LandingFeature {
-	icon: string;
+	icon: Icon;
 	titleKey: string;
 	descriptionKey: string;
 }
 
 export interface LandingDetail {
-	icon: string;
-	bgColor: string;
+	icon: Icon;
 	titleKey: string;
 	descriptionKey: string;
 }
@@ -19,17 +28,17 @@ export interface LandingSection {
 
 export const heroFeatures: LandingFeature[] = [
 	{
-		icon: "🧩",
+		icon: SquaresFourIcon,
 		titleKey: "features.customDashboard.title",
 		descriptionKey: "features.customDashboard.description",
 	},
 	{
-		icon: "🤝",
+		icon: HandshakeIcon,
 		titleKey: "features.sharedDebts.title",
 		descriptionKey: "features.sharedDebts.description",
 	},
 	{
-		icon: "⚡",
+		icon: LightningIcon,
 		titleKey: "features.extraPayments.title",
 		descriptionKey: "features.extraPayments.description",
 	},
@@ -37,20 +46,17 @@ export const heroFeatures: LandingFeature[] = [
 
 export const detailsFeatures: LandingDetail[] = [
 	{
-		icon: "🔎",
-		bgColor: "bg-primary/20",
+		icon: MagnifyingGlassIcon,
 		titleKey: "details.sortFilter.title",
 		descriptionKey: "details.sortFilter.description",
 	},
 	{
-		icon: "📆",
-		bgColor: "bg-secondary/20",
+		icon: CalendarCheckIcon,
 		titleKey: "details.monthlyPayments.title",
 		descriptionKey: "details.monthlyPayments.description",
 	},
 	{
-		icon: "🔒",
-		bgColor: "bg-success/20",
+		icon: LockSimpleIcon,
 		titleKey: "details.privacy.title",
 		descriptionKey: "details.privacy.description",
 	},

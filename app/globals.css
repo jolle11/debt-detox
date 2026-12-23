@@ -5,17 +5,33 @@
 }
 
 /*
- * Brand colors on top of DaisyUI's themes; anything not set here is inherited.
+ * Every color is set so none of DaisyUI's cold grays and neons leak in: neutrals
+ * are tinted towards the brand ink, and status colors are muted to sit next to
+ * the coral. They are also used as text, so keep them at 4.5:1 on base-200.
  * The stock themes are off because their selectors would win over these.
  */
 @plugin "daisyui/theme" {
 	name: "light";
 	default: true;
 	color-scheme: light;
+	--color-base-100: #ffffff;
+	--color-base-200: #fdf4ef;
+	--color-base-300: #f3e3db;
+	--color-base-content: #2a0e1c;
 	--color-primary: #ff5b3e;
 	--color-primary-content: #2a0e1c;
 	--color-secondary: #8a2f5c;
 	--color-secondary-content: #ffffff;
+	--color-accent: #6d4590;
+	--color-accent-content: #ffffff;
+	--color-neutral: #2a0e1c;
+	--color-neutral-content: #ffede5;
+	--color-info: #3f6188;
+	--color-info-content: #ffffff;
+	--color-success: #2c7a57;
+	--color-success-content: #ffffff;
+	--color-warning: #96590a;
+	--color-warning-content: #ffffff;
 	--color-error: #b8123c;
 	--color-error-content: #ffffff;
 	--brand-text: #c2321a;
@@ -25,10 +41,24 @@
 	name: "dark";
 	prefersdark: true;
 	color-scheme: dark;
+	--color-base-100: #2e1a25;
+	--color-base-200: #22111a;
+	--color-base-300: #442b38;
+	--color-base-content: #fbece5;
 	--color-primary: #ff7a5f;
 	--color-primary-content: #2a0e1c;
 	--color-secondary: #f0a3c0;
 	--color-secondary-content: #2a0e1c;
+	--color-accent: #c9a8e6;
+	--color-accent-content: #2a0e1c;
+	--color-neutral: #543645;
+	--color-neutral-content: #ffede5;
+	--color-info: #a3bfe0;
+	--color-info-content: #2a0e1c;
+	--color-success: #86cfa6;
+	--color-success-content: #2a0e1c;
+	--color-warning: #efb95f;
+	--color-warning-content: #2a0e1c;
 	--color-error: #ff6b8f;
 	--color-error-content: #2a0e1c;
 	--brand-text: #ff7a5f;

@@ -47,13 +47,15 @@ export default function DemoDashboard({
 	return (
 		<div className="w-full">
 			{/* Demo Badge */}
-			<div className="bg-primary p-4 rounded-xl mb-6 text-primary-content">
+			<div className="bg-primary/10 border border-primary/20 p-4 rounded-xl mb-6">
 				<div className="flex items-center justify-between">
 					<div>
 						<p className="text-lg font-bold">{tLanding("demo.title")}</p>
-						<p className="text-sm opacity-90">{tLanding("demo.subtitle")}</p>
+						<p className="text-sm text-base-content/80">
+							{tLanding("demo.subtitle")}
+						</p>
 					</div>
-					<button onClick={onLoginClick} className="btn btn-neutral btn-sm">
+					<button onClick={onLoginClick} className="btn btn-primary btn-sm">
 						{tLanding("demo.cta")}
 					</button>
 				</div>
