@@ -124,7 +124,6 @@
 		"saveError": "Deine Einstellung konnte nicht gespeichert werden. Bitte erneut versuchen."
 	},
 	"nav": {
-		"title": "💰 Debt Detox",
 		"addDebt": "Schuld Hinzufügen",
 		"profile": "Profil",
 		"metrics": "Kennzahlen",
@@ -768,7 +767,8 @@
 		"neverExpires": "Läuft nie ab",
 		"revoke": "Widerrufen",
 		"metaTitle": "Geteilte Ansicht",
-		"brand": "Debt Detox",
+		"ogDebtTitle": "Eine Finanzierung wurde mit dir geteilt",
+		"ogProfileTitle": "Eine Finanzübersicht wurde mit dir geteilt",
 		"sharedWithBrand": "Geteilt mit Debt Detox",
 		"expired": {
 			"title": "Link abgelaufen",

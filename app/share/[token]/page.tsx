@@ -4,6 +4,7 @@ import SharedDebtView from "@/components/share/SharedDebtView";
 import SharedLinkUnavailable from "@/components/share/SharedLinkUnavailable";
 import { SITE_NAME } from "@/lib/seo";
 import { getSharedDebt } from "@/lib/shareData";
+import { getShareOgImage } from "@/lib/shareOg";
 
 export const dynamic = "force-dynamic";
 
@@ -16,10 +17,20 @@ export async function generateMetadata({
 }: SharePageProps): Promise<Metadata> {
 	const { token } = await params;
 	const result = await getSharedDebt(token);
-	if (result.status !== "ok") return {};
+	const images = [await getShareOgImage("debt")];
+	if (result.status !== "ok") {
+		return {
+			openGraph: { siteName: SITE_NAME, images },
+			twitter: { card: "summary_large_image", images },
+		};
+	}
 
 	const title = `${result.data.debt.name} | ${SITE_NAME}`;
-	return { title, openGraph: { title, siteName: SITE_NAME } };
+	return {
+		title,
+		openGraph: { title, siteName: SITE_NAME, images },
+		twitter: { card: "summary_large_image", title, images },
+	};
 }
 
 export default async function SharePage({ params }: SharePageProps) {

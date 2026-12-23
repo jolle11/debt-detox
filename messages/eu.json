@@ -124,7 +124,6 @@
 		"saveError": "Ezin izan da hobespena gorde. Saiatu berriro."
 	},
 	"nav": {
-		"title": "💰 Debt Detox",
 		"addDebt": "Gehitu zorra",
 		"profile": "Profila",
 		"metrics": "Metrikak",
@@ -764,7 +763,8 @@
 		"neverExpires": "Ez da iraungitzen",
 		"revoke": "Baliogabetu",
 		"metaTitle": "Ikuspegi partekatua",
-		"brand": "Debt Detox",
+		"ogDebtTitle": "Finantziazio bat partekatu dute zurekin",
+		"ogProfileTitle": "Finantziazioen laburpen bat partekatu dute zurekin",
 		"sharedWithBrand": "Debt Detox-ekin partekatua",
 		"expired": {
 			"title": "Esteka iraungita",

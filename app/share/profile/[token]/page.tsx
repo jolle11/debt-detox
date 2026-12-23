@@ -4,6 +4,7 @@ import SharedLinkUnavailable from "@/components/share/SharedLinkUnavailable";
 import SharedProfileView from "@/components/share/SharedProfileView";
 import { SITE_NAME } from "@/lib/seo";
 import { getSharedProfile } from "@/lib/shareData";
+import { getShareOgImage } from "@/lib/shareOg";
 
 export const dynamic = "force-dynamic";
 
@@ -16,10 +17,20 @@ export async function generateMetadata({
 }: ShareProfilePageProps): Promise<Metadata> {
 	const { token } = await params;
 	const result = await getSharedProfile(token);
-	if (result.status !== "ok" || !result.data.userName) return {};
+	const images = [await getShareOgImage("profile")];
+	if (result.status !== "ok" || !result.data.userName) {
+		return {
+			openGraph: { siteName: SITE_NAME, images },
+			twitter: { card: "summary_large_image", images },
+		};
+	}
 
 	const title = `${result.data.userName} | ${SITE_NAME}`;
-	return { title, openGraph: { title, siteName: SITE_NAME } };
+	return {
+		title,
+		openGraph: { title, siteName: SITE_NAME, images },
+		twitter: { card: "summary_large_image", title, images },
+	};
 }
 
 export default async function ShareProfilePage({

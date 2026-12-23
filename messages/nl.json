@@ -124,7 +124,6 @@
 		"saveError": "Je voorkeur kon niet worden opgeslagen. Probeer het opnieuw."
 	},
 	"nav": {
-		"title": "💰 Debt Detox",
 		"addDebt": "Schuld Toevoegen",
 		"profile": "Profiel",
 		"metrics": "Statistieken",
@@ -764,7 +763,8 @@
 		"neverExpires": "Verloopt nooit",
 		"revoke": "Intrekken",
 		"metaTitle": "Gedeeld overzicht",
-		"brand": "Debt Detox",
+		"ogDebtTitle": "Er is een financiering met je gedeeld",
+		"ogProfileTitle": "Er zijn financieringen met je gedeeld",
 		"sharedWithBrand": "Gedeeld met Debt Detox",
 		"expired": {
 			"title": "Link verlopen",

@@ -124,7 +124,6 @@
 		"saveError": "No s'ha pogut desar la preferència. Torna-ho a provar."
 	},
 	"nav": {
-		"title": "💰 Debt Detox",
 		"addDebt": "Afegir deute",
 		"profile": "Perfil",
 		"metrics": "Mètriques",
@@ -764,7 +763,8 @@
 		"neverExpires": "No caduca",
 		"revoke": "Revocar",
 		"metaTitle": "Vista compartida",
-		"brand": "Debt Detox",
+		"ogDebtTitle": "T'han compartit un finançament",
+		"ogProfileTitle": "T'han compartit un resum de finançaments",
 		"sharedWithBrand": "Compartit amb Debt Detox",
 		"expired": {
 			"title": "Enllaç caducat",

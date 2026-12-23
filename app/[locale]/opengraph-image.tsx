@@ -1,5 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import { OG_IMAGE_SIZE, renderOgImage } from "@/lib/ogImage";
-import { getLocaleSeo, SITE_NAME } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 
 export const size = OG_IMAGE_SIZE;
 export const contentType = "image/png";
@@ -11,6 +12,6 @@ export default async function Image({
 	params: Promise<{ locale: string }>;
 }) {
 	const { locale } = await params;
-	const seo = getLocaleSeo(locale);
-	return renderOgImage(seo.title, seo.description);
+	const t = await getTranslations({ locale, namespace: "landing.hero" });
+	return renderOgImage(t("tagline"), t("subtitle"));
 }

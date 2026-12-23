@@ -124,7 +124,6 @@
 		"saveError": "Non se puido gardar a preferencia. Téntao de novo."
 	},
 	"nav": {
-		"title": "💰 Debt Detox",
 		"addDebt": "Engadir débeda",
 		"profile": "Perfil",
 		"metrics": "Métricas",
@@ -764,7 +763,8 @@
 		"neverExpires": "Non caduca",
 		"revoke": "Revogar",
 		"metaTitle": "Vista compartida",
-		"brand": "Debt Detox",
+		"ogDebtTitle": "Compartiron contigo un financiamento",
+		"ogProfileTitle": "Compartiron contigo un resumo de financiamentos",
 		"sharedWithBrand": "Compartido con Debt Detox",
 		"expired": {
 			"title": "Ligazón caducada",
