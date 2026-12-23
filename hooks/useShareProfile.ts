@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
 import pb from "@/lib/pocketbase";
 import type { SharedProfile } from "@/lib/types";
@@ -34,19 +34,36 @@ function getExpirationDate(expiresIn: ExpiresIn): string {
 	return now.toISOString();
 }
 
-export function useShareProfile() {
+export function useShareProfile(enabled = true) {
 	const { user } = useAuth();
-	const [isLoading, setIsLoading] = useState(false);
-	const [activeLinks, setActiveLinks] = useState<SharedProfile[]>([]);
-	const [isLoadingLinks, setIsLoadingLinks] = useState(false);
+	const queryClient = useQueryClient();
+	const queryKey = ["sharedProfiles", user?.id];
 
-	const createShareLink = async (
-		options: ShareProfileOptions,
-	): Promise<string> => {
-		if (!user) throw new Error("Missing user");
+	const linksQuery = useQuery({
+		queryKey,
+		queryFn: async () => {
+			try {
+				const records = await pb
+					.collection(COLLECTIONS.SHARED_PROFILES)
+					.getFullList({
+						filter: pb.filter(
+							"user_id = {:userId} && deleted = null && expires_at > @now",
+							{ userId: user?.id },
+						),
+						sort: "-created",
+					});
+				return records as unknown as SharedProfile[];
+			} catch {
+				return [];
+			}
+		},
+		enabled: enabled && Boolean(user),
+		staleTime: 30_000,
+	});
 
-		setIsLoading(true);
-		try {
+	const createMutation = useMutation({
+		mutationFn: async (options: ShareProfileOptions): Promise<string> => {
+			if (!user) throw new Error("Missing user");
 			const token = crypto.randomUUID();
 			await pb.collection(COLLECTIONS.SHARED_PROFILES).create({
 				token,
@@ -59,46 +76,33 @@ export function useShareProfile() {
 
 			const baseUrl = window.location.origin;
 			return `${baseUrl}/share/profile/${token}`;
-		} finally {
-			setIsLoading(false);
-		}
-	};
+		},
+	});
+
+	const revokeMutation = useMutation({
+		mutationFn: (id: string) =>
+			pb.collection(COLLECTIONS.SHARED_PROFILES).update(id, {
+				deleted: new Date().toISOString(),
+			}),
+		onSuccess: (_record, id) => {
+			queryClient.setQueryData<SharedProfile[]>(queryKey, (prev) =>
+				prev?.filter((link) => link.id !== id),
+			);
+		},
+	});
 
 	const fetchActiveLinks = async () => {
-		if (!user) return;
-
-		setIsLoadingLinks(true);
-		try {
-			const records = await pb
-				.collection(COLLECTIONS.SHARED_PROFILES)
-				.getFullList({
-					filter: pb.filter(
-						"user_id = {:userId} && deleted = null && expires_at > @now",
-						{ userId: user.id },
-					),
-					sort: "-created",
-				});
-			setActiveLinks(records as unknown as SharedProfile[]);
-		} catch {
-			setActiveLinks([]);
-		} finally {
-			setIsLoadingLinks(false);
-		}
-	};
-
-	const revokeLink = async (id: string) => {
-		await pb.collection(COLLECTIONS.SHARED_PROFILES).update(id, {
-			deleted: new Date().toISOString(),
-		});
-		setActiveLinks((prev) => prev.filter((link) => link.id !== id));
+		await queryClient.invalidateQueries({ queryKey });
 	};
 
 	return {
-		createShareLink,
+		createShareLink: createMutation.mutateAsync,
 		fetchActiveLinks,
-		revokeLink,
-		activeLinks,
-		isLoading,
-		isLoadingLinks,
+		revokeLink: async (id: string) => {
+			await revokeMutation.mutateAsync(id);
+		},
+		activeLinks: linksQuery.data ?? [],
+		isLoading: createMutation.isPending,
+		isLoadingLinks: linksQuery.isFetching,
 	};
 }

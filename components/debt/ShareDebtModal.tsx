@@ -33,7 +33,7 @@ export default function ShareDebtModal({
 		activeLinks,
 		isLoading,
 		isLoadingLinks,
-	} = useShareDebt(debt.id);
+	} = useShareDebt(debt.id, isOpen);
 
 	const [expiresIn, setExpiresIn] = useState<ExpiresIn>("7d");
 	const [showAmounts, setShowAmounts] = useState(false);
@@ -42,10 +42,9 @@ export default function ShareDebtModal({
 	const [generatedLink, setGeneratedLink] = useState<string | null>(null);
 	const [copied, setCopied] = useState(false);
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: refresh links only when the modal opens
+	// Active links load through React Query while the modal is open.
 	useEffect(() => {
 		if (isOpen) {
-			fetchActiveLinks();
 			setGeneratedLink(null);
 			setCopied(false);
 		}

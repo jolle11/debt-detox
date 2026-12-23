@@ -85,25 +85,28 @@ export async function getSharedDebt(
 		return { status: "unavailable" };
 	}
 
-	const { currency } = await fetchOwner(pb, share.user_id, token);
+	// Owner metadata, the debt and its payments are independent lookups.
+	const ownerPromise = fetchOwner(pb, share.user_id, token);
 
 	try {
-		// Treat links to soft-deleted debts as expired.
-		const debtRecords = await pb.collection(COLLECTIONS.DEBTS).getList(1, 1, {
-			...options,
-			filter: pb.filter("id = {:debtId} && deleted = null", {
-				debtId: share.debt_id,
+		const [debtRecords, payments] = await Promise.all([
+			// Treat links to soft-deleted debts as expired.
+			pb.collection(COLLECTIONS.DEBTS).getList(1, 1, {
+				...options,
+				filter: pb.filter("id = {:debtId} && deleted = null", {
+					debtId: share.debt_id,
+				}),
 			}),
-		});
+			pb.collection(COLLECTIONS.PAYMENTS).getFullList({
+				...options,
+				filter: pb.filter("debt_id = {:debtId} && deleted = null", {
+					debtId: share.debt_id,
+				}),
+				sort: "-year,-month",
+			}),
+		]);
 		if (debtRecords.items.length === 0) return { status: "expired" };
-
-		const payments = await pb.collection(COLLECTIONS.PAYMENTS).getFullList({
-			...options,
-			filter: pb.filter("debt_id = {:debtId} && deleted = null", {
-				debtId: share.debt_id,
-			}),
-			sort: "-year,-month",
-		});
+		const { currency } = await ownerPromise;
 
 		return {
 			status: "ok",
@@ -142,27 +145,30 @@ export async function getSharedProfile(
 		return { status: "unavailable" };
 	}
 
-	const { currency, name } = await fetchOwner(pb, share.user_id, token);
+	// Owner metadata, debts and payments are independent lookups.
+	const ownerPromise = fetchOwner(pb, share.user_id, token);
 
 	try {
-		const debts = (await pb.collection(COLLECTIONS.DEBTS).getFullList({
-			...options,
-			filter: pb.filter("user_id = {:userId} && deleted = null", {
-				userId: share.user_id,
+		const [debtRecords, paymentRecords] = await Promise.all([
+			pb.collection(COLLECTIONS.DEBTS).getFullList({
+				...options,
+				filter: pb.filter("user_id = {:userId} && deleted = null", {
+					userId: share.user_id,
+				}),
+				sort: "-created",
 			}),
-			sort: "-created",
-		})) as unknown as Debt[];
-
-		let payments: Payment[] = [];
-		if (debts.length > 0) {
-			payments = (await pb.collection(COLLECTIONS.PAYMENTS).getFullList({
+			pb.collection(COLLECTIONS.PAYMENTS).getFullList({
 				...options,
 				filter: pb.filter("debt_id.user_id = {:userId} && deleted = null", {
 					userId: share.user_id,
 				}),
 				sort: "-year,-month",
-			})) as unknown as Payment[];
-		}
+			}),
+		]);
+		const debts = debtRecords as unknown as Debt[];
+		const payments =
+			debts.length > 0 ? (paymentRecords as unknown as Payment[]) : [];
+		const { currency, name } = await ownerPromise;
 
 		return {
 			status: "ok",
