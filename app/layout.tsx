@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BRAND_COLORS } from "@/lib/brand";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-	themeColor: "#0f766e",
+	themeColor: BRAND_COLORS.violet,
 	colorScheme: "light",
 	width: "device-width",
 	initialScale: 1,

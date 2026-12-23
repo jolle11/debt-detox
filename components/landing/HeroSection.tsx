@@ -2,6 +2,7 @@
 
 import { CalculatorIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import { BrandMark } from "@/components/ui/BrandLogo";
 import { hero, heroFeatures } from "@/data/landing";
 import { Link } from "@/i18n/routing";
 import FeatureCard from "./FeatureCard";
@@ -19,7 +20,7 @@ export default function HeroSection({ onLoginClick }: HeroSectionProps) {
 			<div className="hero-content text-center">
 				<div className="max-w-4xl">
 					<header className="mb-8">
-						<div className="text-6xl mb-4">{hero.icon}</div>
+						<BrandMark className="h-24 w-24 mx-auto mb-6" />
 						<h1 id="landing-title" className="text-5xl font-bold">
 							<span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
 								{hero.title}

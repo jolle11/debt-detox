@@ -7,6 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "@/components/LanguageSelector";
+import BrandLogo from "@/components/ui/BrandLogo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSwipe } from "@/hooks/useSwipe";
@@ -82,7 +83,9 @@ export default function MobileMenu({
 				<div className="flex flex-col h-full p-4 overflow-y-auto">
 					{/* Header */}
 					<div className="flex items-center justify-between mb-6">
-						<span className="text-lg font-bold">{t("nav.title")}</span>
+						<span className="text-lg font-bold">
+							<BrandLogo />
+						</span>
 						<button
 							className="btn btn-ghost btn-sm btn-square"
 							onClick={onClose}

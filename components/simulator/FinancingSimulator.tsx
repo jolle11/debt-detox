@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import AuthModal from "@/components/auth/AuthModal";
 import CreateDebtModal from "@/components/debt/CreateDebtModal";
 import LanguageSelector from "@/components/LanguageSelector";
+import BrandLogo from "@/components/ui/BrandLogo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCurrency } from "@/hooks/useCurrency";
@@ -214,7 +215,7 @@ export default function FinancingSimulator() {
 							className="btn btn-ghost text-lg font-bold px-2 shrink-0"
 							aria-label="Debt Detox"
 						>
-							💰<span className="hidden sm:inline">Debt Detox</span>
+							<BrandLogo nameClassName="hidden sm:inline" />
 						</Link>
 						<div className="flex-1 min-w-0" />
 						<LanguageSelector />

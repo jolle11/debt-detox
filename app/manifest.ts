@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
+import { BRAND_COLORS } from "@/lib/brand";
 import { SITE_NAME } from "@/lib/seo";
 
-const themeColor = "#0f766e";
 const backgroundColor = "#f5f5f4";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		display: "standalone",
 		orientation: "portrait",
 		background_color: backgroundColor,
-		theme_color: themeColor,
+		theme_color: BRAND_COLORS.violet,
 		lang: "es",
 		categories: ["finance", "productivity"],
 		icons: [
@@ -32,13 +32,13 @@ export default function manifest(): MetadataRoute.Manifest {
 				purpose: "any",
 			},
 			{
-				src: "/pwa-192x192.png",
+				src: "/pwa-maskable-192x192.png",
 				sizes: "192x192",
 				type: "image/png",
 				purpose: "maskable",
 			},
 			{
-				src: "/pwa-512x512.png",
+				src: "/pwa-maskable-512x512.png",
 				sizes: "512x512",
 				type: "image/png",
 				purpose: "maskable",

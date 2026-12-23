@@ -8,3 +8,22 @@
 	--font-family-mono:
 		var(--font-inconsolata, Inconsolata), ui-monospace, "SF Mono", monospace;
 }
+
+/* Logo accent: violet on light backgrounds, lime on dark ones. */
+:root {
+	--brand-accent: #422ad5;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--brand-accent: #c9f56a;
+	}
+}
+
+[data-theme="dark"] {
+	--brand-accent: #c9f56a;
+}
+
+@theme inline {
+	--color-brand-accent: var(--brand-accent);
+}

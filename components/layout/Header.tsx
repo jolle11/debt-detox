@@ -14,6 +14,7 @@ import LanguageSelector from "@/components/LanguageSelector";
 import MobileMenu from "@/components/layout/MobileMenu";
 import MobileMenuButton from "@/components/layout/MobileMenuButton";
 import AmountPrivacyToggle from "@/components/ui/AmountPrivacyToggle";
+import BrandLogo from "@/components/ui/BrandLogo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import UserAvatar from "@/components/ui/UserAvatar";
 import { useAuth } from "@/contexts/AuthContext";
@@ -38,7 +39,7 @@ export default function Header() {
 							href={user ? "/dashboard" : "/"}
 							className="btn btn-ghost text-xl font-bold"
 						>
-							{t("nav.title")}
+							<BrandLogo />
 						</Link>
 					</div>
 

@@ -7,6 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import BrandLogo from "@/components/ui/BrandLogo";
 import {
 	calculateDebtStatus,
 	calculatePaymentProgress,
@@ -105,7 +106,9 @@ export default function SharedProfileView({
 		<div className="py-6 space-y-4">
 			{/* Header */}
 			<div className="text-center mb-6">
-				<p className="text-sm text-base-content/50 mb-2">{tShare("brand")}</p>
+				<p className="text-sm text-base-content/50 mb-2">
+					<BrandLogo markClassName="h-5 w-5 shrink-0" />
+				</p>
 				<h1 className="text-2xl font-bold">
 					{userName ? `${userName}` : t("titleFallback")}
 				</h1>
