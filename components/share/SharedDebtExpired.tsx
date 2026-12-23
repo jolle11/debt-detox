@@ -13,7 +13,7 @@ export default function SharedDebtExpired() {
 			<h1 className="text-2xl font-bold mb-2">{t("title")}</h1>
 			<p className="text-base-content/70 max-w-sm">{t("description")}</p>
 			<div className="mt-6 text-sm text-base-content/40">
-				<BrandLogo markClassName="h-5 w-5 shrink-0" />
+				<BrandLogo small markClassName="h-5 w-5 shrink-0" />
 			</div>
 		</div>
 	);

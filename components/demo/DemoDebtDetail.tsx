@@ -75,7 +75,7 @@ export default function DemoDebtDetail({
 	return (
 		<div className="w-full">
 			{/* Demo Badge */}
-			<div className="bg-gradient-to-r from-primary to-secondary p-4 rounded-xl mb-6 text-white">
+			<div className="bg-primary p-4 rounded-xl mb-6 text-primary-content">
 				<div className="flex items-center justify-between">
 					<div>
 						<h3 className="text-lg font-bold">
@@ -83,10 +83,7 @@ export default function DemoDebtDetail({
 						</h3>
 						<p className="text-sm opacity-90">{tLanding("demo.subtitle")}</p>
 					</div>
-					<button
-						onClick={onLoginClick}
-						className="btn btn-outline btn-accent btn-sm text-white border-white hover:bg-white hover:text-primary"
-					>
+					<button onClick={onLoginClick} className="btn btn-neutral btn-sm">
 						{tLanding("demo.cta")}
 					</button>
 				</div>

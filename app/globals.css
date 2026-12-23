@@ -1,6 +1,38 @@
 @import "tailwindcss";
 
-@plugin "daisyui";
+@plugin "daisyui" {
+	themes: false;
+}
+
+/*
+ * Brand colors on top of DaisyUI's themes; anything not set here is inherited.
+ * The stock themes are off because their selectors would win over these.
+ */
+@plugin "daisyui/theme" {
+	name: "light";
+	default: true;
+	color-scheme: light;
+	--color-primary: #ff5b3e;
+	--color-primary-content: #2a0e1c;
+	--color-secondary: #8a2f5c;
+	--color-secondary-content: #ffffff;
+	--color-error: #b8123c;
+	--color-error-content: #ffffff;
+	--brand-text: #c2321a;
+}
+
+@plugin "daisyui/theme" {
+	name: "dark";
+	prefersdark: true;
+	color-scheme: dark;
+	--color-primary: #ff7a5f;
+	--color-primary-content: #2a0e1c;
+	--color-secondary: #f0a3c0;
+	--color-secondary-content: #2a0e1c;
+	--color-error: #ff6b8f;
+	--color-error-content: #2a0e1c;
+	--brand-text: #ff7a5f;
+}
 
 @theme {
 	--font-family-sans:
@@ -9,21 +41,7 @@
 		var(--font-inconsolata, Inconsolata), ui-monospace, "SF Mono", monospace;
 }
 
-/* Logo accent: violet on light backgrounds, lime on dark ones. */
-:root {
-	--brand-accent: #422ad5;
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-		--brand-accent: #c9f56a;
-	}
-}
-
-[data-theme="dark"] {
-	--brand-accent: #c9f56a;
-}
-
+/* Coral is too light for text on white, so `text-primary` uses a darker shade. */
 @theme inline {
-	--color-brand-accent: var(--brand-accent);
+	--text-color-primary: var(--brand-text);
 }

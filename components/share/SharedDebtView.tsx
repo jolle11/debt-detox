@@ -174,7 +174,7 @@ export default function SharedDebtView({
 			{/* Header */}
 			<div className="text-center mb-6">
 				<p className="text-sm text-base-content/50 mb-2">
-					<BrandLogo markClassName="h-5 w-5 shrink-0" />
+					<BrandLogo small markClassName="h-5 w-5 shrink-0" />
 				</p>
 				<h1 className="text-2xl font-bold">{debt.name}</h1>
 				{share.show_entity && (

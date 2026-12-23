@@ -2,17 +2,22 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactElement, ReactNode } from "react";
-import { BRAND_COLORS, BRAND_MARK } from "@/lib/brand";
+import {
+	BRAND_COLORS,
+	BRAND_LAYER_X,
+	BRAND_LAYERS,
+	getLayerRadius,
+} from "@/lib/brand";
 import { SITE_NAME } from "@/lib/seo";
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 
-const FONT_FAMILY = "Inconsolata";
+const FONT_FAMILY = "Archivo";
 
 async function loadFonts() {
 	const [semiBold, extraBold] = await Promise.all([
-		readFile(join(process.cwd(), "assets/fonts/Inconsolata-SemiBold.ttf")),
-		readFile(join(process.cwd(), "assets/fonts/Inconsolata-ExtraBold.ttf")),
+		readFile(join(process.cwd(), "assets/fonts/Archivo-SemiBold.ttf")),
+		readFile(join(process.cwd(), "assets/fonts/Archivo-ExtraBold.ttf")),
 	]);
 
 	return [
@@ -23,24 +28,28 @@ async function loadFonts() {
 
 interface MarkProps {
 	size: number;
-	paid: string;
-	remaining: string;
+	color: string;
 }
 
-function Mark({ size, paid, remaining }: MarkProps) {
+function Mark({ size, color }: MarkProps) {
 	return (
 		<svg
 			width={size}
 			height={size}
 			viewBox="0 0 100 100"
-			fill="none"
-			strokeWidth={BRAND_MARK.strokeWidth}
-			strokeLinecap="round"
-			strokeLinejoin="round"
+			fill={color}
 			aria-hidden="true"
 		>
-			<path d={BRAND_MARK.remainingPath} stroke={remaining} />
-			<path d={BRAND_MARK.paidPath} stroke={paid} />
+			{BRAND_LAYERS.map((layer) => (
+				<rect
+					key={layer.y}
+					x={BRAND_LAYER_X}
+					y={layer.y}
+					width={layer.width}
+					height={layer.height}
+					rx={getLayerRadius(layer.height)}
+				/>
+			))}
 		</svg>
 	);
 }
@@ -48,11 +57,10 @@ function Mark({ size, paid, remaining }: MarkProps) {
 interface FrameProps {
 	background: string;
 	color: string;
-	accent: string;
 	children: ReactNode;
 }
 
-function Frame({ background, color, accent, children }: FrameProps) {
+function Frame({ background, color, children }: FrameProps) {
 	return (
 		<div
 			style={{
@@ -79,7 +87,7 @@ function Frame({ background, color, accent, children }: FrameProps) {
 					fontSize: 46,
 				}}
 			>
-				<Mark size={88} paid={color} remaining={accent} />
+				<Mark size={88} color={color} />
 				{SITE_NAME}
 			</div>
 		</div>
@@ -99,29 +107,25 @@ async function toImage(
 
 export function renderOgImage(title: string, subtitle: string) {
 	return toImage(
-		<Frame
-			background={BRAND_COLORS.violet}
-			color={BRAND_COLORS.white}
-			accent={BRAND_COLORS.lime}
-		>
+		<Frame background={BRAND_COLORS.coral} color={BRAND_COLORS.ink}>
 			<div
-				style={{ position: "absolute", left: 735, top: -20, display: "flex" }}
+				style={{ position: "absolute", left: 755, top: -20, display: "flex" }}
 			>
-				<Mark size={690} paid="#5d47e6" remaining={BRAND_COLORS.lime} />
+				<Mark size={690} color={BRAND_COLORS.coralLight} />
 			</div>
 			<div
 				style={{
 					position: "absolute",
 					left: 72,
 					bottom: 64,
-					width: 780,
+					width: 760,
 					display: "flex",
 					flexDirection: "column",
 					gap: 24,
 				}}
 			>
-				<div style={{ fontSize: 76, lineHeight: 1.08 }}>{title}</div>
-				<div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.25 }}>
+				<div style={{ fontSize: 66, lineHeight: 1.08 }}>{title}</div>
+				<div style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.25 }}>
 					{subtitle}
 				</div>
 			</div>
@@ -146,11 +150,7 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 	const interestWidth = Math.round(barWidth * content.interestShare);
 
 	return toImage(
-		<Frame
-			background={BRAND_COLORS.mist}
-			color={BRAND_COLORS.ink}
-			accent={BRAND_COLORS.violet}
-		>
+		<Frame background={BRAND_COLORS.mist} color={BRAND_COLORS.ink}>
 			<div
 				style={{
 					position: "absolute",
@@ -158,7 +158,7 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 					bottom: 72,
 					width: 530,
 					display: "flex",
-					fontSize: 72,
+					fontSize: 62,
 					lineHeight: 1.08,
 				}}
 			>
@@ -173,8 +173,8 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 					height: 490,
 					padding: 50,
 					borderRadius: 28,
-					background: BRAND_COLORS.violet,
-					color: BRAND_COLORS.white,
+					background: BRAND_COLORS.coral,
+					color: BRAND_COLORS.ink,
 					display: "flex",
 					flexDirection: "column",
 					justifyContent: "space-between",
@@ -184,7 +184,7 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 					<div style={{ fontSize: 34, fontWeight: 600 }}>
 						{content.monthlyLabel}
 					</div>
-					<div style={{ fontSize: 88 }}>{content.monthly}</div>
+					<div style={{ fontSize: 78 }}>{content.monthly}</div>
 				</div>
 				<div style={{ display: "flex", gap: 7 }}>
 					<div
@@ -192,7 +192,7 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 							width: barWidth - interestWidth - 7,
 							height: 34,
 							borderRadius: 8,
-							background: BRAND_COLORS.white,
+							background: BRAND_COLORS.ink,
 						}}
 					/>
 					<div
@@ -200,29 +200,28 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 							width: interestWidth,
 							height: 34,
 							borderRadius: 8,
-							background: BRAND_COLORS.lime,
+							background: BRAND_COLORS.peach,
 						}}
 					/>
 				</div>
 				<div style={{ display: "flex", justifyContent: "space-between" }}>
 					<div style={{ display: "flex", flexDirection: "column" }}>
-						<div style={{ fontSize: 20, fontWeight: 600 }}>
+						<div style={{ fontSize: 18, fontWeight: 600 }}>
 							{content.financedLabel}
 						</div>
-						<div style={{ fontSize: 38 }}>{content.financed}</div>
+						<div style={{ fontSize: 34 }}>{content.financed}</div>
 					</div>
 					<div
 						style={{
 							display: "flex",
 							flexDirection: "column",
 							alignItems: "flex-end",
-							color: BRAND_COLORS.lime,
 						}}
 					>
-						<div style={{ fontSize: 20, fontWeight: 600 }}>
+						<div style={{ fontSize: 18, fontWeight: 600 }}>
 							{content.interestLabel}
 						</div>
-						<div style={{ fontSize: 38 }}>{content.interest}</div>
+						<div style={{ fontSize: 34 }}>{content.interest}</div>
 					</div>
 				</div>
 			</div>
@@ -233,19 +232,11 @@ export function renderSimulatorOgImage(content: SimulatorOgContent) {
 /** Link previews show up in any chat, so this never includes names or amounts. */
 export function renderShareOgImage(title: string) {
 	return toImage(
-		<Frame
-			background={BRAND_COLORS.ink}
-			color={BRAND_COLORS.white}
-			accent={BRAND_COLORS.lime}
-		>
+		<Frame background={BRAND_COLORS.ink} color={BRAND_COLORS.white}>
 			<div
 				style={{ position: "absolute", left: 735, top: 115, display: "flex" }}
 			>
-				<Mark
-					size={400}
-					paid={BRAND_COLORS.white}
-					remaining={BRAND_COLORS.lime}
-				/>
+				<Mark size={400} color={BRAND_COLORS.coral} />
 			</div>
 			<div
 				style={{
@@ -254,7 +245,7 @@ export function renderShareOgImage(title: string) {
 					bottom: 150,
 					width: 680,
 					display: "flex",
-					fontSize: 68,
+					fontSize: 60,
 					lineHeight: 1.1,
 				}}
 			>

@@ -2,7 +2,7 @@
 
 import { CalculatorIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { BrandMark } from "@/components/ui/BrandLogo";
+import { BrandMark, BrandName } from "@/components/ui/BrandLogo";
 import { hero, heroFeatures } from "@/data/landing";
 import { Link } from "@/i18n/routing";
 import FeatureCard from "./FeatureCard";
@@ -20,11 +20,9 @@ export default function HeroSection({ onLoginClick }: HeroSectionProps) {
 			<div className="hero-content text-center">
 				<div className="max-w-4xl">
 					<header className="mb-8">
-						<BrandMark className="h-24 w-24 mx-auto mb-6" />
+						<BrandMark className="h-24 w-24 mx-auto mb-6 text-(color:--color-primary)" />
 						<h1 id="landing-title" className="text-5xl font-bold">
-							<span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-								{hero.title}
-							</span>
+							<BrandName />
 							<span className="block text-2xl font-semibold text-base-content/90 mt-3">
 								{tLanding(hero.taglineKey)}
 							</span>

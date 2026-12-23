@@ -1,16 +1,39 @@
 export const BRAND_COLORS = {
-	violet: "#422ad5",
-	lime: "#c9f56a",
-	ink: "#1b1060",
-	mist: "#efebff",
+	coral: "#ff5b3e",
+	coralLight: "#ff7a5f",
+	peach: "#ffe3d6",
+	mist: "#ffede5",
+	ink: "#2a0e1c",
 	white: "#ffffff",
 } as const;
 
-/** Logo geometry, on a 100x100 canvas. `public/pwa-icon.svg` uses the same paths. */
-export const BRAND_MARK = {
-	strokeWidth: 16,
-	/** What is left to pay. Drawn first, underneath the paid stroke. */
-	remainingPath: "M65.6 74.3A30 30 0 0 1 48 80H27",
-	/** What is already paid. */
-	paidPath: "M27 80V20H48A30 30 0 0 1 77 57.8",
-} as const;
+interface BrandLayer {
+	y: number;
+	width: number;
+	height: number;
+}
+
+/**
+ * Logo geometry, on a 100x100 canvas: a "D" of stacked payments that thin out
+ * towards the top. `public/pwa-icon.svg` uses the same layers.
+ */
+export const BRAND_LAYERS: BrandLayer[] = [
+	{ y: 10, width: 42, height: 4 },
+	{ y: 19, width: 59, height: 8 },
+	{ y: 32, width: 68, height: 12 },
+	{ y: 49, width: 69, height: 16 },
+	{ y: 70, width: 56, height: 20 },
+];
+
+/** Three-layer version for about 24px and below. The favicon uses it too. */
+export const BRAND_LAYERS_SMALL: BrandLayer[] = [
+	{ y: 12, width: 52, height: 12 },
+	{ y: 32, width: 69, height: 20 },
+	{ y: 60, width: 62, height: 28 },
+];
+
+export const BRAND_LAYER_X = 16;
+
+export function getLayerRadius(height: number): number {
+	return Math.min(height / 2, 5);
+}

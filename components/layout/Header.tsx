@@ -91,7 +91,7 @@ export default function Header() {
 										<li>
 											<Link
 												href="/profile"
-												className="font-medium hover:bg-primary hover:text-white active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
+												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
 											>
 												{t("nav.profile") || "Profile"}
 											</Link>
@@ -99,7 +99,7 @@ export default function Header() {
 										<li>
 											<Link
 												href="/metrics"
-												className="font-medium hover:bg-primary hover:text-white active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
+												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
 											>
 												{t("nav.metrics")}
 											</Link>
@@ -107,7 +107,7 @@ export default function Header() {
 										<li>
 											<Link
 												href="/simulator"
-												className="font-medium hover:bg-primary hover:text-white active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
+												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
 											>
 												{t("nav.simulator")}
 											</Link>
@@ -115,7 +115,7 @@ export default function Header() {
 										<li>
 											<button
 												onClick={logout}
-												className="text-error font-bold hover:bg-error hover:text-white active:bg-error/90 transition-all duration-200 hover:scale-[1.02]"
+												className="text-error font-bold hover:bg-error hover:text-error-content active:bg-error/90 transition-all duration-200 hover:scale-[1.02]"
 											>
 												<SignOutIcon className="h-4 w-4" />
 												{t("auth.logout")}
