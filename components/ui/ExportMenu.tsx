@@ -7,14 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useCurrency } from "@/hooks/useCurrency";
-import {
-	buildPaymentRows,
-	buildPaymentsCsv,
-	buildReportHtml,
-	downloadFile,
-	type ExportLabels,
-	printReport,
-} from "@/lib/exportDebts";
+import type { ExportLabels } from "@/lib/exportDebts";
 import type { Debt, Payment } from "@/lib/types";
 
 interface ExportMenuProps {
@@ -69,15 +62,22 @@ export default function ExportMenu({
 			...LABEL_KEYS.map((key) => [key, t(`labels.${key}`)]),
 		]) as ExportLabels;
 
-	const exportCsv = () =>
+	// The export helpers are only needed on click, so load them on demand.
+	const exportCsv = async () => {
+		const { buildPaymentRows, buildPaymentsCsv, downloadFile } = await import(
+			"@/lib/exportDebts"
+		);
 		downloadFile(
 			buildPaymentsCsv(buildPaymentRows(debts, payments), labels()),
 			`${filename}.csv`,
 		);
-	const exportPdf = () =>
+	};
+	const exportPdf = async () => {
+		const { buildReportHtml, printReport } = await import("@/lib/exportDebts");
 		printReport(
 			buildReportHtml(debts, payments, labels(), formatCurrency, locale),
 		);
+	};
 
 	return (
 		<div className={`dropdown dropdown-end ${className}`}>

@@ -1,19 +1,14 @@
 "use client";
 import { SlidersHorizontalIcon } from "@phosphor-icons/react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import InvitationInbox from "@/components/collaboration/InvitationInbox";
-import DashboardWidgetEditor from "@/components/dashboard/DashboardWidgetEditor";
 import DebtEvolutionMini from "@/components/dashboard/DebtEvolutionMini";
 import DebtsList from "@/components/dashboard/DebtsList";
 import SummaryStats from "@/components/dashboard/SummaryStats";
-import CompleteDebtModal from "@/components/debt/CompleteDebtModal";
-import CreateDebtModal from "@/components/debt/CreateDebtModal";
-import DeleteDebtModal from "@/components/debt/DeleteDebtModal";
-import EditDebtModal from "@/components/debt/EditDebtModal";
-import LandingPage from "@/components/landing/LandingPage";
 import ExportMenu from "@/components/ui/ExportMenu";
 import SkeletonDebtsList from "@/components/ui/skeletons/SkeletonDebtsList";
 import SkeletonSummaryStats from "@/components/ui/skeletons/SkeletonSummaryStats";
@@ -22,8 +17,36 @@ import { useDashboardWidgets } from "@/hooks/useDashboardWidgets";
 import { usePayments } from "@/hooks/usePayments";
 import type { Debt } from "@/lib/types";
 
+// Only rendered for signed-out visitors, so signed-in users never download it.
+const LandingPage = dynamic(() => import("@/components/landing/LandingPage"));
+
+// Modals are only needed after user interaction, so keep them out of the
+// initial dashboard bundle and mount them only while open.
+const CreateDebtModal = dynamic(
+	() => import("@/components/debt/CreateDebtModal"),
+	{ ssr: false },
+);
+const EditDebtModal = dynamic(() => import("@/components/debt/EditDebtModal"), {
+	ssr: false,
+});
+const DeleteDebtModal = dynamic(
+	() => import("@/components/debt/DeleteDebtModal"),
+	{ ssr: false },
+);
+const CompleteDebtModal = dynamic(
+	() => import("@/components/debt/CompleteDebtModal"),
+	{ ssr: false },
+);
+const DashboardWidgetEditor = dynamic(
+	() => import("@/components/dashboard/DashboardWidgetEditor"),
+	{ ssr: false },
+);
+
 export default function Dashboard() {
 	const [showCreateModal, setShowCreateModal] = useState(false);
+	// CreateDebtModal stays mounted after closing its form while it shows the
+	// historical-payments confirmation, so keep it mounted once opened.
+	const [createModalMounted, setCreateModalMounted] = useState(false);
 	const [editingDebt, setEditingDebt] = useState<Debt | null>(null);
 	const [deletingDebt, setDeletingDebt] = useState<Debt | null>(null);
 	const [completingDebt, setCompletingDebt] = useState<Debt | null>(null);
@@ -88,54 +111,67 @@ export default function Dashboard() {
 							onEdit={setEditingDebt}
 							onDelete={setDeletingDebt}
 							onComplete={setCompletingDebt}
-							onAddDebt={() => setShowCreateModal(true)}
+							onAddDebt={() => {
+								setCreateModalMounted(true);
+								setShowCreateModal(true);
+							}}
 						/>
 					</>
 				)}
 			</div>
 
 			{/* Create Debt Modal */}
-			<CreateDebtModal
-				isOpen={showCreateModal}
-				onClose={() => setShowCreateModal(false)}
-			/>
+			{createModalMounted && (
+				<CreateDebtModal
+					isOpen={showCreateModal}
+					onClose={() => setShowCreateModal(false)}
+				/>
+			)}
 
 			{/* Edit Debt Modal */}
-			<EditDebtModal
-				debt={editingDebt}
-				isOpen={!!editingDebt}
-				onClose={() => setEditingDebt(null)}
-			/>
+			{editingDebt && (
+				<EditDebtModal
+					debt={editingDebt}
+					isOpen={!!editingDebt}
+					onClose={() => setEditingDebt(null)}
+				/>
+			)}
 
 			{/* Delete Debt Modal */}
-			<DeleteDebtModal
-				debt={deletingDebt}
-				isOpen={!!deletingDebt}
-				onClose={() => setDeletingDebt(null)}
-			/>
+			{deletingDebt && (
+				<DeleteDebtModal
+					debt={deletingDebt}
+					isOpen={!!deletingDebt}
+					onClose={() => setDeletingDebt(null)}
+				/>
+			)}
 
 			{/* Complete Debt Modal */}
-			<CompleteDebtModal
-				debt={completingDebt}
-				isOpen={!!completingDebt}
-				onClose={() => setCompletingDebt(null)}
-			/>
+			{completingDebt && (
+				<CompleteDebtModal
+					debt={completingDebt}
+					isOpen={!!completingDebt}
+					onClose={() => setCompletingDebt(null)}
+				/>
+			)}
 
-			<DashboardWidgetEditor
-				isOpen={showWidgetEditor}
-				widgets={widgets}
-				isSaving={isSaving}
-				onClose={() => setShowWidgetEditor(false)}
-				onSave={async (nextWidgets) => {
-					try {
-						await saveWidgets(nextWidgets);
-						toast.success(t("saved"));
-						setShowWidgetEditor(false);
-					} catch {
-						toast.error(t("saveError"));
-					}
-				}}
-			/>
+			{showWidgetEditor && (
+				<DashboardWidgetEditor
+					isOpen={showWidgetEditor}
+					widgets={widgets}
+					isSaving={isSaving}
+					onClose={() => setShowWidgetEditor(false)}
+					onSave={async (nextWidgets) => {
+						try {
+							await saveWidgets(nextWidgets);
+							toast.success(t("saved"));
+							setShowWidgetEditor(false);
+						} catch {
+							toast.error(t("saveError"));
+						}
+					}}
+				/>
+			)}
 		</ProtectedRoute>
 	);
 }
