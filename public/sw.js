@@ -1,4 +1,5 @@
-const CACHE_NAME = "debt-detox-v2";
+const CACHE_NAME = "debt-detox-v3";
+const MAX_ENTRIES = 200;
 const APP_SHELL = [
 	"/",
 	"/manifest.webmanifest",
@@ -6,6 +7,33 @@ const APP_SHELL = [
 	"/pwa-512x512.png",
 	"/apple-touch-icon.png",
 ];
+// Pages with a secret in their address, or that show someone else's data.
+const PRIVATE_PATHS = ["/share", "/reset-password"];
+
+async function store(request, response) {
+	// An error page saved here would come back every time the network fails.
+	if (!response.ok || response.redirected) return;
+	const copy = response.clone();
+	const cache = await caches.open(CACHE_NAME);
+	await cache.put(request, copy);
+	// Every release brings new files: drop the oldest, but keep the shell.
+	const keys = await cache.keys();
+	if (keys.length <= MAX_ENTRIES) return;
+	const removable = keys.filter(
+		(key) => !APP_SHELL.includes(new URL(key.url).pathname),
+	);
+	await Promise.all(
+		removable
+			.slice(0, keys.length - MAX_ENTRIES)
+			.map((key) => cache.delete(key)),
+	);
+}
+
+async function fetchAndStore(event) {
+	const response = await fetch(event.request);
+	event.waitUntil(store(event.request, response.clone()));
+	return response;
+}
 
 self.addEventListener("install", (event) => {
 	event.waitUntil(
@@ -24,59 +52,46 @@ self.addEventListener("activate", (event) => {
 						.filter((key) => key !== CACHE_NAME)
 						.map((key) => caches.delete(key)),
 				),
-			),
+			)
+			.then(() => self.clients.claim()),
 	);
-	self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
 	const { request } = event;
-
-	if (request.method !== "GET") {
-		return;
-	}
-
+	if (request.method !== "GET") return;
 	const url = new URL(request.url);
-
-	if (url.origin !== self.location.origin) {
-		return;
-	}
+	if (url.origin !== self.location.origin) return;
 
 	if (request.mode === "navigate") {
+		if (PRIVATE_PATHS.some((path) => url.pathname.startsWith(path))) return;
 		event.respondWith(
-			fetch(request)
-				.then((response) => {
-					const copy = response.clone();
-					void caches
-						.open(CACHE_NAME)
-						.then((cache) => cache.put(request, copy));
-					return response;
-				})
-				.catch(async () => {
-					const cached = await caches.match(request);
-					return cached || caches.match("/");
-				}),
+			fetchAndStore(event).catch(
+				async () =>
+					(await caches.match(request)) ||
+					(await caches.match("/")) ||
+					Response.error(),
+			),
 		);
 		return;
 	}
 
-	if (
-		url.pathname.startsWith("/_next/static/") ||
-		url.pathname.endsWith(".png") ||
-		url.pathname.endsWith(".svg") ||
-		url.pathname.endsWith(".ico") ||
-		url.pathname.endsWith(".webmanifest")
-	) {
+	// The names of these files change with their content.
+	if (url.pathname.startsWith("/_next/static/")) {
 		event.respondWith(
-			caches.match(request).then(async (cached) => {
-				if (cached) {
-					return cached;
-				}
+			caches.match(request).then((cached) => cached || fetchAndStore(event)),
+		);
+		return;
+	}
 
-				const response = await fetch(request);
-				const copy = response.clone();
-				void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-				return response;
+	// Icons keep their name: answer from the cache and refresh it for next time.
+	if (/\.(png|svg|ico|webmanifest)$/.test(url.pathname)) {
+		event.respondWith(
+			caches.match(request).then((cached) => {
+				const fresh = fetchAndStore(event);
+				if (!cached) return fresh;
+				event.waitUntil(fresh.catch(() => {}));
+				return cached;
 			}),
 		);
 	}
