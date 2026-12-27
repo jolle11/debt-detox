@@ -8,6 +8,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { useCurrency } from "@/hooks/useCurrency";
 import type { ExportLabels } from "@/lib/exportDebts";
+import { resolveNumberLocale } from "@/lib/format";
 import type { Debt, Payment } from "@/lib/types";
 
 interface ExportMenuProps {
@@ -54,7 +55,7 @@ export default function ExportMenu({
 }: ExportMenuProps) {
 	const t = useTranslations("export");
 	const locale = useLocale();
-	const { formatCurrency } = useCurrency();
+	const { formatCurrency, numberFormat } = useCurrency();
 
 	const labels = () =>
 		Object.fromEntries([
@@ -68,7 +69,11 @@ export default function ExportMenu({
 			"@/lib/exportDebts"
 		);
 		downloadFile(
-			buildPaymentsCsv(buildPaymentRows(debts, payments), labels()),
+			buildPaymentsCsv(
+				buildPaymentRows(debts, payments),
+				labels(),
+				resolveNumberLocale(locale, numberFormat),
+			),
 			`${filename}.csv`,
 		);
 	};

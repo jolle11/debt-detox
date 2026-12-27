@@ -3,6 +3,7 @@
 import { XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import Modal from "@/components/ui/Modal";
 import {
 	type HistoricalPaymentInfo,
 	useCreateDebt,
@@ -66,7 +67,7 @@ export default function CreateDebtModal({
 	return (
 		<>
 			{isOpen && !showHistoricalModal && (
-				<div className="modal modal-open">
+				<Modal onClose={onClose}>
 					<div className="modal-box w-11/12 max-w-4xl">
 						<div className="flex justify-between items-center mb-4">
 							<h3 className="text-lg font-bold">{t("debt.create.title")}</h3>
@@ -88,7 +89,7 @@ export default function CreateDebtModal({
 					</div>
 					{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
 					<div className="modal-backdrop" onClick={onClose}></div>
-				</div>
+				</Modal>
 			)}
 
 			<ConfirmHistoricalPaymentsModal

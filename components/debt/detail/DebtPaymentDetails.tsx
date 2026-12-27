@@ -6,7 +6,6 @@ import PrivateAmount from "@/components/ui/PrivateAmount";
 import type { DebtPaymentDetailsProps } from "@/data/debtDetail";
 
 export default function DebtPaymentDetails({
-	debt,
 	formatCurrency,
 	paymentStats,
 }: DebtPaymentDetailsProps) {
@@ -15,8 +14,8 @@ export default function DebtPaymentDetails({
 	const paymentData = [
 		{
 			key: "paidPayments",
-			value: paymentStats.effectivePaidPayments,
-			subtitle: `${t("debtDetail.paymentDetails.of")} ${debt.number_of_payments}`,
+			value: paymentStats.paidPayments,
+			subtitle: `${t("debtDetail.paymentDetails.of")} ${paymentStats.totalPayments}`,
 			color: "text-success",
 		},
 		{
@@ -27,7 +26,7 @@ export default function DebtPaymentDetails({
 		},
 		{
 			key: "paidAmount",
-			value: formatCurrency(paymentStats.effectivePaidAmount),
+			value: formatCurrency(paymentStats.paidAmount),
 			subtitle: null,
 			color: "text-success",
 			textSize: "text-lg",

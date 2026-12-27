@@ -13,8 +13,10 @@ import { useLocale, useTranslations } from "next-intl";
 import DebtPaymentsList from "@/components/dashboard/DebtPaymentsList";
 import DebtProgressWithPayments from "@/components/dashboard/DebtProgressWithPayments";
 import { useCurrency } from "@/hooks/useCurrency";
+import { displayDateOnly } from "@/lib/dateOnly";
 import { calculateDebtLifecycleStatus } from "@/lib/format";
 import type { Debt } from "@/lib/types";
+import { calculatePaymentStats } from "@/utils/debtCalculations";
 import DemoDebtPaymentStatus from "./DemoDebtPaymentStatus";
 import { useDemoContext } from "./DemoProvider";
 
@@ -40,32 +42,14 @@ export default function DemoDebtDetail({
 		debt.first_payment_date,
 		debtPayments,
 	);
-	const origMonthly = debt.original_monthly_amount || debt.monthly_amount;
-	const origPayments =
-		debt.original_number_of_payments || debt.number_of_payments;
-	const totalAmount =
-		(debt.down_payment || 0) +
-		origMonthly * origPayments +
-		(debt.final_payment || 0);
-
-	const formatDate = (dateString: string) => {
-		return new Date(`${dateString}T12:00:00Z`).toLocaleDateString(locale, {
-			year: "numeric",
-			month: "long",
-			day: "numeric",
-		});
-	};
-
-	// Calcular estadísticas de pagos para la demo
-	const paidPayments = debtPayments.filter((p) => p.paid).length;
-	const totalPaid =
-		(debt.down_payment || 0) +
-		debtPayments
-			.filter((p) => p.paid)
-			.reduce((sum, p) => sum + (p.actual_amount || p.planned_amount), 0);
-
-	const pendingPayments = debt.number_of_payments - paidPayments;
-	const pendingAmount = totalAmount - totalPaid;
+	const {
+		totalAmount,
+		paidAmount: totalPaid,
+		pendingAmount,
+		paidPayments,
+		pendingPayments,
+	} = calculatePaymentStats(debt, debtPayments);
+	const formatDate = (date: string) => displayDateOnly(date, locale);
 
 	// Handlers para la demo
 	const demoAlert = () => {
@@ -313,6 +297,7 @@ export default function DemoDebtDetail({
 						debt={debt}
 						payments={debtPayments}
 						isLoading={false}
+						readOnly
 					/>
 				</div>
 

@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import Modal from "@/components/ui/Modal";
 import { type ExpiresIn, useShareProfile } from "@/hooks/useShareProfile";
 import { useToast } from "@/hooks/useToast";
 
@@ -97,7 +98,7 @@ export default function ShareProfileModal({
 	if (!isOpen) return null;
 
 	return (
-		<dialog className="modal modal-open">
+		<Modal onClose={onClose}>
 			<div className="modal-box max-w-lg">
 				<h3 className="font-bold text-lg flex items-center gap-2">
 					<ShareNetwork className="w-5 h-5" />
@@ -277,6 +278,6 @@ export default function ShareProfileModal({
 			<form method="dialog" className="modal-backdrop">
 				<button onClick={onClose}>close</button>
 			</form>
-		</dialog>
+		</Modal>
 	);
 }

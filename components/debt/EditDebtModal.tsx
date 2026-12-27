@@ -2,7 +2,8 @@
 
 import { XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { useEditDebt } from "@/hooks/useEditDebt";
+import Modal from "@/components/ui/Modal";
+import { type EditDebtInput, useEditDebt } from "@/hooks/useEditDebt";
 import { useToast } from "@/hooks/useToast";
 import type { Debt } from "@/lib/types";
 import EditDebtForm from "./EditDebtForm";
@@ -24,9 +25,7 @@ export default function EditDebtModal({
 	const toast = useToast();
 	const { editDebt, isLoading } = useEditDebt();
 
-	const handleSubmit = async (
-		debtData: Omit<Debt, "created" | "updated" | "deleted">,
-	) => {
+	const handleSubmit = async (debtData: EditDebtInput) => {
 		if (!debt?.id) return;
 
 		try {
@@ -42,7 +41,7 @@ export default function EditDebtModal({
 	if (!isOpen || !debt) return null;
 
 	return (
-		<div className="modal modal-open">
+		<Modal onClose={onClose}>
 			<div className="modal-box w-11/12 max-w-4xl">
 				<div className="flex justify-between items-center mb-4">
 					<h3 className="text-lg font-bold">{t("debt.edit.title")}</h3>
@@ -64,6 +63,6 @@ export default function EditDebtModal({
 			</div>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
 			<div className="modal-backdrop" onClick={onClose}></div>
-		</div>
+		</Modal>
 	);
 }

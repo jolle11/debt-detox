@@ -25,12 +25,12 @@ export default function DebtQuickStats({
 		},
 		{
 			key: "paid",
-			value: formatCurrency(paymentStats.effectivePaidAmount),
+			value: formatCurrency(paymentStats.paidAmount),
 			color: "text-success",
 		},
 		{
 			key: "payments",
-			value: `${paymentStats.effectivePaidPayments}/${debt.number_of_payments}`,
+			value: `${paymentStats.paidPayments}/${paymentStats.totalPayments}`,
 			color: "text-info",
 		},
 		{

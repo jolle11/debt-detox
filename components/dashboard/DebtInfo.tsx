@@ -1,6 +1,7 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import { useCurrency } from "@/hooks/useCurrency";
+import { displayDateOnly } from "@/lib/dateOnly";
 import {
 	calculatePaidAmountWithPayments,
 	calculateRemainingAmountWithPayments,
@@ -16,7 +17,7 @@ interface DebtInfoProps {
 
 export default function DebtInfo({ debt, payments = [] }: DebtInfoProps) {
 	const t = useTranslations();
-	const format = useFormatter();
+	const locale = useLocale();
 	const { formatCurrency } = useCurrency();
 
 	const totalAmount = calculateTotalAmount(debt);
@@ -68,12 +69,12 @@ export default function DebtInfo({ debt, payments = [] }: DebtInfoProps) {
 		{
 			label: t("dashboard.debt.finalPaymentDate"),
 			value: debt.final_payment_date
-				? format.dateTime(new Date(debt.final_payment_date), {
+				? displayDateOnly(debt.final_payment_date, locale, {
 						year: "numeric",
 						month: "2-digit",
 						day: "2-digit",
 					})
-				: "No especificada",
+				: t("debtDetail.dates.notSpecified"),
 			className: "text-xs sm:text-base font-medium text-base-content/70",
 		},
 	];

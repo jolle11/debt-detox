@@ -1,6 +1,10 @@
 "use client";
 
-import { CaretDownIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import {
+	ArrowsClockwiseIcon,
+	CaretDownIcon,
+	UsersThreeIcon,
+} from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { type MouseEvent, useId, useMemo, useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
@@ -15,8 +19,10 @@ import {
 } from "@/lib/format";
 import type { Debt, Payment } from "@/lib/types";
 import {
+	calculateMonthlyContribution,
 	debtShare,
 	hasParticipants,
+	isSplitDebt,
 	otherParticipantNames,
 } from "@/utils/debtCalculations";
 import DebtActions from "./DebtActions";
@@ -58,6 +64,9 @@ export default function DebtCard({
 		debtPayments,
 	);
 
+	const isPartial =
+		sortBy === "monthly" ? isSplitDebt(debt) : hasParticipants(debt);
+
 	const handleCardClick = (event: MouseEvent<HTMLElement>) => {
 		const target = event.target as Element;
 		if (
@@ -87,6 +96,11 @@ export default function DebtCard({
 								{debt.name}
 							</Link>
 						</h3>
+						{debt.autopay && !debt.completed_at && (
+							<span className="shrink-0 text-info" title={t("debt.autopay")}>
+								<ArrowsClockwiseIcon size={16} aria-label={t("debt.autopay")} />
+							</span>
+						)}
 						{debt.is_shared && (
 							<span
 								className="shrink-0 text-secondary"
@@ -120,11 +134,12 @@ export default function DebtCard({
 					<p className="text-sm font-semibold tabular-nums text-primary sm:text-base">
 						<PrivateAmount>
 							{formatCurrency(
-								(sortBy === "monthly" ? debt.monthly_amount : remainingAmount) *
-									debtShare(debt),
+								sortBy === "monthly"
+									? calculateMonthlyContribution(debt)
+									: remainingAmount * debtShare(debt),
 							)}
 						</PrivateAmount>
-						{hasParticipants(debt) && (
+						{isPartial && (
 							<span className="text-xs font-normal text-base-content/60">
 								{" / "}
 								<PrivateAmount>
@@ -140,7 +155,7 @@ export default function DebtCard({
 					<p className="text-xs text-base-content/60">
 						{t(
 							sortBy === "monthly"
-								? hasParticipants(debt)
+								? isPartial
 									? "collaboration.yourMonthly"
 									: "dashboard.debt.monthlyAmount"
 								: hasParticipants(debt)

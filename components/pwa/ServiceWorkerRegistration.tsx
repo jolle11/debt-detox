@@ -12,8 +12,14 @@ export default function ServiceWorkerRegistration() {
 			return;
 		}
 
+		// On the first visit there is no old version to replace.
+		let hadController = Boolean(navigator.serviceWorker.controller);
 		let reloading = false;
 		const handleControllerChange = () => {
+			if (!hadController) {
+				hadController = true;
+				return;
+			}
 			if (reloading) return;
 			reloading = true;
 			window.location.reload();
@@ -26,7 +32,9 @@ export default function ServiceWorkerRegistration() {
 
 		void navigator.serviceWorker
 			.register("/sw.js", { updateViaCache: "none" })
-			.then((registration) => registration.update());
+			.then((registration) => registration.update())
+			// Offline, or blocked by the browser: the app works without it.
+			.catch(() => {});
 
 		return () => {
 			navigator.serviceWorker.removeEventListener(

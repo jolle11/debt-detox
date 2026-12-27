@@ -5,40 +5,150 @@ import {
 	Calendar,
 	CheckCircle,
 	CreditCard,
+	MinusCircle,
 	PencilSimple,
 	Trash,
 	WarningCircle,
 	XCircle,
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
+import Modal from "@/components/ui/Modal";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import SkeletonPaymentsList from "@/components/ui/skeletons/SkeletonPaymentsList";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/useToast";
-import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
-import { calculateDebtStatus } from "@/lib/format";
+import { displayDateOnly } from "@/lib/dateOnly";
+import {
+	buildInstallmentRows,
+	calculateTotalAmount,
+	type InstallmentStatus,
+	paidAmount,
+} from "@/lib/paymentPlan";
 import type { Debt, Payment } from "@/lib/types";
 
 interface DebtPaymentsListProps {
 	debt: Debt;
 	payments: Payment[];
 	isLoading?: boolean;
+	/** Without actions, for the demo. */
+	readOnly?: boolean;
+}
+
+const STATUS_STYLE: Record<
+	InstallmentStatus,
+	{
+		icon: typeof CheckCircle;
+		text: string;
+		badge: string;
+		row: string;
+		label: string;
+	}
+> = {
+	paid: {
+		icon: CheckCircle,
+		text: "text-success",
+		badge: "badge-success",
+		row: "bg-success/5",
+		label: "statusPaid",
+	},
+	overdue: {
+		icon: XCircle,
+		text: "text-error",
+		badge: "badge-error",
+		row: "bg-error/5",
+		label: "statusOverdue",
+	},
+	pending: {
+		icon: Calendar,
+		text: "text-warning",
+		badge: "badge-warning",
+		row: "",
+		label: "statusPending",
+	},
+	settled: {
+		icon: MinusCircle,
+		text: "text-base-content/50",
+		badge: "badge-ghost",
+		row: "opacity-60",
+		label: "statusSettled",
+	},
+};
+
+function AmountEditor({
+	initial,
+	onSave,
+	onCancel,
+}: {
+	initial: number;
+	onSave: (amount: number) => Promise<void>;
+	onCancel: () => void;
+}) {
+	const t = useTranslations("paymentsList.actions");
+	const locale = useLocale();
+	const [value, setValue] = useState(initial.toString());
+	const [isSaving, setIsSaving] = useState(false);
+
+	const submit = async (event: FormEvent) => {
+		event.preventDefault();
+		const amount = Number.parseFloat(value);
+		if (!(amount > 0)) return;
+		setIsSaving(true);
+		await onSave(amount);
+		setIsSaving(false);
+	};
+
+	return (
+		<form onSubmit={submit} className="flex items-center gap-1">
+			<input
+				type="number"
+				lang={locale}
+				min="0.01"
+				step="0.01"
+				required
+				value={value}
+				onChange={(event) => setValue(event.target.value)}
+				aria-label={t("editAmount")}
+				className="input input-xs input-bordered w-24 font-mono"
+			/>
+			<button
+				type="submit"
+				disabled={isSaving}
+				className="btn btn-xs btn-success"
+				title={t("save")}
+				aria-label={t("save")}
+			>
+				<CheckCircle className="w-3 h-3" />
+			</button>
+			<button
+				type="button"
+				onClick={onCancel}
+				className="btn btn-xs btn-ghost"
+				title={t("cancel")}
+				aria-label={t("cancel")}
+			>
+				<XCircle className="w-3 h-3" />
+			</button>
+		</form>
+	);
 }
 
 export default function DebtPaymentsList({
 	debt,
 	payments,
 	isLoading,
+	readOnly = false,
 }: DebtPaymentsListProps) {
 	const t = useTranslations("paymentsList");
+	const tDebt = useTranslations("debt");
 	const tc = useTranslations("collaboration");
 	const { user } = useAuth();
-	const canManage = debt.user_id === user?.id;
+	const canManage = !readOnly && debt.user_id === user?.id;
 	const locale = useLocale();
 	const { formatCurrency } = useCurrency();
+	const toast = useToast();
 	const {
 		unmarkPaymentAsPaid,
 		reactivateDebt,
@@ -46,191 +156,82 @@ export default function DebtPaymentsList({
 		deleteExtraPayment,
 		markPaymentAsPaid,
 	} = usePayments(debt.id);
-	const [editingPaymentId, setEditingPaymentId] = useState<string | null>(null);
-	const [editAmount, setEditAmount] = useState<string>("");
+	const [editingId, setEditingId] = useState<string | null>(null);
 	const [pendingUnmarkId, setPendingUnmarkId] = useState<string | null>(null);
-	const [isReactivating, setIsReactivating] = useState(false);
-	const tDebt = useTranslations("debt");
-	const toast = useToast();
-	// Generate all expected payments based on debt structure
-	const generateAllExpectedPayments = () => {
-		const expectedPayments: Array<{
-			month: number;
-			year: number;
-			planned_amount: number;
-			payment: Payment | null;
-			extraPayments: Payment[];
-			isOverdue: boolean;
-			totalActualAmount: number;
-		}> = [];
+	const [busyKey, setBusyKey] = useState<string | null>(null);
 
-		const startDate = parseDateOnly(debt.first_payment_date);
-		const now = new Date();
-		if (!startDate) return expectedPayments;
+	if (isLoading) return <SkeletonPaymentsList />;
 
-		for (let i = 0; i < debt.number_of_payments; i++) {
-			// Clamp to the last day of shorter months (Oct 31 + 1 = Nov 30, not Dec 1)
-			const dueDate = parseDateOnly(
-				addMonthsToDateOnly(debt.first_payment_date, i),
-			) as Date;
+	const ownPayments = payments.filter((p) => p.debt_id === debt.id);
+	const rows = buildInstallmentRows(debt, ownPayments);
+	const extraPayments = ownPayments.filter((p) => p.is_extra_payment && p.paid);
+	const count = (status: InstallmentStatus) =>
+		rows.filter((row) => row.status === status).length;
+	const paidCount = count("paid");
+	const overdueCount = count("overdue");
+	const extraTotal = extraPayments.reduce((sum, p) => sum + paidAmount(p), 0);
+	// The down payment has no row, so the totals leave it out.
+	const plannedTotal = calculateTotalAmount(debt) - (debt.down_payment || 0);
+	const paidTotal = rows.reduce(
+		(sum, row) => sum + (row.payment?.paid ? paidAmount(row.payment) : 0),
+		extraTotal,
+	);
 
-			const month = dueDate.getMonth() + 1;
-			const year = dueDate.getFullYear();
-
-			// Determine if this payment is overdue (past due date and not paid)
-			// A payment is overdue only after its due date has passed (not on the same day)
-			const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-			const dueDateOnly = new Date(
-				dueDate.getFullYear(),
-				dueDate.getMonth(),
-				dueDate.getDate(),
-			);
-			const isOverdue = dueDateOnly < today;
-
-			// Find actual payment record (cuota mensual)
-			const actualPayment =
-				payments.find(
-					(p) =>
-						p.month === month &&
-						p.year === year &&
-						p.debt_id === debt.id &&
-						!p.is_extra_payment,
-				) || null;
-
-			// Find extra payments for this month/year
-			const extraPaymentsForMonth = payments.filter(
-				(p) =>
-					p.month === month &&
-					p.year === year &&
-					p.debt_id === debt.id &&
-					p.is_extra_payment &&
-					p.paid,
-			);
-
-			// Calculate actual amount ONLY from the monthly payment (cuota)
-			// Extra payments are shown separately and don't affect this
-			const actualAmount = actualPayment?.paid
-				? actualPayment.actual_amount || debt.monthly_amount
-				: 0;
-
-			expectedPayments.push({
-				month,
-				year,
-				planned_amount: actualPayment
-					? actualPayment.planned_amount || debt.monthly_amount
-					: debt.monthly_amount,
-				payment: actualPayment,
-				extraPayments: extraPaymentsForMonth,
-				isOverdue: isOverdue && (!actualPayment || !actualPayment.paid),
-				totalActualAmount: actualAmount,
-			});
-		}
-
-		return expectedPayments;
-	};
-
-	const formatMonthYear = (month: number, year: number) => {
-		const date = new Date(year, month - 1, 1);
-		return date.toLocaleDateString(locale, {
-			month: "long",
-			year: "numeric",
-		});
-	};
-
-	const formatPaymentDate = (dateString: string) => {
-		return new Date(dateString).toLocaleDateString(locale, {
+	const formatPaymentDate = (date?: string) =>
+		displayDateOnly(date, locale, {
 			day: "numeric",
 			month: "short",
 			year: "numeric",
 		});
+
+	const run = async (key: string, action: () => Promise<void>) => {
+		setBusyKey(key);
+		try {
+			await action();
+			return true;
+		} catch {
+			toast.error("genericError");
+			return false;
+		} finally {
+			setBusyKey(null);
+		}
 	};
 
-	const handleUnmarkPayment = async (paymentId: string) => {
-		// Si la deuda está completada, pedir confirmación primero
-		const isCompleted = calculateDebtStatus(debt.completed_at) === "completed";
-		if (isCompleted) {
-			setPendingUnmarkId(paymentId);
-			return;
-		}
-		try {
-			await unmarkPaymentAsPaid(paymentId);
-		} catch (error) {
-			console.error("Error unmarking payment:", error);
-		}
+	const handleUnmark = (id: string) => {
+		// Unmarking a payment of a completed debt reopens it: ask first.
+		if (debt.completed_at) setPendingUnmarkId(id);
+		else void run(id, () => unmarkPaymentAsPaid(id));
 	};
 
 	const handleConfirmReactivate = async () => {
 		if (!pendingUnmarkId) return;
-		setIsReactivating(true);
+		await run("reactivate", () => reactivateDebt(pendingUnmarkId));
+		setPendingUnmarkId(null);
+	};
+
+	const handleDeleteExtraPayment = async (id: string) => {
+		setBusyKey(id);
 		try {
-			await reactivateDebt(pendingUnmarkId);
+			const { planRestored } = await deleteExtraPayment(id);
+			if (!planRestored) toast.info(t("planNotRestored"));
 		} catch (error) {
-			console.error("Error reactivating debt:", error);
+			toast.error(
+				(error as { status?: number }).status === 400
+					? "extraPaymentDeleteOrder"
+					: "genericError",
+			);
 		} finally {
-			setIsReactivating(false);
-			setPendingUnmarkId(null);
+			setBusyKey(null);
 		}
 	};
 
-	const handleMarkAsPaid = async (
-		month: number,
-		year: number,
-		plannedAmount: number,
-	) => {
-		try {
-			await markPaymentAsPaid(debt.id ?? "", month, year, plannedAmount);
-		} catch (error) {
-			console.error("Error marking payment as paid:", error);
-		}
+	const handleSaveAmount = async (id: string, amount: number) => {
+		if (await run(id, () => updatePaymentAmount(id, amount)))
+			setEditingId(null);
 	};
 
-	const handleDeleteExtraPayment = async (paymentId: string) => {
-		try {
-			await deleteExtraPayment(paymentId);
-		} catch (error) {
-			console.error("Error deleting extra payment:", error);
-			if ((error as { status?: number }).status === 400) {
-				toast.error("extraPaymentDeleteOrder");
-			}
-		}
-	};
-
-	const handleStartEdit = (paymentId: string, currentAmount: number) => {
-		setEditingPaymentId(paymentId);
-		setEditAmount(currentAmount.toString());
-	};
-
-	const handleCancelEdit = () => {
-		setEditingPaymentId(null);
-		setEditAmount("");
-	};
-
-	const handleSaveEdit = async (paymentId: string) => {
-		try {
-			const amount = parseFloat(editAmount);
-			if (!Number.isNaN(amount) && amount > 0) {
-				await updatePaymentAmount(paymentId, amount);
-				setEditingPaymentId(null);
-				setEditAmount("");
-			}
-		} catch (error) {
-			console.error("Error updating payment amount:", error);
-		}
-	};
-
-	const allExpectedPayments = generateAllExpectedPayments();
-	const extraPayments = payments.filter((p) => p.is_extra_payment && p.paid);
-	const totalPaidPayments = allExpectedPayments.filter(
-		(ep) => ep.payment?.paid,
-	).length;
-	const totalOverduePayments = allExpectedPayments.filter(
-		(ep) => ep.isOverdue,
-	).length;
-	const totalPendingPayments = debt.number_of_payments - totalPaidPayments;
-
-	if (isLoading) {
-		return <SkeletonPaymentsList />;
-	}
+	const isReactivating = busyKey === "reactivate";
+	const dash = <span className="text-base-content/40">-</span>;
 
 	return (
 		<div className="card bg-base-100 shadow-sm">
@@ -241,34 +242,27 @@ export default function DebtPaymentsList({
 						{t("title")}
 					</h2>
 					<div className="text-sm text-base-content/70">
-						{totalPaidPayments}/{debt.number_of_payments}{" "}
-						{t("paymentsCompleted")}
+						{paidCount}/{rows.length} {t("paymentsCompleted")}
 					</div>
 				</div>
 
-				{/* Summary stats */}
 				<div className="grid grid-cols-3 gap-3 mb-4">
 					<div className="text-center p-2 bg-success/10 rounded-lg">
-						<div className="text-lg font-bold text-success">
-							{totalPaidPayments}
-						</div>
+						<div className="text-lg font-bold text-success">{paidCount}</div>
 						<div className="text-xs text-success/80">{t("statsPaid")}</div>
 					</div>
 					<div className="text-center p-2 bg-error/10 rounded-lg">
-						<div className="text-lg font-bold text-error">
-							{totalOverduePayments}
-						</div>
+						<div className="text-lg font-bold text-error">{overdueCount}</div>
 						<div className="text-xs text-error/80">{t("statsOverdue")}</div>
 					</div>
 					<div className="text-center p-2 bg-warning/10 rounded-lg">
 						<div className="text-lg font-bold text-warning">
-							{totalPendingPayments}
+							{overdueCount + count("pending")}
 						</div>
 						<div className="text-xs text-warning/80">{t("statsPending")}</div>
 					</div>
 				</div>
 
-				{/* Extra payments section - show all, not grouped by month */}
 				{extraPayments.length > 0 && (
 					<div className="mb-4">
 						<h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
@@ -280,90 +274,66 @@ export default function DebtPaymentsList({
 						<div className="grid grid-cols-1 gap-2">
 							<div className="text-sm font-medium text-base-content/70 px-2">
 								{t("extraPaymentsTotalLabel")}:{" "}
-								<PrivateAmount>
-									{formatCurrency(
-										extraPayments.reduce(
-											(sum, p) => sum + (p.actual_amount || 0),
-											0,
-										),
-									)}
-								</PrivateAmount>
+								<PrivateAmount>{formatCurrency(extraTotal)}</PrivateAmount>
 							</div>
-							{extraPayments.map((payment) => (
-								<div
-									key={payment.id}
-									className="flex items-center justify-between p-2 bg-primary/5 rounded-lg border border-primary/20"
-								>
-									<div className="flex items-center gap-2">
-										<CheckCircle className="w-4 h-4 text-primary" />
-										<span className="text-sm">
-											{formatPaymentDate(payment.paid_date ?? "")}
-										</span>
-									</div>
-									<div className="flex items-center gap-2">
-										{editingPaymentId === payment.id ? (
-											<>
-												<input
-													type="number"
-													lang={locale}
-													value={editAmount}
-													onChange={(e) => setEditAmount(e.target.value)}
-													className="input input-xs input-bordered w-24 font-mono"
-													step="0.01"
-												/>
-												<button
-													onClick={() => handleSaveEdit(payment.id ?? "")}
-													className="btn btn-xs btn-success"
-												>
-													<CheckCircle className="w-3 h-3" />
-												</button>
-												<button
-													onClick={handleCancelEdit}
-													className="btn btn-xs btn-ghost"
-												>
-													<XCircle className="w-3 h-3" />
-												</button>
-											</>
+							{extraPayments.map((payment) => {
+								const id = payment.id ?? "";
+								return (
+									<div
+										key={id}
+										className="flex items-center justify-between p-2 bg-primary/5 rounded-lg border border-primary/20"
+									>
+										<div className="flex items-center gap-2">
+											<CheckCircle className="w-4 h-4 text-primary" />
+											<span className="text-sm">
+												{formatPaymentDate(payment.paid_date)}
+											</span>
+										</div>
+										{editingId === id ? (
+											<AmountEditor
+												initial={paidAmount(payment)}
+												onSave={(amount) => handleSaveAmount(id, amount)}
+												onCancel={() => setEditingId(null)}
+											/>
 										) : (
-											<>
+											<div className="flex items-center gap-2">
 												<span className="font-mono text-sm font-semibold text-primary">
 													<PrivateAmount>
-														{formatCurrency(payment.actual_amount || 0)}
+														{formatCurrency(paidAmount(payment))}
 													</PrivateAmount>
 												</span>
-												<button
-													onClick={() =>
-														handleStartEdit(
-															payment.id ?? "",
-															payment.actual_amount || 0,
-														)
-													}
-													className="btn btn-xs btn-ghost"
-													hidden={!canManage}
-													title="Edit amount"
-												>
-													<PencilSimple className="w-3 h-3" />
-												</button>
-												<button
-													onClick={() =>
-														handleDeleteExtraPayment(payment.id ?? "")
-													}
-													className="btn btn-xs btn-ghost text-error"
-													hidden={!canManage}
-													title="Delete extra payment"
-												>
-													<Trash className="w-3 h-3" />
-												</button>
-											</>
+												{canManage && (
+													<>
+														<button
+															type="button"
+															onClick={() => setEditingId(id)}
+															className="btn btn-xs btn-ghost"
+															title={t("actions.editAmount")}
+															aria-label={t("actions.editAmount")}
+														>
+															<PencilSimple className="w-3 h-3" />
+														</button>
+														<button
+															type="button"
+															onClick={() => handleDeleteExtraPayment(id)}
+															disabled={busyKey === id}
+															className="btn btn-xs btn-ghost text-error"
+															title={t("actions.deleteExtra")}
+															aria-label={t("actions.deleteExtra")}
+														>
+															<Trash className="w-3 h-3" />
+														</button>
+													</>
+												)}
+											</div>
 										)}
 									</div>
-								</div>
-							))}
+								);
+							})}
 						</div>
 					</div>
 				)}
 
-				{/* Payments table */}
 				<div className="overflow-x-auto">
 					<table className="table table-sm">
 						<thead>
@@ -373,97 +343,83 @@ export default function DebtPaymentsList({
 								<th className="text-right">{t("headers.plannedAmount")}</th>
 								<th className="text-right">{t("headers.actualAmount")}</th>
 								<th>{t("headers.paymentDate")}</th>
-								<th className="text-center">Actions</th>
+								{!readOnly && (
+									<th className="text-center">{t("headers.actions")}</th>
+								)}
 							</tr>
 						</thead>
 						<tbody>
-							{allExpectedPayments.map((expectedPayment) => {
-								const {
-									month,
-									year,
-									planned_amount,
-									payment,
-									extraPayments,
-									isOverdue,
-									totalActualAmount,
-								} = expectedPayment;
-								const isPaid = payment?.paid || false;
-								const hasExtraPayments = extraPayments.length > 0;
+							{rows.map((row) => {
+								const { payment, status, period } = row;
+								const style = STATUS_STYLE[status];
+								const Icon = style.icon;
+								const id = payment?.id ?? "";
+								const isPaid = status === "paid" && payment;
+								const planned = isPaid
+									? payment.planned_amount || row.amount
+									: row.amount;
+								const actual = isPaid ? paidAmount(payment) : 0;
+								const monthExtras = extraPayments.filter(
+									(p) => p.year === row.year && p.month === row.month,
+								).length;
 
 								return (
-									<tr
-										key={`${year}-${month}`}
-										className={`
-											${isPaid ? "bg-success/5" : isOverdue ? "bg-error/5" : ""}
-										`}
-									>
+									<tr key={period} className={style.row}>
 										<td>
 											<div className="flex items-center gap-2">
 												<Calendar className="w-4 h-4 text-base-content/50" />
-												<span className="font-medium">
-													{formatMonthYear(month, year)}
-												</span>
+												<div>
+													<span className="font-medium">
+														{displayDateOnly(row.date, locale, {
+															month: "long",
+															year: "numeric",
+														})}
+													</span>
+													{row.isFinal && (
+														<span className="block text-xs text-base-content/60">
+															{t("finalPayment")}
+														</span>
+													)}
+												</div>
 											</div>
 										</td>
 										<td>
 											<div className="flex items-center gap-2">
-												{isPaid ? (
-													<>
-														<CheckCircle className="w-4 h-4 text-success" />
-														<span className="badge badge-success badge-sm">
-															{t("statusPaid")}
-														</span>
-													</>
-												) : isOverdue ? (
-													<>
-														<XCircle className="w-4 h-4 text-error" />
-														<span className="badge badge-error badge-sm">
-															{t("statusOverdue")}
-														</span>
-													</>
-												) : (
-													<>
-														<Calendar className="w-4 h-4 text-warning" />
-														<span className="badge badge-warning badge-sm">
-															{t("statusPending")}
-														</span>
-													</>
-												)}
+												<Icon className={`w-4 h-4 ${style.text}`} />
+												<span className={`badge badge-sm ${style.badge}`}>
+													{t(style.label)}
+												</span>
 											</div>
 										</td>
 										<td className="text-right font-mono text-sm">
-											<PrivateAmount>
-												{formatCurrency(planned_amount)}
-											</PrivateAmount>
+											{status === "settled" ? (
+												dash
+											) : (
+												<PrivateAmount>{formatCurrency(planned)}</PrivateAmount>
+											)}
 										</td>
 										<td className="text-right font-mono text-sm">
 											{isPaid ? (
 												<span
 													className={
-														totalActualAmount !== planned_amount
-															? "text-warning font-medium"
-															: ""
+														actual !== planned ? "text-warning font-medium" : ""
 													}
 												>
 													<PrivateAmount>
-														{formatCurrency(totalActualAmount)}
+														{formatCurrency(actual)}
 													</PrivateAmount>
 												</span>
-											) : hasExtraPayments ? (
-												<div className="flex flex-col items-end gap-1">
-													<span className="text-base-content/40">-</span>
-													<span className="text-xs text-primary">
-														{t("hasExtraPayments", {
-															count: extraPayments.length,
-														})}
-													</span>
-												</div>
 											) : (
-												<span className="text-base-content/40">-</span>
+												dash
+											)}
+											{!isPaid && monthExtras > 0 && (
+												<span className="block text-xs text-primary">
+													{t("hasExtraPayments", { count: monthExtras })}
+												</span>
 											)}
 										</td>
 										<td className="text-sm text-base-content/70">
-											{payment?.paid_date ? (
+											{isPaid && payment.paid_date ? (
 												<>
 													{formatPaymentDate(payment.paid_date)}
 													{payment.recorded_by_name && (
@@ -475,75 +431,65 @@ export default function DebtPaymentsList({
 													)}
 												</>
 											) : (
-												<span className="text-base-content/40">-</span>
+												dash
 											)}
 										</td>
-										<td>
-											<div className="flex items-center justify-center gap-1">
-												{isPaid && payment?.id ? (
-													editingPaymentId === payment.id ? (
-														<>
-															<input
-																type="number"
-																lang={locale}
-																value={editAmount}
-																onChange={(e) => setEditAmount(e.target.value)}
-																className="input input-xs input-bordered w-20 font-mono"
-																step="0.01"
-															/>
-															<button
-																onClick={() => handleSaveEdit(payment.id ?? "")}
-																className="btn btn-xs btn-success"
-																title="Save"
-															>
-																<CheckCircle className="w-3 h-3" />
-															</button>
-															<button
-																onClick={handleCancelEdit}
-																className="btn btn-xs btn-ghost"
-																title="Cancel"
-															>
-																<XCircle className="w-3 h-3" />
-															</button>
-														</>
-													) : (
+										{!readOnly && (
+											<td>
+												<div className="flex items-center justify-center gap-1">
+													{isPaid && editingId === id ? (
+														<AmountEditor
+															initial={actual}
+															onSave={(amount) => handleSaveAmount(id, amount)}
+															onCancel={() => setEditingId(null)}
+														/>
+													) : isPaid ? (
 														<>
 															<button
-																onClick={() =>
-																	handleStartEdit(
-																		payment.id ?? "",
-																		totalActualAmount,
-																	)
-																}
+																type="button"
+																onClick={() => setEditingId(id)}
 																className="btn btn-xs btn-ghost"
-																title="Edit amount"
+																title={t("actions.editAmount")}
+																aria-label={t("actions.editAmount")}
 															>
 																<PencilSimple className="w-3 h-3" />
 															</button>
 															<button
-																onClick={() =>
-																	handleUnmarkPayment(payment.id ?? "")
-																}
+																type="button"
+																onClick={() => handleUnmark(id)}
+																disabled={busyKey === id}
 																className="btn btn-xs btn-ghost text-warning"
-																title="Unmark as paid"
+																title={t("actions.unmark")}
+																aria-label={t("actions.unmark")}
 															>
 																<ArrowCounterClockwise className="w-3 h-3" />
 															</button>
 														</>
-													)
-												) : (
-													<button
-														onClick={() =>
-															handleMarkAsPaid(month, year, planned_amount)
-														}
-														className="btn btn-xs btn-success"
-														title="Mark as paid"
-													>
-														<CheckCircle className="w-3 h-3" />
-													</button>
-												)}
-											</div>
-										</td>
+													) : (
+														status !== "settled" && (
+															<button
+																type="button"
+																onClick={() =>
+																	run(period, () =>
+																		markPaymentAsPaid(
+																			debt.id ?? "",
+																			row.month,
+																			row.year,
+																		),
+																	)
+																}
+																disabled={busyKey === period}
+																className="btn btn-xs btn-success"
+																title={t("actions.markPaid")}
+																aria-label={t("actions.markPaid")}
+															>
+																<CheckCircle className="w-3 h-3" />
+															</button>
+														)
+													)}
+												</div>
+											</td>
+										)}
 									</tr>
 								);
 							})}
@@ -552,44 +498,18 @@ export default function DebtPaymentsList({
 							<tr className="font-medium border-t-2">
 								<td colSpan={2}>{t("totalLabel")}</td>
 								<td className="text-right font-mono">
-									<PrivateAmount>
-										{formatCurrency(
-											(debt.original_monthly_amount || debt.monthly_amount) *
-												(debt.original_number_of_payments ||
-													debt.number_of_payments),
-										)}
-									</PrivateAmount>
+									<PrivateAmount>{formatCurrency(plannedTotal)}</PrivateAmount>
 								</td>
 								<td className="text-right font-mono">
-									<PrivateAmount>
-										{formatCurrency(
-											Math.min(
-												allExpectedPayments.reduce(
-													(sum, ep) => sum + ep.totalActualAmount,
-													0,
-												) +
-													extraPayments.reduce(
-														(sum, p) => sum + (p.actual_amount || 0),
-														0,
-													),
-												(debt.down_payment || 0) +
-													(debt.original_monthly_amount ||
-														debt.monthly_amount) *
-														(debt.original_number_of_payments ||
-															debt.number_of_payments) +
-													(debt.final_payment || 0),
-											),
-										)}
-									</PrivateAmount>
+									<PrivateAmount>{formatCurrency(paidTotal)}</PrivateAmount>
 								</td>
-								<td></td>
-								<td></td>
+								<td colSpan={readOnly ? 1 : 2}></td>
 							</tr>
 						</tfoot>
 					</table>
 				</div>
 
-				{allExpectedPayments.length === 0 && (
+				{rows.length === 0 && (
 					<div className="text-center py-8 text-base-content/50">
 						<Calendar className="w-12 h-12 mx-auto mb-3 opacity-50" />
 						<p>{t("noPayments")}</p>
@@ -599,7 +519,9 @@ export default function DebtPaymentsList({
 
 			{/* Modal de confirmación para reactivar financiación completada */}
 			{pendingUnmarkId && (
-				<div className="modal modal-open">
+				<Modal
+					onClose={isReactivating ? undefined : () => setPendingUnmarkId(null)}
+				>
 					<div className="modal-box max-w-md">
 						<div className="flex items-center gap-3 mb-4">
 							<WarningCircle size={28} className="text-warning flex-shrink-0" />
@@ -639,7 +561,7 @@ export default function DebtPaymentsList({
 						onClick={() => setPendingUnmarkId(null)}
 						disabled={isReactivating}
 					></button>
-				</div>
+				</Modal>
 			)}
 		</div>
 	);

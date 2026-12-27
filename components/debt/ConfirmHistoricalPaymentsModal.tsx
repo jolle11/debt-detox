@@ -1,14 +1,15 @@
 "use client";
 
 import { ClockCounterClockwise, XIcon } from "@phosphor-icons/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import Modal from "@/components/ui/Modal";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import type { HistoricalPaymentInfo } from "@/hooks/useCreateDebt";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/useToast";
-import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
+import { addMonthsToDateOnly, displayDateOnly } from "@/lib/dateOnly";
 
 interface ConfirmHistoricalPaymentsModalProps {
 	info: HistoricalPaymentInfo | null;
@@ -22,6 +23,7 @@ export default function ConfirmHistoricalPaymentsModal({
 	onClose,
 }: ConfirmHistoricalPaymentsModalProps) {
 	const t = useTranslations();
+	const locale = useLocale();
 	const toast = useToast();
 	const { confirmHistoricalPayments } = usePayments(info?.debtId);
 	const { formatCurrency } = useCurrency();
@@ -29,27 +31,15 @@ export default function ConfirmHistoricalPaymentsModal({
 
 	if (!isOpen || !info) return null;
 
-	const totalAmount = info.count * info.monthlyAmount;
+	const totalAmount =
+		info.count * info.monthlyAmount + (info.finalPayment?.amount ?? 0);
+	const total = info.count + (info.finalPayment ? 1 : 0);
 
-	// Generar la lista de meses históricos con la fecha de pago correspondiente
-	const startDate = parseDateOnly(info.firstPaymentDate);
-	const historicalMonths: Array<{
-		month: number;
-		year: number;
-		paidDate: string;
-	}> = [];
-	if (startDate) {
-		for (let i = 0; i < info.count; i++) {
-			const paymentDate = parseDateOnly(
-				addMonthsToDateOnly(info.firstPaymentDate, i),
-			) as Date;
-			historicalMonths.push({
-				month: paymentDate.getMonth() + 1,
-				year: paymentDate.getFullYear(),
-				paidDate: paymentDate.toISOString(),
-			});
-		}
-	}
+	const rows = Array.from({ length: info.count }, (_, offset) => ({
+		date: addMonthsToDateOnly(info.firstPaymentDate, offset),
+		amount: info.monthlyAmount,
+	}));
+	if (info.finalPayment) rows.push(info.finalPayment);
 
 	const handleConfirm = async () => {
 		setIsLoading(true);
@@ -69,7 +59,7 @@ export default function ConfirmHistoricalPaymentsModal({
 	};
 
 	return (
-		<div className="modal modal-open">
+		<Modal onClose={handleSkip}>
 			<div className="modal-box max-w-md">
 				<div className="flex justify-between items-center mb-4 gap-2">
 					<h3 className="text-lg font-bold flex items-center gap-2 flex-1 min-w-0">
@@ -92,7 +82,7 @@ export default function ConfirmHistoricalPaymentsModal({
 
 				<p className="text-base-content/80 mb-4">
 					{t("debt.historicalPayments.description", {
-						count: info.count,
+						count: total,
 						amount: formatCurrency(totalAmount),
 					})}
 				</p>
@@ -100,26 +90,21 @@ export default function ConfirmHistoricalPaymentsModal({
 				{/* Lista de meses */}
 				<div className="bg-base-200 rounded-lg p-3 mb-4 max-h-48 overflow-y-auto">
 					<div className="space-y-1">
-						{historicalMonths.map(({ month, year }) => {
-							const date = new Date(year, month - 1, 1);
-							const monthName = date.toLocaleDateString(undefined, {
-								month: "long",
-								year: "numeric",
-							});
-							return (
-								<div
-									key={`${month}-${year}`}
-									className="flex justify-between text-sm"
-								>
-									<span className="capitalize">{monthName}</span>
-									<span className="font-mono text-base-content/70">
-										<PrivateAmount>
-											{formatCurrency(info.monthlyAmount)}
-										</PrivateAmount>
-									</span>
-								</div>
-							);
-						})}
+						{rows.map(({ date, amount }, index) => (
+							<div key={date} className="flex justify-between text-sm">
+								<span className="first-letter:uppercase">
+									{displayDateOnly(date, locale, {
+										month: "long",
+										year: "numeric",
+									})}
+									{index >= info.count &&
+										` · ${t("dashboard.debt.finalPayment")}`}
+								</span>
+								<span className="font-mono text-base-content/70">
+									<PrivateAmount>{formatCurrency(amount)}</PrivateAmount>
+								</span>
+							</div>
+						))}
 					</div>
 				</div>
 
@@ -144,7 +129,7 @@ export default function ConfirmHistoricalPaymentsModal({
 							<ClockCounterClockwise size={20} />
 						)}
 						{t("debt.historicalPayments.confirm", {
-							count: info.count,
+							count: total,
 						})}
 					</button>
 				</div>
@@ -155,6 +140,6 @@ export default function ConfirmHistoricalPaymentsModal({
 				aria-label={t("common.cancel")}
 				onClick={handleSkip}
 			></button>
-		</div>
+		</Modal>
 	);
 }

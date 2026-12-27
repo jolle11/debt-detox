@@ -9,7 +9,7 @@ import ts from "typescript";
 const mocks = {
 	"@/components/ui/PrivateAmount": "export default function PrivateAmount() {}",
 	"@phosphor-icons/react":
-		'export const CaretDownIcon = "caret"; export const UsersThreeIcon = "users";',
+		'export const ArrowsClockwiseIcon = "autopay"; export const CaretDownIcon = "caret"; export const UsersThreeIcon = "users";',
 	"@/hooks/useCurrency":
 		"export const useCurrency = () => ({formatCurrency: x => x + ' EUR'});",
 	"@/i18n/routing": 'export const Link = "a";',

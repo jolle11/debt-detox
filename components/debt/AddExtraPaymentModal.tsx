@@ -3,6 +3,7 @@
 import { PlusCircle, XIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import Modal from "@/components/ui/Modal";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/useToast";
@@ -26,17 +27,12 @@ export default function AddExtraPaymentModal({
 	const t = useTranslations();
 	const locale = useLocale();
 	const toast = useToast();
-	const { addExtraPayment, payments } = usePayments(debt?.id);
+	const { addExtraPayment, payments: debtPayments } = usePayments(debt?.id);
 	const { formatCurrency } = useCurrency();
 	const [amount, setAmount] = useState<string>("");
 	const [strategy, setStrategy] = useState<ExtraPaymentStrategy>("none");
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-
-	const debtPayments = useMemo(() => {
-		if (!debt) return [];
-		return payments.filter((p) => p.debt_id === debt.id);
-	}, [debt, payments]);
 
 	const paymentStats = useMemo(() => {
 		if (!debt) return null;
@@ -86,13 +82,7 @@ export default function AddExtraPaymentModal({
 
 		setIsLoading(true);
 		try {
-			await addExtraPayment(
-				debt.id ?? "",
-				numAmount,
-				strategy,
-				debt,
-				debtPayments,
-			);
+			await addExtraPayment(debt.id ?? "", numAmount, strategy);
 			setAmount("");
 			setStrategy("none");
 			toast.success("extraPaymentAdded");
@@ -120,7 +110,7 @@ export default function AddExtraPaymentModal({
 	const showStrategies = hasValidAmount && numAmount <= maxAmount;
 
 	return (
-		<div className="modal modal-open">
+		<Modal onClose={handleClose}>
 			<div className="modal-box max-w-lg">
 				<div className="flex justify-between items-center mb-4 gap-2">
 					<h3 className="text-lg font-bold flex items-center gap-2 flex-1 min-w-0">
@@ -340,6 +330,6 @@ export default function AddExtraPaymentModal({
 			</div>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
 			<div className="modal-backdrop" onClick={handleClose}></div>
-		</div>
+		</Modal>
 	);
 }

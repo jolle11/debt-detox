@@ -3,6 +3,7 @@
 import { FileTextIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import type { DebtProductImageProps } from "@/data/debtDetail";
+import pb from "@/lib/pocketbase";
 
 export default function DebtProductImage({ debt }: DebtProductImageProps) {
 	const t = useTranslations();
@@ -20,7 +21,11 @@ export default function DebtProductImage({ debt }: DebtProductImageProps) {
 				</h2>
 				{/* biome-ignore lint/performance/noImgElement: user-provided URLs from any host can't go through next/image without a domain allowlist. */}
 				<img
-					src={debt.product_image}
+					src={
+						/^https?:/.test(debt.product_image)
+							? debt.product_image
+							: pb.files.getURL(debt, debt.product_image)
+					}
 					alt={debt.name}
 					className="w-full max-w-sm mx-auto rounded-lg shadow-sm"
 				/>

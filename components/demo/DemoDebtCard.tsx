@@ -17,8 +17,10 @@ import {
 } from "@/lib/format";
 import type { Debt, Payment } from "@/lib/types";
 import {
+	calculateMonthlyContribution,
 	debtShare,
 	hasParticipants,
+	isSplitDebt,
 	otherParticipantNames,
 } from "@/utils/debtCalculations";
 import DemoDebtPaymentStatus from "./DemoDebtPaymentStatus";
@@ -70,11 +72,16 @@ export default function DemoDebtCard({
 	const debtPayments = payments.filter(
 		(payment) => payment.debt_id === debt.id,
 	);
-	const amount =
-		(sortBy === "monthly"
+	const isPartial =
+		sortBy === "monthly" ? isSplitDebt(debt) : hasParticipants(debt);
+	const fullAmount =
+		sortBy === "monthly"
 			? debt.monthly_amount
-			: calculateRemainingAmountWithPayments(debt, debtPayments)) *
-		debtShare(debt);
+			: calculateRemainingAmountWithPayments(debt, debtPayments);
+	const amount =
+		sortBy === "monthly"
+			? calculateMonthlyContribution(debt)
+			: fullAmount * debtShare(debt);
 	const completed = calculateDebtStatus(debt.completed_at) === "completed";
 
 	return (
@@ -122,17 +129,17 @@ export default function DemoDebtCard({
 				<div className="col-start-1 row-start-2 min-w-0 sm:col-start-2 sm:row-start-1 sm:text-right">
 					<p className="text-sm font-semibold tabular-nums text-primary sm:text-base">
 						{formatCurrency(amount)}
-						{hasParticipants(debt) && (
+						{isPartial && (
 							<span className="text-xs font-normal text-base-content/60">
 								{" / "}
-								{formatCurrency(amount / debtShare(debt))}
+								{formatCurrency(fullAmount)}
 							</span>
 						)}
 					</p>
 					<p className="text-xs text-base-content/60">
 						{t(
 							sortBy === "monthly"
-								? hasParticipants(debt)
+								? isPartial
 									? "collaboration.yourMonthly"
 									: "dashboard.debt.monthlyAmount"
 								: hasParticipants(debt)

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import FinancingFields from "@/components/debt/FinancingFields";
+import FormCheckbox from "@/components/ui/FormCheckbox";
 import FormInput from "@/components/ui/FormInput";
 import { useCurrency } from "@/hooks/useCurrency";
 import {
@@ -49,6 +50,7 @@ export default function CreateDebtForm({
 			first_payment_date: "",
 			monthly_amount: undefined,
 			is_shared: false,
+			autopay: false,
 			number_of_payments: undefined,
 			final_payment: undefined,
 			final_payment_date: "",
@@ -91,6 +93,7 @@ export default function CreateDebtForm({
 			first_payment_date: data.first_payment_date,
 			monthly_amount: data.monthly_amount,
 			is_shared: data.is_shared,
+			autopay: data.autopay,
 			invite_email: data.invite_email,
 			number_of_payments: numberOfPayments,
 			final_payment: data.final_payment || undefined,
@@ -235,21 +238,17 @@ export default function CreateDebtForm({
 						}
 					/>
 
-					<label className="flex items-start gap-3 p-4 rounded-xl border border-base-300 cursor-pointer hover:bg-base-200/50 transition-colors">
-						<input
-							type="checkbox"
-							className="checkbox checkbox-primary mt-0.5"
-							{...register("is_shared")}
-						/>
-						<span>
-							<span className="block font-medium">
-								{t("debt.create.shared")}
-							</span>
-							<span className="block text-sm text-base-content/60">
-								{t("debt.create.sharedDescription")}
-							</span>
-						</span>
-					</label>
+					<FormCheckbox
+						label={t("debt.create.autopay")}
+						description={t("debt.create.autopayDescription")}
+						registration={register("autopay")}
+					/>
+
+					<FormCheckbox
+						label={t("debt.create.shared")}
+						description={t("debt.create.sharedDescription")}
+						registration={register("is_shared")}
+					/>
 
 					<div className="rounded-xl border border-base-300 p-4 space-y-2">
 						<FormInput

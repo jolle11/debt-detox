@@ -2,6 +2,7 @@
 
 import { TrashIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import Modal from "@/components/ui/Modal";
 import { useDeleteDebt } from "@/hooks/useDeleteDebt";
 import { useToast } from "@/hooks/useToast";
 import type { Debt } from "@/lib/types";
@@ -39,7 +40,7 @@ export default function DeleteDebtModal({
 	if (!isOpen || !debt) return null;
 
 	return (
-		<div className="modal modal-open">
+		<Modal onClose={onClose}>
 			<div className="modal-box">
 				<div className="flex justify-between items-center mb-4">
 					<h3 className="text-lg font-bold">{t("debt.delete.title")}</h3>
@@ -94,6 +95,6 @@ export default function DeleteDebtModal({
 			</div>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
 			<div className="modal-backdrop" onClick={onClose}></div>
-		</div>
+		</Modal>
 	);
 }

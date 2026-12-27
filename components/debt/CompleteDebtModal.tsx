@@ -2,6 +2,7 @@
 
 import { CheckCircleIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import Modal from "@/components/ui/Modal";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import { useCompleteDebt } from "@/hooks/useCompleteDebt";
 import { useCurrency } from "@/hooks/useCurrency";
@@ -49,7 +50,7 @@ export default function CompleteDebtModal({
 	};
 
 	return (
-		<div className="modal modal-open">
+		<Modal onClose={onClose}>
 			<div className="modal-box">
 				<div className="flex justify-between items-center mb-4">
 					<h3 className="text-lg font-bold flex items-center gap-2">
@@ -116,6 +117,6 @@ export default function CompleteDebtModal({
 			</div>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
 			<div className="modal-backdrop" onClick={onClose}></div>
-		</div>
+		</Modal>
 	);
 }

@@ -2,6 +2,7 @@
 
 import {
 	ArrowLeftIcon,
+	ArrowsClockwiseIcon,
 	CheckCircleIcon,
 	DotsThree,
 	PencilIcon,
@@ -181,6 +182,12 @@ export default function DebtHeader({
 				</div>
 			</div>
 			<div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 flex-shrink-0">
+				{debt.autopay && !debt.completed_at && (
+					<div className="badge badge-info gap-1">
+						<ArrowsClockwiseIcon className="w-3.5 h-3.5" />
+						{t("debt.autopay")}
+					</div>
+				)}
 				{debt.is_shared && (
 					<div className="badge badge-secondary gap-1">
 						<UsersThreeIcon className="w-3.5 h-3.5" />

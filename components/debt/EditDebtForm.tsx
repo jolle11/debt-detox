@@ -2,13 +2,18 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import FinancingFields from "@/components/debt/FinancingFields";
+import FormCheckbox from "@/components/ui/FormCheckbox";
 import FormInput from "@/components/ui/FormInput";
 import { useCurrency } from "@/hooks/useCurrency";
-import { normalizeDateOnlyString } from "@/lib/dateOnly";
-import { resolveFinalPaymentDate } from "@/lib/debtDates";
+import type { EditDebtInput } from "@/hooks/useEditDebt";
+import { usePayments } from "@/hooks/usePayments";
+import { getTodayDateOnly, normalizeDateOnlyString } from "@/lib/dateOnly";
+import {
+	calculateNumberOfPayments,
+	resolveFinalPaymentDate,
+} from "@/lib/debtDates";
 import { suggestMonthlyAmount } from "@/lib/financing";
 import { type EditDebtFormData, editDebtSchema } from "@/lib/schemas";
 import type { Debt } from "@/lib/types";
@@ -16,9 +21,42 @@ import { hasParticipants } from "@/utils/debtCalculations";
 
 interface EditDebtFormProps {
 	debt: Debt;
-	onSubmit: (debt: Omit<Debt, "created" | "updated" | "deleted">) => void;
+	onSubmit: (debt: EditDebtInput) => void;
 	onCancel: () => void;
 	isSubmitting?: boolean;
+}
+
+/** The payments that fit up to the end date, or 0 if it comes too early. */
+function countPayments(data: EditDebtFormData): number {
+	try {
+		return calculateNumberOfPayments({
+			first_payment_date: data.first_payment_date,
+			final_payment_date: data.final_payment_date ?? "",
+			final_payment: data.final_payment,
+		});
+	} catch {
+		return 0;
+	}
+}
+
+function toFormValues(debt: Debt): EditDebtFormData {
+	return {
+		name: debt.name || "",
+		entity: debt.entity || "",
+		down_payment: debt.down_payment ?? undefined,
+		first_payment_date: normalizeDateOnlyString(debt.first_payment_date || ""),
+		monthly_amount: debt.monthly_amount,
+		is_shared: debt.is_shared ?? false,
+		autopay: debt.autopay ?? false,
+		correct_total: true,
+		number_of_payments: debt.number_of_payments,
+		final_payment: debt.final_payment ?? undefined,
+		final_payment_date: normalizeDateOnlyString(debt.final_payment_date || ""),
+		financed_amount: debt.financed_amount || undefined,
+		tin: debt.tin || undefined,
+		tae: debt.tae || undefined,
+		opening_fee: debt.opening_fee || undefined,
+	};
 }
 
 export default function EditDebtForm({
@@ -37,52 +75,25 @@ export default function EditDebtForm({
 		handleSubmit,
 		watch,
 		setValue,
-		reset,
-		formState: { errors },
+		setError,
+		formState: { errors, dirtyFields },
 	} = useForm<EditDebtFormData>({
 		resolver: zodResolver(editDebtSchema),
-		defaultValues: {
-			name: debt.name || "",
-			entity: debt.entity || "",
-			down_payment: debt.down_payment ?? undefined,
-			first_payment_date: normalizeDateOnlyString(
-				debt.first_payment_date || "",
-			),
-			monthly_amount: debt.monthly_amount,
-			is_shared: debt.is_shared ?? false,
-			number_of_payments: debt.number_of_payments,
-			final_payment: debt.final_payment ?? undefined,
-			final_payment_date: normalizeDateOnlyString(
-				debt.final_payment_date || "",
-			),
-			financed_amount: debt.financed_amount || undefined,
-			tin: debt.tin || undefined,
-			tae: debt.tae || undefined,
-			opening_fee: debt.opening_fee || undefined,
-		},
+		values: toFormValues(debt),
 	});
 
-	useEffect(() => {
-		reset({
-			name: debt.name || "",
-			entity: debt.entity || "",
-			down_payment: debt.down_payment ?? undefined,
-			first_payment_date: normalizeDateOnlyString(
-				debt.first_payment_date || "",
-			),
-			monthly_amount: debt.monthly_amount,
-			is_shared: debt.is_shared ?? false,
-			number_of_payments: debt.number_of_payments,
-			final_payment: debt.final_payment ?? undefined,
-			final_payment_date: normalizeDateOnlyString(
-				debt.final_payment_date || "",
-			),
-			financed_amount: debt.financed_amount || undefined,
-			tin: debt.tin || undefined,
-			tae: debt.tae || undefined,
-			opening_fee: debt.opening_fee || undefined,
-		});
-	}, [debt, reset]);
+	// Once a plan has started its original terms set the total owed, so ask whether
+	// new figures fix a mistake. Extra payments that changed the plan rule it out.
+	const { payments } = usePayments(debt.id);
+	const hasStarted =
+		normalizeDateOnlyString(debt.first_payment_date) <= getTodayDateOnly() ||
+		payments.some((payment) => payment.paid);
+	const asksAboutTotal =
+		hasStarted &&
+		!payments.some((payment) => payment.strategy_snapshot) &&
+		(Number(watch("monthly_amount")) !== debt.monthly_amount ||
+			Number(watch("number_of_payments")) !== debt.number_of_payments ||
+			Boolean(dirtyFields.final_payment_date));
 
 	const suggestedMonthly = suggestMonthlyAmount(
 		watch("financed_amount"),
@@ -92,17 +103,27 @@ export default function EditDebtForm({
 	);
 
 	const onFormSubmit = (data: EditDebtFormData) => {
-		let finalPaymentDate = data.final_payment_date || "";
-		if (data.first_payment_date && data.number_of_payments) {
-			finalPaymentDate = resolveFinalPaymentDate({
-				first_payment_date: data.first_payment_date,
-				number_of_payments: data.number_of_payments,
-				final_payment: data.final_payment,
-				final_payment_date: data.final_payment_date || undefined,
-			});
+		const { first_payment_date, final_payment, final_payment_date } = data;
+		let { number_of_payments } = data;
+		if (final_payment_date && dirtyFields.final_payment_date) {
+			const byDate = countPayments(data);
+			// A new end date moves the number of payments, unless both were changed
+			// or it is the date of a separate final payment.
+			if (!final_payment && !dirtyFields.number_of_payments && byDate)
+				number_of_payments = byDate;
+			const matches = final_payment
+				? byDate >= number_of_payments
+				: byDate === number_of_payments;
+			if (!matches) {
+				setError("final_payment_date", {
+					message: byDate ? "mismatch" : "order",
+				});
+				return;
+			}
 		}
 
-		const debtData: Omit<Debt, "created" | "updated" | "deleted"> = {
+		const debtData: EditDebtInput = {
+			correct_total: asksAboutTotal && data.correct_total,
 			id: debt.id,
 			user_id: debt.user_id,
 			name: data.name,
@@ -111,10 +132,16 @@ export default function EditDebtForm({
 			first_payment_date: data.first_payment_date,
 			monthly_amount: data.monthly_amount,
 			is_shared: data.is_shared,
+			autopay: data.autopay,
 			invite_email: data.invite_email,
-			number_of_payments: data.number_of_payments,
+			number_of_payments,
 			final_payment: data.final_payment || undefined,
-			final_payment_date: finalPaymentDate || undefined,
+			final_payment_date: resolveFinalPaymentDate({
+				first_payment_date,
+				number_of_payments,
+				final_payment,
+				final_payment_date: final_payment_date || undefined,
+			}),
 			financed_amount: data.financed_amount || undefined,
 			tin: data.tin || undefined,
 			tae: data.tae || undefined,
@@ -171,6 +198,15 @@ export default function EditDebtForm({
 							label={t("debt.create.finalPaymentDate")}
 							type="date"
 							registration={register("final_payment_date")}
+							error={
+								errors.final_payment_date
+									? tv(
+											errors.final_payment_date.message === "mismatch"
+												? "paymentPlanMismatch"
+												: "finalDateAfterFirst",
+										)
+									: undefined
+							}
 						/>
 					</div>
 
@@ -212,6 +248,14 @@ export default function EditDebtForm({
 						/>
 					</div>
 
+					{asksAboutTotal && (
+						<FormCheckbox
+							label={t("debt.edit.correctTotal")}
+							description={t("debt.edit.correctTotalDescription")}
+							registration={register("correct_total")}
+						/>
+					)}
+
 					<FinancingFields
 						fields={{
 							financed_amount: {
@@ -243,22 +287,18 @@ export default function EditDebtForm({
 						}
 					/>
 
-					<label className="flex items-start gap-3 p-4 rounded-xl border border-base-300 cursor-pointer hover:bg-base-200/50 transition-colors">
-						<input
-							type="checkbox"
-							className="checkbox checkbox-primary mt-0.5"
-							disabled={hasParticipants(debt)}
-							{...register("is_shared")}
-						/>
-						<span>
-							<span className="block font-medium">
-								{t("debt.create.shared")}
-							</span>
-							<span className="block text-sm text-base-content/60">
-								{t("debt.create.sharedDescription")}
-							</span>
-						</span>
-					</label>
+					<FormCheckbox
+						label={t("debt.create.autopay")}
+						description={t("debt.create.autopayDescription")}
+						registration={register("autopay")}
+					/>
+
+					<FormCheckbox
+						label={t("debt.create.shared")}
+						description={t("debt.create.sharedDescription")}
+						registration={register("is_shared")}
+						disabled={hasParticipants(debt)}
+					/>
 
 					<div className="rounded-xl border border-base-300 p-4 space-y-2">
 						<FormInput

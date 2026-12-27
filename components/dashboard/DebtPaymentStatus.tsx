@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { MarkPaymentAsPaidFn } from "@/hooks/usePayments";
-import { calculateDebtLifecycleStatus } from "@/lib/format";
+import { useToast } from "@/hooks/useToast";
+import { getMonthPaymentStatus } from "@/lib/paymentPlan";
 import type { Debt, Payment } from "@/lib/types";
 
 interface DebtPaymentStatusProps {
@@ -13,6 +14,22 @@ interface DebtPaymentStatusProps {
 	compact?: boolean;
 }
 
+const BADGES = {
+	completed: "badge-success",
+	notStarted: "badge-neutral",
+	overdue: "badge-error",
+	paid: "badge-success",
+	none: "badge-ghost",
+} as const;
+
+const LABELS = {
+	completed: "completed",
+	notStarted: "pendingStart",
+	overdue: "overdue",
+	paid: "monthlyPaid",
+	none: "nothingDue",
+} as const;
+
 export default function DebtPaymentStatus({
 	debt,
 	payments,
@@ -21,104 +38,43 @@ export default function DebtPaymentStatus({
 }: DebtPaymentStatusProps) {
 	const [isProcessing, setIsProcessing] = useState(false);
 	const t = useTranslations("paymentStatus");
+	const toast = useToast();
+	const { status, due, overdueCount } = getMonthPaymentStatus(debt, payments);
 
-	const currentDate = new Date();
-	const currentMonth = currentDate.getMonth() + 1; // getMonth() returns 0-11
-	const currentYear = currentDate.getFullYear();
-
-	const getPaymentStatus = (
-		debtId: string,
-		month: number,
-		year: number,
-	): Payment | null => {
+	if (status !== "due") {
 		return (
-			payments.find(
-				(p) => p.debt_id === debtId && p.month === month && p.year === year,
-			) || null
+			<div
+				className={`badge ${BADGES[status]} ${compact ? "badge-sm whitespace-nowrap" : "badge-lg"}`}
+			>
+				{t(LABELS[status], { count: overdueCount })}
+			</div>
 		);
-	};
+	}
 
-	const currentPaymentStatus = debt.id
-		? getPaymentStatus(debt.id, currentMonth, currentYear)
-		: null;
-	const isCurrentMonthPaid = currentPaymentStatus?.paid || false;
-	const lifecycleStatus = calculateDebtLifecycleStatus(
-		debt.completed_at,
-		debt.first_payment_date,
-		payments,
-	);
-
-	const handleMarkAsPaid = async (e: React.MouseEvent) => {
-		e.stopPropagation();
-		if (isProcessing || !debt.id) return;
-
+	const handleMarkAsPaid = async () => {
+		if (isProcessing || !debt.id || !due) return;
 		setIsProcessing(true);
 		try {
-			await onMarkPaymentAsPaid(
-				debt.id,
-				currentMonth,
-				currentYear,
-				debt.monthly_amount,
-				debt.monthly_amount,
-			);
-		} catch (error) {
-			console.error("Error al marcar pago:", error);
-			// Aquí podrías mostrar un toast de error
+			await onMarkPaymentAsPaid(debt.id, due.month, due.year);
+		} catch {
+			toast.error("genericError");
 		} finally {
 			setIsProcessing(false);
 		}
 	};
 
-	// Verificar si la deuda ya está completada
-	const isDebtCompleted = lifecycleStatus === "completed";
-
-	if (isDebtCompleted) {
-		return (
-			<div className="flex items-center gap-3">
-				<div
-					className={`badge badge-success ${compact ? "badge-sm whitespace-nowrap" : "badge-lg"}`}
-				>
-					{t("completed")}
-				</div>
-			</div>
-		);
-	}
-
-	// Verificar si aún no ha llegado la fecha del primer pago
-	if (lifecycleStatus === "pending") {
-		return (
-			<div className="flex items-center gap-3">
-				<div
-					className={`badge badge-neutral ${compact ? "badge-sm whitespace-nowrap" : "badge-lg"}`}
-				>
-					{t("pendingStart")}
-				</div>
-			</div>
-		);
-	}
-
 	return (
-		<div className="flex items-center gap-3">
-			{isCurrentMonthPaid ? (
-				<div
-					className={`badge badge-success ${compact ? "badge-sm whitespace-nowrap" : "badge-lg"}`}
-				>
-					{t("monthlyPaid")}
-				</div>
+		<button
+			onClick={handleMarkAsPaid}
+			disabled={isProcessing}
+			type="button"
+			className={`btn btn-primary ${compact ? "btn-sm whitespace-nowrap" : "btn-sm sm:btn-md"}`}
+		>
+			{isProcessing ? (
+				<span className="loading loading-spinner loading-sm"></span>
 			) : (
-				<button
-					onClick={handleMarkAsPaid}
-					disabled={isProcessing}
-					type="button"
-					className={`btn btn-primary ${compact ? "btn-sm whitespace-nowrap" : "btn-sm sm:btn-md"}`}
-				>
-					{isProcessing ? (
-						<span className="loading loading-spinner loading-sm"></span>
-					) : (
-						t(compact ? "payInstallment" : "markAsPaid")
-					)}
-				</button>
+				t(compact ? "payInstallment" : "markAsPaid")
 			)}
-		</div>
+		</button>
 	);
 }

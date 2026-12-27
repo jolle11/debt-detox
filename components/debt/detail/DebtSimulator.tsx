@@ -35,14 +35,14 @@ export default function DebtSimulator({
 	const extra = parseAmount(monthlyExtra);
 	const remainingInstallments = Math.max(
 		0,
-		debt.number_of_payments - paymentStats.registeredPaidPayments,
+		debt.number_of_payments - paymentStats.paidInstallments,
 	);
 	const strategies = lump
 		? simulateExtraPayment(debt, paymentStats, lump)
 		: null;
 	const projection = extra
 		? simulateMonthlyExtra(
-				Math.max(0, paymentStats.pendingAmount - lump),
+				Math.max(0, paymentStats.pendingInstallmentsAmount - lump),
 				debt.monthly_amount,
 				remainingInstallments,
 				extra,

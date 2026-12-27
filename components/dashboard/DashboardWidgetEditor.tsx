@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import Modal from "@/components/ui/Modal";
 import {
 	DASHBOARD_WIDGET_IDS,
 	type DashboardWidgetId,
@@ -57,12 +58,7 @@ export default function DashboardWidgetEditor({
 	const available = DASHBOARD_WIDGET_IDS.filter((id) => !draft.includes(id));
 
 	return (
-		<div
-			className="modal modal-open"
-			role="dialog"
-			aria-modal="true"
-			aria-labelledby="widget-editor-title"
-		>
+		<Modal onClose={onClose}>
 			<div className="modal-box max-w-2xl max-h-[90vh]">
 				<div className="flex items-start justify-between gap-4">
 					<div>
@@ -205,6 +201,6 @@ export default function DashboardWidgetEditor({
 			>
 				close
 			</button>
-		</div>
+		</Modal>
 	);
 }
