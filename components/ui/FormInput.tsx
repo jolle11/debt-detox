@@ -18,6 +18,7 @@ interface FormInputProps {
 	step?: string;
 	min?: string;
 	max?: string;
+	autoComplete?: string;
 }
 
 export default function FormInput({
@@ -34,6 +35,7 @@ export default function FormInput({
 	step,
 	min,
 	max,
+	autoComplete,
 }: FormInputProps) {
 	const locale = useLocale();
 	const inputId = useId();
@@ -54,6 +56,7 @@ export default function FormInput({
 					step={step}
 					min={min}
 					max={max}
+					autoComplete={autoComplete}
 					{...registration}
 				/>
 			) : (
@@ -70,6 +73,7 @@ export default function FormInput({
 					step={step}
 					min={min}
 					max={max}
+					autoComplete={autoComplete}
 				/>
 			)}
 			{error && (

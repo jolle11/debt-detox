@@ -21,7 +21,25 @@ export const registerSchema = z
 	});
 export type RegisterFormData = z.infer<typeof registerSchema>;
 
+export const forgotPasswordSchema = z.object({
+	email: z.string().trim().email(),
+});
+export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
+
+export const resetPasswordSchema = z
+	.object({
+		password: z.string().min(8),
+		passwordConfirm: z.string(),
+	})
+	.refine((data) => data.password === data.passwordConfirm, {
+		path: ["passwordConfirm"],
+	});
+export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
+
 // --- Debt Schemas ---
+
+/** Same limit as `validate` in pocketbase/pb_hooks/lib/debts.js. */
+export const MAX_PAYMENTS = 1200;
 
 const debtFields = {
 	name: z.string().min(1).max(100),
@@ -30,10 +48,11 @@ const debtFields = {
 	first_payment_date: z.string().min(1),
 	monthly_amount: z.coerce.number().positive(),
 	is_shared: z.boolean().default(false),
+	autopay: z.boolean().default(false),
 	invite_email: z.union([z.string().trim().email(), z.literal("")]).optional(),
 	number_of_payments: z.preprocess(
 		(value) => (value === "" || value == null ? undefined : value),
-		z.coerce.number().int().positive().optional(),
+		z.coerce.number().int().positive().max(MAX_PAYMENTS).optional(),
 	),
 	final_payment: z.coerce.number().min(0).optional(),
 	final_payment_date: z.string().optional(),
@@ -67,10 +86,11 @@ export const createDebtSchema = z
 					final_payment: data.final_payment,
 				});
 
-				if (
-					data.number_of_payments &&
-					data.number_of_payments !== calculatedPayments
-				) {
+				// A separate final payment may come some months after the last one.
+				const matches = data.final_payment
+					? (data.number_of_payments ?? 0) <= calculatedPayments
+					: data.number_of_payments === calculatedPayments;
+				if (data.number_of_payments && !matches) {
 					ctx.addIssue({
 						code: z.ZodIssueCode.custom,
 						path: ["number_of_payments"],
@@ -90,7 +110,9 @@ export type CreateDebtFormData = z.infer<typeof createDebtSchema>;
 
 export const editDebtSchema = z.object({
 	...debtFields,
-	number_of_payments: z.coerce.number().int().positive(),
+	number_of_payments: z.coerce.number().int().positive().max(MAX_PAYMENTS),
+	/** The new figures fix a mistake, so the total owed follows them. */
+	correct_total: z.boolean().default(true),
 });
 export type EditDebtFormData = z.infer<typeof editDebtSchema>;
 

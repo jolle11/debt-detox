@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import type { RecordModel } from "pocketbase";
 import { useState } from "react";
 import { toast } from "sonner";
+import Modal from "@/components/ui/Modal";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "@/i18n/routing";
 import pb from "@/lib/pocketbase";
@@ -62,10 +63,7 @@ export default function DangerZone({ user }: DangerZoneProps) {
 				</button>
 			</div>
 			{open && (
-				<dialog
-					className="modal modal-open"
-					aria-labelledby="delete-account-title"
-				>
+				<Modal onClose={close}>
 					<div className="modal-box">
 						<h3 id="delete-account-title" className="text-lg font-bold">
 							{t("deleteAccountConfirmTitle")}
@@ -109,7 +107,7 @@ export default function DangerZone({ user }: DangerZoneProps) {
 						aria-label={t("cancel")}
 						onClick={close}
 					/>
-				</dialog>
+				</Modal>
 			)}
 		</section>
 	);

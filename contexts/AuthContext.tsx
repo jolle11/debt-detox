@@ -136,7 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 	const login = async (email: string, password: string) => {
 		try {
-			await pb.collection("users").authWithPassword(email, password);
+			await pb.collection("users").authWithPassword(email.trim(), password);
 		} catch (error) {
 			console.error("Login failed:", error);
 			throw error;
@@ -151,7 +151,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	) => {
 		try {
 			const userData = {
-				email,
+				email: email.trim().toLowerCase(),
 				password,
 				passwordConfirm,
 				...(name && { name }),
@@ -194,37 +194,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			await pb.collection("users").authRefresh();
 			return true;
 		} catch (error) {
-			// If refresh fails, token is expired or invalid
-			console.warn("Session validation failed:", error);
-			return false;
+			// Only the server can end a session: being offline, or a server that is
+			// restarting, says nothing about the token.
+			const { status } = error as { status?: number };
+			return status !== 401 && status !== 403;
 		}
 	};
 
 	const checkAuthStatus = async () => {
-		setLoading(true);
-		try {
-			// First check if there's a stored auth state
-			if (pb.authStore.model && pb.authStore.token) {
-				// Validate if the session is still active
-				const isValid = await isSessionValid();
-				if (isValid) {
-					setUser(pb.authStore.model);
-				} else {
-					// Session expired, clear auth state
-					pb.authStore.clear();
-					setUser(null);
-				}
-			} else {
-				setUser(null);
-			}
-		} catch (error) {
-			console.error("Auth status check failed:", error);
-			// On error, clear auth state
-			pb.authStore.clear();
+		if (!pb.authStore.model || !pb.authStore.token) {
 			setUser(null);
-		} finally {
+			setLoading(false);
+			return;
+		}
+
+		// Open the app with the stored session and check it in the background.
+		if (pb.authStore.isValid) {
+			setUser(pb.authStore.model);
 			setLoading(false);
 		}
+		if (await isSessionValid()) {
+			setUser(pb.authStore.model);
+		} else {
+			pb.authStore.clear();
+			setUser(null);
+		}
+		setLoading(false);
 	};
 
 	const value = {

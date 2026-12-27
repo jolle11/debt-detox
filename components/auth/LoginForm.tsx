@@ -14,10 +14,15 @@ const BASE_LOCKOUT_SECONDS = 10;
 
 interface LoginFormProps {
 	onToggleForm?: () => void;
+	onForgotPassword?: () => void;
 	onSuccess?: () => void;
 }
 
-export default function LoginForm({ onToggleForm, onSuccess }: LoginFormProps) {
+export default function LoginForm({
+	onToggleForm,
+	onForgotPassword,
+	onSuccess,
+}: LoginFormProps) {
 	const [loading, setLoading] = useState(false);
 	const [failedAttempts, setFailedAttempts] = useState(0);
 	const [lockoutSeconds, setLockoutSeconds] = useState(0);
@@ -77,9 +82,16 @@ export default function LoginForm({ onToggleForm, onSuccess }: LoginFormProps) {
 				setLockoutSeconds(seconds);
 			}
 
+			const { status } = err as { status?: number };
 			toast.error(
 				"genericError",
-				(err as { data?: { message?: string } })?.data?.message || t("error"),
+				t(
+					status === 429
+						? "rateLimited"
+						: status === 400
+							? "invalidCredentials"
+							: "error",
+				),
 			);
 		} finally {
 			setLoading(false);
@@ -97,6 +109,7 @@ export default function LoginForm({ onToggleForm, onSuccess }: LoginFormProps) {
 						<input
 							id="login-email"
 							type="email"
+							autoComplete="email"
 							placeholder="tu@email.com"
 							className={`input input-bordered w-full focus:input-primary ${errors.email ? "input-error" : ""}`}
 							disabled={isLocked}
@@ -115,6 +128,7 @@ export default function LoginForm({ onToggleForm, onSuccess }: LoginFormProps) {
 						<input
 							id="login-password"
 							type="password"
+							autoComplete="current-password"
 							placeholder="••••••••"
 							className={`input input-bordered w-full focus:input-primary ${errors.password ? "input-error" : ""}`}
 							disabled={isLocked}
@@ -129,6 +143,16 @@ export default function LoginForm({ onToggleForm, onSuccess }: LoginFormProps) {
 						)}
 					</div>
 				</div>
+
+				{onForgotPassword && (
+					<button
+						type="button"
+						className="link link-primary link-hover text-sm font-medium"
+						onClick={onForgotPassword}
+					>
+						{t("forgotLink")}
+					</button>
+				)}
 
 				{isLocked && (
 					<div className="alert alert-warning">

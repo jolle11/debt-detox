@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import Modal from "@/components/ui/Modal";
+import ForgotPasswordForm from "./ForgotPasswordForm";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
 
@@ -16,47 +18,52 @@ export default function AuthModal({
 	onClose,
 	initialMode = "login",
 }: AuthModalProps) {
-	const [isLoginMode, setIsLoginMode] = useState(initialMode === "login");
+	const [mode, setMode] = useState<"login" | "register" | "forgot">(
+		initialMode,
+	);
 
 	useEffect(() => {
-		if (isOpen) setIsLoginMode(initialMode === "login");
+		if (isOpen) setMode(initialMode);
 	}, [isOpen, initialMode]);
-	const tLogin = useTranslations("auth.login");
-	const tRegister = useTranslations("auth.register");
-
-	const toggleMode = () => {
-		setIsLoginMode(!isLoginMode);
-	};
+	const t = useTranslations("auth");
 
 	if (!isOpen) return null;
 
 	return (
-		<div className="modal modal-open">
+		<Modal onClose={onClose}>
 			<div className="modal-box relative max-w-lg">
 				<button
 					className="btn btn-sm btn-circle absolute right-2 top-2 z-10"
 					onClick={onClose}
+					aria-label={t("session.close")}
 				>
 					✕
 				</button>
 
 				<div className="text-center mb-6">
-					<h3 className="font-bold text-2xl mb-2">
-						{isLoginMode ? tLogin("title") : tRegister("title")}
-					</h3>
+					<h3 className="font-bold text-2xl mb-2">{t(`${mode}.title`)}</h3>
 					<p className="text-base-content/70 text-sm">
-						{isLoginMode ? tLogin("subtitle") : tRegister("subtitle")}
+						{t(`${mode}.subtitle`)}
 					</p>
 				</div>
 
-				{isLoginMode ? (
-					<LoginForm onToggleForm={toggleMode} onSuccess={onClose} />
+				{mode === "login" ? (
+					<LoginForm
+						onToggleForm={() => setMode("register")}
+						onForgotPassword={() => setMode("forgot")}
+						onSuccess={onClose}
+					/>
+				) : mode === "register" ? (
+					<RegisterForm
+						onToggleForm={() => setMode("login")}
+						onSuccess={onClose}
+					/>
 				) : (
-					<RegisterForm onToggleForm={toggleMode} onSuccess={onClose} />
+					<ForgotPasswordForm onBack={() => setMode("login")} />
 				)}
 			</div>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: backdrop click is a pointer shortcut; the modal has its own close controls */}
 			<div className="modal-backdrop" onClick={onClose}></div>
-		</div>
+		</Modal>
 	);
 }

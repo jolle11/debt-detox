@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { RecordModel } from "pocketbase";
 import { useForm } from "react-hook-form";
 import FormInput from "@/components/ui/FormInput";
+import { useAuth } from "@/contexts/AuthContext";
 import { useProfileUpdate } from "@/hooks/useProfileUpdate";
 import {
 	type PasswordChangeFormData,
@@ -19,6 +20,8 @@ interface PasswordSectionProps {
 export default function PasswordSection({ user }: PasswordSectionProps) {
 	const t = useTranslations("profile");
 	const tv = useTranslations("validation");
+
+	const { login } = useAuth();
 
 	const {
 		register,
@@ -50,6 +53,9 @@ export default function PasswordSection({ user }: PasswordSectionProps) {
 
 		if (success) {
 			reset();
+			// Changing the password invalidates every token, this one included. If
+			// this fails, the session guard asks to sign in again.
+			await login(user.email, data.newPassword).catch(() => {});
 		}
 	};
 
