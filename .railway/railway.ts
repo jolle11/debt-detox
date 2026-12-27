@@ -8,10 +8,11 @@ import {
 } from "railway/iac";
 
 const REPO = "jolle11/debt-detox";
+// `checkSuites` makes each deploy wait for .github/workflows/ci.yml to pass.
 
 export default defineRailway(() => {
 	const web = service("debt-detox", {
-		source: github(REPO, { branch: "main" }),
+		source: github(REPO, { branch: "main", checkSuites: true }),
 		build: {
 			builder: "RAILPACK",
 			buildCommand:
@@ -54,7 +55,11 @@ export default defineRailway(() => {
 	});
 
 	const pocketbase = service("pocketbase", {
-		source: github(REPO, { branch: "main", rootDirectory: "/pocketbase" }),
+		source: github(REPO, {
+			branch: "main",
+			rootDirectory: "/pocketbase",
+			checkSuites: true,
+		}),
 		build: {
 			builder: "DOCKERFILE",
 			dockerfilePath: "Dockerfile",
