@@ -138,6 +138,14 @@ export default function MobileMenu({
 							</Link>
 
 							<Link
+								href="/strategy"
+								className="btn btn-outline w-full"
+								onClick={onClose}
+							>
+								{t("nav.strategy")}
+							</Link>
+
+							<Link
 								href="/simulator"
 								className="btn btn-outline w-full gap-2"
 								onClick={onClose}

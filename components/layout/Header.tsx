@@ -106,6 +106,14 @@ export default function Header() {
 										</li>
 										<li>
 											<Link
+												href="/strategy"
+												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
+											>
+												{t("nav.strategy")}
+											</Link>
+										</li>
+										<li>
+											<Link
 												href="/simulator"
 												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
 											>

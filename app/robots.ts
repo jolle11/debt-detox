@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
 			`/${locale}/dashboard`,
 			`/${locale}/profile`,
 			`/${locale}/metrics`,
+			`/${locale}/strategy`,
 			`/${locale}/debt`,
 		]);
 
@@ -20,8 +21,10 @@ export default function robots(): MetadataRoute.Robots {
 				"/dashboard",
 				"/profile",
 				"/metrics",
+				"/strategy",
 				"/debt",
 				"/share",
+				"/reset-password",
 				...localizedDisallow,
 			],
 		},

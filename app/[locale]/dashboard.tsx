@@ -1,5 +1,5 @@
 "use client";
-import { SlidersHorizontalIcon } from "@phosphor-icons/react";
+import { SlidersHorizontalIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -9,6 +9,7 @@ import InvitationInbox from "@/components/collaboration/InvitationInbox";
 import DebtEvolutionMini from "@/components/dashboard/DebtEvolutionMini";
 import DebtsList from "@/components/dashboard/DebtsList";
 import SummaryStats from "@/components/dashboard/SummaryStats";
+import UpcomingPayments from "@/components/dashboard/UpcomingPayments";
 import ExportMenu from "@/components/ui/ExportMenu";
 import SkeletonDebtsList from "@/components/ui/skeletons/SkeletonDebtsList";
 import SkeletonSummaryStats from "@/components/ui/skeletons/SkeletonSummaryStats";
@@ -37,6 +38,10 @@ const CompleteDebtModal = dynamic(
 	() => import("@/components/debt/CompleteDebtModal"),
 	{ ssr: false },
 );
+const ImportDebtsModal = dynamic(
+	() => import("@/components/debt/ImportDebtsModal"),
+	{ ssr: false },
+);
 const DashboardWidgetEditor = dynamic(
 	() => import("@/components/dashboard/DashboardWidgetEditor"),
 	{ ssr: false },
@@ -51,7 +56,9 @@ export default function Dashboard() {
 	const [deletingDebt, setDeletingDebt] = useState<Debt | null>(null);
 	const [completingDebt, setCompletingDebt] = useState<Debt | null>(null);
 	const [showWidgetEditor, setShowWidgetEditor] = useState(false);
+	const [showImport, setShowImport] = useState(false);
 	const t = useTranslations("dashboard.customize");
+	const tImport = useTranslations("importDebts");
 	const tExport = useTranslations("export");
 	const { debts, isLoading, error } = useDebtsContext();
 	const { widgets, saveWidgets, isSaving } = useDashboardWidgets();
@@ -61,6 +68,7 @@ export default function Dashboard() {
 		payments,
 		isLoading: paymentsLoading,
 		markPaymentAsPaid,
+		markPaymentsAsPaid,
 	} = usePayments();
 
 	const authFallback = <LandingPage />;
@@ -80,7 +88,15 @@ export default function Dashboard() {
 					</div>
 				) : (
 					<>
-						<div className="flex justify-end gap-1">
+						<div className="flex flex-wrap justify-end gap-1">
+							<button
+								type="button"
+								className="btn btn-ghost btn-sm"
+								onClick={() => setShowImport(true)}
+							>
+								<UploadSimpleIcon className="w-4 h-4" />
+								{tImport("button")}
+							</button>
 							{debts.length > 0 && (
 								<ExportMenu
 									debts={debts}
@@ -100,6 +116,12 @@ export default function Dashboard() {
 						</div>
 
 						<SummaryStats debts={debts} payments={payments} widgets={widgets} />
+
+						<UpcomingPayments
+							debts={debts}
+							payments={payments}
+							onMarkPaid={markPaymentsAsPaid}
+						/>
 
 						<DebtEvolutionMini debts={debts} payments={payments} />
 
@@ -153,6 +175,10 @@ export default function Dashboard() {
 					isOpen={!!completingDebt}
 					onClose={() => setCompletingDebt(null)}
 				/>
+			)}
+
+			{showImport && (
+				<ImportDebtsModal debts={debts} onClose={() => setShowImport(false)} />
 			)}
 
 			{showWidgetEditor && (
