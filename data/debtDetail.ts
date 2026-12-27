@@ -1,13 +1,17 @@
 import type { Debt, Payment } from "@/lib/types";
 
 export interface PaymentStats {
-	registeredPaidPayments: number;
-	expectedPaidPayments: number;
-	effectivePaidPayments: number;
-	effectivePaidAmount: number;
-	totalRegisteredAmount: number;
+	/** Monthly installments registered, without the separate final payment. */
+	paidInstallments: number;
+	/** Payments of the plan, the final one included. */
+	paidPayments: number;
+	totalPayments: number;
 	pendingPayments: number;
+	totalAmount: number;
+	paidAmount: number;
 	pendingAmount: number;
+	/** The part of the pending amount owed through monthly installments. */
+	pendingInstallmentsAmount: number;
 }
 
 export interface DebtDetailProps {

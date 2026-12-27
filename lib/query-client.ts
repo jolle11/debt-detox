@@ -10,7 +10,9 @@ export function makeQueryClient(): QueryClient {
 				refetchOnWindowFocus: false, // No refetch automático al volver a la ventana
 			},
 			mutations: {
-				retry: 1,
+				// Not repeated on their own: if only the answer got lost, a retry would
+				// create the debt or the payment twice.
+				retry: 0,
 			},
 		},
 	});

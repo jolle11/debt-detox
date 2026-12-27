@@ -4,6 +4,7 @@ import {
 	formatDateOnly,
 	parseDateOnly,
 } from "@/lib/dateOnly";
+import { roundMoney } from "@/lib/money";
 import type { Debt, ExtraPaymentStrategy } from "@/lib/types";
 
 export interface StrategyOutcome {
@@ -21,15 +22,19 @@ export function simulateExtraPayment(
 	stats: PaymentStats,
 	amount: number,
 ): Record<ExtraPaymentStrategy, StrategyOutcome> {
-	const paidInstallments = stats.registeredPaidPayments;
+	const { paidInstallments } = stats;
 	const remainingInstallments = Math.max(
 		0,
 		debt.number_of_payments - paidInstallments,
 	);
-	const remainingBalance = Math.max(0, stats.pendingAmount - amount);
+	// The separate final payment keeps its amount; only installments change.
+	const left = Math.max(
+		0,
+		roundMoney(stats.pendingInstallmentsAmount - amount),
+	);
 	const fewerInstallments =
 		debt.monthly_amount > 0
-			? Math.ceil(remainingBalance / debt.monthly_amount)
+			? Math.ceil(roundMoney(left / debt.monthly_amount))
 			: remainingInstallments;
 
 	return {
@@ -41,7 +46,7 @@ export function simulateExtraPayment(
 		reduce_amount: {
 			monthlyAmount:
 				remainingInstallments > 0
-					? Math.round((remainingBalance / remainingInstallments) * 100) / 100
+					? roundMoney(left / remainingInstallments)
 					: 0,
 			totalInstallments: debt.number_of_payments,
 			remainingInstallments,
@@ -71,7 +76,7 @@ export function simulateMonthlyExtra(
 	const perMonth = monthlyAmount + Math.max(0, extraPerMonth);
 	if (perMonth <= 0 || pendingAmount <= 0) return null;
 
-	const months = Math.ceil(Math.round((pendingAmount / perMonth) * 100) / 100);
+	const months = Math.ceil(roundMoney(pendingAmount / perMonth));
 	return {
 		months,
 		monthsSaved: Math.max(0, remainingInstallments - months),

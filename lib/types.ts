@@ -21,6 +21,8 @@ export interface Debt {
 	tae?: number; // % efectivo del contrato; 0 si no se conoce
 	opening_fee?: number; // Comisión de apertura
 	completed_at?: string; // Fecha real en la que se completó la financiación
+	autopay?: boolean; // Domiciliada: el servidor registra cada cuota en su fecha
+	autopay_since?: string;
 	product_image?: string;
 	created?: string;
 	updated?: string;
@@ -46,6 +48,7 @@ export interface DebtInvitation {
 	sender_name: string;
 	recipient_id: string;
 	recipient_name: string;
+	recipient_email?: string;
 	status: "pending" | "accepted" | "rejected" | "cancelled" | "revoked";
 	percent: number;
 	expires_at: string;
@@ -61,7 +64,8 @@ export type DebtActivityAction =
 	| "debt_reactivated"
 	| "debt_edited"
 	| "historical_confirmed"
-	| "split_changed";
+	| "split_changed"
+	| "autopay_marked";
 
 export interface DebtActivity {
 	id: string;
@@ -94,6 +98,7 @@ export interface Payment {
 	paid: boolean;
 	paid_date?: string;
 	is_extra_payment?: boolean;
+	strategy_snapshot?: { strategy?: ExtraPaymentStrategy } | null;
 	created?: string;
 	deleted?: string;
 }

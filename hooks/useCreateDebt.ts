@@ -11,6 +11,8 @@ export interface HistoricalPaymentInfo {
 	monthlyAmount: number;
 	firstPaymentDate: string;
 	numberOfPayments: number;
+	/** The separate final payment, if it is already due. */
+	finalPayment: { date: string; amount: number } | null;
 }
 
 interface UseCreateDebtReturn {

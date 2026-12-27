@@ -69,12 +69,18 @@ export function resolveFinalPaymentDate({
 		number_of_payments,
 	);
 
+	// Same rule as `planEndDate` in pocketbase/pb_hooks/lib/dates.js: the final
+	// payment needs a month of its own, and any other date has to agree with the
+	// number of payments.
 	if (final_payment_date) {
 		const providedDate = normalizeDateOnlyString(final_payment_date);
+		const providedPeriod = providedDate.slice(0, 7);
+		const lastPeriod = lastMonthlyPaymentDate.slice(0, 7);
 		if (
 			providedDate &&
-			(!hasFinalPayment ||
-				compareDateOnlyStrings(providedDate, lastMonthlyPaymentDate) > 0)
+			(hasFinalPayment
+				? providedPeriod > lastPeriod
+				: providedPeriod === lastPeriod)
 		) {
 			return providedDate;
 		}

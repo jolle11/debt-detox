@@ -21,6 +21,21 @@ export function formatDateOnly(date: Date): string {
 	return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** The date in the reader's language, without moving it between time zones. */
+export function displayDateOnly(
+	dateString: string | undefined,
+	locale: string,
+	options: Intl.DateTimeFormatOptions = {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+	},
+): string {
+	return (
+		parseDateOnly(dateString ?? "")?.toLocaleDateString(locale, options) ?? ""
+	);
+}
+
 export function parseDateOnly(dateString: string): Date | null {
 	if (!dateString) return null;
 

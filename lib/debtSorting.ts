@@ -5,7 +5,10 @@ import {
 	calculateRemainingAmountWithPayments,
 } from "@/lib/format";
 import type { Debt, Payment } from "@/lib/types";
-import { debtShare } from "@/utils/debtCalculations";
+import {
+	calculateMonthlyContribution,
+	debtShare,
+} from "@/utils/debtCalculations";
 
 export const DEBT_SORT_KEYS = [
 	"pending",
@@ -136,8 +139,8 @@ export function sortDebts(
 				break;
 			case "monthly":
 				result =
-					(left.debt.monthly_amount * debtShare(left.debt) -
-						right.debt.monthly_amount * debtShare(right.debt)) *
+					(calculateMonthlyContribution(left.debt) -
+						calculateMonthlyContribution(right.debt)) *
 					direction;
 				break;
 			case "end_date":

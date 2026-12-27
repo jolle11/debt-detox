@@ -1,6 +1,11 @@
 import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
 import { resolveFinalPaymentDate } from "@/lib/debtDates";
-import { calculateTotalAmount } from "@/lib/format";
+import {
+	buildPaymentPlan,
+	calculateTotalAmount,
+	paidAmount,
+	toPeriod,
+} from "@/lib/paymentPlan";
 import type { Debt, Payment } from "@/lib/types";
 import { debtShare } from "@/utils/debtCalculations";
 
@@ -11,28 +16,14 @@ export interface EvolutionPoint {
 	projected: boolean;
 }
 
-function toPeriod(year: number, month: number): string {
-	return `${year}-${month.toString().padStart(2, "0")}`;
-}
-
 function nextPeriod(period: string): string {
 	return addMonthsToDateOnly(`${period}-01`, 1).slice(0, 7);
 }
 
 export function schedule(debt: Debt): Map<string, number> {
-	const amounts = new Map<string, number>();
-	for (let offset = 0; offset < debt.number_of_payments; offset++) {
-		const period = addMonthsToDateOnly(debt.first_payment_date, offset).slice(
-			0,
-			7,
-		);
-		amounts.set(period, (amounts.get(period) ?? 0) + debt.monthly_amount);
-	}
-	if ((debt.final_payment ?? 0) > 0) {
-		const period = resolveFinalPaymentDate(debt).slice(0, 7);
-		amounts.set(period, (amounts.get(period) ?? 0) + (debt.final_payment ?? 0));
-	}
-	return amounts;
+	return new Map(
+		buildPaymentPlan(debt).map(({ period, amount }) => [period, amount]),
+	);
 }
 
 /**
@@ -54,8 +45,7 @@ export function calculateDebtEvolution(
 		const total = calculateTotalAmount(debt);
 		const start = addMonthsToDateOnly(debt.first_payment_date, -1).slice(0, 7);
 		const completed = debt.completed_at?.slice(0, 7) || "";
-		const finalDate = resolveFinalPaymentDate(debt);
-		const finalPeriod = finalDate.slice(0, 7);
+		const finalPeriod = resolveFinalPaymentDate(debt).slice(0, 7);
 
 		const paidByPeriod = new Map<string, number>();
 		const paidInstallments = new Set<string>();
@@ -65,8 +55,7 @@ export function calculateDebtEvolution(
 			const period = toPeriod(payment.year, payment.month);
 			paidByPeriod.set(
 				period,
-				(paidByPeriod.get(period) ?? 0) +
-					(payment.actual_amount || payment.planned_amount),
+				(paidByPeriod.get(period) ?? 0) + paidAmount(payment),
 			);
 			if (!payment.is_extra_payment) paidInstallments.add(period);
 			if (payment.my_percent !== undefined) {
@@ -87,16 +76,7 @@ export function calculateDebtEvolution(
 		const remainingAt = (period: string, paidSoFar: number) => {
 			if (period < start) return 0;
 			if (completed && period >= completed) return 0;
-			// Same rule as the dashboard: a separate final payment counts once due.
-			const finalDue =
-				(debt.final_payment ?? 0) > 0 &&
-				finalDate &&
-				!paidInstallments.has(finalPeriod) &&
-				period >= finalPeriod &&
-				period <= current
-					? (debt.final_payment ?? 0)
-					: 0;
-			return Math.max(0, total - paidSoFar - finalDue) * shareAt(period);
+			return Math.max(0, total - paidSoFar) * shareAt(period);
 		};
 
 		// Installments still owed for projection, overdue ones included.

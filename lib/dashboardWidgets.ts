@@ -4,6 +4,7 @@ import {
 	calculateRemainingAmountWithPayments,
 	calculateTotalAmount,
 } from "@/lib/format";
+import { paidAmount } from "@/lib/paymentPlan";
 import type { Debt, Payment } from "@/lib/types";
 import {
 	calculateMonthlyContribution,
@@ -74,11 +75,9 @@ export function calculateDashboardMetrics(
 	}
 
 	const debtsById = new Map(debts.map((debt) => [debt.id, debt]));
-	const paymentAmount = (payment: Payment) =>
-		payment.actual_amount ?? payment.planned_amount;
 	const personalPaymentAmount = (payment: Payment) => {
 		const debt = debtsById.get(payment.debt_id);
-		return paymentAmount(payment) * (debt ? paymentShare(payment, debt) : 1);
+		return paidAmount(payment) * (debt ? paymentShare(payment, debt) : 1);
 	};
 	// Payments made under a different split keep the share they were made with.
 	const splitAdjustment = payments.reduce((sum, payment) => {
@@ -86,7 +85,7 @@ export function calculateDashboardMetrics(
 		if (!payment.paid || !debt) return sum;
 		return (
 			sum +
-			paymentAmount(payment) * (paymentShare(payment, debt) - debtShare(debt))
+			paidAmount(payment) * (paymentShare(payment, debt) - debtShare(debt))
 		);
 	}, 0);
 	const originalDebt =

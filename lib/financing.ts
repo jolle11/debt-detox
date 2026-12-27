@@ -1,4 +1,5 @@
 import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
+import { paidAmount } from "@/lib/paymentPlan";
 import type { Debt, Payment } from "@/lib/types";
 import { debtShare } from "@/utils/debtCalculations";
 
@@ -182,10 +183,7 @@ export function calculateOutstandingCapital(
 		.reduce((sum, row) => sum + row.capital, 0);
 	const extras = paid
 		.filter((payment) => payment.is_extra_payment)
-		.reduce(
-			(sum, payment) => sum + (payment.actual_amount ?? payment.planned_amount),
-			0,
-		);
+		.reduce((sum, payment) => sum + paidAmount(payment), 0);
 	return round(Math.max(0, plan.financed - amortized - extras));
 }
 

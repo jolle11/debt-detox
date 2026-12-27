@@ -5,11 +5,13 @@ import { useAuth } from "@/contexts/AuthContext";
 import pb from "@/lib/pocketbase";
 import type { Debt } from "@/lib/types";
 
+export type EditDebtInput = Omit<Debt, "created" | "updated" | "deleted"> & {
+	/** The new figures fix a mistake: the total owed follows them. */
+	correct_total?: boolean;
+};
+
 interface UseEditDebtReturn {
-	editDebt: (
-		debtId: string,
-		debtData: Omit<Debt, "created" | "updated" | "deleted">,
-	) => Promise<void>;
+	editDebt: (debtId: string, debtData: EditDebtInput) => Promise<void>;
 	isLoading: boolean;
 	error: string | null;
 	success: boolean;
@@ -25,7 +27,7 @@ export function useEditDebt(): UseEditDebtReturn {
 			debtData,
 		}: {
 			debtId: string;
-			debtData: Omit<Debt, "created" | "updated" | "deleted">;
+			debtData: EditDebtInput;
 		}) => {
 			if (!pb.authStore.isValid || !user?.id) {
 				throw new Error("Usuario no autenticado");
@@ -44,7 +46,7 @@ export function useEditDebt(): UseEditDebtReturn {
 
 	const editDebt = async (
 		debtId: string,
-		debtData: Omit<Debt, "created" | "updated" | "deleted">,
+		debtData: EditDebtInput,
 	): Promise<void> => {
 		await mutation.mutateAsync({ debtId, debtData });
 	};

@@ -1,4 +1,5 @@
-import { calculateTotalAmount } from "@/lib/format";
+import { usesDecimalComma } from "@/lib/format";
+import { paidAmount } from "@/lib/paymentPlan";
 import type { Debt, Payment } from "@/lib/types";
 import { calculatePaymentStats } from "@/utils/debtCalculations";
 
@@ -61,9 +62,7 @@ export function buildPaymentRows(
 				period: `${payment.year}-${String(payment.month).padStart(2, "0")}`,
 				isExtra: Boolean(payment.is_extra_payment),
 				planned: payment.planned_amount || 0,
-				actual: payment.paid
-					? payment.actual_amount || payment.planned_amount
-					: 0,
+				actual: payment.paid ? paidAmount(payment) : 0,
 				paid: payment.paid,
 				paidDate: payment.paid_date?.slice(0, 10) ?? "",
 			};
@@ -97,15 +96,26 @@ export function buildAnnualSummary(rows: PaymentRow[]): AnnualSummaryRow[] {
 	return [...years.values()].sort((a, b) => a.year - b.year);
 }
 
-function csvCell(value: string | number) {
-	const text = String(value);
-	return /[",;\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+function csvCell(value: string, separator: string) {
+	// Spreadsheets run cells that start like this as formulas.
+	const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+	return text.includes(separator) || /["\r\n]/.test(text)
+		? `"${text.replace(/"/g, '""')}"`
+		: text;
 }
 
 export function buildPaymentsCsv(
 	rows: PaymentRow[],
 	labels: ExportLabels,
+	locale: string,
 ): string {
+	// Excel follows the system's language: where the comma is the decimal mark,
+	// columns are separated by semicolons.
+	const decimalComma = usesDecimalComma(locale);
+	const separator = decimalComma ? ";" : ",";
+	const amount = (value: number) =>
+		decimalComma ? value.toFixed(2).replace(".", ",") : value.toFixed(2);
+	const cell = (value: string) => csvCell(value, separator);
 	const header = [
 		labels.debt,
 		labels.entity,
@@ -122,16 +132,16 @@ export function buildPaymentsCsv(
 			row.entity,
 			row.period,
 			row.isExtra ? labels.extra : labels.installment,
-			row.planned.toFixed(2),
-			row.actual.toFixed(2),
+			amount(row.planned),
+			amount(row.actual),
 			row.paid ? labels.yes : labels.no,
 			row.paidDate,
 		]
-			.map(csvCell)
-			.join(","),
+			.map(cell)
+			.join(separator),
 	);
 	// The BOM makes Excel open accented names as UTF-8.
-	return `﻿${[header.map(csvCell).join(","), ...lines].join("\r\n")}`;
+	return `﻿${[header.map(cell).join(separator), ...lines].join("\r\n")}`;
 }
 
 export function downloadFile(
@@ -174,9 +184,9 @@ export function buildReportHtml(
 				debt,
 				payments.filter((payment) => payment.debt_id === debt.id),
 			);
-			const total = calculateTotalAmount(debt);
+			const total = stats.totalAmount;
 			const progress =
-				total > 0 ? Math.round((stats.effectivePaidAmount / total) * 100) : 0;
+				total > 0 ? Math.round((stats.paidAmount / total) * 100) : 0;
 			return `<tr><td>${escapeHtml(debt.name)}</td><td>${escapeHtml(debt.entity)}</td><td class="n">${money(total)}</td><td class="n">${money(stats.pendingAmount)}</td><td class="n">${progress}%</td></tr>`;
 		})
 		.join("");

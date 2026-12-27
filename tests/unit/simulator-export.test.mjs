@@ -20,7 +20,7 @@ const debt = {
 	monthly_amount: 100,
 	number_of_payments: 10,
 };
-const stats = { registeredPaidPayments: 2, pendingAmount: 800 };
+const stats = { paidInstallments: 2, pendingInstallmentsAmount: 800 };
 
 test("one-off extra payment previews both strategies like the server", () => {
 	const result = simulateExtraPayment(debt, stats, 250);
@@ -121,11 +121,34 @@ test("export rows, annual summary and CSV escaping", () => {
 		],
 	);
 	const labels = new Proxy({}, { get: (_, key) => String(key) });
-	const csv = buildPaymentsCsv(rows, labels);
+	const csv = buildPaymentsCsv(rows, labels, "en");
 	assert.ok(csv.startsWith("﻿debt,entity"));
 	assert.ok(
 		csv.includes(
 			'"Car, ""red""",Bank,2025-12,installment,100.00,100.00,yes,2025-12-15',
 		),
 	);
+	const spanish = buildPaymentsCsv(rows, labels, "es");
+	assert.ok(spanish.includes(";Bank;2025-12;installment;100,00;100,00;yes;"));
+});
+
+test("text that looks like a formula is exported as text", () => {
+	const labels = new Proxy({}, { get: (_, key) => String(key) });
+	const row = { ...buildPaymentRows([debt], [])[0] };
+	const csv = buildPaymentsCsv(
+		[
+			{
+				...row,
+				debt: "=1+1",
+				entity: "@bank",
+				period: "2026-01",
+				planned: 1,
+				actual: 1,
+				paidDate: "",
+			},
+		],
+		labels,
+		"en",
+	);
+	assert.ok(csv.includes("'=1+1,'@bank,"));
 });
