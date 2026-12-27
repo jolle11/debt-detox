@@ -1,180 +1,99 @@
-import PocketBase from "pocketbase";
-import { resolveSharedCurrency } from "@/lib/sharedPresentation";
-import { getShareRequestOptions } from "@/lib/shareRequest";
-import type { Debt, Payment, SharedDebt, SharedProfile } from "@/lib/types";
-import { COLLECTIONS } from "@/lib/types";
+import { cache } from "react";
 
 export type ShareResult<T> =
 	| { status: "ok"; data: T }
 	| { status: "expired" }
 	| { status: "unavailable" };
 
+/** Only what the owner chose to show; the server leaves the rest out. */
+export interface SharedInstallment {
+	is_final: boolean;
+	status: "paid" | "settled" | "overdue" | "pending";
+	/** "YYYY-MM", only with dates shown. */
+	period?: string;
+	paid_date?: string;
+	planned?: number;
+	actual?: number;
+}
+
 export interface SharedDebtData {
-	share: SharedDebt;
-	debt: Debt;
-	payments: Payment[];
+	name: string;
 	currency: string;
+	show: { amounts: boolean; entity: boolean; dates: boolean };
+	completed: boolean;
+	progress: { percentage: number; paid: number; total: number };
+	installments: SharedInstallment[];
+	extras: Array<{ paid_date?: string; amount?: number }>;
+	entity?: string;
+	first_payment_date?: string;
+	final_payment_date?: string;
+	amounts?: {
+		total: number;
+		paid: number;
+		remaining: number;
+		monthly: number;
+		down_payment: number;
+		final_payment: number;
+	};
+}
+
+export interface SharedProfileDebt {
+	name: string;
+	entity: string;
+	progress: { percentage: number; paid: number; total: number };
+	total?: number;
+	remaining?: number;
+	monthly?: number;
 }
 
 export interface SharedProfileData {
-	share: SharedProfile;
-	debts: Debt[];
-	payments: Payment[];
+	name: string;
 	currency: string;
-	userName?: string;
+	show: { amounts: boolean; debt_list: boolean; completed: boolean };
+	active_count: number;
+	average_progress: number;
+	completed_count?: number;
+	amounts?: {
+		total: number;
+		remaining: number;
+		paid: number;
+		monthly: number;
+		completed?: number;
+	};
+	active?: SharedProfileDebt[];
+	completed?: SharedProfileDebt[];
 }
 
-// A fresh client per request so no auth state leaks between visitors.
-function createServerClient() {
-	const pb = new PocketBase(
+async function fetchShared<T>(
+	kind: "debt" | "profile",
+	token: string,
+): Promise<ShareResult<T>> {
+	const base =
 		process.env.POCKETBASE_URL ||
-			process.env.NEXT_PUBLIC_POCKETBASE_URL ||
-			"http://127.0.0.1:8090",
-	);
-	pb.autoCancellation(false);
-	return pb;
-}
-
-async function fetchOwner(
-	pb: PocketBase,
-	userId: string,
-	token: string,
-): Promise<{ currency: string; name?: string }> {
+		process.env.NEXT_PUBLIC_POCKETBASE_URL ||
+		"http://127.0.0.1:8090";
 	try {
-		const user = (await pb
-			.collection("users")
-			.getOne(userId, getShareRequestOptions(token))) as Record<
-			string,
-			unknown
-		>;
-		return {
-			currency: resolveSharedCurrency(
-				typeof user.currency === "string" ? user.currency : undefined,
-			),
-			name:
-				typeof user.name === "string" && user.name.trim()
-					? user.name
-					: undefined,
-		};
-	} catch {
-		// Owner metadata is optional for shared views.
-		return { currency: resolveSharedCurrency(undefined) };
-	}
-}
-
-export async function getSharedDebt(
-	token: string,
-): Promise<ShareResult<SharedDebtData>> {
-	const pb = createServerClient();
-	const options = getShareRequestOptions(token);
-
-	let share: SharedDebt;
-	try {
-		const records = await pb
-			.collection(COLLECTIONS.SHARED_DEBTS)
-			.getList(1, 1, {
-				...options,
-				filter: pb.filter(
-					"token = {:token} && deleted = null && expires_at > @now",
-					{ token },
-				),
-			});
-		if (records.items.length === 0) return { status: "expired" };
-		share = records.items[0] as unknown as SharedDebt;
-	} catch {
-		return { status: "unavailable" };
-	}
-
-	// Owner metadata, the debt and its payments are independent lookups.
-	const ownerPromise = fetchOwner(pb, share.user_id, token);
-
-	try {
-		const [debtRecords, payments] = await Promise.all([
-			// Treat links to soft-deleted debts as expired.
-			pb.collection(COLLECTIONS.DEBTS).getList(1, 1, {
-				...options,
-				filter: pb.filter("id = {:debtId} && deleted = null", {
-					debtId: share.debt_id,
-				}),
-			}),
-			pb.collection(COLLECTIONS.PAYMENTS).getFullList({
-				...options,
-				filter: pb.filter("debt_id = {:debtId} && deleted = null", {
-					debtId: share.debt_id,
-				}),
-				sort: "-year,-month",
-			}),
-		]);
-		if (debtRecords.items.length === 0) return { status: "expired" };
-		const { currency } = await ownerPromise;
-
-		return {
-			status: "ok",
-			data: {
-				share,
-				debt: debtRecords.items[0] as unknown as Debt,
-				payments: payments as unknown as Payment[],
-				currency,
+		const response = await fetch(
+			`${base.replace(/\/$/, "")}/api/debt-detox/share/${kind}`,
+			{
+				headers: { "x-share-token": token },
+				cache: "no-store",
+				signal: AbortSignal.timeout(10_000),
 			},
-		};
+		);
+		if (response.status === 404) return { status: "expired" };
+		if (!response.ok) return { status: "unavailable" };
+		return { status: "ok", data: (await response.json()) as T };
 	} catch {
 		return { status: "unavailable" };
 	}
 }
 
-export async function getSharedProfile(
-	token: string,
-): Promise<ShareResult<SharedProfileData>> {
-	const pb = createServerClient();
-	const options = getShareRequestOptions(token);
+// The metadata and the page of one visit share the request.
+export const getSharedDebt = cache((token: string) =>
+	fetchShared<SharedDebtData>("debt", token),
+);
 
-	let share: SharedProfile;
-	try {
-		const records = await pb
-			.collection(COLLECTIONS.SHARED_PROFILES)
-			.getList(1, 1, {
-				...options,
-				filter: pb.filter(
-					"token = {:token} && deleted = null && expires_at > @now",
-					{ token },
-				),
-			});
-		if (records.items.length === 0) return { status: "expired" };
-		share = records.items[0] as unknown as SharedProfile;
-	} catch {
-		return { status: "unavailable" };
-	}
-
-	// Owner metadata, debts and payments are independent lookups.
-	const ownerPromise = fetchOwner(pb, share.user_id, token);
-
-	try {
-		const [debtRecords, paymentRecords] = await Promise.all([
-			pb.collection(COLLECTIONS.DEBTS).getFullList({
-				...options,
-				filter: pb.filter("user_id = {:userId} && deleted = null", {
-					userId: share.user_id,
-				}),
-				sort: "-created",
-			}),
-			pb.collection(COLLECTIONS.PAYMENTS).getFullList({
-				...options,
-				filter: pb.filter("debt_id.user_id = {:userId} && deleted = null", {
-					userId: share.user_id,
-				}),
-				sort: "-year,-month",
-			}),
-		]);
-		const debts = debtRecords as unknown as Debt[];
-		const payments =
-			debts.length > 0 ? (paymentRecords as unknown as Payment[]) : [];
-		const { currency, name } = await ownerPromise;
-
-		return {
-			status: "ok",
-			data: { share, debts, payments, currency, userName: name },
-		};
-	} catch {
-		return { status: "unavailable" };
-	}
-}
+export const getSharedProfile = cache((token: string) =>
+	fetchShared<SharedProfileData>("profile", token),
+);

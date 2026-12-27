@@ -25,7 +25,7 @@ export async function generateMetadata({
 		};
 	}
 
-	const title = `${result.data.debt.name} | ${SITE_NAME}`;
+	const title = `${result.data.name} | ${SITE_NAME}`;
 	return {
 		title,
 		openGraph: { title, siteName: SITE_NAME, images },
@@ -40,13 +40,5 @@ export default async function SharePage({ params }: SharePageProps) {
 	if (result.status === "unavailable") return <SharedLinkUnavailable />;
 	if (result.status === "expired") return <SharedDebtExpired />;
 
-	const { debt, payments, share, currency } = result.data;
-	return (
-		<SharedDebtView
-			debt={debt}
-			payments={payments}
-			share={share}
-			currency={currency}
-		/>
-	);
+	return <SharedDebtView data={result.data} />;
 }

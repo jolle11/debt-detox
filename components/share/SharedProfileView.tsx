@@ -6,99 +6,33 @@ import {
 	TargetIcon,
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 import BrandLogo from "@/components/ui/BrandLogo";
-import {
-	calculateDebtStatus,
-	calculatePaymentProgress,
-	calculateRemainingAmount,
-	calculateTotalAmount,
-} from "@/lib/format";
+import type { SharedProfileData } from "@/lib/shareData";
 import {
 	getFormattingLocale,
 	resolveSharedCurrency,
 } from "@/lib/sharedPresentation";
-import type { Debt, SharedProfile } from "@/lib/types";
-import { calculateMonthlyContribution } from "@/utils/debtCalculations";
-
-interface SharedProfileViewProps {
-	debts: Debt[];
-	share: SharedProfile;
-	currency?: string;
-	userName?: string;
-}
-
-function formatCurrencySimple(
-	amount: number,
-	locale: string,
-	currency: string,
-): string {
-	return new Intl.NumberFormat(locale, {
-		style: "currency",
-		currency,
-		minimumFractionDigits: 2,
-	}).format(amount);
-}
+import ProgressBar from "./ProgressBar";
 
 export default function SharedProfileView({
-	debts,
-	share,
-	currency,
-	userName,
-}: SharedProfileViewProps) {
-	const locale = useLocale();
+	data,
+}: {
+	data: SharedProfileData;
+}) {
 	const t = useTranslations("share.profile");
 	const tShare = useTranslations("share");
-	const [animatedProgress, setAnimatedProgress] = useState(0);
-	const formattingLocale = getFormattingLocale(locale);
-	const resolvedCurrency = resolveSharedCurrency(currency);
-
-	const activeDebts = debts.filter(
-		(d) => calculateDebtStatus(d.completed_at) === "active",
-	);
-	const completedDebts = debts.filter(
-		(d) => calculateDebtStatus(d.completed_at) === "completed",
-	);
-
-	const totalDebt = activeDebts.reduce(
-		(sum, debt) => sum + calculateRemainingAmount(debt),
-		0,
-	);
-	const totalMonthlyPayment = activeDebts.reduce(
-		(sum, debt) => sum + calculateMonthlyContribution(debt),
-		0,
-	);
-	const averageProgress =
-		activeDebts.length > 0
-			? Math.round(
-					activeDebts.reduce(
-						(sum, debt) => sum + calculatePaymentProgress(debt).percentage,
-						0,
-					) / activeDebts.length,
-				)
-			: 0;
-
-	const totalOriginalDebt = activeDebts.reduce(
-		(sum, debt) => sum + calculateTotalAmount(debt),
-		0,
-	);
-	const totalPaid = totalOriginalDebt - totalDebt;
-
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			setAnimatedProgress(averageProgress);
-		}, 100);
-		return () => clearTimeout(timer);
-	}, [averageProgress]);
-
-	useEffect(() => {
-		document.documentElement.lang = locale;
-	}, [locale]);
-
+	const locale = getFormattingLocale(useLocale());
+	const { amounts, show, active = [], completed = [] } = data;
+	const completedCount = data.completed_count ?? 0;
+	const money = (amount: number) =>
+		new Intl.NumberFormat(locale, {
+			style: "currency",
+			currency: resolveSharedCurrency(data.currency),
+		}).format(amount);
 	const summaryParts = [
-		t("activeSummary", { count: activeDebts.length }),
-		...(share.show_completed && completedDebts.length > 0
-			? [t("completedSummary", { count: completedDebts.length })]
+		t("activeSummary", { count: data.active_count }),
+		...(completedCount > 0
+			? [t("completedSummary", { count: completedCount })]
 			: []),
 	];
 
@@ -110,7 +44,7 @@ export default function SharedProfileView({
 					<BrandLogo small markClassName="h-5 w-5 shrink-0" />
 				</p>
 				<h1 className="text-2xl font-bold">
-					{userName ? `${userName}` : t("titleFallback")}
+					{data.name || t("titleFallback")}
 				</h1>
 				<p className="text-base-content/70 mt-1">{summaryParts.join(" · ")}</p>
 			</div>
@@ -123,29 +57,7 @@ export default function SharedProfileView({
 						{t("globalProgress")}
 					</h2>
 					<div className="space-y-4">
-						<div className="flex items-center gap-4">
-							<div className="flex-1">
-								<div className="w-full bg-base-300 rounded-full h-4">
-									<div
-										className="bg-primary h-4 rounded-full flex items-center justify-end pr-2 transition-all duration-700 ease-out"
-										style={{
-											width: `${animatedProgress > 0 ? Math.max(animatedProgress, 5) : 0}%`,
-										}}
-									>
-										{animatedProgress > 15 && (
-											<span className="text-sm font-medium text-primary-content">
-												{animatedProgress}%
-											</span>
-										)}
-									</div>
-								</div>
-							</div>
-							{animatedProgress <= 15 && (
-								<span className="text-lg font-semibold text-primary">
-									{animatedProgress}%
-								</span>
-							)}
-						</div>
+						<ProgressBar percentage={data.average_progress} />
 						<div className="text-sm text-base-content/70 text-center">
 							{t("averageProgressDescription")}
 						</div>
@@ -154,18 +66,14 @@ export default function SharedProfileView({
 			</div>
 
 			{/* Summary stats */}
-			{share.show_amounts && (
+			{amounts && (
 				<div className="grid grid-cols-2 gap-3">
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
 						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
 							{t("pendingDebt")}
 						</div>
 						<div className="text-xl font-bold text-warning">
-							{formatCurrencySimple(
-								totalDebt,
-								formattingLocale,
-								resolvedCurrency,
-							)}
+							{money(amounts.remaining)}
 						</div>
 					</div>
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
@@ -173,11 +81,7 @@ export default function SharedProfileView({
 							{t("monthlyPayment")}
 						</div>
 						<div className="text-xl font-bold text-secondary">
-							{formatCurrencySimple(
-								totalMonthlyPayment,
-								formattingLocale,
-								resolvedCurrency,
-							)}
+							{money(amounts.monthly)}
 						</div>
 					</div>
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
@@ -185,11 +89,7 @@ export default function SharedProfileView({
 							{t("totalPaid")}
 						</div>
 						<div className="text-xl font-bold text-success">
-							{formatCurrencySimple(
-								Math.max(0, totalPaid),
-								formattingLocale,
-								resolvedCurrency,
-							)}
+							{money(amounts.paid)}
 						</div>
 					</div>
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
@@ -197,34 +97,30 @@ export default function SharedProfileView({
 							{t("originalDebt")}
 						</div>
 						<div className="text-xl font-bold text-primary">
-							{formatCurrencySimple(
-								totalOriginalDebt,
-								formattingLocale,
-								resolvedCurrency,
-							)}
+							{money(amounts.total)}
 						</div>
 					</div>
 				</div>
 			)}
 
 			{/* Quick stats without amounts */}
-			{!share.show_amounts && (
+			{!amounts && (
 				<div className="grid grid-cols-2 gap-3">
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
 						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
 							{t("active")}
 						</div>
 						<div className="text-2xl font-bold text-primary">
-							{activeDebts.length}
+							{data.active_count}
 						</div>
 					</div>
-					{share.show_completed && (
+					{show.completed && (
 						<div className="bg-base-100 rounded-xl border border-base-300 p-4">
 							<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
 								{t("completed")}
 							</div>
 							<div className="text-2xl font-bold text-success">
-								{completedDebts.length}
+								{completedCount}
 							</div>
 						</div>
 					)}
@@ -232,37 +128,28 @@ export default function SharedProfileView({
 			)}
 
 			{/* Completed stats */}
-			{share.show_completed &&
-				share.show_amounts &&
-				completedDebts.length > 0 && (
-					<div className="card bg-success/10 border-2 border-success/30 shadow-sm">
-						<div className="card-body p-4">
-							<div className="flex items-center gap-2 mb-2">
-								<CheckCircleIcon className="w-5 h-5 text-success" />
-								<h2 className="font-bold text-lg text-success">
-									{t("completedBannerTitle", {
-										count: completedDebts.length,
-									})}
-								</h2>
-							</div>
-							<div className="text-sm text-base-content/70">
-								{t("totalLiquidated", {
-									amount: formatCurrencySimple(
-										completedDebts.reduce(
-											(sum, debt) => sum + calculateTotalAmount(debt),
-											0,
-										),
-										formattingLocale,
-										resolvedCurrency,
-									),
+			{amounts && completedCount > 0 && (
+				<div className="card bg-success/10 border-2 border-success/30 shadow-sm">
+					<div className="card-body p-4">
+						<div className="flex items-center gap-2 mb-2">
+							<CheckCircleIcon className="w-5 h-5 text-success" />
+							<h2 className="font-bold text-lg text-success">
+								{t("completedBannerTitle", {
+									count: completedCount,
 								})}
-							</div>
+							</h2>
+						</div>
+						<div className="text-sm text-base-content/70">
+							{t("totalLiquidated", {
+								amount: money(amounts.completed ?? 0),
+							})}
 						</div>
 					</div>
-				)}
+				</div>
+			)}
 
 			{/* Debt list */}
-			{share.show_debt_list && activeDebts.length > 0 && (
+			{active.length > 0 && (
 				<div className="card bg-base-100 shadow-sm">
 					<div className="card-body p-4">
 						<h2 className="card-title text-lg mb-3">
@@ -270,11 +157,12 @@ export default function SharedProfileView({
 							{t("activeFinancing")}
 						</h2>
 						<div className="space-y-3">
-							{activeDebts.map((debt) => {
-								const progress = calculatePaymentProgress(debt);
+							{active.map((debt, index) => {
+								const { progress } = debt;
 								return (
 									<div
-										key={debt.id}
+										// biome-ignore lint/suspicious/noArrayIndexKey: the public data has no ids and never reorders
+										key={index}
 										className="bg-base-200 rounded-xl border border-base-300 p-3"
 									>
 										<div className="flex justify-between items-start mb-2">
@@ -284,14 +172,10 @@ export default function SharedProfileView({
 													{debt.entity}
 												</div>
 											</div>
-											{share.show_amounts && (
+											{debt.remaining !== undefined && (
 												<div className="text-right">
 													<div className="text-sm font-bold text-warning">
-														{formatCurrencySimple(
-															calculateRemainingAmount(debt),
-															formattingLocale,
-															resolvedCurrency,
-														)}
+														{money(debt.remaining)}
 													</div>
 													<div className="text-xs text-base-content/50">
 														{t("pendingShort")}
@@ -314,21 +198,17 @@ export default function SharedProfileView({
 												{progress.percentage}%
 											</span>
 										</div>
-										{share.show_amounts && (
+										{amounts && (
 											<div className="flex justify-between text-xs text-base-content/50 mt-1">
 												<span>
 													{t("perMonth", {
-														amount: formatCurrencySimple(
-															debt.monthly_amount,
-															formattingLocale,
-															resolvedCurrency,
-														),
+														amount: money(debt.monthly ?? 0),
 													})}
 												</span>
 												<span>
 													{t("installmentsProgress", {
-														paid: progress.paidPayments,
-														total: progress.totalPayments,
+														paid: progress.paid,
+														total: progress.total,
 													})}
 												</span>
 											</div>
@@ -342,47 +222,42 @@ export default function SharedProfileView({
 			)}
 
 			{/* Completed debt list */}
-			{share.show_debt_list &&
-				share.show_completed &&
-				completedDebts.length > 0 && (
-					<div className="card bg-base-100 shadow-sm">
-						<div className="card-body p-4">
-							<h2 className="card-title text-lg mb-3">
-								<CheckCircleIcon className="w-5 h-5 text-success" />
-								{t("completedFinancing")}
-							</h2>
-							<div className="space-y-3">
-								{completedDebts.map((debt) => (
-									<div
-										key={debt.id}
-										className="bg-success/5 rounded-xl border border-success/20 p-3"
-									>
-										<div className="flex justify-between items-center">
-											<div>
-												<div className="font-medium">{debt.name}</div>
-												<div className="text-sm text-base-content/60">
-													{debt.entity}
-												</div>
-											</div>
-											<div className="flex items-center gap-2">
-												{share.show_amounts && (
-													<span className="text-sm font-bold text-success">
-														{formatCurrencySimple(
-															calculateTotalAmount(debt),
-															formattingLocale,
-															resolvedCurrency,
-														)}
-													</span>
-												)}
-												<CheckCircleIcon className="w-5 h-5 text-success" />
+			{completed.length > 0 && (
+				<div className="card bg-base-100 shadow-sm">
+					<div className="card-body p-4">
+						<h2 className="card-title text-lg mb-3">
+							<CheckCircleIcon className="w-5 h-5 text-success" />
+							{t("completedFinancing")}
+						</h2>
+						<div className="space-y-3">
+							{completed.map((debt, index) => (
+								<div
+									// biome-ignore lint/suspicious/noArrayIndexKey: the public data has no ids and never reorders
+									key={index}
+									className="bg-success/5 rounded-xl border border-success/20 p-3"
+								>
+									<div className="flex justify-between items-center">
+										<div>
+											<div className="font-medium">{debt.name}</div>
+											<div className="text-sm text-base-content/60">
+												{debt.entity}
 											</div>
 										</div>
+										<div className="flex items-center gap-2">
+											{debt.total !== undefined && (
+												<span className="text-sm font-bold text-success">
+													{money(debt.total)}
+												</span>
+											)}
+											<CheckCircleIcon className="w-5 h-5 text-success" />
+										</div>
 									</div>
-								))}
-							</div>
+								</div>
+							))}
 						</div>
 					</div>
-				)}
+				</div>
+			)}
 
 			{/* Footer branding */}
 			<div className="text-center pt-4">

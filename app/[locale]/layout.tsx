@@ -58,8 +58,9 @@ export default async function LocaleLayout({
 		notFound();
 	}
 
-	// Providing all messages to the client side
 	const messages = await getMessages({ locale });
+	// The public share views live outside this layout.
+	const { debt: _debt, profile: _profile, ...share } = messages.share;
 
 	return (
 		<html lang={locale}>
@@ -78,7 +79,7 @@ export default async function LocaleLayout({
 						"var(--font-inconsolata), Inconsolata, ui-sans-serif, system-ui, sans-serif",
 				}}
 			>
-				<NextIntlClientProvider messages={messages}>
+				<NextIntlClientProvider messages={{ ...messages, share }}>
 					<ClientLayout>{children}</ClientLayout>
 				</NextIntlClientProvider>
 			</body>

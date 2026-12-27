@@ -18,14 +18,14 @@ export async function generateMetadata({
 	const { token } = await params;
 	const result = await getSharedProfile(token);
 	const images = [await getShareOgImage("profile")];
-	if (result.status !== "ok" || !result.data.userName) {
+	if (result.status !== "ok" || !result.data.name) {
 		return {
 			openGraph: { siteName: SITE_NAME, images },
 			twitter: { card: "summary_large_image", images },
 		};
 	}
 
-	const title = `${result.data.userName} | ${SITE_NAME}`;
+	const title = `${result.data.name} | ${SITE_NAME}`;
 	return {
 		title,
 		openGraph: { title, siteName: SITE_NAME, images },
@@ -42,13 +42,5 @@ export default async function ShareProfilePage({
 	if (result.status === "unavailable") return <SharedLinkUnavailable />;
 	if (result.status === "expired") return <SharedDebtExpired />;
 
-	const { debts, share, currency, userName } = result.data;
-	return (
-		<SharedProfileView
-			debts={debts}
-			share={share}
-			currency={currency}
-			userName={userName}
-		/>
-	);
+	return <SharedProfileView data={result.data} />;
 }

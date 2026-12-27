@@ -6,168 +6,34 @@ import {
 	CheckCircle,
 	CreditCardIcon,
 	FileTextIcon,
+	MinusCircle,
 	TargetIcon,
 	XCircle,
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 import BrandLogo from "@/components/ui/BrandLogo";
-import { addMonthsToDateOnly, parseDateOnly } from "@/lib/dateOnly";
-import {
-	calculatePaymentProgressWithPayments,
-	calculateTotalAmount,
-} from "@/lib/format";
+import { displayDateOnly } from "@/lib/dateOnly";
+import type { SharedDebtData, SharedInstallment } from "@/lib/shareData";
 import {
 	getFormattingLocale,
 	resolveSharedCurrency,
 } from "@/lib/sharedPresentation";
-import type { Debt, Payment, SharedDebt } from "@/lib/types";
-import { calculatePaymentStats } from "@/utils/debtCalculations";
+import ProgressBar from "./ProgressBar";
 
-interface SharedDebtViewProps {
-	debt: Debt;
-	payments: Payment[];
-	share: SharedDebt;
-	currency?: string;
-}
-
-function formatCurrencySimple(
-	amount: number,
-	locale: string,
-	currency: string,
-): string {
-	return new Intl.NumberFormat(locale, {
-		style: "currency",
-		currency,
-		minimumFractionDigits: 2,
-	}).format(amount);
-}
-
-function formatDate(dateString: string, locale: string): string {
-	return new Date(dateString).toLocaleDateString(locale, {
-		year: "numeric",
-		month: "long",
-		day: "numeric",
-	});
-}
-
-function formatMonthYear(month: number, year: number, locale: string): string {
-	const date = new Date(year, month - 1, 1);
-	return date.toLocaleDateString(locale, {
-		month: "long",
-		year: "numeric",
-	});
-}
-
-function formatShortDate(dateString: string, locale: string): string {
-	return new Date(dateString).toLocaleDateString(locale, {
-		day: "numeric",
-		month: "short",
-		year: "numeric",
-	});
-}
-
-function generateExpectedPayments(debt: Debt, payments: Payment[]) {
-	const expectedPayments: Array<{
-		month: number;
-		year: number;
-		planned_amount: number;
-		payment: Payment | null;
-		extraPayments: Payment[];
-		isOverdue: boolean;
-		totalActualAmount: number;
-	}> = [];
-
-	const now = new Date();
-	const hasStartDate = Boolean(parseDateOnly(debt.first_payment_date));
-
-	for (let i = 0; hasStartDate && i < debt.number_of_payments; i++) {
-		const dueDate = parseDateOnly(
-			addMonthsToDateOnly(debt.first_payment_date, i),
-		) as Date;
-
-		const month = dueDate.getMonth() + 1;
-		const year = dueDate.getFullYear();
-
-		const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-		const dueDateOnly = new Date(
-			dueDate.getFullYear(),
-			dueDate.getMonth(),
-			dueDate.getDate(),
-		);
-		const isOverdue = dueDateOnly < today;
-
-		const actualPayment =
-			payments.find(
-				(p) =>
-					p.month === month &&
-					p.year === year &&
-					p.debt_id === debt.id &&
-					!p.is_extra_payment,
-			) || null;
-
-		const extraPaymentsForMonth = payments.filter(
-			(p) =>
-				p.month === month &&
-				p.year === year &&
-				p.debt_id === debt.id &&
-				p.is_extra_payment &&
-				p.paid,
-		);
-
-		const actualAmount = actualPayment?.paid
-			? actualPayment.actual_amount || debt.monthly_amount
-			: 0;
-
-		expectedPayments.push({
-			month,
-			year,
-			planned_amount: actualPayment
-				? actualPayment.planned_amount || debt.monthly_amount
-				: debt.monthly_amount,
-			payment: actualPayment,
-			extraPayments: extraPaymentsForMonth,
-			isOverdue: isOverdue && (!actualPayment || !actualPayment.paid),
-			totalActualAmount: actualAmount,
-		});
-	}
-
-	return expectedPayments;
-}
-
-export default function SharedDebtView({
-	debt,
-	payments,
-	share,
-	currency,
-}: SharedDebtViewProps) {
-	const locale = useLocale();
+export default function SharedDebtView({ data }: { data: SharedDebtData }) {
 	const t = useTranslations("share.debt");
 	const tShare = useTranslations("share");
 	const tCommon = useTranslations("share.common");
-	const [animatedPercentage, setAnimatedPercentage] = useState(0);
-	const formattingLocale = getFormattingLocale(locale);
-	const resolvedCurrency = resolveSharedCurrency(currency);
-
-	const totalAmount = calculateTotalAmount(debt);
-	const paymentStats = calculatePaymentStats(debt, payments);
-	const progress = calculatePaymentProgressWithPayments(debt, payments);
-
-	const validPercentage = Math.min(
-		Number.isNaN(progress.percentage) ? 0 : progress.percentage,
-		100,
-	);
-
-	useEffect(() => {
-		const timer = setTimeout(() => {
-			setAnimatedPercentage(validPercentage);
-		}, 100);
-		return () => clearTimeout(timer);
-	}, [validPercentage]);
-
-	useEffect(() => {
-		document.documentElement.lang = locale;
-	}, [locale]);
+	const locale = getFormattingLocale(useLocale());
+	const { amounts, progress } = data;
+	const pending = data.installments.filter(
+		(row) => row.status === "overdue" || row.status === "pending",
+	).length;
+	const money = (amount: number) =>
+		new Intl.NumberFormat(locale, {
+			style: "currency",
+			currency: resolveSharedCurrency(data.currency),
+		}).format(amount);
 
 	return (
 		<div className="py-6 space-y-4">
@@ -176,14 +42,14 @@ export default function SharedDebtView({
 				<p className="text-sm text-base-content/50 mb-2">
 					<BrandLogo small markClassName="h-5 w-5 shrink-0" />
 				</p>
-				<h1 className="text-2xl font-bold">{debt.name}</h1>
-				{share.show_entity && (
-					<p className="text-base-content/70 mt-1">{debt.entity}</p>
+				<h1 className="text-2xl font-bold">{data.name}</h1>
+				{data.entity && (
+					<p className="text-base-content/70 mt-1">{data.entity}</p>
 				)}
 			</div>
 
 			{/* Remaining amount highlight */}
-			{share.show_amounts && (
+			{amounts && (
 				<div className="card bg-warning/10 border-2 border-warning/30 shadow-sm">
 					<div className="card-body p-4">
 						<div className="flex items-center justify-between">
@@ -192,15 +58,11 @@ export default function SharedDebtView({
 									{t("remainingToPay")}
 								</div>
 								<div className="text-3xl font-bold text-warning">
-									{formatCurrencySimple(
-										Math.max(0, paymentStats.pendingAmount),
-										formattingLocale,
-										resolvedCurrency,
-									)}
+									{money(amounts.remaining)}
 								</div>
 								<div className="text-sm text-base-content/60 mt-1">
 									{t("remainingInstallments", {
-										count: paymentStats.pendingPayments,
+										count: pending,
 									})}
 								</div>
 							</div>
@@ -209,11 +71,7 @@ export default function SharedDebtView({
 									{t("outOfTotal")}
 								</div>
 								<div className="text-lg font-semibold text-base-content/80">
-									{formatCurrencySimple(
-										totalAmount,
-										formattingLocale,
-										resolvedCurrency,
-									)}
+									{money(amounts.total)}
 								</div>
 							</div>
 						</div>
@@ -230,40 +88,18 @@ export default function SharedDebtView({
 					</h2>
 
 					<div className="space-y-4">
-						<div className="flex items-center gap-4">
-							<div className="flex-1">
-								<div className="w-full bg-base-300 rounded-full h-4">
-									<div
-										className="bg-primary h-4 rounded-full flex items-center justify-end pr-2 transition-all duration-700 ease-out"
-										style={{
-											width: `${animatedPercentage > 0 ? Math.max(animatedPercentage, 5) : 0}%`,
-										}}
-									>
-										{animatedPercentage > 15 && (
-											<span className="text-sm font-medium text-primary-content">
-												{Math.round(animatedPercentage)}%
-											</span>
-										)}
-									</div>
-								</div>
-							</div>
-							{animatedPercentage <= 15 && (
-								<span className="text-lg font-semibold text-primary">
-									{Math.round(animatedPercentage)}%
-								</span>
-							)}
-						</div>
+						<ProgressBar percentage={progress.percentage} />
 
 						<div className="flex justify-between items-center">
 							<span className="text-lg font-medium">
 								{t("installmentsProgress", {
-									paid: progress.paidPayments,
-									total: progress.totalPayments,
+									paid: progress.paid,
+									total: progress.total,
 								})}
 							</span>
 							<span className="text-base text-base-content/70">
 								{t("remainingCount", {
-									count: progress.totalPayments - progress.paidPayments,
+									count: pending,
 								})}
 							</span>
 						</div>
@@ -272,30 +108,22 @@ export default function SharedDebtView({
 			</div>
 
 			{/* Quick stats (conditional on amounts) */}
-			{share.show_amounts && (
+			{amounts && (
 				<div className="grid grid-cols-3 gap-3">
 					{[
 						{
 							label: t("paid"),
-							value: formatCurrencySimple(
-								paymentStats.effectivePaidAmount,
-								formattingLocale,
-								resolvedCurrency,
-							),
+							value: money(amounts.paid),
 							color: "text-success",
 						},
 						{
 							label: t("installments"),
-							value: `${paymentStats.effectivePaidPayments}/${debt.number_of_payments}`,
+							value: `${progress.paid}/${progress.total}`,
 							color: "text-info",
 						},
 						{
 							label: t("monthly"),
-							value: formatCurrencySimple(
-								debt.monthly_amount,
-								formattingLocale,
-								resolvedCurrency,
-							),
+							value: money(amounts.monthly),
 							color: "text-secondary",
 						},
 					].map(({ label, value, color }) => (
@@ -313,7 +141,7 @@ export default function SharedDebtView({
 			)}
 
 			{/* Payment details (conditional on amounts) */}
-			{share.show_amounts && (
+			{amounts && (
 				<div className="card bg-base-100 shadow-sm">
 					<div className="card-body p-4">
 						<h2 className="card-title text-lg mb-3">
@@ -326,19 +154,17 @@ export default function SharedDebtView({
 									{t("installmentsPaid")}
 								</div>
 								<div className="text-2xl font-bold text-success">
-									{paymentStats.effectivePaidPayments}
+									{progress.paid}
 								</div>
 								<div className="text-sm text-base-content/70">
-									{t("ofInstallments", { count: debt.number_of_payments })}
+									{t("ofInstallments", { count: progress.total })}
 								</div>
 							</div>
 							<div className="bg-base-200 rounded-xl border border-base-300 p-3">
 								<div className="text-sm text-base-content/60 uppercase tracking-wide mb-1">
 									{t("pending")}
 								</div>
-								<div className="text-2xl font-bold text-warning">
-									{paymentStats.pendingPayments}
-								</div>
+								<div className="text-2xl font-bold text-warning">{pending}</div>
 								<div className="text-sm text-base-content/70">
 									{t("remainingWord")}
 								</div>
@@ -348,11 +174,7 @@ export default function SharedDebtView({
 									{t("amountPaid")}
 								</div>
 								<div className="text-lg font-bold text-success">
-									{formatCurrencySimple(
-										paymentStats.effectivePaidAmount,
-										formattingLocale,
-										resolvedCurrency,
-									)}
+									{money(amounts.paid)}
 								</div>
 							</div>
 							<div className="bg-base-200 rounded-xl border border-base-300 p-3">
@@ -360,11 +182,7 @@ export default function SharedDebtView({
 									{t("amountToPay")}
 								</div>
 								<div className="text-lg font-bold text-warning">
-									{formatCurrencySimple(
-										Math.max(0, paymentStats.pendingAmount),
-										formattingLocale,
-										resolvedCurrency,
-									)}
+									{money(amounts.remaining)}
 								</div>
 							</div>
 						</div>
@@ -373,7 +191,7 @@ export default function SharedDebtView({
 			)}
 
 			{/* Structure (conditional on amounts) */}
-			{share.show_amounts && (
+			{amounts && (
 				<div className="card bg-base-100 shadow-sm">
 					<div className="card-body p-4">
 						<h2 className="card-title text-lg mb-3">
@@ -381,17 +199,13 @@ export default function SharedDebtView({
 							{t("structure")}
 						</h2>
 						<div className="space-y-3">
-							{debt.down_payment != null && debt.down_payment > 0 && (
+							{amounts.down_payment > 0 && (
 								<div className="flex justify-between items-center">
 									<span className="text-base-content/70">
 										{t("downPayment")}:
 									</span>
 									<span className="font-medium">
-										{formatCurrencySimple(
-											debt.down_payment,
-											formattingLocale,
-											resolvedCurrency,
-										)}
+										{money(amounts.down_payment)}
 									</span>
 								</div>
 							)}
@@ -399,31 +213,24 @@ export default function SharedDebtView({
 								<span className="text-base-content/70">
 									{t("monthlyInstallment")}:
 								</span>
-								<span className="font-medium">
-									{formatCurrencySimple(
-										debt.monthly_amount,
-										formattingLocale,
-										resolvedCurrency,
-									)}
-								</span>
+								<span className="font-medium">{money(amounts.monthly)}</span>
 							</div>
 							<div className="flex justify-between items-center">
 								<span className="text-base-content/70">{t("duration")}:</span>
 								<span className="font-medium">
-									{t("durationMonths", { count: debt.number_of_payments })}
+									{t("durationMonths", {
+										count: data.installments.filter((row) => !row.is_final)
+											.length,
+									})}
 								</span>
 							</div>
-							{debt.final_payment != null && debt.final_payment > 0 && (
+							{amounts.final_payment > 0 && (
 								<div className="flex justify-between items-center">
 									<span className="text-base-content/70">
 										{t("finalInstallment")}:
 									</span>
 									<span className="font-medium">
-										{formatCurrencySimple(
-											debt.final_payment,
-											formattingLocale,
-											resolvedCurrency,
-										)}
+										{money(amounts.final_payment)}
 									</span>
 								</div>
 							)}
@@ -431,11 +238,7 @@ export default function SharedDebtView({
 								<div className="flex justify-between items-center">
 									<span className="font-medium">{t("total")}:</span>
 									<span className="font-bold text-xl">
-										{formatCurrencySimple(
-											totalAmount,
-											formattingLocale,
-											resolvedCurrency,
-										)}
+										{money(amounts.total)}
 									</span>
 								</div>
 							</div>
@@ -445,7 +248,7 @@ export default function SharedDebtView({
 			)}
 
 			{/* Dates (conditional) */}
-			{share.show_dates && (
+			{data.show.dates && (
 				<div className="card bg-base-100 shadow-sm">
 					<div className="card-body p-4">
 						<h2 className="card-title text-lg mb-3">
@@ -458,7 +261,7 @@ export default function SharedDebtView({
 									{t("firstInstallment")}
 								</div>
 								<div className="font-medium">
-									{formatDate(debt.first_payment_date, formattingLocale)}
+									{displayDateOnly(data.first_payment_date, locale)}
 								</div>
 							</div>
 							<div>
@@ -466,8 +269,8 @@ export default function SharedDebtView({
 									{t("lastInstallment")}
 								</div>
 								<div className="font-medium">
-									{debt.final_payment_date
-										? formatDate(debt.final_payment_date, formattingLocale)
+									{data.final_payment_date
+										? displayDateOnly(data.final_payment_date, locale)
 										: tCommon("notSpecified")}
 								</div>
 							</div>
@@ -477,13 +280,7 @@ export default function SharedDebtView({
 			)}
 
 			{/* Payments list */}
-			<SharedPaymentsList
-				debt={debt}
-				payments={payments}
-				showAmounts={share.show_amounts}
-				currency={resolvedCurrency}
-				locale={formattingLocale}
-			/>
+			<SharedPaymentsList data={data} locale={locale} money={money} />
 
 			{/* Footer branding */}
 			<div className="text-center pt-4">
@@ -495,30 +292,61 @@ export default function SharedDebtView({
 	);
 }
 
+const STATUS_STYLE = {
+	paid: {
+		icon: CheckCircle,
+		text: "text-success",
+		badge: "badge-success",
+		row: "bg-success/5",
+		label: "paidShort",
+	},
+	overdue: {
+		icon: XCircle,
+		text: "text-error",
+		badge: "badge-error",
+		row: "bg-error/5",
+		label: "overdueShort",
+	},
+	pending: {
+		icon: Calendar,
+		text: "text-warning",
+		badge: "badge-warning",
+		row: "",
+		label: "pendingShort",
+	},
+	settled: {
+		icon: MinusCircle,
+		text: "text-base-content/50",
+		badge: "badge-ghost",
+		row: "opacity-60",
+		label: "settledShort",
+	},
+} as const;
+
 function SharedPaymentsList({
-	debt,
-	payments,
-	showAmounts,
-	currency,
+	data,
 	locale,
+	money,
 }: {
-	debt: Debt;
-	payments: Payment[];
-	showAmounts: boolean;
-	currency: string;
+	data: SharedDebtData;
 	locale: string;
+	money: (amount: number) => string;
 }) {
 	const t = useTranslations("share.debt");
-	const allExpectedPayments = generateExpectedPayments(debt, payments);
-	const extraPayments = payments.filter((p) => p.is_extra_payment && p.paid);
-
-	const totalPaidPayments = allExpectedPayments.filter(
-		(ep) => ep.payment?.paid,
-	).length;
-	const totalOverduePayments = allExpectedPayments.filter(
-		(ep) => ep.isOverdue,
-	).length;
-	const totalPendingPayments = debt.number_of_payments - totalPaidPayments;
+	const { installments, extras, show } = data;
+	const count = (status: SharedInstallment["status"]) =>
+		installments.filter((row) => row.status === status).length;
+	const extraTotal = extras.reduce(
+		(sum, extra) => sum + (extra.amount ?? 0),
+		0,
+	);
+	const shortDate = (date?: string) =>
+		displayDateOnly(date, locale, {
+			day: "numeric",
+			month: "short",
+			year: "numeric",
+		});
+	const dash = <span className="text-base-content/40">-</span>;
 
 	return (
 		<div className="card bg-base-100 shadow-sm">
@@ -530,234 +358,149 @@ function SharedPaymentsList({
 					</h2>
 					<div className="text-sm text-base-content/70">
 						{t("paymentsMade", {
-							paid: totalPaidPayments,
-							total: debt.number_of_payments,
+							paid: count("paid"),
+							total: installments.length,
 						})}
 					</div>
 				</div>
 
-				{/* Summary stats */}
 				<div className="grid grid-cols-3 gap-3 mb-4">
 					<div className="text-center p-2 bg-success/10 rounded-lg">
 						<div className="text-lg font-bold text-success">
-							{totalPaidPayments}
+							{count("paid")}
 						</div>
 						<div className="text-xs text-success/80">{t("paidShort")}</div>
 					</div>
 					<div className="text-center p-2 bg-error/10 rounded-lg">
 						<div className="text-lg font-bold text-error">
-							{totalOverduePayments}
+							{count("overdue")}
 						</div>
 						<div className="text-xs text-error/80">{t("overdueShort")}</div>
 					</div>
 					<div className="text-center p-2 bg-warning/10 rounded-lg">
 						<div className="text-lg font-bold text-warning">
-							{totalPendingPayments}
+							{count("overdue") + count("pending")}
 						</div>
 						<div className="text-xs text-warning/80">{t("pendingShort")}</div>
 					</div>
 				</div>
 
-				{/* Extra payments section */}
-				{extraPayments.length > 0 && (
+				{extras.length > 0 && (
 					<div className="mb-4">
 						<h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
 							<span className="badge badge-primary badge-sm">
-								{extraPayments.length}
+								{extras.length}
 							</span>
 							{t("customPayments")}
 						</h3>
-						{showAmounts && (
+						{show.amounts && (
 							<div className="text-sm font-medium text-base-content/70 px-2 mb-2">
-								{t("totalExtraPayments", {
-									amount: formatCurrencySimple(
-										extraPayments.reduce(
-											(sum, p) => sum + (p.actual_amount || 0),
-											0,
-										),
-										locale,
-										currency,
-									),
-								})}
+								{t("totalExtraPayments", { amount: money(extraTotal) })}
 							</div>
 						)}
-						<div className="grid grid-cols-1 gap-2">
-							{extraPayments.map((payment) => (
-								<div
-									key={payment.id}
-									className="flex items-center justify-between p-2 bg-primary/5 rounded-lg border border-primary/20"
-								>
-									<div className="flex items-center gap-2">
-										<CheckCircle className="w-4 h-4 text-primary" />
-										<span className="text-sm">
-											{payment.paid_date
-												? formatShortDate(payment.paid_date, locale)
-												: formatMonthYear(payment.month, payment.year, locale)}
-										</span>
+						{(show.amounts || show.dates) && (
+							<div className="grid grid-cols-1 gap-2">
+								{extras.map((extra, index) => (
+									<div
+										// biome-ignore lint/suspicious/noArrayIndexKey: the public data has no ids and never reorders
+										key={index}
+										className="flex items-center justify-between p-2 bg-primary/5 rounded-lg border border-primary/20"
+									>
+										<div className="flex items-center gap-2">
+											<CheckCircle className="w-4 h-4 text-primary" />
+											<span className="text-sm">
+												{show.dates
+													? shortDate(extra.paid_date)
+													: `#${index + 1}`}
+											</span>
+										</div>
+										{extra.amount !== undefined && (
+											<span className="font-mono text-sm font-semibold text-primary">
+												{money(extra.amount)}
+											</span>
+										)}
 									</div>
-									{showAmounts && (
-										<span className="font-mono text-sm font-semibold text-primary">
-											{formatCurrencySimple(
-												payment.actual_amount || 0,
-												locale,
-												currency,
-											)}
-										</span>
-									)}
-								</div>
-							))}
-						</div>
+								))}
+							</div>
+						)}
 					</div>
 				)}
 
-				{/* Payments table */}
 				<div className="overflow-x-auto">
 					<table className="table table-sm">
 						<thead>
 							<tr>
 								<th>{t("period")}</th>
 								<th>{t("status")}</th>
-								{showAmounts && (
+								{show.amounts && (
 									<>
 										<th className="text-right">{t("plannedAmount")}</th>
 										<th className="text-right">{t("actualAmount")}</th>
 									</>
 								)}
-								<th>{t("paymentDate")}</th>
+								{show.dates && <th>{t("paymentDate")}</th>}
 							</tr>
 						</thead>
 						<tbody>
-							{allExpectedPayments.map((ep) => {
-								const isPaid = ep.payment?.paid || false;
-								const hasExtraPayments = ep.extraPayments.length > 0;
-
+							{installments.map((row, index) => {
+								const style = STATUS_STYLE[row.status];
+								const Icon = style.icon;
 								return (
-									<tr
-										key={`${ep.year}-${ep.month}`}
-										className={
-											isPaid ? "bg-success/5" : ep.isOverdue ? "bg-error/5" : ""
-										}
-									>
+									<tr key={row.period ?? index} className={style.row}>
+										<td className="font-medium">
+											{row.period
+												? displayDateOnly(`${row.period}-01`, locale, {
+														month: "long",
+														year: "numeric",
+													})
+												: `#${index + 1}`}
+											{row.is_final && (
+												<span className="block text-xs font-normal text-base-content/60">
+													{t("finalInstallment")}
+												</span>
+											)}
+										</td>
 										<td>
 											<div className="flex items-center gap-2">
-												<Calendar className="w-4 h-4 text-base-content/50" />
-												<span className="font-medium">
-													{formatMonthYear(ep.month, ep.year, locale)}
+												<Icon className={`w-4 h-4 ${style.text}`} />
+												<span className={`badge badge-sm ${style.badge}`}>
+													{t(style.label)}
 												</span>
 											</div>
 										</td>
-										<td>
-											<div className="flex items-center gap-2">
-												{isPaid ? (
-													<>
-														<CheckCircle className="w-4 h-4 text-success" />
-														<span className="badge badge-success badge-sm">
-															{t("paidShort")}
-														</span>
-													</>
-												) : ep.isOverdue ? (
-													<>
-														<XCircle className="w-4 h-4 text-error" />
-														<span className="badge badge-error badge-sm">
-															{t("overdueShort")}
-														</span>
-													</>
-												) : (
-													<>
-														<Calendar className="w-4 h-4 text-warning" />
-														<span className="badge badge-warning badge-sm">
-															{t("pendingShort")}
-														</span>
-													</>
-												)}
-											</div>
-										</td>
-										{showAmounts && (
+										{show.amounts && (
 											<>
 												<td className="text-right font-mono text-sm">
-													{formatCurrencySimple(
-														ep.planned_amount,
-														locale,
-														currency,
-													)}
+													{row.status === "settled"
+														? dash
+														: money(row.planned ?? 0)}
 												</td>
 												<td className="text-right font-mono text-sm">
-													{isPaid ? (
+													{row.actual === undefined ? (
+														dash
+													) : (
 														<span
 															className={
-																ep.totalActualAmount !== ep.planned_amount
+																row.actual !== row.planned
 																	? "text-warning font-medium"
 																	: ""
 															}
 														>
-															{formatCurrencySimple(
-																ep.totalActualAmount,
-																locale,
-																currency,
-															)}
+															{money(row.actual)}
 														</span>
-													) : hasExtraPayments ? (
-														<span className="text-xs text-primary">
-															{t("extraPaymentsCount", {
-																count: ep.extraPayments.length,
-															})}
-														</span>
-													) : (
-														<span className="text-base-content/40">-</span>
 													)}
 												</td>
 											</>
 										)}
-										<td className="text-sm text-base-content/70">
-											{ep.payment?.paid_date ? (
-												formatShortDate(ep.payment.paid_date, locale)
-											) : (
-												<span className="text-base-content/40">-</span>
-											)}
-										</td>
+										{show.dates && (
+											<td className="text-sm text-base-content/70">
+												{row.paid_date ? shortDate(row.paid_date) : dash}
+											</td>
+										)}
 									</tr>
 								);
 							})}
 						</tbody>
-						{showAmounts && (
-							<tfoot>
-								<tr className="font-medium border-t-2">
-									<td colSpan={2}>{t("total")}</td>
-									<td className="text-right font-mono">
-										{formatCurrencySimple(
-											(debt.original_monthly_amount || debt.monthly_amount) *
-												(debt.original_number_of_payments ||
-													debt.number_of_payments),
-											locale,
-											currency,
-										)}
-									</td>
-									<td className="text-right font-mono">
-										{formatCurrencySimple(
-											Math.min(
-												allExpectedPayments.reduce(
-													(sum, ep) => sum + ep.totalActualAmount,
-													0,
-												) +
-													extraPayments.reduce(
-														(sum, p) => sum + (p.actual_amount || 0),
-														0,
-													),
-												(debt.down_payment || 0) +
-													(debt.original_monthly_amount ||
-														debt.monthly_amount) *
-														(debt.original_number_of_payments ||
-															debt.number_of_payments) +
-													(debt.final_payment || 0),
-											),
-											locale,
-											currency,
-										)}
-									</td>
-									<td></td>
-								</tr>
-							</tfoot>
-						)}
 					</table>
 				</div>
 			</div>
