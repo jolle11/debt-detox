@@ -67,9 +67,28 @@ function finalPaymentDate(debt) {
 		Math.max(paymentCount - 1, 0),
 	);
 	const configuredFinalDate = debt.getString("final_payment_date").slice(0, 10);
-	return configuredFinalDate > lastMonthlyDate
+	// It needs a month of its own: payments are identified by year and month.
+	return configuredFinalDate.slice(0, 7) > lastMonthlyDate.slice(0, 7)
 		? configuredFinalDate
 		: addMonthsToDateOnly(firstDate, paymentCount);
+}
+
+// Stored end of the plan. A date that disagrees with the number of payments is
+// replaced, so shortening or extending a debt always moves its end.
+function planEndDate(firstDate, paymentCount, finalAmount, configuredDate) {
+	const configured = String(configuredDate || "").slice(0, 10);
+	const lastMonthlyDate = addMonthsToDateOnly(
+		firstDate,
+		Math.max(paymentCount - 1, 0),
+	);
+	const valid =
+		finalAmount > 0
+			? configured.slice(0, 7) > lastMonthlyDate.slice(0, 7)
+			: configured.slice(0, 7) === lastMonthlyDate.slice(0, 7);
+	if (valid) return configured;
+	return finalAmount > 0
+		? addMonthsToDateOnly(firstDate, paymentCount)
+		: lastMonthlyDate;
 }
 
 module.exports = {
@@ -79,5 +98,6 @@ module.exports = {
 	isDateOnly,
 	pad,
 	periodOf,
+	planEndDate,
 	today,
 };

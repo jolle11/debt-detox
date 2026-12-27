@@ -1,4 +1,5 @@
 const MAX_PARTICIPANTS = 20;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const round = (value) => Math.round(value * 100) / 100;
 const participants = (debt) =>
 	JSON.parse(debt.getString("participants") || "[]") || [];
@@ -117,18 +118,24 @@ module.exports = {
 		const list = participants(debt);
 		if (debt.getString("completed_at") || list.length >= MAX_PARTICIPANTS)
 			throw new BadRequestError("This debt cannot be invited");
-		let recipient;
-		try {
-			recipient = app.findFirstRecordByFilter("users", "email = {:email}", {
-				email: email.trim().toLowerCase(),
-			});
-		} catch (_) {
+		const address = email.trim().toLowerCase();
+		if (!EMAIL_PATTERN.test(address) || address.length > 255)
 			throw new BadRequestError("Unable to invite this account");
-		}
+		// The answer is the same with or without an account, and it never carries
+		// a name: otherwise anyone could look up who is registered.
+		const recipient = app.findRecordsByFilter(
+			"users",
+			"email:lower = {:email}",
+			"",
+			1,
+			0,
+			{ email: address },
+		)[0];
 		const percent = inviteShare(debt, list);
 		if (
-			recipient.id === actor.id ||
-			list.some((person) => person.user_id === recipient.id) ||
+			(recipient &&
+				(recipient.id === actor.id ||
+					list.some((person) => person.user_id === recipient.id))) ||
 			percent < 0.01
 		)
 			throw new BadRequestError("Unable to invite this account");
@@ -152,9 +159,10 @@ module.exports = {
 		invitation.set("debt_id", debt.id);
 		invitation.set("debt_name", debt.getString("name"));
 		invitation.set("sender_id", actor.id);
-		invitation.set("recipient_id", recipient.id);
+		if (recipient) invitation.set("recipient_id", recipient.id);
+		invitation.set("recipient_email", address);
 		invitation.set("sender_name", actor.getString("name") || "Member");
-		invitation.set("recipient_name", recipient.getString("name") || "Member");
+		invitation.set("recipient_name", address);
 		invitation.set("status", "pending");
 		invitation.set("percent", percent);
 		invitation.set(
@@ -163,6 +171,19 @@ module.exports = {
 		);
 		app.save(invitation);
 		return invitation;
+	},
+	claimInvitations(app, user) {
+		for (const invitation of app.findRecordsByFilter(
+			"debt_invitations",
+			"recipient_id = '' && recipient_email = {:email} && status = 'pending'",
+			"",
+			0,
+			0,
+			{ email: user.getString("email").toLowerCase() },
+		)) {
+			invitation.set("recipient_id", user.id);
+			app.save(invitation);
+		}
 	},
 	join(app, debt, user) {
 		const list = participants(debt);

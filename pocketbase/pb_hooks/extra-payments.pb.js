@@ -4,14 +4,17 @@ routerAdd(
 	(e) => {
 		const collaboration = require(`${__hooks}/lib/collaboration.js`);
 		const dates = require(`${__hooks}/lib/dates.js`);
+		const debts = require(`${__hooks}/lib/debts.js`);
+		const plan = require(`${__hooks}/lib/plan.js`);
 
 		const data = new DynamicModel({
 			amount: -0,
 			strategy: "none",
 		});
 		e.bindBody(data);
+		const amount = plan.round(data.amount);
 
-		if (data.amount <= 0) {
+		if (!(amount > 0)) {
 			throw new BadRequestError("Amount must be greater than zero");
 		}
 		if (
@@ -20,143 +23,87 @@ routerAdd(
 			throw new BadRequestError("Invalid extra payment strategy");
 		}
 
-		const debtId = e.request.pathValue("id");
-		let savedPayment = null;
-		let savedDebt = null;
-
-		e.app.runInTransaction((txApp) => {
-			const debt = txApp.findRecordById("debts", debtId);
-			if (debt.get("user_id") !== e.auth.id) {
-				throw new NotFoundError("Debt not found");
-			}
+		let payment = null;
+		let debt = null;
+		e.app.runInTransaction((app) => {
+			debt = debts.owned(app, e.request.pathValue("id"), e.auth.id);
+			const state = plan.balance(debt, plan.activePayments(app, debt));
+			if (debt.getString("completed_at") || amount > state.remaining)
+				throw new BadRequestError("Amount exceeds the remaining balance");
 
 			const today = dates.today(e);
-			const payments = txApp.findCollectionByNameOrId("payments");
-			const payment = new Record(payments);
+			payment = new Record(app.findCollectionByNameOrId("payments"));
 			payment.set("debt_id", debt.id);
 			payment.set("month", parseInt(today.slice(5, 7), 10));
 			payment.set("year", parseInt(today.slice(0, 4), 10));
 			payment.set("planned_amount", 0);
-			payment.set("actual_amount", data.amount);
+			payment.set("actual_amount", amount);
 			payment.set("paid", true);
 			payment.set("paid_date", today);
 			payment.set("is_extra_payment", true);
 
-			if (data.strategy !== "none") {
-				const debtPayments = txApp.findRecordsByFilter(
-					"payments",
-					"debt_id = {:debt} && deleted = null && paid = true",
-					"",
-					0,
-					0,
-					{ debt: debt.id },
-				);
-				const paidFromPayments = debtPayments.reduce(
-					(total, item) =>
-						total + (item.get("actual_amount") || item.get("planned_amount")),
-					0,
-				);
-				const originalMonthly =
-					debt.get("original_monthly_amount") || debt.get("monthly_amount");
-				const originalPayments =
-					debt.get("original_number_of_payments") ||
-					debt.get("number_of_payments");
-				const finalAmount = debt.get("final_payment") || 0;
-				const finalPeriod = dates.finalPaymentDate(debt).slice(0, 7);
-				const isFinalPayment = (item) =>
-					!item.get("is_extra_payment") &&
-					finalPeriod !== "" &&
-					dates.periodOf(item.get("year"), item.get("month")) === finalPeriod;
-				const finalPaid = debtPayments.some(isFinalPayment);
-				// The separate final payment keeps its own amount, so only the
-				// balance owed through monthly installments is redistributed.
-				const remainingInstallmentBalance = Math.max(
-					0,
-					originalMonthly * originalPayments +
-						finalAmount -
-						paidFromPayments -
-						data.amount -
-						(finalPaid ? 0 : finalAmount),
-				);
-				const paidInstallments = debtPayments.filter(
-					(item) => !item.get("is_extra_payment") && !isFinalPayment(item),
-				).length;
-
-				payment.set("strategy_snapshot", {
-					strategy: data.strategy,
+			if (amount === state.remaining) {
+				// Nothing left to redistribute: the plan stays as it was.
+				debt.set("completed_at", today);
+				app.save(debt);
+			} else if (data.strategy !== "none") {
+				const before = {
 					monthly_amount: debt.get("monthly_amount"),
 					number_of_payments: debt.get("number_of_payments"),
 					final_payment_date: debt.getString("final_payment_date"),
-				});
+				};
+				for (const name of ["monthly_amount", "number_of_payments"])
+					if (!debt.get(`original_${name}`))
+						debt.set(`original_${name}`, before[name]);
 
-				if (!debt.get("original_monthly_amount")) {
-					debt.set("original_monthly_amount", debt.get("monthly_amount"));
-				}
-				if (!debt.get("original_number_of_payments")) {
-					debt.set(
-						"original_number_of_payments",
-						debt.get("number_of_payments"),
-					);
-				}
-
-				if (data.strategy === "reduce_amount") {
-					const remainingInstallments =
-						debt.get("number_of_payments") - paidInstallments;
-					if (remainingInstallments > 0) {
+				// The separate final payment keeps its own amount, so only the
+				// balance owed through monthly installments is redistributed.
+				const left = Math.max(
+					0,
+					plan.round(state.installmentsRemaining - amount),
+				);
+				const pending = before.number_of_payments - state.paidInstallments;
+				if (data.strategy === "reduce_amount" && left > 0) {
+					// At least a cent: the installment can't be zero.
+					if (pending > 0)
 						debt.set(
 							"monthly_amount",
-							Math.round(
-								(remainingInstallmentBalance / remainingInstallments) * 100,
-							) / 100,
+							Math.max(0.01, plan.round(left / pending)),
 						);
-					}
+				} else {
+					// Also when only the final payment is left to pay.
+					const count = Math.max(
+						1,
+						state.paidInstallments +
+							Math.ceil(plan.round(left / before.monthly_amount)),
+					);
+					debt.set("number_of_payments", count);
+					debt.set(
+						"final_payment_date",
+						dates.addMonthsToDateOnly(
+							debt.getString("first_payment_date"),
+							count - (debt.get("final_payment") > 0 ? 0 : 1),
+						),
+					);
 				}
-
-				if (data.strategy === "reduce_installments") {
-					const monthlyAmount = debt.get("monthly_amount");
-					if (monthlyAmount > 0) {
-						const newRemainingInstallments = Math.ceil(
-							Math.round((remainingInstallmentBalance / monthlyAmount) * 100) /
-								100,
-						);
-						const newNumberOfPayments = Math.max(
-							paidInstallments + newRemainingInstallments,
-							1,
-						);
-						debt.set("number_of_payments", newNumberOfPayments);
-						const finalMonthOffset =
-							newNumberOfPayments - 1 + (finalAmount > 0 ? 1 : 0);
-						debt.set(
-							"final_payment_date",
-							dates.addMonthsToDateOnly(
-								debt.getString("first_payment_date"),
-								Math.max(finalMonthOffset, 0),
-							),
-						);
-					}
-				}
-
-				txApp.save(debt);
+				payment.set("strategy_snapshot", {
+					strategy: data.strategy,
+					...before,
+					// Tells a later deletion whether the plan was edited since.
+					result: {
+						monthly_amount: debt.get("monthly_amount"),
+						number_of_payments: debt.get("number_of_payments"),
+					},
+				});
+				app.save(debt);
 			}
 
 			collaboration.stamp(payment, debt, e.auth);
-			txApp.save(payment);
-			collaboration.log(
-				txApp,
-				debt,
-				e.auth,
-				"extra_added",
-				{ amount: data.amount },
-			);
-
-			savedPayment = payment;
-			savedDebt = debt;
+			app.save(payment);
+			collaboration.log(app, debt, e.auth, "extra_added", { amount });
 		});
 
-		return e.json(200, {
-			payment: savedPayment,
-			debt: savedDebt,
-		});
+		return e.json(200, { payment, debt });
 	},
 	$apis.requireAuth("users"),
 );

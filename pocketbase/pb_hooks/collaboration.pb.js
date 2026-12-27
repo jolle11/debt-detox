@@ -15,6 +15,7 @@ routerAdd(
 				data.email,
 			);
 		});
+		$apis.enrichRecord(e, invitation);
 		return e.json(200, { invitation });
 	},
 	$apis.requireAuth("users"),
@@ -54,6 +55,7 @@ routerAdd(
 					throw new BadRequestError("Invitation no longer available");
 				collaboration.join(app, debt, e.auth);
 				invitation.set("status", "accepted");
+				invitation.set("recipient_name", e.auth.getString("name") || "Member");
 			} else throw new BadRequestError("Invalid invitation action");
 			app.save(invitation);
 			result = invitation;
@@ -151,32 +153,31 @@ onRecordEnrich((e) => {
 			"tae",
 			"opening_fee",
 		);
-	if (list.length) {
-		// Outsiders only reach a debt through its owner's public links.
-		const viewer = member ? userId : e.record.getString("user_id");
-		const person = list.find((entry) => entry.user_id === viewer);
+	else if (list.length) {
+		const person = list.find((entry) => entry.user_id === userId);
 		e.record.withCustomData(true);
 		e.record.set("my_percent", person ? person.percent : 0);
 	}
 	e.next();
 }, "debts");
 onRecordEnrich((e) => {
-		const collaboration = require(`${__hooks}/lib/collaboration.js`);
+	// The collection rules only return payments to the debt's members, so there
+	// is no need to load the debt again for each one.
 	const userId = e.requestInfo?.auth?.id || "";
-	const debt = e.app.findRecordById("debts", e.record.getString("debt_id"));
-	if (
-		!userId ||
-		!collaboration.isMember(debt, userId)
-	)
-		e.record.hide("recorded_by", "recorded_by_name", "sharing_snapshot");
-	else {
-		const snapshot = JSON.parse(
-			e.record.getString("sharing_snapshot") || "null",
-		);
-		if (snapshot && snapshot.shares) {
-			e.record.withCustomData(true);
-			e.record.set("my_percent", snapshot.shares[userId] || 0);
-		}
+	const snapshot = JSON.parse(e.record.getString("sharing_snapshot") || "null");
+	if (snapshot && snapshot.shares) {
+		e.record.withCustomData(true);
+		e.record.set("my_percent", snapshot.shares[userId] || 0);
 	}
 	e.next();
 }, "payments");
+onRecordEnrich((e) => {
+	// An id would tell the sender that the address has an account.
+	const userId = e.requestInfo?.auth?.id || "";
+	if (
+		e.record.getString("recipient_id") !== userId &&
+		e.record.getString("status") !== "accepted"
+	)
+		e.record.hide("recipient_id");
+	e.next();
+}, "debt_invitations");

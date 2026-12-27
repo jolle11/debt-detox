@@ -1,14 +1,7 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { after, before, beforeEach, test } from "node:test";
 import PocketBase from "pocketbase";
-
-const IMAGE = "debt-detox-pocketbase:integration";
-const CONTAINER = "debt-detox-pocketbase-integration";
-const VOLUME = "debt-detox-pocketbase-integration-data";
-const BASE_URL = "http://127.0.0.1:18094";
-const SUPERUSER_EMAIL = "integration-admin@debt-detox.test";
-const SUPERUSER_PASSWORD = "integration-admin-password";
+import { BASE_URL, startServer, stopServer } from "./helpers.mjs";
 
 let owner;
 let otherUser;
@@ -16,73 +9,8 @@ let admin;
 let ownerRecord;
 let debt;
 
-function docker(...args) {
-	return execFileSync("docker", args, {
-		cwd: process.cwd(),
-		encoding: "utf8",
-		stdio: ["ignore", "pipe", "pipe"],
-	});
-}
-
-async function waitForPocketBase() {
-	for (let attempt = 0; attempt < 50; attempt++) {
-		try {
-			const response = await fetch(`${BASE_URL}/api/debt-detox/health`);
-			if (response.ok) return;
-		} catch {
-			// The container is still starting.
-		}
-		await new Promise((resolve) => setTimeout(resolve, 100));
-	}
-	throw new Error("PocketBase integration container did not become healthy.");
-}
-
-function cleanup() {
-	try {
-		docker("rm", "-f", CONTAINER);
-	} catch {
-		// The container may not have been created.
-	}
-	try {
-		docker("volume", "rm", "-f", VOLUME);
-	} catch {
-		// The volume may not have been created.
-	}
-}
-
 before(async () => {
-	cleanup();
-	docker("build", "-q", "-t", IMAGE, "./pocketbase");
-	docker("volume", "create", VOLUME);
-	docker(
-		"run",
-		"--rm",
-		"-v",
-		`${VOLUME}:/pb/pb_data`,
-		IMAGE,
-		"./pocketbase",
-		"superuser",
-		"upsert",
-		SUPERUSER_EMAIL,
-		SUPERUSER_PASSWORD,
-	);
-	docker(
-		"run",
-		"-d",
-		"--name",
-		CONTAINER,
-		"-p",
-		"18094:8080",
-		"-v",
-		`${VOLUME}:/pb/pb_data`,
-		IMAGE,
-	);
-	await waitForPocketBase();
-
-	admin = new PocketBase(BASE_URL);
-	await admin
-		.collection("_superusers")
-		.authWithPassword(SUPERUSER_EMAIL, SUPERUSER_PASSWORD);
+	admin = await startServer();
 
 	ownerRecord = await admin.collection("users").create({
 		email: "owner@debt-detox.test",
@@ -120,10 +48,7 @@ beforeEach(async () => {
 });
 
 after(() => {
-	if (process.env.PB_TEST_DEBUG === "1") {
-		console.log(docker("logs", CONTAINER));
-	}
-	cleanup();
+	stopServer();
 });
 
 test("authenticated user can create a debt with server-owned immutable values", async () => {
@@ -1673,7 +1598,7 @@ test("owners cannot forge membership or audit fields through direct collection w
 });
 
 test("debt creation and invitation are atomic and self invitations are rejected", async () => {
-	for (const email of ["owner@debt-detox.test", "missing@debt-detox.test"]) {
+	for (const email of ["owner@debt-detox.test", "not-an-email"]) {
 		await assert.rejects(
 			owner.send(`/api/debt-detox/debts/${debt.id}/invite`, {
 				method: "POST",
@@ -1688,7 +1613,7 @@ test("debt creation and invitation are atomic and self invitations are rejected"
 		first_payment_date: "2026-01-01",
 		monthly_amount: 100,
 		number_of_payments: 12,
-		invite_email: "missing@debt-detox.test",
+		invite_email: "owner@debt-detox.test",
 	};
 	await assert.rejects(
 		owner.send("/api/debt-detox/debts", { method: "POST", body: input }),
@@ -1733,53 +1658,32 @@ test("public share links omit collaboration identities and payment audit metadat
 	});
 	const visitor = new PocketBase(BASE_URL);
 	const options = { headers: { "x-share-token": token } };
-	const shared = await visitor.collection("debts").getOne(debt.id, options);
-	assert.equal(shared.member_ids, undefined);
-	assert.equal(shared.participants, undefined);
-	assert.equal(shared.financed_amount, undefined);
-	assert.equal(shared.tin, undefined);
-	const payment = await visitor
-		.collection("payments")
-		.getOne(result.payment.id, options);
-	assert.equal(payment.recorded_by, undefined);
-	assert.equal(payment.recorded_by_name, undefined);
-	assert.equal(payment.sharing_snapshot, undefined);
+	const open = () => visitor.send("/api/debt-detox/share/debt", options);
+	const text = JSON.stringify(await open());
+	for (const secret of [
+		"recorded_by",
+		"sharing_snapshot",
+		"participants",
+		"member_ids",
+		"financed_amount",
+		"tin",
+		otherUser.authStore.record.id,
+		ownerRecord.id,
+		result.payment.id,
+	])
+		assert.ok(!text.includes(secret), secret);
 	assert.equal(
 		(await visitor.collection("debt_invitations").getFullList(options)).length,
 		0,
 	);
-	const foreign = await admin.collection("debts").create({
-		user_id: ownerRecord.id,
-		name: "Private",
-		entity: "Bank",
-		monthly_amount: 50,
-		number_of_payments: 12,
-		first_payment_date: "2026-01-01",
-	});
-	await owner.collection("shared_debts").create({
-		debt_id: foreign.id,
-		user_id: ownerRecord.id,
-		token: `unrelated-live-link-${foreign.id}`,
-		expires_at: "2099-01-01",
-	});
-	await assert.rejects(
-		visitor.collection("debts").getOne(foreign.id, options),
-		(e) => e.status === 404,
-	);
 	await owner
 		.collection("shared_debts")
 		.update(link.id, { expires_at: "2020-01-01" });
-	await assert.rejects(
-		visitor.collection("debts").getOne(debt.id, options),
-		(e) => e.status === 404,
-	);
+	await assert.rejects(open(), (e) => e.status === 404);
 	await owner
 		.collection("shared_debts")
 		.update(link.id, { expires_at: "2099-01-01", deleted: "2026-01-01" });
-	await assert.rejects(
-		visitor.collection("debts").getOne(debt.id, options),
-		(e) => e.status === 404,
-	);
+	await assert.rejects(open(), (e) => e.status === 404);
 });
 
 test("clean databases expose sortable timestamps used by the dashboard", async () => {
@@ -1899,26 +1803,4 @@ test("users cannot verify their own account through the API", async () => {
 		.catch(() => {});
 	const record = await admin.collection("users").getOne(ownerRecord.id);
 	assert.equal(record.verified, false);
-});
-
-test("anonymous visitors can open a shared debt link with its token", async () => {
-	const token = "a".repeat(40);
-	await owner.collection("shared_debts").create({
-		token,
-		debt_id: debt.id,
-		user_id: ownerRecord.id,
-		expires_at: new Date(Date.now() + 86400000).toISOString(),
-	});
-
-	const visitor = new PocketBase(BASE_URL);
-	const withHeader = await visitor.collection("shared_debts").getList(1, 1, {
-		headers: { "x-share-token": token },
-		filter: visitor.filter("token = {:token}", { token }),
-	});
-	assert.equal(withHeader.items.length, 1);
-
-	const debts = await visitor.collection("debts").getList(1, 1, {
-		headers: { "x-share-token": token },
-	});
-	assert.equal(debts.items[0].id, debt.id);
 });

@@ -4,108 +4,44 @@ routerAdd(
 	(e) => {
 		const collaboration = require(`${__hooks}/lib/collaboration.js`);
 		const dates = require(`${__hooks}/lib/dates.js`);
-		const { addMonthsToDateOnly } = dates;
+		const debts = require(`${__hooks}/lib/debts.js`);
+		const plan = require(`${__hooks}/lib/plan.js`);
 
-		const debtId = e.request.pathValue("id");
-		let savedDebt = null;
-
-		e.app.runInTransaction((txApp) => {
-			const debt = txApp.findRecordById("debts", debtId);
-			if (debt.get("user_id") !== e.auth.id) {
-				throw new NotFoundError("Debt not found");
-			}
-
+		let debt = null;
+		e.app.runInTransaction((app) => {
+			debt = debts.owned(app, e.request.pathValue("id"), e.auth.id);
 			const today = dates.today(e);
-			const existingPayments = txApp.findRecordsByFilter(
-				"payments",
-				"debt_id = {:debt} && deleted = null",
-				"",
-				0,
-				0,
-				{ debt: debt.id },
-			);
-			const regularByPeriod = {};
-			for (const payment of existingPayments) {
-				if (!payment.get("is_extra_payment")) {
-					regularByPeriod[`${payment.get("year")}-${payment.get("month")}`] =
-						payment;
-				}
-			}
+			const payments = plan.activePayments(app, debt);
+			const planItems = plan.items(debt);
 
-			const paymentsCollection = txApp.findCollectionByNameOrId("payments");
-			const paymentCount = debt.get("number_of_payments");
-			for (let offset = 0; offset < paymentCount; offset += 1) {
-				const period = addMonthsToDateOnly(
-					debt.getString("first_payment_date"),
-					offset,
+			// Registers only what is still owed: extra payments may already have
+			// settled some installments, and counting them would pay them twice.
+			for (const entry of planItems) {
+				const state = plan.balance(debt, payments);
+				const left = entry.isFinal
+					? state.remaining
+					: state.installmentsRemaining;
+				const existing = payments.find(
+					(payment) =>
+						!payment.get("is_extra_payment") &&
+						plan.periodOfPayment(payment) === entry.period,
 				);
-				const year = parseInt(period.slice(0, 4), 10);
-				const month = parseInt(period.slice(5, 7), 10);
-				let payment = regularByPeriod[`${year}-${month}`];
-
-				if (!payment) {
-					payment = new Record(paymentsCollection);
-					payment.set("debt_id", debt.id);
-					payment.set("month", month);
-					payment.set("year", year);
-					payment.set("planned_amount", debt.get("monthly_amount"));
-					payment.set("is_extra_payment", false);
-				}
-
-				if (!payment.get("paid")) {
-					payment.set("paid", true);
-					payment.set("actual_amount", payment.get("planned_amount"));
-					payment.set("paid_date", today);
-					collaboration.stamp(
-						payment,
-						debt,
-						e.auth,
-					);
-					txApp.save(payment);
-				}
+				if (left <= 0 || (existing && existing.get("paid"))) continue;
+				plan.markPaid(app, debt, e.auth, {
+					year: entry.year,
+					month: entry.month,
+					paidDate: today,
+					payments,
+					plan: planItems,
+				});
 			}
 
-			const finalAmount = debt.get("final_payment") || 0;
-			if (finalAmount > 0) {
-				const finalPeriod = dates.finalPaymentDate(debt);
-				const finalYear = parseInt(finalPeriod.slice(0, 4), 10);
-				const finalMonth = parseInt(finalPeriod.slice(5, 7), 10);
-				let finalPayment = regularByPeriod[`${finalYear}-${finalMonth}`];
-
-				if (!finalPayment) {
-					finalPayment = new Record(paymentsCollection);
-					finalPayment.set("debt_id", debt.id);
-					finalPayment.set("month", finalMonth);
-					finalPayment.set("year", finalYear);
-					finalPayment.set("planned_amount", finalAmount);
-					finalPayment.set("is_extra_payment", false);
-				}
-
-				if (!finalPayment.get("paid")) {
-					finalPayment.set("paid", true);
-					finalPayment.set("actual_amount", finalAmount);
-					finalPayment.set("paid_date", today);
-					collaboration.stamp(
-						finalPayment,
-						debt,
-						e.auth,
-					);
-					txApp.save(finalPayment);
-				}
-			}
-
-			debt.set("completed_at", today);
-			txApp.save(debt);
-			collaboration.log(
-				txApp,
-				debt,
-				e.auth,
-				"debt_completed",
-			);
-			savedDebt = debt;
+			if (!debt.getString("completed_at")) debt.set("completed_at", today);
+			app.save(debt);
+			collaboration.log(app, debt, e.auth, "debt_completed");
 		});
 
-		return e.json(200, { debt: savedDebt });
+		return e.json(200, { debt });
 	},
 	$apis.requireAuth("users"),
 );
