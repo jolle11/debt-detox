@@ -1,6 +1,8 @@
-# PocketBase Schema Configuration
+# PocketBase Schema
 
-## Collections to Create
+Reference of the main collections. The source of truth is `pocketbase/pb_migrations/`, applied on start; don't change collections by hand. Writes to `debts` and `payments` only go through the routes in `pocketbase/pb_hooks/`.
+
+## Collections
 
 ### 1. `debts` Collection
 
@@ -15,16 +17,12 @@
 - `number_of_payments` (Number) - Required (Número de cuotas)
 - `final_payment` (Number) - Optional (Importe de la última cuota)
 - `final_payment_date` (Date) - Required (Fecha de la última cuota)
+- `autopay` (Bool) - Installments are registered on their due date by the `debt_detox_autopay` cron
+- `autopay_since` (Date) - When it was switched on; earlier installments are left alone
 - `product_image` (File) - Optional, Max select: 1
 - `deleted` (Date) - Optional (for soft deletes)
 
-**API Rules:**
-
-- List/Search: `deleted = null && ((@request.auth.id != "" && user_id = @request.auth.id) || (@request.headers.x_share_token != "" && @collection.shared_debts.token ?= @request.headers.x_share_token && @collection.shared_debts.deleted = null && @collection.shared_debts.expires_at > @now && @collection.shared_debts.debt_id ?= id) || (@request.headers.x_share_token != "" && @collection.shared_profiles.token ?= @request.headers.x_share_token && @collection.shared_profiles.deleted = null && @collection.shared_profiles.expires_at > @now && @collection.shared_profiles.user_id ?= user_id))`
-- View: `deleted = null && ((@request.auth.id != "" && user_id = @request.auth.id) || (@request.headers.x_share_token != "" && @collection.shared_debts.token ?= @request.headers.x_share_token && @collection.shared_debts.deleted = null && @collection.shared_debts.expires_at > @now && @collection.shared_debts.debt_id ?= id) || (@request.headers.x_share_token != "" && @collection.shared_profiles.token ?= @request.headers.x_share_token && @collection.shared_profiles.deleted = null && @collection.shared_profiles.expires_at > @now && @collection.shared_profiles.user_id ?= user_id))`
-- Create: `@request.auth != null`
-- Update: `@request.auth != null`
-- Delete: `@request.auth != null`
+**API Rules:** read-only for the owner and the accepted participants, not deleted. No direct writes.
 
 ### 2. `payments` Collection
 
@@ -40,13 +38,7 @@
 - `is_extra_payment` (Bool) - Optional, Default: false (indica si es un pago personalizado/extra)
 - `deleted` (Date) - Optional (for soft deletes)
 
-**API Rules:**
-
-- List/Search: `deleted = null && ((@request.auth.id != "" && debt_id.user_id = @request.auth.id) || (@request.headers.x_share_token != "" && @collection.shared_debts.token ?= @request.headers.x_share_token && @collection.shared_debts.deleted = null && @collection.shared_debts.expires_at > @now && @collection.shared_debts.debt_id ?= debt_id) || (@request.headers.x_share_token != "" && @collection.shared_profiles.token ?= @request.headers.x_share_token && @collection.shared_profiles.deleted = null && @collection.shared_profiles.expires_at > @now && @collection.shared_profiles.user_id ?= debt_id.user_id))`
-- View: `deleted = null && ((@request.auth.id != "" && debt_id.user_id = @request.auth.id) || (@request.headers.x_share_token != "" && @collection.shared_debts.token ?= @request.headers.x_share_token && @collection.shared_debts.deleted = null && @collection.shared_debts.expires_at > @now && @collection.shared_debts.debt_id ?= debt_id) || (@request.headers.x_share_token != "" && @collection.shared_profiles.token ?= @request.headers.x_share_token && @collection.shared_profiles.deleted = null && @collection.shared_profiles.expires_at > @now && @collection.shared_profiles.user_id ?= debt_id.user_id))`
-- Create: `@request.auth != null`
-- Update: `@request.auth != null`
-- Delete: `@request.auth != null`
+**API Rules:** read-only for whoever can read their debt, not deleted. No direct writes.
 
 ### 3. `shared_debts` Collection
 
@@ -61,13 +53,7 @@
 - `show_dates` (Bool) - Required, Default: true
 - `deleted` (Date) - Optional (for soft deletes)
 
-**API Rules:**
-
-- List/Search: `deleted = null && expires_at > @now`
-- View: `deleted = null && expires_at > @now`
-- Create: `@request.auth.id != "" && @request.auth.id = user_id`
-- Update: `@request.auth.id = user_id`
-- Delete: `@request.auth.id = user_id`
+**API Rules:** the owner only. Visitors never read the collection: `GET /api/debt-detox/share/*` takes the token in `X-Share-Token` and answers with the fields the owner chose to show.
 
 ### 4. `shared_profiles` Collection
 
@@ -81,27 +67,4 @@
 - `show_completed` (Bool) - Required, Default: true
 - `deleted` (Date) - Optional (for soft deletes)
 
-**API Rules:**
-
-- List/Search: `deleted = null && expires_at > @now`
-- View: `deleted = null && expires_at > @now`
-- Create: `@request.auth.id != "" && @request.auth.id = user_id`
-- Update: `@request.auth.id = user_id`
-- Delete: `@request.auth.id = user_id`
-
-## Steps to Configure in Railway PocketBase Admin:
-
-1. Access your Railway PocketBase admin panel
-2. Go to Collections > New Collection
-3. Create `debts` collection with the fields above
-4. Create `payments` collection with the fields above
-5. Configure API rules for authentication (if needed)
-6. Test the connection with the client
-
-## Authentication (Optional)
-
-If you want to add user authentication later:
-
-- Enable Auth collection in PocketBase
-- Update API rules to use user-specific data
-- Add authentication logic to the frontend
+**API Rules:** the owner only. Visitors never read the collection: `GET /api/debt-detox/share/*` takes the token in `X-Share-Token` and answers with the fields the owner chose to show.

@@ -11,9 +11,14 @@ Producción: [debtdetox.app](https://debtdetox.app)
 - **Pagos**: marcar cuotas mensuales, registrar pagos históricos al crear una deuda que empezó en el pasado y corregir importes.
 - **Pagos extra** con tres estrategias: solo registrar, reducir número de cuotas o reducir importe mensual.
 - **Detalle por deuda** con fechas, estructura, evolución, actividad y métricas rápidas.
+- **Próximos pagos** en el dashboard: vencidos, de este mes y del que viene, con «marcar todos».
+- **Cuotas domiciliadas**: un cron de PocketBase marca cada cuota como pagada el día que vence (la cuota final, no).
+- **Plan de pago** (`/strategy`): bola de nieve y avalancha con un extra mensual, comparadas con el plan actual.
+- **Importación** de financiaciones desde CSV, con plantilla, revisión previa y detección de repetidas.
 - **Métricas** (`/metrics`) y **simulador de financiación** (`/simulator`, público e indexable, con exportación).
-- **Colaboración**: invitar a otra cuenta registrada a una financiación; ambos ven el historial y el dashboard reparte el importe a mitades. Ver [`docs/FINANCING-COLLABORATION.md`](docs/FINANCING-COLLABORATION.md).
+- **Colaboración**: invitar por correo a otras personas a una financiación, tengan cuenta o no; todos ven el historial y el dashboard aplica el porcentaje de cada uno. Ver [`docs/FINANCING-COLLABORATION.md`](docs/FINANCING-COLLABORATION.md).
 - **Enlaces públicos temporales** para una deuda o un perfil resumido, con opciones de privacidad y revocación.
+- **Recuperación de contraseña** por correo (`/reset-password`). Necesita SMTP configurado en PocketBase.
 - **Perfil**: nombre, email, contraseña y moneda preferida. Exportación de deudas.
 - **i18n**: `es`, `en`, `fr`, `de`, `pt`, `nl`, `it`, `ca`, `gl`, `eu`.
 - **SEO**: metadata, Open Graph localizado, datos estructurados, FAQ, sitemap y `robots`.
@@ -32,8 +37,9 @@ Producción: [debtdetox.app](https://debtdetox.app)
 ## Estructura
 
 ```text
-app/[locale]/       Rutas localizadas: landing, dashboard, debt/[id], metrics, profile, simulator
+app/[locale]/       Rutas localizadas: landing, dashboard, debt/[id], metrics, profile, simulator, strategy
 app/share/          Vistas públicas compartidas (Server Components, fuera del routing de locale)
+app/reset-password/ Nueva contraseña, fuera del routing de locale y sin analítica
 app/api/health      Healthcheck de la web
 components/         UI por dominio (auth, dashboard, debt, profile, landing, share...)
 contexts/           Estado global (auth, deudas)
@@ -50,10 +56,11 @@ docs/               Colaboración y runbook de Railway
 ## Flujo de datos
 
 - El cliente usa el SDK compartido de [`lib/pocketbase.ts`](lib/pocketbase.ts); la sesión vive en `pb.authStore` ([`contexts/AuthContext.tsx`](contexts/AuthContext.tsx)).
-- **Todas las escrituras** de deudas y pagos pasan por rutas personalizadas en [`pocketbase/pb_hooks/`](pocketbase/pb_hooks) (crear, editar, completar, eliminar, pagos, pagos extra, históricos, colaboración). Las reglas de las colecciones bloquean escrituras directas.
+- **Todas las escrituras** de deudas y pagos pasan por rutas personalizadas en [`pocketbase/pb_hooks/`](pocketbase/pb_hooks) (crear, editar, completar, eliminar, pagos, pagos extra, históricos, importación, colaboración). Las reglas de las colecciones bloquean escrituras directas.
 - El esquema se versiona en [`pocketbase/pb_migrations/`](pocketbase/pb_migrations); cualquier cambio de colecciones va en una migración nueva.
 - La lógica de fechas de [`lib/`](lib) replica [`pocketbase/pb_hooks/lib/dates.js`](pocketbase/pb_hooks/lib/dates.js) (hay un test de paridad).
-- Las páginas compartidas se resuelven en servidor con [`lib/shareData.ts`](lib/shareData.ts).
+- El plan de cuotas y el saldo se calculan en [`lib/paymentPlan.ts`](lib/paymentPlan.ts), que replica [`pocketbase/pb_hooks/lib/plan.js`](pocketbase/pb_hooks/lib/plan.js). Solo cuentan los pagos registrados: una cuota vencida sin registrar sigue pendiente.
+- Las páginas compartidas se resuelven en servidor con [`lib/shareData.ts`](lib/shareData.ts), a través de `GET /api/debt-detox/share/debt` y `/share/profile`. Esas rutas devuelven solo lo que el propietario eligió mostrar; el token no da acceso a las colecciones.
 
 ## Puesta en marcha
 
@@ -101,12 +108,14 @@ pnpm pb:reset-user-password  # Resetear la contraseña de un usuario de PocketBa
 - `/<locale>/debt/[id]`: detalle de una deuda
 - `/<locale>/metrics`: métricas
 - `/<locale>/simulator`: simulador de financiación
+- `/<locale>/strategy`: plan de pago (bola de nieve y avalancha)
+- `/reset-password`: elegir contraseña nueva desde el correo
 - `/<locale>/profile`: ajustes de usuario
 - `/share/[token]` y `/share/profile/[token]`: vistas públicas compartidas
 
 ## Despliegue
 
-Web y PocketBase se despliegan en Railway (healthchecks en `/api/health` y `/api/debt-detox/health`, backups automáticos de PocketBase). El procedimiento de migración, despliegue y rollback está en [`docs/POCKETBASE-RAILWAY-RUNBOOK.md`](docs/POCKETBASE-RAILWAY-RUNBOOK.md).
+Cada push a `main` pasa por [`ci.yml`](.github/workflows/ci.yml) (lint, tests y build) y Railway espera a que termine bien. Web y PocketBase se despliegan en Railway (healthchecks en `/api/health` y `/api/debt-detox/health`, backups automáticos de PocketBase). El procedimiento de migración, despliegue y rollback está en [`docs/POCKETBASE-RAILWAY-RUNBOOK.md`](docs/POCKETBASE-RAILWAY-RUNBOOK.md).
 
 ## Convenciones
 

@@ -40,10 +40,14 @@ The debt-detox app is designed to help users track and manage their financial co
 ## Architecture
 
 - **Framework**: Next.js 16 with App Router; localized routes live in `app/[locale]/` (next-intl, messages in `messages/*.json`, middleware in `proxy.ts`)
-- **Public share links**: `app/share/` (outside the locale routing), rendered as Server Components with data from `lib/shareData.ts`
+- **Public share links**: `app/share/` (outside the locale routing), with data from `lib/shareData.ts`, which calls the `share.pb.js` routes. Share tokens give no access to the collections
+- **Password reset**: `app/reset-password/` (outside the locale routing, no analytics because the URL carries a token)
 - **Backend**: PocketBase (`pocketbase/`). All debt/payment writes go through custom routes in `pocketbase/pb_hooks/*.pb.js`; collection API rules block direct writes. Schema changes go in `pocketbase/pb_migrations/`
 - **Client data**: `lib/pocketbase.ts` (shared client), TanStack Query hooks in `hooks/`, contexts in `contexts/`
-- **Calculations**: `utils/debtCalculations.ts` and `lib/` (dates, sorting, formatting); date logic mirrors `pocketbase/pb_hooks/lib/dates.js`
+- **Calculations**: `utils/debtCalculations.ts` and `lib/` (dates, sorting, formatting); date logic mirrors `pocketbase/pb_hooks/lib/dates.js`. The plan and the balance come from `lib/paymentPlan.ts`, which mirrors `pocketbase/pb_hooks/lib/plan.js`: only registered payments count, overdue ones are still owed
+- **Planning**: `lib/upcomingPayments.ts`, `lib/payoffStrategy.ts` and `lib/importDebts.ts` (CSV)
+- **Modals**: wrap them in `components/ui/Modal.tsx` (focus, Escape, dialog role)
+- **Translations**: every key must exist in the 10 `messages/*.json`; `tests/unit/messages.test.mjs` checks it
 - **Styling**: Tailwind CSS v4 with DaisyUI
 - **Lint/format**: Biome; commits follow Conventional Commits (commitlint + husky)
 
