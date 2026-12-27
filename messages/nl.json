@@ -16,12 +16,12 @@
 		"cancel": "Annuleren",
 		"pending": "Uitnodiging voor {name} in afwachting · verloopt op {date}",
 		"cancelInvitation": "Uitnodiging annuleren",
-		"email": "E-mail van een geregistreerde persoon",
-		"optionalEmail": "Een geregistreerde persoon uitnodigen (optioneel)",
+		"email": "E-mail van de andere persoon",
+		"optionalEmail": "Iemand anders uitnodigen (optioneel)",
 		"invite": "Uitnodigen voor 50%",
-		"inviteHelp": "De uitnodiging verschijnt op het dashboard en verloopt na 7 dagen. Tot acceptatie is er geen toegang en veranderen de totalen niet.",
+		"inviteHelp": "We sturen geen e-mail, dus laat het zelf weten. De uitnodiging verschijnt op het dashboard zodra diegene met dat adres inlogt, ook als er nog geen account is. Ze verloopt na 7 dagen; tot acceptatie is er geen toegang en veranderen de totalen niet.",
 		"sent": "Uitnodiging verzonden",
-		"inviteError": "Uitnodigen mislukt. Controleer of het e-mailadres bij een ander geregistreerd account hoort en er geen uitnodiging openstaat.",
+		"inviteError": "Uitnodigen mislukt. Controleer of het niet je eigen e-mailadres is en er geen uitnodiging openstaat.",
 		"actionError": "Actie mislukt. Vernieuw de pagina en probeer opnieuw.",
 		"loadError": "Uitnodigingen konden niet worden geladen.",
 		"yourRemaining": "Jouw resterende bedrag",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Totale termijn",
 		"recordedBy": "Geregistreerd door {name}",
 		"fullAmounts": "Totaalbedragen van de financiering (jouw deel: {percent}%)",
-		"inviteFormHelp": "De uitnodiging verschijnt op het dashboard en verloopt na 7 dagen. Tot acceptatie is er geen toegang en veranderen de totalen niet. Laat het e-mailadres leeg om zonder gekoppeld account te blijven delen.",
+		"inviteFormHelp": "We sturen geen e-mail, dus laat het zelf weten. De uitnodiging verschijnt op het dashboard zodra diegene met dat adres inlogt, ook als er nog geen account is. Ze verloopt na 7 dagen; tot acceptatie is er geen toegang en veranderen de totalen niet. Laat het e-mailadres leeg om te delen zonder iemand te koppelen.",
 		"activity": {
 			"title": "Recente activiteit",
 			"loading": "Activiteit laden…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "heropende de financiering",
 				"debt_edited": "bewerkte de voorwaarden",
 				"historical_confirmed": "bevestigde eerdere termijnen",
-				"split_changed": "heeft de verdeling van de termijn gewijzigd"
+				"split_changed": "heeft de verdeling van de termijn gewijzigd",
+				"autopay_marked": "registreerde de termijn van {period} via automatische incasso"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Schuld Toevoegen",
 		"profile": "Profiel",
 		"metrics": "Statistieken",
-		"simulator": "Simulator"
+		"simulator": "Simulator",
+		"strategy": "Aflosplan"
 	},
 	"dashboard": {
 		"title": "Uw Financieringen",
@@ -264,7 +266,10 @@
 			"noAccount": "Heeft u geen account?",
 			"signUpLink": "Registreer hier",
 			"error": "Fout bij inloggen",
-			"tooManyAttempts": "Te veel mislukte pogingen. Wacht {seconds}s voordat u het opnieuw probeert."
+			"tooManyAttempts": "Te veel mislukte pogingen. Wacht {seconds}s voordat u het opnieuw probeert.",
+			"forgotLink": "Wachtwoord vergeten?",
+			"invalidCredentials": "Het e-mailadres of wachtwoord klopt niet.",
+			"rateLimited": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw."
 		},
 		"register": {
 			"title": "Account Aanmaken",
@@ -297,6 +302,26 @@
 			"checking": "Sessie controleren...",
 			"invalid": "Ongeldige sessie",
 			"close": "Sluiten"
+		},
+		"forgot": {
+			"tooMany": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
+			"title": "Wachtwoord herstellen",
+			"subtitle": "We sturen je een link om een nieuw wachtwoord te kiezen",
+			"email": "E-mail",
+			"submit": "Link versturen",
+			"sent": "Als er een account met dat e-mailadres is, ontvang je binnen enkele minuten een link. Kijk ook in je spammap.",
+			"error": "Verbinden mislukt. Probeer het zo opnieuw.",
+			"back": "Terug naar inloggen"
+		},
+		"reset": {
+			"unavailable": "Verbinden mislukt. Probeer het zo opnieuw.",
+			"title": "Nieuw wachtwoord",
+			"password": "Nieuw wachtwoord",
+			"confirmPassword": "Herhaal het wachtwoord",
+			"submit": "Wachtwoord wijzigen",
+			"done": "Wachtwoord gewijzigd. Je kunt nu inloggen met het nieuwe.",
+			"invalid": "De link is ongeldig of verlopen. Vraag een nieuwe aan via ‘Wachtwoord vergeten?’.",
+			"goHome": "Naar Debt Detox"
 		}
 	},
 	"landing": {
@@ -437,7 +462,9 @@
 				"tae": "JKP (%)",
 				"suggested": "Voorgestelde termijn: {amount}",
 				"useSuggested": "Deze termijn gebruiken"
-			}
+			},
+			"autopay": "Betaald via automatische incasso",
+			"autopayDescription": "Elke termijn wordt vanaf vandaag op de vervaldag als betaald gemarkeerd. De eindtermijn telt niet mee."
 		},
 		"shared": {
 			"badge": "Gedeeld"
@@ -447,7 +474,9 @@
 			"submit": "Wijzigingen Opslaan",
 			"submitting": "Opslaan...",
 			"success": "Financiering succesvol bijgewerkt!",
-			"error": "Fout bij bijwerken van financiering"
+			"error": "Fout bij bijwerken van financiering",
+			"correctTotal": "Ook het totaalbedrag corrigeren",
+			"correctTotalDescription": "Laat aangevinkt als de gegevens fout waren. Vink uit als de termijnen zijn veranderd maar je evenveel verschuldigd bent."
 		},
 		"delete": {
 			"title": "Financiering Verwijderen",
@@ -500,7 +529,8 @@
 			"description": "Deze financiering is gemarkeerd als voltooid. Als u een betaling uitvinkt, wordt deze weer als lopend weergegeven. Wilt u doorgaan?",
 			"confirm": "Ja, heractiveren",
 			"cancel": "Annuleren"
-		}
+		},
+		"autopay": "Automatische incasso"
 	},
 	"profile": {
 		"groups": {
@@ -592,7 +622,9 @@
 		"markAsPaid": "Markeren als betaald",
 		"allPaymentsCompleted": "Alle betalingen voltooid",
 		"nextPayment": "Volgende termijn",
-		"paymentsCompleted": "termijnen voltooid"
+		"paymentsCompleted": "termijnen voltooid",
+		"overdue": "{count, plural, =1 {# achterstallig} other {# achterstallig}}",
+		"nothingDue": "Deze maand niets te betalen"
 	},
 	"debtDetail": {
 		"title": "Schulddetail",
@@ -718,13 +750,25 @@
 			"status": "Status",
 			"plannedAmount": "Gepland Bedrag",
 			"actualAmount": "Werkelijk Bedrag",
-			"paymentDate": "Betalingsdatum"
+			"paymentDate": "Betalingsdatum",
+			"actions": "Acties"
 		},
 		"statusPaid": "Betaald",
 		"statusOverdue": "Achterstallig",
 		"statusPending": "In afwachting",
 		"totalLabel": "Totaal",
-		"noPayments": "Er zijn geen betalingen geregistreerd voor deze financiering."
+		"noPayments": "Er zijn geen betalingen geregistreerd voor deze financiering.",
+		"actions": {
+			"editAmount": "Bedrag bewerken",
+			"deleteExtra": "Extra betaling verwijderen",
+			"save": "Opslaan",
+			"cancel": "Annuleren",
+			"unmark": "Markering als betaald opheffen",
+			"markPaid": "Als betaald markeren"
+		},
+		"statusSettled": "Voldaan",
+		"finalPayment": "Eindtermijn",
+		"planNotRestored": "Extra betaling verwijderd. Het plan was daarna bewerkt, dus de huidige termijnen blijven staan."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Termijnen",
@@ -816,7 +860,8 @@
 			"plannedAmount": "Gepland bedrag",
 			"actualAmount": "Werkelijk bedrag",
 			"paymentDate": "Betaaldatum",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# extra betaling} other {# extra betalingen}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# extra betaling} other {# extra betalingen}})",
+			"settledShort": "Voldaan"
 		},
 		"profile": {
 			"titleFallback": "Financieel overzicht",
@@ -1055,5 +1100,84 @@
 		},
 		"createDebt": "Financiering met deze gegevens aanmaken",
 		"disclaimer": "Indicatieve simulatie met annuïteitenaflossing tegen vaste rente. De werkelijke voorwaarden bepaalt elke kredietverstrekker."
+	},
+	"upcoming": {
+		"finalPayment": "Eindtermijn",
+		"autopay": "Automatische incasso",
+		"title": "Komende betalingen",
+		"overdue": "Achterstallig",
+		"thisMonth": "Deze maand",
+		"nextMonth": "Volgende maand",
+		"markAll": "Alles als betaald markeren",
+		"confirmAll": "{count} als betaald markeren?",
+		"confirm": "Bevestigen",
+		"cancel": "Annuleren",
+		"markOne": "Als betaald markeren: {name}",
+		"showAll": "Alle {count} tonen",
+		"showLess": "Minder tonen"
+	},
+	"strategy": {
+		"title": "Plan om schuldenvrij te worden",
+		"subtitle": "Vergelijk in welke volgorde je aflost en wanneer je klaar zou zijn.",
+		"empty": "Je hebt geen financieringen met openstaande betalingen.",
+		"backToDashboard": "Terug naar dashboard",
+		"extra": "Extra bedrag dat je per maand kunt betalen",
+		"rollover": "Zodra een financiering is afgelost, gaat de termijn naar de volgende.",
+		"baseline": "Met je huidige termijnen ben je klaar in {date}",
+		"interest": "nog te betalen rente",
+		"monthsSaved": "{count, plural, =0 {Zelfde einddatum als nu} =1 {1 maand eerder} other {# maanden eerder}}",
+		"interestSaved": "Bespaarde rente",
+		"order": "Volgorde van aflossing",
+		"snowball": {
+			"title": "Sneeuwbal",
+			"description": "Kleinste schuld eerst: sneller resultaat."
+		},
+		"avalanche": {
+			"title": "Lawine",
+			"description": "Hoogste rente eerst: je betaalt minder rente."
+		},
+		"withoutRate": "{count, plural, =1 {# financiering zonder rente of gefinancierd bedrag telt als rentevrij.} other {# financieringen zonder rente of gefinancierd bedrag tellen als rentevrij.}}",
+		"disclaimer": "Schatting met vaste rente, zonder kosten voor vervroegd aflossen."
+	},
+	"importDebts": {
+		"button": "Importeren",
+		"title": "Financieringen importeren uit CSV",
+		"description": "Eén financiering per rij. Download het sjabloon, vul het in met je spreadsheet en sla op als CSV. Datums: JJJJ-MM-DD of DD/MM/JJJJ.",
+		"template": "Sjabloon downloaden",
+		"templateName": "debt-detox-sjabloon",
+		"file": "CSV-bestand",
+		"summary": "{ready} van {total} klaar om te importeren",
+		"wrong": "{count, plural, =1 {# rij met fouten} other {# rijen met fouten}}",
+		"line": "Rij",
+		"duplicate": "Dubbel",
+		"check": "Controleer: {columns}",
+		"includeDuplicates": "Ook dubbele importeren ({count})",
+		"markHistory": "Termijnen van eerdere maanden als betaald markeren",
+		"cancel": "Annuleren",
+		"submit": "Importeren ({count})",
+		"done": "{count, plural, =1 {# financiering geïmporteerd} other {# financieringen geïmporteerd}}",
+		"errors": {
+			"unreadable": "Bestand niet leesbaar. Het moet een CSV kleiner dan 1 MB zijn.",
+			"empty": "Het bestand bevat geen financieringen.",
+			"tooMany": "Maximaal {max} rijen per keer.",
+			"missingColumns": "Ontbrekende kolommen: {columns}",
+			"failed": "Importeren mislukt, er is niets opgeslagen. Probeer het opnieuw."
+		},
+		"columns": {
+			"name": "Naam",
+			"entity": "Instelling",
+			"first_payment_date": "Eerste termijn",
+			"monthly_amount": "Maandbedrag",
+			"number_of_payments": "Aantal termijnen",
+			"final_payment_date": "Laatste termijn",
+			"down_payment": "Aanbetaling",
+			"final_payment": "Slotbetaling",
+			"financed_amount": "Gefinancierd bedrag",
+			"tin": "Nominale rente",
+			"tae": "JKP",
+			"opening_fee": "Afsluitkosten",
+			"is_shared": "Gedeeld",
+			"autopay": "Automatische incasso"
+		}
 	}
 }

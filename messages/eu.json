@@ -16,12 +16,12 @@
 		"cancel": "Utzi",
 		"pending": "{name}(r)entzako gonbidapena zain · {date}(e)an iraungiko da",
 		"cancelInvitation": "Bertan behera utzi gonbidapena",
-		"email": "Erregistratutako pertsona baten posta",
-		"optionalEmail": "Gonbidatu erregistratutako pertsona bat (aukerakoa)",
+		"email": "Beste pertsonaren posta",
+		"optionalEmail": "Gonbidatu beste pertsona bat (aukerakoa)",
 		"invite": "Gonbidatu % 50ean",
-		"inviteHelp": "Gonbidapena bere panelean agertuko da eta 7 egunean iraungiko da. Onartu arte ez du sarbiderik izango eta ez dira bere guztizkoak aldatuko.",
+		"inviteHelp": "Ez dugu mezurik bidaltzen: abisatu zuk. Gonbidapena bere panelean ikusiko du posta horrekin sartzean, oraindik konturik ez badu ere. 7 egunean iraungiko da eta onartu arte ez du sarbiderik izango, ezta bere guztizkoak aldatuko ere.",
 		"sent": "Gonbidapena bidalita",
-		"inviteError": "Ezin izan da gonbidatu. Egiaztatu posta erregistratutako beste kontu batena dela eta ez dagoela gonbidapenik zain.",
+		"inviteError": "Ezin izan da gonbidatu. Egiaztatu posta ez dela zurea eta ez dagoela gonbidapenik zain.",
 		"actionError": "Ezin izan da ekintza egin. Eguneratu eta saiatu berriro.",
 		"loadError": "Ezin izan dira gonbidapenak kargatu.",
 		"yourRemaining": "Zure zenbateko zorra",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Kuota osoa",
 		"recordedBy": "{name}(e)k erregistratua",
 		"fullAmounts": "Finantziazioaren zenbateko osoak (zure zatia: % {percent})",
-		"inviteFormHelp": "Gonbidapena bere panelean agertuko da eta 7 egunean iraungiko da. Onartu arte ez du sarbiderik izango eta ez dira bere guztizkoak aldatuko. Posta hutsik utz dezakezu eta lotu gabeko aukera partekatua erabiltzen jarraitu.",
+		"inviteFormHelp": "Ez dugu mezurik bidaltzen: abisatu zuk. Gonbidapena bere panelean ikusiko du posta horrekin sartzean, oraindik konturik ez badu ere. 7 egunean iraungiko da eta onartu arte ez du sarbiderik izango, ezta bere guztizkoak aldatuko ere. Posta hutsik utz dezakezu inor lotu gabe partekatzeko.",
 		"activity": {
 			"title": "Azken jarduera",
 			"loading": "Jarduera kargatzen…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "finantziazioa berraktibatu du",
 				"debt_edited": "baldintzak editatu ditu",
 				"historical_confirmed": "aurreko kuotak berretsi ditu",
-				"split_changed": "kuotaren banaketa aldatu du"
+				"split_changed": "kuotaren banaketa aldatu du",
+				"autopay_marked": "{period} kuota helbideratze bidez erregistratu du"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Gehitu zorra",
 		"profile": "Profila",
 		"metrics": "Metrikak",
-		"simulator": "Simulagailua"
+		"simulator": "Simulagailua",
+		"strategy": "Ordainketa-plana"
 	},
 	"dashboard": {
 		"title": "Zure finantziazioak",
@@ -264,7 +266,10 @@
 			"noAccount": "Ez duzu konturik?",
 			"signUpLink": "Erregistratu hemen",
 			"error": "Errorea saioa hastean",
-			"tooManyAttempts": "Huts egindako saiakera gehiegi. Itxaron {seconds}s berriro saiatu aurretik."
+			"tooManyAttempts": "Huts egindako saiakera gehiegi. Itxaron {seconds}s berriro saiatu aurretik.",
+			"forgotLink": "Pasahitza ahaztu duzu?",
+			"invalidCredentials": "Posta edo pasahitza ez da zuzena.",
+			"rateLimited": "Saiakera gehiegi. Itxaron minutu batzuk eta saiatu berriro."
 		},
 		"register": {
 			"title": "Sortu kontua",
@@ -297,6 +302,26 @@
 			"checking": "Saioa egiaztatzen...",
 			"invalid": "Saio baliogabea",
 			"close": "Itxi"
+		},
+		"forgot": {
+			"tooMany": "Saiakera gehiegi. Itxaron minutu batzuk eta saiatu berriro.",
+			"title": "Berreskuratu pasahitza",
+			"subtitle": "Esteka bat bidaliko dizugu berri bat aukeratzeko",
+			"email": "Posta",
+			"submit": "Bidali esteka",
+			"sent": "Posta horrekin konturik badago, esteka bat jasoko duzu minutu gutxitan. Begiratu spam karpetan ere.",
+			"error": "Ezin izan da konektatu. Saiatu berriro une batean.",
+			"back": "Itzuli saioa hastera"
+		},
+		"reset": {
+			"unavailable": "Ezin izan da konektatu. Saiatu berriro une batean.",
+			"title": "Pasahitz berria",
+			"password": "Pasahitz berria",
+			"confirmPassword": "Errepikatu pasahitza",
+			"submit": "Aldatu pasahitza",
+			"done": "Pasahitza aldatu da. Berriarekin has dezakezu saioa.",
+			"invalid": "Esteka ez da baliozkoa edo iraungi da. Eskatu berri bat «Pasahitza ahaztu duzu?» aukeratik.",
+			"goHome": "Joan Debt Detoxera"
 		}
 	},
 	"landing": {
@@ -437,7 +462,9 @@
 				"tae": "TAE (%)",
 				"suggested": "Iradokitako kuota: {amount}",
 				"useSuggested": "Erabili kuota hau"
-			}
+			},
+			"autopay": "Kuota helbideratuak",
+			"autopayDescription": "Kuota bakoitza epemugan markatzen da ordainduta, gaurtik aurrera. Azken kuota ez da sartzen."
 		},
 		"shared": {
 			"badge": "Partekatua"
@@ -447,7 +474,9 @@
 			"submit": "Gorde aldaketak",
 			"submitting": "Gordetzen...",
 			"success": "Finantziazioa behar bezala eguneratu da!",
-			"error": "Errorea finantziazioa eguneratzean"
+			"error": "Errorea finantziazioa eguneratzean",
+			"correctTotal": "Zuzendu guztizko zenbatekoa ere",
+			"correctTotalDescription": "Utzi markatuta datuak oker bazeuden. Kendu marka kuotak aldatu badira baina zor bera baduzu."
 		},
 		"delete": {
 			"title": "Ezabatu finantziazioa",
@@ -500,7 +529,8 @@
 			"description": "Finantziazio hau osatutzat markatuta dago. Ordainketa baten marka kentzen baduzu, berriro martxan egongo da. Jarraitu nahi duzu?",
 			"confirm": "Bai, berraktibatu",
 			"cancel": "Utzi"
-		}
+		},
+		"autopay": "Helbideratuta"
 	},
 	"profile": {
 		"groups": {
@@ -592,7 +622,9 @@
 		"markAsPaid": "Markatu ordaindutzat",
 		"allPaymentsCompleted": "Ordainketa guztiak osatuta",
 		"nextPayment": "Hurrengo kuota",
-		"paymentsCompleted": "kuota osatuta"
+		"paymentsCompleted": "kuota osatuta",
+		"overdue": "{count, plural, =1 {# iraungita} other {# iraungita}}",
+		"nothingDue": "Hilabete honetan kuotarik ez"
 	},
 	"debtDetail": {
 		"title": "Zorraren xehetasuna",
@@ -718,13 +750,25 @@
 			"status": "Egoera",
 			"plannedAmount": "Aurreikusitako zenbatekoa",
 			"actualAmount": "Benetako zenbatekoa",
-			"paymentDate": "Ordainketa-data"
+			"paymentDate": "Ordainketa-data",
+			"actions": "Ekintzak"
 		},
 		"statusPaid": "Ordaindua",
 		"statusOverdue": "Epez kanpo",
 		"statusPending": "Ordaintzeko",
 		"totalLabel": "Guztira",
-		"noPayments": "Ez dago ordainketarik erregistratuta finantziazio honetarako."
+		"noPayments": "Ez dago ordainketarik erregistratuta finantziazio honetarako.",
+		"actions": {
+			"editAmount": "Editatu zenbatekoa",
+			"deleteExtra": "Ezabatu ordainketa gehigarria",
+			"save": "Gorde",
+			"cancel": "Utzi",
+			"unmark": "Kendu ordainduta marka",
+			"markPaid": "Markatu ordainduta"
+		},
+		"statusSettled": "Kitatuta",
+		"finalPayment": "Azken kuota",
+		"planNotRestored": "Ordainketa gehigarria ezabatu da. Plana gero editatu zenez, uneko kuotak mantentzen dira."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Kuotak",
@@ -816,7 +860,8 @@
 			"plannedAmount": "Aurreikusitako zenbatekoa",
 			"actualAmount": "Benetako zenbatekoa",
 			"paymentDate": "Ordainketa-data",
-			"extraPaymentsCount": "(+ {count, plural, =1 {ordainketa gehigarri #} other {# ordainketa gehigarri}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {ordainketa gehigarri #} other {# ordainketa gehigarri}})",
+			"settledShort": "Kitatuta"
 		},
 		"profile": {
 			"titleFallback": "Finantza-laburpena",
@@ -1055,5 +1100,84 @@
 		},
 		"createDebt": "Sortu finantziazioa datu hauekin",
 		"disclaimer": "Simulazio orientagarria, interes finkoko amortizazio-sistema frantsesarekin. Benetako baldintzak erakunde bakoitzak ezartzen ditu."
+	},
+	"upcoming": {
+		"finalPayment": "Azken kuota",
+		"autopay": "Helbideratuta",
+		"title": "Hurrengo ordainketak",
+		"overdue": "Iraungita",
+		"thisMonth": "Hilabete honetan",
+		"nextMonth": "Datorren hilabetean",
+		"markAll": "Markatu denak ordainduta",
+		"confirmAll": "{count} ordainduta markatu?",
+		"confirm": "Berretsi",
+		"cancel": "Utzi",
+		"markOne": "Markatu ordainduta: {name}",
+		"showAll": "Ikusi denak ({count})",
+		"showLess": "Ikusi gutxiago"
+	},
+	"strategy": {
+		"title": "Zorretatik ateratzeko plana",
+		"subtitle": "Alderatu finantzaketak zein ordenatan kitatu eta noiz amaituko zenukeen.",
+		"empty": "Ez duzu ordaintzeke dagoen finantzaketarik.",
+		"backToDashboard": "Itzuli panelera",
+		"extra": "Hilero gehiago ordain dezakezuna",
+		"rollover": "Finantzaketa bat kitatzean, haren kuota hurrengoa ordaintzera pasatzen da.",
+		"baseline": "Uneko kuotekin amaiera: {date}",
+		"interest": "ordaintzeko interesak",
+		"monthsSaved": "{count, plural, =0 {Oraingo epe bera} =1 {Hilabete lehenago} other {# hilabete lehenago}}",
+		"interestSaved": "Interesetan aurreztua",
+		"order": "Kitatzeko ordena",
+		"snowball": {
+			"title": "Elur-bola",
+			"description": "Lehenik zor txikiena: emaitzak lehenago ikusten dira."
+		},
+		"avalanche": {
+			"title": "Elur-jausia",
+			"description": "Lehenik interes handiena duena: interes gutxiago ordaintzen duzu."
+		},
+		"withoutRate": "{count, plural, =1 {Finantzaketa # TINik eta finantzatutako zenbatekorik gabe: interesik gabe kalkulatzen da.} other {# finantzaketa TINik eta finantzatutako zenbatekorik gabe: interesik gabe kalkulatzen dira.}}",
+		"disclaimer": "Interes finkoko estimazioa, aldez aurreko amortizazio-komisiorik gabe."
+	},
+	"importDebts": {
+		"button": "Inportatu",
+		"title": "Inportatu finantzaketak CSVtik",
+		"description": "Finantzaketa bat errenkadako. Deskargatu txantiloia, bete kalkulu-orrian eta gorde CSV gisa. Datak: UUUU-HH-EE edo EE/HH/UUUU.",
+		"template": "Deskargatu txantiloia",
+		"templateName": "debt-detox-txantiloia",
+		"file": "CSV fitxategia",
+		"summary": "{total}tik {ready} inportatzeko prest",
+		"wrong": "{count, plural, =1 {errenkada # erroreekin} other {# errenkada erroreekin}}",
+		"line": "Errenkada",
+		"duplicate": "Errepikatua",
+		"check": "Berrikusi: {columns}",
+		"includeDuplicates": "Inportatu errepikatuak ere ({count})",
+		"markHistory": "Markatu ordainduta aurreko hilabeteetako kuotak",
+		"cancel": "Utzi",
+		"submit": "Inportatu ({count})",
+		"done": "{count, plural, =1 {Finantzaketa # inportatu da} other {# finantzaketa inportatu dira}}",
+		"errors": {
+			"unreadable": "Ezin izan da fitxategia irakurri. 1 MB baino txikiagoko CSV bat izan behar du.",
+			"empty": "Fitxategiak ez du finantzaketarik.",
+			"tooMany": "Gehienez {max} errenkada inporta daitezke aldi berean.",
+			"missingColumns": "Zutabeak falta dira: {columns}",
+			"failed": "Ezin izan da inportatu eta ez da ezer gorde. Saiatu berriro."
+		},
+		"columns": {
+			"name": "Izena",
+			"entity": "Erakundea",
+			"first_payment_date": "Lehen kuota",
+			"monthly_amount": "Hileko kuota",
+			"number_of_payments": "Kuota kopurua",
+			"final_payment_date": "Azken kuotaren data",
+			"down_payment": "Hasierako ordainketa",
+			"final_payment": "Azken zenbatekoa",
+			"financed_amount": "Finantzatutako zenbatekoa",
+			"tin": "TIN",
+			"tae": "UTB",
+			"opening_fee": "Irekitze-komisioa",
+			"is_shared": "Partekatua",
+			"autopay": "Helbideratuta"
+		}
 	}
 }

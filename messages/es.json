@@ -16,12 +16,12 @@
 		"cancel": "Cancelar",
 		"pending": "Invitación pendiente para {name} · caduca el {date}",
 		"cancelInvitation": "Cancelar invitación",
-		"email": "Correo de una persona registrada",
-		"optionalEmail": "Invitar a una persona registrada (opcional)",
+		"email": "Correo de la otra persona",
+		"optionalEmail": "Invitar a otra persona (opcional)",
 		"invite": "Invitar al 50 %",
-		"inviteHelp": "La invitación aparece en su dashboard y caduca a los 7 días. Hasta que acepte no tendrá acceso ni se cambiarán sus totales.",
+		"inviteHelp": "No enviamos ningún correo: avísale tú. Verá la invitación en su dashboard al entrar con ese correo, aunque todavía no tenga cuenta. Caduca a los 7 días y hasta que acepte no tendrá acceso ni cambiarán sus totales.",
 		"sent": "Invitación enviada",
-		"inviteError": "No se pudo invitar. Comprueba que el correo pertenece a otra cuenta registrada y que no hay una invitación pendiente.",
+		"inviteError": "No se pudo invitar. Comprueba que el correo no es el tuyo y que no hay ya una invitación pendiente.",
 		"actionError": "No se pudo realizar la acción. Actualiza e inténtalo de nuevo.",
 		"loadError": "No se pudieron cargar las invitaciones.",
 		"yourRemaining": "Tu importe pendiente",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Cuota total",
 		"recordedBy": "Registrado por {name}",
 		"fullAmounts": "Importes totales de la financiación (tu parte: {percent} %)",
-		"inviteFormHelp": "La invitación aparece en su dashboard y caduca a los 7 días. Hasta que acepte no tendrá acceso ni se cambiarán sus totales. Puedes dejar el correo vacío y seguir usando la opción compartida sin vincular.",
+		"inviteFormHelp": "No enviamos ningún correo: avísale tú. Verá la invitación en su dashboard al entrar con ese correo, aunque todavía no tenga cuenta. Caduca a los 7 días y hasta que acepte no tendrá acceso ni cambiarán sus totales. Puedes dejar el correo vacío y compartirla sin vincular a nadie.",
 		"activity": {
 			"title": "Actividad reciente",
 			"loading": "Cargando actividad…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "reactivó la financiación",
 				"debt_edited": "editó las condiciones",
 				"historical_confirmed": "confirmó las cuotas anteriores",
-				"split_changed": "cambió el reparto de la cuota"
+				"split_changed": "cambió el reparto de la cuota",
+				"autopay_marked": "registró por domiciliación la cuota de {period}"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Añadir Deuda",
 		"profile": "Perfil",
 		"metrics": "Métricas",
-		"simulator": "Simulador"
+		"simulator": "Simulador",
+		"strategy": "Plan de pago"
 	},
 	"dashboard": {
 		"title": "Tus Financiaciones",
@@ -264,7 +266,10 @@
 			"noAccount": "¿No tienes cuenta?",
 			"signUpLink": "Regístrate aquí",
 			"error": "Error al iniciar sesión",
-			"tooManyAttempts": "Demasiados intentos fallidos. Espera {seconds}s antes de volver a intentarlo."
+			"tooManyAttempts": "Demasiados intentos fallidos. Espera {seconds}s antes de volver a intentarlo.",
+			"forgotLink": "¿Has olvidado la contraseña?",
+			"invalidCredentials": "El correo o la contraseña no son correctos.",
+			"rateLimited": "Demasiados intentos. Espera unos minutos y vuelve a probar."
 		},
 		"register": {
 			"title": "Crear Cuenta",
@@ -297,6 +302,26 @@
 			"checking": "Verificando sesión...",
 			"invalid": "Sesión inválida",
 			"close": "Cerrar"
+		},
+		"forgot": {
+			"tooMany": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+			"title": "Recuperar contraseña",
+			"subtitle": "Te enviaremos un enlace para elegir una nueva",
+			"email": "Email",
+			"submit": "Enviar enlace",
+			"sent": "Si hay una cuenta con ese correo, recibirás un enlace en unos minutos. Mira también en la carpeta de spam.",
+			"error": "No se pudo conectar. Inténtalo de nuevo en un momento.",
+			"back": "Volver a iniciar sesión"
+		},
+		"reset": {
+			"unavailable": "No se pudo conectar. Inténtalo de nuevo en un momento.",
+			"title": "Nueva contraseña",
+			"password": "Nueva contraseña",
+			"confirmPassword": "Repite la contraseña",
+			"submit": "Cambiar contraseña",
+			"done": "Contraseña cambiada. Ya puedes iniciar sesión con la nueva.",
+			"invalid": "El enlace no es válido o ha caducado. Pide uno nuevo desde «¿Has olvidado la contraseña?».",
+			"goHome": "Ir a Debt Detox"
 		}
 	},
 	"landing": {
@@ -437,7 +462,9 @@
 				"tae": "TAE (%)",
 				"suggested": "Cuota sugerida: {amount}",
 				"useSuggested": "Usar esta cuota"
-			}
+			},
+			"autopay": "Cuotas domiciliadas",
+			"autopayDescription": "Cada cuota se marca como pagada sola el día que vence, desde hoy. La cuota final no se incluye."
 		},
 		"shared": {
 			"badge": "Compartida"
@@ -447,7 +474,9 @@
 			"submit": "Guardar Cambios",
 			"submitting": "Guardando...",
 			"success": "¡Financiación actualizada correctamente!",
-			"error": "Error al actualizar la financiación"
+			"error": "Error al actualizar la financiación",
+			"correctTotal": "Corregir también el importe total",
+			"correctTotalDescription": "Déjalo marcado si los datos estaban mal. Desmárcalo si has cambiado las cuotas pero sigues debiendo lo mismo."
 		},
 		"delete": {
 			"title": "Eliminar Financiación",
@@ -500,7 +529,8 @@
 			"description": "Esta financiación está marcada como completada. Si desmarcas un pago, volverá a estar en progreso. ¿Quieres continuar?",
 			"confirm": "Sí, reactivar",
 			"cancel": "Cancelar"
-		}
+		},
+		"autopay": "Domiciliada"
 	},
 	"profile": {
 		"groups": {
@@ -592,7 +622,9 @@
 		"markAsPaid": "Marcar como pagada",
 		"allPaymentsCompleted": "Todos los pagos completados",
 		"nextPayment": "Próxima cuota",
-		"paymentsCompleted": "cuotas completadas"
+		"paymentsCompleted": "cuotas completadas",
+		"overdue": "{count, plural, =1 {# vencida} other {# vencidas}}",
+		"nothingDue": "Sin cuota este mes"
 	},
 	"debtDetail": {
 		"title": "Detalle de Deuda",
@@ -718,13 +750,25 @@
 			"status": "Estado",
 			"plannedAmount": "Importe Planeado",
 			"actualAmount": "Importe Real",
-			"paymentDate": "Fecha de Pago"
+			"paymentDate": "Fecha de Pago",
+			"actions": "Acciones"
 		},
 		"statusPaid": "Pagado",
 		"statusOverdue": "Vencido",
 		"statusPending": "Pendiente",
 		"totalLabel": "Total",
-		"noPayments": "No hay pagos registrados para esta financiación."
+		"noPayments": "No hay pagos registrados para esta financiación.",
+		"actions": {
+			"editAmount": "Editar importe",
+			"deleteExtra": "Eliminar pago extra",
+			"save": "Guardar",
+			"cancel": "Cancelar",
+			"unmark": "Desmarcar como pagada",
+			"markPaid": "Marcar como pagada"
+		},
+		"statusSettled": "Saldada",
+		"finalPayment": "Cuota final",
+		"planNotRestored": "Pago extra eliminado. El plan se había editado después, así que se mantienen las cuotas actuales."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Cuotas",
@@ -816,7 +860,8 @@
 			"plannedAmount": "Importe planeado",
 			"actualAmount": "Importe real",
 			"paymentDate": "Fecha de pago",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# pago extra} other {# pagos extra}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# pago extra} other {# pagos extra}})",
+			"settledShort": "Saldada"
 		},
 		"profile": {
 			"titleFallback": "Resumen financiero",
@@ -1055,5 +1100,84 @@
 		},
 		"createDebt": "Crear financiación con estos datos",
 		"disclaimer": "Simulación orientativa con sistema de amortización francés a tipo fijo. Las condiciones reales las fija cada entidad."
+	},
+	"upcoming": {
+		"finalPayment": "Cuota final",
+		"autopay": "Domiciliada",
+		"title": "Próximos pagos",
+		"overdue": "Vencidos",
+		"thisMonth": "Este mes",
+		"nextMonth": "El mes que viene",
+		"markAll": "Marcar todos como pagados",
+		"confirmAll": "¿Marcar {count} como pagados?",
+		"confirm": "Confirmar",
+		"cancel": "Cancelar",
+		"markOne": "Marcar como pagado: {name}",
+		"showAll": "Ver los {count}",
+		"showLess": "Ver menos"
+	},
+	"strategy": {
+		"title": "Plan para salir de deudas",
+		"subtitle": "Compara en qué orden liquidar tus financiaciones y cuándo acabarías.",
+		"empty": "No tienes financiaciones con pagos pendientes.",
+		"backToDashboard": "Volver al dashboard",
+		"extra": "Extra que puedes pagar cada mes",
+		"rollover": "Al liquidar una financiación, su cuota pasa a pagar la siguiente.",
+		"baseline": "Con tus cuotas actuales acabas en {date}",
+		"interest": "intereses pendientes",
+		"monthsSaved": "{count, plural, =0 {Mismo plazo que ahora} =1 {1 mes antes} other {# meses antes}}",
+		"interestSaved": "Ahorro en intereses",
+		"order": "Orden en que se liquidan",
+		"snowball": {
+			"title": "Bola de nieve",
+			"description": "Primero la que menos debes: ves resultados antes."
+		},
+		"avalanche": {
+			"title": "Avalancha",
+			"description": "Primero la de interés más alto: pagas menos intereses."
+		},
+		"withoutRate": "{count, plural, =1 {# financiación no tiene TIN ni importe financiado y se calcula sin intereses.} other {# financiaciones no tienen TIN ni importe financiado y se calculan sin intereses.}}",
+		"disclaimer": "Estimación con tipo fijo y sin comisiones por amortización anticipada."
+	},
+	"importDebts": {
+		"button": "Importar",
+		"title": "Importar financiaciones desde CSV",
+		"description": "Una financiación por fila. Descarga la plantilla, rellénala en tu hoja de cálculo y guárdala como CSV. Las fechas pueden ser AAAA-MM-DD o DD/MM/AAAA.",
+		"template": "Descargar plantilla",
+		"templateName": "plantilla-debt-detox",
+		"file": "Archivo CSV",
+		"summary": "{ready} de {total} listas para importar",
+		"wrong": "{count, plural, =1 {# fila con errores} other {# filas con errores}}",
+		"line": "Fila",
+		"duplicate": "Repetida",
+		"check": "Revisa: {columns}",
+		"includeDuplicates": "Importar también las repetidas ({count})",
+		"markHistory": "Marcar como pagadas las cuotas de meses anteriores",
+		"cancel": "Cancelar",
+		"submit": "Importar ({count})",
+		"done": "{count, plural, =1 {# financiación importada} other {# financiaciones importadas}}",
+		"errors": {
+			"unreadable": "No se pudo leer el archivo. Tiene que ser un CSV de menos de 1 MB.",
+			"empty": "El archivo no tiene ninguna financiación.",
+			"tooMany": "Se pueden importar {max} filas como máximo de una vez.",
+			"missingColumns": "Faltan columnas: {columns}",
+			"failed": "No se pudo importar y no se ha guardado nada. Inténtalo de nuevo."
+		},
+		"columns": {
+			"name": "Nombre",
+			"entity": "Entidad",
+			"first_payment_date": "Primera cuota",
+			"monthly_amount": "Cuota mensual",
+			"number_of_payments": "Número de cuotas",
+			"final_payment_date": "Última cuota",
+			"down_payment": "Entrada",
+			"final_payment": "Importe final",
+			"financed_amount": "Importe financiado",
+			"tin": "TIN",
+			"tae": "TAE",
+			"opening_fee": "Comisión de apertura",
+			"is_shared": "Compartida",
+			"autopay": "Domiciliada"
+		}
 	}
 }

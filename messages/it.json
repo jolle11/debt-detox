@@ -16,12 +16,12 @@
 		"cancel": "Annulla",
 		"pending": "Invito in sospeso per {name} · scade il {date}",
 		"cancelInvitation": "Annulla invito",
-		"email": "Email di una persona registrata",
-		"optionalEmail": "Invita una persona registrata (facoltativo)",
+		"email": "Email dell'altra persona",
+		"optionalEmail": "Invita un'altra persona (facoltativo)",
 		"invite": "Invita al 50 %",
-		"inviteHelp": "L'invito compare nella sua dashboard e scade dopo 7 giorni. Finché non accetta non avrà accesso e i suoi totali non cambieranno.",
+		"inviteHelp": "Non inviamo email: avvisa tu la persona. Vedrà l'invito nella sua dashboard accedendo con quell'indirizzo, anche se non ha ancora un account. Scade dopo 7 giorni; finché non accetta non avrà accesso e i suoi totali non cambieranno.",
 		"sent": "Invito inviato",
-		"inviteError": "Impossibile invitare. Verifica che l'email appartenga a un altro account registrato e che non ci sia un invito in sospeso.",
+		"inviteError": "Impossibile invitare. Verifica che l'email non sia la tua e che non ci sia un invito in sospeso.",
 		"actionError": "Impossibile eseguire l'azione. Aggiorna e riprova.",
 		"loadError": "Impossibile caricare gli inviti.",
 		"yourRemaining": "Il tuo importo residuo",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Rata totale",
 		"recordedBy": "Registrato da {name}",
 		"fullAmounts": "Importi totali del finanziamento (la tua parte: {percent} %)",
-		"inviteFormHelp": "L'invito compare nella sua dashboard e scade dopo 7 giorni. Finché non accetta non avrà accesso e i suoi totali non cambieranno. Puoi lasciare l'email vuota e continuare a usare l'opzione condivisa senza collegamento.",
+		"inviteFormHelp": "Non inviamo email: avvisa tu la persona. Vedrà l'invito nella sua dashboard accedendo con quell'indirizzo, anche se non ha ancora un account. Scade dopo 7 giorni; finché non accetta non avrà accesso e i suoi totali non cambieranno. Puoi lasciare l'email vuota e condividerla senza collegare nessuno.",
 		"activity": {
 			"title": "Attività recente",
 			"loading": "Caricamento attività…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "ha riattivato il finanziamento",
 				"debt_edited": "ha modificato le condizioni",
 				"historical_confirmed": "ha confermato le rate precedenti",
-				"split_changed": "ha cambiato la ripartizione della rata"
+				"split_changed": "ha cambiato la ripartizione della rata",
+				"autopay_marked": "ha registrato la rata di {period} con addebito diretto"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Aggiungi debito",
 		"profile": "Profilo",
 		"metrics": "Metriche",
-		"simulator": "Simulatore"
+		"simulator": "Simulatore",
+		"strategy": "Piano di rimborso"
 	},
 	"dashboard": {
 		"title": "I tuoi finanziamenti",
@@ -264,7 +266,10 @@
 			"noAccount": "Non hai un account?",
 			"signUpLink": "Registrati qui",
 			"error": "Errore di accesso",
-			"tooManyAttempts": "Troppi tentativi falliti. Attendi {seconds}s prima di riprovare."
+			"tooManyAttempts": "Troppi tentativi falliti. Attendi {seconds}s prima di riprovare.",
+			"forgotLink": "Hai dimenticato la password?",
+			"invalidCredentials": "L'email o la password non sono corrette.",
+			"rateLimited": "Troppi tentativi. Aspetta qualche minuto e riprova."
 		},
 		"register": {
 			"title": "Crea un account",
@@ -297,6 +302,26 @@
 			"checking": "Verifica della sessione...",
 			"invalid": "Sessione non valida",
 			"close": "Chiudi"
+		},
+		"forgot": {
+			"tooMany": "Troppi tentativi. Aspetta qualche minuto e riprova.",
+			"title": "Recupera password",
+			"subtitle": "Ti invieremo un link per sceglierne una nuova",
+			"email": "Email",
+			"submit": "Invia link",
+			"sent": "Se esiste un account con quell'email, riceverai un link tra qualche minuto. Controlla anche lo spam.",
+			"error": "Impossibile connettersi. Riprova tra poco.",
+			"back": "Torna all'accesso"
+		},
+		"reset": {
+			"unavailable": "Impossibile connettersi. Riprova tra poco.",
+			"title": "Nuova password",
+			"password": "Nuova password",
+			"confirmPassword": "Ripeti la password",
+			"submit": "Cambia password",
+			"done": "Password cambiata. Ora puoi accedere con quella nuova.",
+			"invalid": "Il link non è valido o è scaduto. Richiedine uno nuovo da «Hai dimenticato la password?».",
+			"goHome": "Vai a Debt Detox"
 		}
 	},
 	"landing": {
@@ -437,7 +462,9 @@
 				"tae": "TAEG (%)",
 				"suggested": "Rata suggerita: {amount}",
 				"useSuggested": "Usa questa rata"
-			}
+			},
+			"autopay": "Pagata con addebito diretto",
+			"autopayDescription": "Ogni rata viene segnata come pagata alla scadenza, a partire da oggi. La rata finale non è inclusa."
 		},
 		"shared": {
 			"badge": "Condiviso"
@@ -447,7 +474,9 @@
 			"submit": "Salva modifiche",
 			"submitting": "Salvataggio...",
 			"success": "Finanziamento aggiornato correttamente!",
-			"error": "Errore durante l'aggiornamento del finanziamento"
+			"error": "Errore durante l'aggiornamento del finanziamento",
+			"correctTotal": "Correggi anche l'importo totale",
+			"correctTotalDescription": "Lascialo attivo se i dati erano sbagliati. Disattivalo se le rate sono cambiate ma devi ancora la stessa somma."
 		},
 		"delete": {
 			"title": "Elimina finanziamento",
@@ -500,7 +529,8 @@
 			"description": "Questo finanziamento è segnato come completato. Se deselezioni un pagamento, tornerà in corso. Vuoi continuare?",
 			"confirm": "Sì, riattiva",
 			"cancel": "Annulla"
-		}
+		},
+		"autopay": "Addebito diretto"
 	},
 	"profile": {
 		"groups": {
@@ -592,7 +622,9 @@
 		"markAsPaid": "Segna come pagata",
 		"allPaymentsCompleted": "Tutti i pagamenti completati",
 		"nextPayment": "Prossima rata",
-		"paymentsCompleted": "rate completate"
+		"paymentsCompleted": "rate completate",
+		"overdue": "{count, plural, =1 {# scaduta} other {# scadute}}",
+		"nothingDue": "Nessuna rata questo mese"
 	},
 	"debtDetail": {
 		"title": "Dettaglio del debito",
@@ -718,13 +750,25 @@
 			"status": "Stato",
 			"plannedAmount": "Importo previsto",
 			"actualAmount": "Importo effettivo",
-			"paymentDate": "Data di pagamento"
+			"paymentDate": "Data di pagamento",
+			"actions": "Azioni"
 		},
 		"statusPaid": "Pagato",
 		"statusOverdue": "Scaduto",
 		"statusPending": "Da pagare",
 		"totalLabel": "Totale",
-		"noPayments": "Nessun pagamento registrato per questo finanziamento."
+		"noPayments": "Nessun pagamento registrato per questo finanziamento.",
+		"actions": {
+			"editAmount": "Modifica importo",
+			"deleteExtra": "Elimina pagamento extra",
+			"save": "Salva",
+			"cancel": "Annulla",
+			"unmark": "Segna come non pagata",
+			"markPaid": "Segna come pagata"
+		},
+		"statusSettled": "Saldata",
+		"finalPayment": "Rata finale",
+		"planNotRestored": "Pagamento extra eliminato. Il piano era stato modificato in seguito, quindi le rate attuali restano invariate."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Rate",
@@ -816,7 +860,8 @@
 			"plannedAmount": "Importo previsto",
 			"actualAmount": "Importo effettivo",
 			"paymentDate": "Data di pagamento",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamenti extra}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamenti extra}})",
+			"settledShort": "Saldata"
 		},
 		"profile": {
 			"titleFallback": "Riepilogo finanziario",
@@ -1055,5 +1100,84 @@
 		},
 		"createDebt": "Crea un finanziamento con questi dati",
 		"disclaimer": "Simulazione indicativa con ammortamento alla francese a tasso fisso. Le condizioni reali sono stabilite da ciascun ente."
+	},
+	"upcoming": {
+		"finalPayment": "Rata finale",
+		"autopay": "Addebito diretto",
+		"title": "Prossimi pagamenti",
+		"overdue": "Scaduti",
+		"thisMonth": "Questo mese",
+		"nextMonth": "Il mese prossimo",
+		"markAll": "Segna tutti come pagati",
+		"confirmAll": "Segnare {count} come pagati?",
+		"confirm": "Conferma",
+		"cancel": "Annulla",
+		"markOne": "Segna come pagato: {name}",
+		"showAll": "Mostra tutti ({count})",
+		"showLess": "Mostra meno"
+	},
+	"strategy": {
+		"title": "Piano per uscire dai debiti",
+		"subtitle": "Confronta l'ordine in cui estinguere i finanziamenti e quando finiresti.",
+		"empty": "Non hai finanziamenti con pagamenti in sospeso.",
+		"backToDashboard": "Torna alla dashboard",
+		"extra": "Extra che puoi pagare ogni mese",
+		"rollover": "Estinto un finanziamento, la sua rata serve a pagare il successivo.",
+		"baseline": "Con le rate attuali finisci a {date}",
+		"interest": "interessi ancora da pagare",
+		"monthsSaved": "{count, plural, =0 {Stessa durata di adesso} =1 {1 mese prima} other {# mesi prima}}",
+		"interestSaved": "Interessi risparmiati",
+		"order": "Ordine di estinzione",
+		"snowball": {
+			"title": "Palla di neve",
+			"description": "Prima il debito più piccolo: vedi prima i risultati."
+		},
+		"avalanche": {
+			"title": "Valanga",
+			"description": "Prima il tasso più alto: paghi meno interessi."
+		},
+		"withoutRate": "{count, plural, =1 {# finanziamento senza tasso né importo finanziato è calcolato senza interessi.} other {# finanziamenti senza tasso né importo finanziato sono calcolati senza interessi.}}",
+		"disclaimer": "Stima a tasso fisso, senza commissioni di estinzione anticipata."
+	},
+	"importDebts": {
+		"button": "Importa",
+		"title": "Importa finanziamenti da CSV",
+		"description": "Un finanziamento per riga. Scarica il modello, compilalo nel foglio di calcolo e salvalo come CSV. Date: AAAA-MM-GG o GG/MM/AAAA.",
+		"template": "Scarica modello",
+		"templateName": "modello-debt-detox",
+		"file": "File CSV",
+		"summary": "{ready} di {total} pronti da importare",
+		"wrong": "{count, plural, =1 {# riga con errori} other {# righe con errori}}",
+		"line": "Riga",
+		"duplicate": "Duplicato",
+		"check": "Controlla: {columns}",
+		"includeDuplicates": "Importa anche i duplicati ({count})",
+		"markHistory": "Segna come pagate le rate dei mesi precedenti",
+		"cancel": "Annulla",
+		"submit": "Importa ({count})",
+		"done": "{count, plural, =1 {# finanziamento importato} other {# finanziamenti importati}}",
+		"errors": {
+			"unreadable": "Impossibile leggere il file. Deve essere un CSV inferiore a 1 MB.",
+			"empty": "Il file non contiene finanziamenti.",
+			"tooMany": "Si possono importare al massimo {max} righe alla volta.",
+			"missingColumns": "Colonne mancanti: {columns}",
+			"failed": "Importazione non riuscita: non è stato salvato nulla. Riprova."
+		},
+		"columns": {
+			"name": "Nome",
+			"entity": "Ente",
+			"first_payment_date": "Prima rata",
+			"monthly_amount": "Rata mensile",
+			"number_of_payments": "Numero di rate",
+			"final_payment_date": "Ultima rata",
+			"down_payment": "Anticipo",
+			"final_payment": "Importo finale",
+			"financed_amount": "Importo finanziato",
+			"tin": "TAN",
+			"tae": "TAEG",
+			"opening_fee": "Spese di apertura",
+			"is_shared": "Condiviso",
+			"autopay": "Addebito diretto"
+		}
 	}
 }

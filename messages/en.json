@@ -16,12 +16,12 @@
 		"cancel": "Cancel",
 		"pending": "Invitation pending for {name} · expires {date}",
 		"cancelInvitation": "Cancel invitation",
-		"email": "Registered user’s email",
-		"optionalEmail": "Invite a registered user (optional)",
+		"email": "The other person’s email",
+		"optionalEmail": "Invite someone else (optional)",
 		"invite": "Invite with a 50% share",
-		"inviteHelp": "The invitation appears on their dashboard and expires after 7 days. Until they accept, they have no access and their totals stay unchanged.",
+		"inviteHelp": "We don’t send an email, so let them know. They will see the invitation on their dashboard when they sign in with that address, even if they have no account yet. It expires after 7 days; until they accept, they have no access and their totals stay unchanged.",
 		"sent": "Invitation sent",
-		"inviteError": "Could not invite. Check that the email belongs to another registered account and there is no pending invitation.",
+		"inviteError": "Could not invite. Check that the email isn’t your own and that there is no pending invitation.",
 		"actionError": "Could not complete the action. Refresh and try again.",
 		"loadError": "Could not load invitations.",
 		"yourRemaining": "Your remaining amount",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Total installment",
 		"recordedBy": "Recorded by {name}",
 		"fullAmounts": "Total financing amounts (your share: {percent}%)",
-		"inviteFormHelp": "The invitation appears on their dashboard and expires after 7 days. Until they accept, they have no access and their totals stay unchanged. Leave the email empty to keep using unlinked sharing.",
+		"inviteFormHelp": "We don’t send an email, so let them know. They will see the invitation on their dashboard when they sign in with that address, even if they have no account yet. It expires after 7 days; until they accept, they have no access and their totals stay unchanged. Leave the email empty to share it without linking anyone.",
 		"activity": {
 			"title": "Recent activity",
 			"loading": "Loading activity…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "reactivated the financing",
 				"debt_edited": "edited the terms",
 				"historical_confirmed": "confirmed past installments",
-				"split_changed": "changed the installment split"
+				"split_changed": "changed the installment split",
+				"autopay_marked": "registered the {period} installment by direct debit"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Add Debt",
 		"profile": "Profile",
 		"metrics": "Metrics",
-		"simulator": "Simulator"
+		"simulator": "Simulator",
+		"strategy": "Payoff plan"
 	},
 	"dashboard": {
 		"title": "Your Financing",
@@ -264,7 +266,10 @@
 			"noAccount": "Don't have an account?",
 			"signUpLink": "Sign up here",
 			"error": "Error signing in",
-			"tooManyAttempts": "Too many failed attempts. Wait {seconds}s before trying again."
+			"tooManyAttempts": "Too many failed attempts. Wait {seconds}s before trying again.",
+			"forgotLink": "Forgot your password?",
+			"invalidCredentials": "The email or password is incorrect.",
+			"rateLimited": "Too many attempts. Wait a few minutes and try again."
 		},
 		"register": {
 			"title": "Create Account",
@@ -297,6 +302,26 @@
 			"checking": "Checking session...",
 			"invalid": "Invalid session",
 			"close": "Close"
+		},
+		"forgot": {
+			"tooMany": "Too many attempts. Wait a few minutes and try again.",
+			"title": "Reset password",
+			"subtitle": "We’ll send you a link to choose a new one",
+			"email": "Email",
+			"submit": "Send link",
+			"sent": "If there is an account with that email, you will receive a link in a few minutes. Check your spam folder too.",
+			"error": "Could not connect. Try again in a moment.",
+			"back": "Back to sign in"
+		},
+		"reset": {
+			"unavailable": "Could not connect. Try again in a moment.",
+			"title": "New password",
+			"password": "New password",
+			"confirmPassword": "Repeat the password",
+			"submit": "Change password",
+			"done": "Password changed. You can now sign in with the new one.",
+			"invalid": "The link is invalid or has expired. Request a new one from “Forgot your password?”.",
+			"goHome": "Go to Debt Detox"
 		}
 	},
 	"landing": {
@@ -427,7 +452,9 @@
 				"tae": "APR (%)",
 				"suggested": "Suggested installment: {amount}",
 				"useSuggested": "Use this installment"
-			}
+			},
+			"autopay": "Paid by direct debit",
+			"autopayDescription": "Each installment is marked as paid on its due date, starting today. The final payment is not included."
 		},
 		"shared": {
 			"badge": "Shared"
@@ -437,7 +464,9 @@
 			"submit": "Save Changes",
 			"submitting": "Saving...",
 			"success": "Financing updated successfully!",
-			"error": "Error updating financing"
+			"error": "Error updating financing",
+			"correctTotal": "Also correct the total amount",
+			"correctTotalDescription": "Keep it checked if the figures were wrong. Uncheck it if the installments changed but you still owe the same."
 		},
 		"delete": {
 			"title": "Delete Financing",
@@ -490,7 +519,8 @@
 			"description": "This financing is marked as completed. If you unmark a payment, it will return to in progress. Do you want to continue?",
 			"confirm": "Yes, reactivate",
 			"cancel": "Cancel"
-		}
+		},
+		"autopay": "Direct debit"
 	},
 	"common": {
 		"currency": "€",
@@ -592,7 +622,9 @@
 		"markAsPaid": "Mark as paid",
 		"allPaymentsCompleted": "All payments completed",
 		"nextPayment": "Next payment",
-		"paymentsCompleted": "payments completed"
+		"paymentsCompleted": "payments completed",
+		"overdue": "{count, plural, =1 {# overdue} other {# overdue}}",
+		"nothingDue": "Nothing due this month"
 	},
 	"debtDetail": {
 		"title": "Debt Detail",
@@ -718,13 +750,25 @@
 			"status": "Status",
 			"plannedAmount": "Planned Amount",
 			"actualAmount": "Actual Amount",
-			"paymentDate": "Payment Date"
+			"paymentDate": "Payment Date",
+			"actions": "Actions"
 		},
 		"statusPaid": "Paid",
 		"statusOverdue": "Overdue",
 		"statusPending": "Pending",
 		"totalLabel": "Total",
-		"noPayments": "No payments recorded for this financing."
+		"noPayments": "No payments recorded for this financing.",
+		"actions": {
+			"editAmount": "Edit amount",
+			"deleteExtra": "Delete extra payment",
+			"save": "Save",
+			"cancel": "Cancel",
+			"unmark": "Unmark as paid",
+			"markPaid": "Mark as paid"
+		},
+		"statusSettled": "Settled",
+		"finalPayment": "Final payment",
+		"planNotRestored": "Extra payment deleted. The plan had been edited since, so the current installments stay as they are."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Payments",
@@ -816,7 +860,8 @@
 			"plannedAmount": "Planned amount",
 			"actualAmount": "Actual amount",
 			"paymentDate": "Payment date",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# extra payment} other {# extra payments}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# extra payment} other {# extra payments}})",
+			"settledShort": "Settled"
 		},
 		"profile": {
 			"titleFallback": "Financial summary",
@@ -1055,5 +1100,84 @@
 		},
 		"createDebt": "Create financing with these figures",
 		"disclaimer": "Indicative simulation using fixed-rate French amortization. Actual terms are set by each lender."
+	},
+	"upcoming": {
+		"finalPayment": "Final payment",
+		"autopay": "Direct debit",
+		"title": "Upcoming payments",
+		"overdue": "Overdue",
+		"thisMonth": "This month",
+		"nextMonth": "Next month",
+		"markAll": "Mark all as paid",
+		"confirmAll": "Mark {count} as paid?",
+		"confirm": "Confirm",
+		"cancel": "Cancel",
+		"markOne": "Mark as paid: {name}",
+		"showAll": "Show all {count}",
+		"showLess": "Show less"
+	},
+	"strategy": {
+		"title": "Debt payoff plan",
+		"subtitle": "Compare the order in which to pay off your debts and when you would finish.",
+		"empty": "You have no debts with pending payments.",
+		"backToDashboard": "Back to dashboard",
+		"extra": "Extra you can pay each month",
+		"rollover": "When a debt is settled, its installment goes towards the next one.",
+		"baseline": "With your current installments you finish in {date}",
+		"interest": "interest still to pay",
+		"monthsSaved": "{count, plural, =0 {Same end date as now} =1 {1 month earlier} other {# months earlier}}",
+		"interestSaved": "Interest saved",
+		"order": "Order in which they are settled",
+		"snowball": {
+			"title": "Snowball",
+			"description": "Smallest balance first: you see results sooner."
+		},
+		"avalanche": {
+			"title": "Avalanche",
+			"description": "Highest rate first: you pay less interest."
+		},
+		"withoutRate": "{count, plural, =1 {# debt has no interest rate or financed amount and counts as interest-free.} other {# debts have no interest rate or financed amount and count as interest-free.}}",
+		"disclaimer": "Estimate at a fixed rate, without early repayment fees."
+	},
+	"importDebts": {
+		"button": "Import",
+		"title": "Import debts from CSV",
+		"description": "One debt per row. Download the template, fill it in with your spreadsheet app and save it as CSV. Dates can be YYYY-MM-DD or DD/MM/YYYY.",
+		"template": "Download template",
+		"templateName": "debt-detox-template",
+		"file": "CSV file",
+		"summary": "{ready} of {total} ready to import",
+		"wrong": "{count, plural, =1 {# row with errors} other {# rows with errors}}",
+		"line": "Row",
+		"duplicate": "Duplicate",
+		"check": "Check: {columns}",
+		"includeDuplicates": "Also import duplicates ({count})",
+		"markHistory": "Mark installments from previous months as paid",
+		"cancel": "Cancel",
+		"submit": "Import ({count})",
+		"done": "{count, plural, =1 {# debt imported} other {# debts imported}}",
+		"errors": {
+			"unreadable": "Could not read the file. It must be a CSV under 1 MB.",
+			"empty": "The file has no debts.",
+			"tooMany": "Up to {max} rows can be imported at once.",
+			"missingColumns": "Missing columns: {columns}",
+			"failed": "The import failed and nothing was saved. Try again."
+		},
+		"columns": {
+			"name": "Name",
+			"entity": "Entity",
+			"first_payment_date": "First payment date",
+			"monthly_amount": "Monthly amount",
+			"number_of_payments": "Number of payments",
+			"final_payment_date": "Final payment date",
+			"down_payment": "Down payment",
+			"final_payment": "Final payment",
+			"financed_amount": "Financed amount",
+			"tin": "Nominal rate",
+			"tae": "APR",
+			"opening_fee": "Opening fee",
+			"is_shared": "Shared",
+			"autopay": "Direct debit"
+		}
 	}
 }

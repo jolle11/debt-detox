@@ -16,12 +16,12 @@
 		"cancel": "Abbrechen",
 		"pending": "Einladung für {name} ausstehend · gültig bis {date}",
 		"cancelInvitation": "Einladung zurückziehen",
-		"email": "E-Mail einer registrierten Person",
-		"optionalEmail": "Registrierte Person einladen (optional)",
+		"email": "E-Mail der anderen Person",
+		"optionalEmail": "Eine andere Person einladen (optional)",
 		"invite": "Mit 50 % einladen",
-		"inviteHelp": "Die Einladung erscheint im Dashboard und läuft nach 7 Tagen ab. Bis zur Annahme gibt es keinen Zugriff und keine Änderung der Summen.",
+		"inviteHelp": "Wir senden keine E-Mail, sag also Bescheid. Die Einladung erscheint im Dashboard, sobald sich die Person mit dieser Adresse anmeldet, auch wenn sie noch kein Konto hat. Sie läuft nach 7 Tagen ab; bis zur Annahme gibt es keinen Zugriff und keine Änderung der Summen.",
 		"sent": "Einladung gesendet",
-		"inviteError": "Einladung nicht möglich. Prüfe, ob die E-Mail zu einem anderen registrierten Konto gehört und keine Einladung aussteht.",
+		"inviteError": "Einladung nicht möglich. Prüfe, ob es nicht deine eigene E-Mail ist und keine Einladung aussteht.",
 		"actionError": "Aktion fehlgeschlagen. Aktualisiere die Seite und versuche es erneut.",
 		"loadError": "Einladungen konnten nicht geladen werden.",
 		"yourRemaining": "Dein Restbetrag",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Gesamtrate",
 		"recordedBy": "Erfasst von {name}",
 		"fullAmounts": "Gesamtbeträge der Finanzierung (dein Anteil: {percent} %)",
-		"inviteFormHelp": "Die Einladung erscheint im Dashboard und läuft nach 7 Tagen ab. Bis zur Annahme gibt es keinen Zugriff und keine Änderung der Summen. Ohne E-Mail bleibt das Teilen ohne verknüpftes Konto verfügbar.",
+		"inviteFormHelp": "Wir senden keine E-Mail, sag also Bescheid. Die Einladung erscheint im Dashboard, sobald sich die Person mit dieser Adresse anmeldet, auch wenn sie noch kein Konto hat. Sie läuft nach 7 Tagen ab; bis zur Annahme gibt es keinen Zugriff und keine Änderung der Summen. Ohne E-Mail kannst du sie teilen, ohne jemanden zu verknüpfen.",
 		"activity": {
 			"title": "Letzte Aktivität",
 			"loading": "Aktivität wird geladen…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "hat die Finanzierung reaktiviert",
 				"debt_edited": "hat die Konditionen bearbeitet",
 				"historical_confirmed": "hat frühere Raten bestätigt",
-				"split_changed": "hat die Aufteilung der Rate geändert"
+				"split_changed": "hat die Aufteilung der Rate geändert",
+				"autopay_marked": "hat die Rate für {period} per Lastschrift erfasst"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Schuld Hinzufügen",
 		"profile": "Profil",
 		"metrics": "Kennzahlen",
-		"simulator": "Rechner"
+		"simulator": "Rechner",
+		"strategy": "Tilgungsplan"
 	},
 	"dashboard": {
 		"title": "Ihre Finanzierungen",
@@ -228,8 +230,6 @@
 			"finalPayment": "Schlusszahlung",
 			"finalPaymentDate": "Datum Schlusszahlung",
 			"paymentsProgress": "Bezahlte Raten",
-			"monthlyPayment": "Monatliche Zahlung",
-			"endDate": "Enddatum",
 			"progress": "Fortschritt",
 			"status": {
 				"active": "Aktiv",
@@ -266,7 +266,10 @@
 			"noAccount": "Kein Konto?",
 			"signUpLink": "Hier registrieren",
 			"error": "Anmeldefehler",
-			"tooManyAttempts": "Zu viele fehlgeschlagene Versuche. Warte {seconds}s bevor du es erneut versuchst."
+			"tooManyAttempts": "Zu viele fehlgeschlagene Versuche. Warte {seconds}s bevor du es erneut versuchst.",
+			"forgotLink": "Passwort vergessen?",
+			"invalidCredentials": "E-Mail oder Passwort ist falsch.",
+			"rateLimited": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut."
 		},
 		"register": {
 			"title": "Konto erstellen",
@@ -299,6 +302,26 @@
 			"checking": "Sitzung wird überprüft...",
 			"invalid": "Ungültige Sitzung",
 			"close": "Schließen"
+		},
+		"forgot": {
+			"tooMany": "Zu viele Versuche. Warte ein paar Minuten und versuche es erneut.",
+			"title": "Passwort zurücksetzen",
+			"subtitle": "Wir senden dir einen Link, um ein neues festzulegen",
+			"email": "E-Mail",
+			"submit": "Link senden",
+			"sent": "Falls es ein Konto mit dieser E-Mail gibt, erhältst du in wenigen Minuten einen Link. Sieh auch im Spam-Ordner nach.",
+			"error": "Keine Verbindung möglich. Versuche es gleich noch einmal.",
+			"back": "Zurück zur Anmeldung"
+		},
+		"reset": {
+			"unavailable": "Keine Verbindung möglich. Versuche es gleich noch einmal.",
+			"title": "Neues Passwort",
+			"password": "Neues Passwort",
+			"confirmPassword": "Passwort wiederholen",
+			"submit": "Passwort ändern",
+			"done": "Passwort geändert. Du kannst dich jetzt mit dem neuen anmelden.",
+			"invalid": "Der Link ist ungültig oder abgelaufen. Fordere über „Passwort vergessen?“ einen neuen an.",
+			"goHome": "Zu Debt Detox"
 		}
 	},
 	"landing": {
@@ -408,8 +431,6 @@
 			"namePlaceholder": "z.B.: Hypothekendarlehen",
 			"entity": "Finanzinstitut",
 			"entityPlaceholder": "z.B.: Santander Bank",
-			"startDate": "Startdatum",
-			"endDate": "Enddatum",
 			"downPayment": "Anzahlung/Anfangszahlung (optional)",
 			"firstPaymentDate": "Datum der Ersten Rate",
 			"finalPaymentDate": "Datum der Letzten Rate",
@@ -431,7 +452,9 @@
 				"tae": "Effektivzins (%)",
 				"suggested": "Vorgeschlagene Rate: {amount}",
 				"useSuggested": "Diese Rate verwenden"
-			}
+			},
+			"autopay": "Wird per Lastschrift bezahlt",
+			"autopayDescription": "Jede Rate wird ab heute am Fälligkeitstag als bezahlt markiert. Die Schlusszahlung ist nicht enthalten."
 		},
 		"shared": {
 			"badge": "Geteilt"
@@ -441,7 +464,9 @@
 			"submit": "Änderungen Speichern",
 			"submitting": "Speichert...",
 			"success": "Finanzierung erfolgreich aktualisiert!",
-			"error": "Fehler beim Aktualisieren der Finanzierung"
+			"error": "Fehler beim Aktualisieren der Finanzierung",
+			"correctTotal": "Auch den Gesamtbetrag korrigieren",
+			"correctTotalDescription": "Aktiviert lassen, wenn die Angaben falsch waren. Deaktivieren, wenn sich die Raten geändert haben, du aber gleich viel schuldest."
 		},
 		"delete": {
 			"title": "Finanzierung Löschen",
@@ -494,7 +519,8 @@
 			"description": "Diese Finanzierung ist als abgeschlossen markiert. Wenn Sie eine Zahlung abwählen, wird sie wieder als laufend angezeigt. Möchten Sie fortfahren?",
 			"confirm": "Ja, reaktivieren",
 			"cancel": "Abbrechen"
-		}
+		},
+		"autopay": "Lastschrift"
 	},
 	"common": {
 		"currency": "€",
@@ -596,7 +622,9 @@
 		"markAsPaid": "Als bezahlt markieren",
 		"allPaymentsCompleted": "Alle Zahlungen abgeschlossen",
 		"nextPayment": "Nächste Zahlung",
-		"paymentsCompleted": "Zahlungen abgeschlossen"
+		"paymentsCompleted": "Zahlungen abgeschlossen",
+		"overdue": "{count, plural, =1 {# überfällig} other {# überfällig}}",
+		"nothingDue": "Diesen Monat nichts fällig"
 	},
 	"debtDetail": {
 		"title": "Schulden-Detail",
@@ -722,13 +750,25 @@
 			"status": "Status",
 			"plannedAmount": "Geplanter Betrag",
 			"actualAmount": "Tatsächlicher Betrag",
-			"paymentDate": "Zahlungsdatum"
+			"paymentDate": "Zahlungsdatum",
+			"actions": "Aktionen"
 		},
 		"statusPaid": "Bezahlt",
 		"statusOverdue": "Überfällig",
 		"statusPending": "Ausstehend",
 		"totalLabel": "Gesamt",
-		"noPayments": "Keine Zahlungen für diese Finanzierung erfasst."
+		"noPayments": "Keine Zahlungen für diese Finanzierung erfasst.",
+		"actions": {
+			"editAmount": "Betrag bearbeiten",
+			"deleteExtra": "Sonderzahlung löschen",
+			"save": "Speichern",
+			"cancel": "Abbrechen",
+			"unmark": "Als unbezahlt markieren",
+			"markPaid": "Als bezahlt markieren"
+		},
+		"statusSettled": "Abgegolten",
+		"finalPayment": "Schlusszahlung",
+		"planNotRestored": "Sonderzahlung gelöscht. Der Plan wurde danach bearbeitet, daher bleiben die aktuellen Raten bestehen."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Raten",
@@ -820,7 +860,8 @@
 			"plannedAmount": "Geplanter Betrag",
 			"actualAmount": "Tatsächlicher Betrag",
 			"paymentDate": "Zahlungsdatum",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# Sonderzahlung} other {# Sonderzahlungen}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# Sonderzahlung} other {# Sonderzahlungen}})",
+			"settledShort": "Abgegolten"
 		},
 		"profile": {
 			"titleFallback": "Finanzübersicht",
@@ -1059,5 +1100,84 @@
 		},
 		"createDebt": "Finanzierung mit diesen Daten anlegen",
 		"disclaimer": "Unverbindliche Simulation mit Annuitätentilgung zu festem Zins. Die tatsächlichen Konditionen legt jeder Anbieter fest."
+	},
+	"upcoming": {
+		"finalPayment": "Schlusszahlung",
+		"autopay": "Lastschrift",
+		"title": "Anstehende Zahlungen",
+		"overdue": "Überfällig",
+		"thisMonth": "Diesen Monat",
+		"nextMonth": "Nächsten Monat",
+		"markAll": "Alle als bezahlt markieren",
+		"confirmAll": "{count} als bezahlt markieren?",
+		"confirm": "Bestätigen",
+		"cancel": "Abbrechen",
+		"markOne": "Als bezahlt markieren: {name}",
+		"showAll": "Alle {count} anzeigen",
+		"showLess": "Weniger anzeigen"
+	},
+	"strategy": {
+		"title": "Plan zur Schuldentilgung",
+		"subtitle": "Vergleiche, in welcher Reihenfolge du tilgst und wann du fertig wärst.",
+		"empty": "Du hast keine Finanzierungen mit offenen Zahlungen.",
+		"backToDashboard": "Zurück zum Dashboard",
+		"extra": "Was du monatlich zusätzlich zahlen kannst",
+		"rollover": "Ist eine Finanzierung getilgt, fließt ihre Rate in die nächste.",
+		"baseline": "Mit deinen aktuellen Raten bist du fertig: {date}",
+		"interest": "noch anfallende Zinsen",
+		"monthsSaved": "{count, plural, =0 {Gleiches Ende wie jetzt} =1 {1 Monat früher} other {# Monate früher}}",
+		"interestSaved": "Gesparte Zinsen",
+		"order": "Reihenfolge der Tilgung",
+		"snowball": {
+			"title": "Schneeball",
+			"description": "Kleinster Betrag zuerst: schnellere Erfolge."
+		},
+		"avalanche": {
+			"title": "Lawine",
+			"description": "Höchster Zins zuerst: weniger Zinsen."
+		},
+		"withoutRate": "{count, plural, =1 {# Finanzierung ohne Zinssatz und Finanzierungsbetrag wird zinsfrei berechnet.} other {# Finanzierungen ohne Zinssatz und Finanzierungsbetrag werden zinsfrei berechnet.}}",
+		"disclaimer": "Schätzung mit festem Zins und ohne Vorfälligkeitsgebühren."
+	},
+	"importDebts": {
+		"button": "Importieren",
+		"title": "Finanzierungen aus CSV importieren",
+		"description": "Eine Finanzierung pro Zeile. Lade die Vorlage herunter, fülle sie in deiner Tabellenkalkulation aus und speichere sie als CSV. Daten: JJJJ-MM-TT oder TT/MM/JJJJ.",
+		"template": "Vorlage herunterladen",
+		"templateName": "debt-detox-vorlage",
+		"file": "CSV-Datei",
+		"summary": "{ready} von {total} bereit zum Import",
+		"wrong": "{count, plural, =1 {# Zeile mit Fehlern} other {# Zeilen mit Fehlern}}",
+		"line": "Zeile",
+		"duplicate": "Doppelt",
+		"check": "Prüfen: {columns}",
+		"includeDuplicates": "Auch doppelte importieren ({count})",
+		"markHistory": "Raten früherer Monate als bezahlt markieren",
+		"cancel": "Abbrechen",
+		"submit": "Importieren ({count})",
+		"done": "{count, plural, =1 {# Finanzierung importiert} other {# Finanzierungen importiert}}",
+		"errors": {
+			"unreadable": "Datei nicht lesbar. Es muss eine CSV-Datei unter 1 MB sein.",
+			"empty": "Die Datei enthält keine Finanzierungen.",
+			"tooMany": "Höchstens {max} Zeilen auf einmal.",
+			"missingColumns": "Fehlende Spalten: {columns}",
+			"failed": "Import fehlgeschlagen, nichts wurde gespeichert. Versuche es erneut."
+		},
+		"columns": {
+			"name": "Name",
+			"entity": "Anbieter",
+			"first_payment_date": "Erste Rate",
+			"monthly_amount": "Monatsrate",
+			"number_of_payments": "Anzahl der Raten",
+			"final_payment_date": "Letzte Rate",
+			"down_payment": "Anzahlung",
+			"final_payment": "Schlusszahlung",
+			"financed_amount": "Finanzierungsbetrag",
+			"tin": "Sollzins",
+			"tae": "Effektivzins",
+			"opening_fee": "Bearbeitungsgebühr",
+			"is_shared": "Geteilt",
+			"autopay": "Lastschrift"
+		}
 	}
 }

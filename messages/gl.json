@@ -16,12 +16,12 @@
 		"cancel": "Cancelar",
 		"pending": "Invitación pendente para {name} · caduca o {date}",
 		"cancelInvitation": "Cancelar a invitación",
-		"email": "Correo dunha persoa rexistrada",
-		"optionalEmail": "Invitar unha persoa rexistrada (opcional)",
+		"email": "Correo da outra persoa",
+		"optionalEmail": "Invitar outra persoa (opcional)",
 		"invite": "Invitar ao 50 %",
-		"inviteHelp": "A invitación aparece no seu panel e caduca aos 7 días. Ata que a acepte non terá acceso nin se cambiarán os seus totais.",
+		"inviteHelp": "Non enviamos ningún correo: avísaa ti. Verá a invitación no seu panel ao entrar con ese correo, aínda que non teña conta. Caduca aos 7 días e ata que a acepte non terá acceso nin cambiarán os seus totais.",
 		"sent": "Invitación enviada",
-		"inviteError": "Non se puido invitar. Comproba que o correo pertence a outra conta rexistrada e que non hai unha invitación pendente.",
+		"inviteError": "Non se puido invitar. Comproba que o correo non é o teu e que non hai unha invitación pendente.",
 		"actionError": "Non se puido realizar a acción. Actualiza e téntao de novo.",
 		"loadError": "Non se puideron cargar as invitacións.",
 		"yourRemaining": "O teu importe pendente",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Cota total",
 		"recordedBy": "Rexistrado por {name}",
 		"fullAmounts": "Importes totais do financiamento (a túa parte: {percent} %)",
-		"inviteFormHelp": "A invitación aparece no seu panel e caduca aos 7 días. Ata que a acepte non terá acceso nin se cambiarán os seus totais. Podes deixar o correo baleiro e seguir usando a opción compartida sen vincular.",
+		"inviteFormHelp": "Non enviamos ningún correo: avísaa ti. Verá a invitación no seu panel ao entrar con ese correo, aínda que non teña conta. Caduca aos 7 días e ata que a acepte non terá acceso nin cambiarán os seus totais. Podes deixar o correo baleiro e compartila sen vincular a ninguén.",
 		"activity": {
 			"title": "Actividade recente",
 			"loading": "Cargando a actividade…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "reactivou o financiamento",
 				"debt_edited": "editou as condicións",
 				"historical_confirmed": "confirmou as cotas anteriores",
-				"split_changed": "cambiou o reparto da cota"
+				"split_changed": "cambiou o reparto da cota",
+				"autopay_marked": "rexistrou por domiciliación a cota de {period}"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Engadir débeda",
 		"profile": "Perfil",
 		"metrics": "Métricas",
-		"simulator": "Simulador"
+		"simulator": "Simulador",
+		"strategy": "Plan de pagamento"
 	},
 	"dashboard": {
 		"title": "Os teus financiamentos",
@@ -264,7 +266,10 @@
 			"noAccount": "Non tes conta?",
 			"signUpLink": "Rexístrate aquí",
 			"error": "Erro ao iniciar sesión",
-			"tooManyAttempts": "Demasiados intentos fallidos. Agarda {seconds}s antes de tentalo de novo."
+			"tooManyAttempts": "Demasiados intentos fallidos. Agarda {seconds}s antes de tentalo de novo.",
+			"forgotLink": "Esqueciches o contrasinal?",
+			"invalidCredentials": "O correo ou o contrasinal non son correctos.",
+			"rateLimited": "Demasiados intentos. Agarda uns minutos e volve probar."
 		},
 		"register": {
 			"title": "Crear unha conta",
@@ -297,6 +302,26 @@
 			"checking": "Verificando a sesión...",
 			"invalid": "Sesión non válida",
 			"close": "Pechar"
+		},
+		"forgot": {
+			"tooMany": "Demasiados intentos. Agarda uns minutos e volve probar.",
+			"title": "Recuperar contrasinal",
+			"subtitle": "Enviarémosche unha ligazón para escoller un novo",
+			"email": "Correo",
+			"submit": "Enviar ligazón",
+			"sent": "Se hai unha conta con ese correo, recibirás unha ligazón nuns minutos. Mira tamén no cartafol de spam.",
+			"error": "Non se puido conectar. Inténtao de novo nun momento.",
+			"back": "Volver iniciar sesión"
+		},
+		"reset": {
+			"unavailable": "Non se puido conectar. Inténtao de novo nun momento.",
+			"title": "Novo contrasinal",
+			"password": "Novo contrasinal",
+			"confirmPassword": "Repite o contrasinal",
+			"submit": "Cambiar contrasinal",
+			"done": "Contrasinal cambiado. Xa podes iniciar sesión co novo.",
+			"invalid": "A ligazón non é válida ou caducou. Pide unha nova desde «Esqueciches o contrasinal?».",
+			"goHome": "Ir a Debt Detox"
 		}
 	},
 	"landing": {
@@ -437,7 +462,9 @@
 				"tae": "TAE (%)",
 				"suggested": "Cota suxerida: {amount}",
 				"useSuggested": "Usar esta cota"
-			}
+			},
+			"autopay": "Cotas domiciliadas",
+			"autopayDescription": "Cada cota márcase como pagada soa o día que vence, desde hoxe. A cota final non se inclúe."
 		},
 		"shared": {
 			"badge": "Compartido"
@@ -447,7 +474,9 @@
 			"submit": "Gardar os cambios",
 			"submitting": "Gardando...",
 			"success": "Financiamento actualizado correctamente!",
-			"error": "Erro ao actualizar o financiamento"
+			"error": "Erro ao actualizar o financiamento",
+			"correctTotal": "Corrixir tamén o importe total",
+			"correctTotalDescription": "Déixao marcado se os datos estaban mal. Desmárcao se cambiaron as cotas pero segues debendo o mesmo."
 		},
 		"delete": {
 			"title": "Eliminar o financiamento",
@@ -500,7 +529,8 @@
 			"description": "Este financiamento está marcado como completado. Se desmarcas un pagamento, volverá estar en curso. Queres continuar?",
 			"confirm": "Si, reactivar",
 			"cancel": "Cancelar"
-		}
+		},
+		"autopay": "Domiciliada"
 	},
 	"profile": {
 		"groups": {
@@ -592,7 +622,9 @@
 		"markAsPaid": "Marcar como pagada",
 		"allPaymentsCompleted": "Todos os pagamentos completados",
 		"nextPayment": "Próxima cota",
-		"paymentsCompleted": "cotas completadas"
+		"paymentsCompleted": "cotas completadas",
+		"overdue": "{count, plural, =1 {# vencida} other {# vencidas}}",
+		"nothingDue": "Sen cota este mes"
 	},
 	"debtDetail": {
 		"title": "Detalle da débeda",
@@ -718,13 +750,25 @@
 			"status": "Estado",
 			"plannedAmount": "Importe previsto",
 			"actualAmount": "Importe real",
-			"paymentDate": "Data de pagamento"
+			"paymentDate": "Data de pagamento",
+			"actions": "Accións"
 		},
 		"statusPaid": "Pagado",
 		"statusOverdue": "Vencido",
 		"statusPending": "Pendente",
 		"totalLabel": "Total",
-		"noPayments": "Non hai pagamentos rexistrados para este financiamento."
+		"noPayments": "Non hai pagamentos rexistrados para este financiamento.",
+		"actions": {
+			"editAmount": "Editar importe",
+			"deleteExtra": "Eliminar pagamento extra",
+			"save": "Gardar",
+			"cancel": "Cancelar",
+			"unmark": "Desmarcar como pagada",
+			"markPaid": "Marcar como pagada"
+		},
+		"statusSettled": "Saldada",
+		"finalPayment": "Cota final",
+		"planNotRestored": "Pagamento extra eliminado. O plan editárase despois, así que se manteñen as cotas actuais."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Cotas",
@@ -816,7 +860,8 @@
 			"plannedAmount": "Importe previsto",
 			"actualAmount": "Importe real",
 			"paymentDate": "Data de pagamento",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamentos extra}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamentos extra}})",
+			"settledShort": "Saldada"
 		},
 		"profile": {
 			"titleFallback": "Resumo financeiro",
@@ -1055,5 +1100,84 @@
 		},
 		"createDebt": "Crear un financiamento con estes datos",
 		"disclaimer": "Simulación orientativa con sistema de amortización francés a tipo fixo. As condicións reais fíxaas cada entidade."
+	},
+	"upcoming": {
+		"finalPayment": "Cota final",
+		"autopay": "Domiciliada",
+		"title": "Próximos pagamentos",
+		"overdue": "Vencidos",
+		"thisMonth": "Este mes",
+		"nextMonth": "O mes que vén",
+		"markAll": "Marcar todos como pagados",
+		"confirmAll": "Marcar {count} como pagados?",
+		"confirm": "Confirmar",
+		"cancel": "Cancelar",
+		"markOne": "Marcar como pagado: {name}",
+		"showAll": "Ver os {count}",
+		"showLess": "Ver menos"
+	},
+	"strategy": {
+		"title": "Plan para saír de débedas",
+		"subtitle": "Compara en que orde liquidar os teus financiamentos e cando rematarías.",
+		"empty": "Non tes financiamentos con pagamentos pendentes.",
+		"backToDashboard": "Volver ao panel",
+		"extra": "Extra que podes pagar cada mes",
+		"rollover": "Ao liquidar un financiamento, a súa cota pasa a pagar o seguinte.",
+		"baseline": "Coas cotas actuais rematas en {date}",
+		"interest": "xuros pendentes",
+		"monthsSaved": "{count, plural, =0 {Mesmo prazo ca agora} =1 {1 mes antes} other {# meses antes}}",
+		"interestSaved": "Aforro en xuros",
+		"order": "Orde en que se liquidan",
+		"snowball": {
+			"title": "Bóla de neve",
+			"description": "Primeiro a que menos debes: ves resultados antes."
+		},
+		"avalanche": {
+			"title": "Avalancha",
+			"description": "Primeiro a de xuro máis alto: pagas menos xuros."
+		},
+		"withoutRate": "{count, plural, =1 {# financiamento sen TIN nin importe financiado calcúlase sen xuros.} other {# financiamentos sen TIN nin importe financiado calcúlanse sen xuros.}}",
+		"disclaimer": "Estimación con tipo fixo e sen comisións por amortización anticipada."
+	},
+	"importDebts": {
+		"button": "Importar",
+		"title": "Importar financiamentos desde CSV",
+		"description": "Un financiamento por fila. Descarga o modelo, énchao na túa folla de cálculo e gárdao como CSV. As datas poden ser AAAA-MM-DD ou DD/MM/AAAA.",
+		"template": "Descargar modelo",
+		"templateName": "modelo-debt-detox",
+		"file": "Ficheiro CSV",
+		"summary": "{ready} de {total} listos para importar",
+		"wrong": "{count, plural, =1 {# fila con erros} other {# filas con erros}}",
+		"line": "Fila",
+		"duplicate": "Repetida",
+		"check": "Revisa: {columns}",
+		"includeDuplicates": "Importar tamén as repetidas ({count})",
+		"markHistory": "Marcar como pagadas as cotas de meses anteriores",
+		"cancel": "Cancelar",
+		"submit": "Importar ({count})",
+		"done": "{count, plural, =1 {# financiamento importado} other {# financiamentos importados}}",
+		"errors": {
+			"unreadable": "Non se puido ler o ficheiro. Ten que ser un CSV de menos de 1 MB.",
+			"empty": "O ficheiro non ten ningún financiamento.",
+			"tooMany": "Pódense importar {max} filas como máximo dunha vez.",
+			"missingColumns": "Faltan columnas: {columns}",
+			"failed": "Non se puido importar e non se gardou nada. Inténtao de novo."
+		},
+		"columns": {
+			"name": "Nome",
+			"entity": "Entidade",
+			"first_payment_date": "Primeira cota",
+			"monthly_amount": "Cota mensual",
+			"number_of_payments": "Número de cotas",
+			"final_payment_date": "Última cota",
+			"down_payment": "Entrada",
+			"final_payment": "Importe final",
+			"financed_amount": "Importe financiado",
+			"tin": "TIN",
+			"tae": "TAE",
+			"opening_fee": "Comisión de apertura",
+			"is_shared": "Compartida",
+			"autopay": "Domiciliada"
+		}
 	}
 }

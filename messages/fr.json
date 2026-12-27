@@ -16,12 +16,12 @@
 		"cancel": "Annuler",
 		"pending": "Invitation en attente pour {name} · expire le {date}",
 		"cancelInvitation": "Annuler l’invitation",
-		"email": "E-mail d’une personne inscrite",
-		"optionalEmail": "Inviter une personne inscrite (facultatif)",
+		"email": "E-mail de l’autre personne",
+		"optionalEmail": "Inviter une autre personne (facultatif)",
 		"invite": "Inviter à 50 %",
-		"inviteHelp": "L’invitation apparaît dans son tableau de bord et expire après 7 jours. Aucun accès ni changement de ses totaux avant acceptation.",
+		"inviteHelp": "Nous n’envoyons pas d’e-mail : prévenez la personne. Elle verra l’invitation dans son tableau de bord en se connectant avec cette adresse, même si elle n’a pas encore de compte. Elle expire après 7 jours ; aucun accès ni changement de ses totaux avant acceptation.",
 		"sent": "Invitation envoyée",
-		"inviteError": "Invitation impossible. Vérifiez que l’e-mail appartient à un autre compte inscrit et qu’aucune invitation n’est en attente.",
+		"inviteError": "Invitation impossible. Vérifiez que l’e-mail n’est pas le vôtre et qu’aucune invitation n’est en attente.",
 		"actionError": "Action impossible. Actualisez et réessayez.",
 		"loadError": "Impossible de charger les invitations.",
 		"yourRemaining": "Votre montant restant",
@@ -29,7 +29,7 @@
 		"totalMonthly": "Mensualité totale",
 		"recordedBy": "Enregistré par {name}",
 		"fullAmounts": "Montants totaux du financement (votre part : {percent} %)",
-		"inviteFormHelp": "L’invitation apparaît dans son tableau de bord et expire après 7 jours. Aucun accès ni changement de ses totaux avant acceptation. Laissez l’e-mail vide pour conserver le partage sans compte lié.",
+		"inviteFormHelp": "Nous n’envoyons pas d’e-mail : prévenez la personne. Elle verra l’invitation dans son tableau de bord en se connectant avec cette adresse, même si elle n’a pas encore de compte. Elle expire après 7 jours ; aucun accès ni changement de ses totaux avant acceptation. Laissez l’e-mail vide pour partager sans lier de compte.",
 		"activity": {
 			"title": "Activité récente",
 			"loading": "Chargement de l'activité…",
@@ -45,7 +45,8 @@
 				"debt_reactivated": "a réactivé le financement",
 				"debt_edited": "a modifié les conditions",
 				"historical_confirmed": "a confirmé les échéances passées",
-				"split_changed": "a modifié la répartition de l'échéance"
+				"split_changed": "a modifié la répartition de l'échéance",
+				"autopay_marked": "a enregistré l'échéance de {period} par prélèvement automatique"
 			}
 		},
 		"split": {
@@ -127,7 +128,8 @@
 		"addDebt": "Ajouter Dette",
 		"profile": "Profil",
 		"metrics": "Statistiques",
-		"simulator": "Simulateur"
+		"simulator": "Simulateur",
+		"strategy": "Plan de remboursement"
 	},
 	"dashboard": {
 		"title": "Vos Financements",
@@ -228,8 +230,6 @@
 			"finalPayment": "Paiement final",
 			"finalPaymentDate": "Date dernier paiement",
 			"paymentsProgress": "Paiements effectués",
-			"monthlyPayment": "Paiement mensuel",
-			"endDate": "Date de fin",
 			"progress": "Progrès",
 			"status": {
 				"active": "Active",
@@ -266,7 +266,10 @@
 			"noAccount": "Pas de compte ?",
 			"signUpLink": "Inscrivez-vous ici",
 			"error": "Erreur de connexion",
-			"tooManyAttempts": "Trop de tentatives échouées. Attendez {seconds}s avant de réessayer."
+			"tooManyAttempts": "Trop de tentatives échouées. Attendez {seconds}s avant de réessayer.",
+			"forgotLink": "Mot de passe oublié ?",
+			"invalidCredentials": "L’e-mail ou le mot de passe est incorrect.",
+			"rateLimited": "Trop de tentatives. Attendez quelques minutes et réessayez."
 		},
 		"register": {
 			"title": "Créer un compte",
@@ -299,6 +302,26 @@
 			"checking": "Vérification de la session...",
 			"invalid": "Session invalide",
 			"close": "Fermer"
+		},
+		"forgot": {
+			"tooMany": "Trop de tentatives. Attendez quelques minutes et réessayez.",
+			"title": "Récupérer le mot de passe",
+			"subtitle": "Nous vous enverrons un lien pour en choisir un nouveau",
+			"email": "E-mail",
+			"submit": "Envoyer le lien",
+			"sent": "Si un compte existe avec cet e-mail, vous recevrez un lien dans quelques minutes. Vérifiez aussi vos spams.",
+			"error": "Connexion impossible. Réessayez dans un instant.",
+			"back": "Retour à la connexion"
+		},
+		"reset": {
+			"unavailable": "Connexion impossible. Réessayez dans un instant.",
+			"title": "Nouveau mot de passe",
+			"password": "Nouveau mot de passe",
+			"confirmPassword": "Répétez le mot de passe",
+			"submit": "Changer le mot de passe",
+			"done": "Mot de passe modifié. Vous pouvez vous connecter avec le nouveau.",
+			"invalid": "Le lien n’est pas valide ou a expiré. Demandez-en un nouveau depuis « Mot de passe oublié ? ».",
+			"goHome": "Aller à Debt Detox"
 		}
 	},
 	"landing": {
@@ -408,8 +431,6 @@
 			"namePlaceholder": "ex: Prêt Hypothécaire",
 			"entity": "Institution Financière",
 			"entityPlaceholder": "ex: Banque Santander",
-			"startDate": "Date de Début",
-			"endDate": "Date de Fin",
 			"downPayment": "Acompte/Paiement Initial (optionnel)",
 			"firstPaymentDate": "Date du Premier Paiement",
 			"finalPaymentDate": "Date du Dernier Paiement",
@@ -431,7 +452,9 @@
 				"tae": "TAEG (%)",
 				"suggested": "Échéance suggérée : {amount}",
 				"useSuggested": "Utiliser cette échéance"
-			}
+			},
+			"autopay": "Payée par prélèvement automatique",
+			"autopayDescription": "Chaque échéance est marquée comme payée à sa date, à partir d'aujourd'hui. Le paiement final n'est pas inclus."
 		},
 		"shared": {
 			"badge": "Partagé"
@@ -441,7 +464,9 @@
 			"submit": "Enregistrer les Modifications",
 			"submitting": "Enregistrement...",
 			"success": "Financement mis à jour avec succès !",
-			"error": "Erreur lors de la mise à jour du financement"
+			"error": "Erreur lors de la mise à jour du financement",
+			"correctTotal": "Corriger aussi le montant total",
+			"correctTotalDescription": "Laissez coché si les données étaient erronées. Décochez si les échéances ont changé mais que vous devez toujours autant."
 		},
 		"delete": {
 			"title": "Supprimer le Financement",
@@ -494,7 +519,8 @@
 			"description": "Ce financement est marqué comme terminé. Si vous décochez un paiement, il reviendra en cours. Voulez-vous continuer ?",
 			"confirm": "Oui, réactiver",
 			"cancel": "Annuler"
-		}
+		},
+		"autopay": "Prélèvement automatique"
 	},
 	"common": {
 		"currency": "€",
@@ -596,7 +622,9 @@
 		"markAsPaid": "Marquer comme payé",
 		"allPaymentsCompleted": "Tous les paiements terminés",
 		"nextPayment": "Prochain paiement",
-		"paymentsCompleted": "paiements terminés"
+		"paymentsCompleted": "paiements terminés",
+		"overdue": "{count, plural, =1 {# en retard} other {# en retard}}",
+		"nothingDue": "Rien à payer ce mois-ci"
 	},
 	"debtDetail": {
 		"title": "Détail de la Dette",
@@ -722,13 +750,25 @@
 			"status": "Statut",
 			"plannedAmount": "Montant Prévu",
 			"actualAmount": "Montant Réel",
-			"paymentDate": "Date de Paiement"
+			"paymentDate": "Date de Paiement",
+			"actions": "Actions"
 		},
 		"statusPaid": "Payé",
 		"statusOverdue": "En retard",
 		"statusPending": "En attente",
 		"totalLabel": "Total",
-		"noPayments": "Aucun paiement enregistré pour ce financement."
+		"noPayments": "Aucun paiement enregistré pour ce financement.",
+		"actions": {
+			"editAmount": "Modifier le montant",
+			"deleteExtra": "Supprimer le paiement supplémentaire",
+			"save": "Enregistrer",
+			"cancel": "Annuler",
+			"unmark": "Marquer comme non payée",
+			"markPaid": "Marquer comme payée"
+		},
+		"statusSettled": "Soldée",
+		"finalPayment": "Paiement final",
+		"planNotRestored": "Paiement supplémentaire supprimé. Le plan avait été modifié depuis : les échéances actuelles sont conservées."
 	},
 	"debtProgress": {
 		"paymentsLabel": "Paiements",
@@ -820,7 +860,8 @@
 			"plannedAmount": "Montant prévu",
 			"actualAmount": "Montant réel",
 			"paymentDate": "Date de paiement",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# paiement supplémentaire} other {# paiements supplémentaires}})"
+			"extraPaymentsCount": "(+ {count, plural, =1 {# paiement supplémentaire} other {# paiements supplémentaires}})",
+			"settledShort": "Soldée"
 		},
 		"profile": {
 			"titleFallback": "Résumé financier",
@@ -1059,5 +1100,84 @@
 		},
 		"createDebt": "Créer le financement avec ces données",
 		"disclaimer": "Simulation indicative, amortissement à la française à taux fixe. Les conditions réelles sont fixées par chaque organisme."
+	},
+	"upcoming": {
+		"finalPayment": "Paiement final",
+		"autopay": "Prélèvement automatique",
+		"title": "Prochains paiements",
+		"overdue": "En retard",
+		"thisMonth": "Ce mois-ci",
+		"nextMonth": "Le mois prochain",
+		"markAll": "Tout marquer comme payé",
+		"confirmAll": "Marquer {count} comme payés ?",
+		"confirm": "Confirmer",
+		"cancel": "Annuler",
+		"markOne": "Marquer comme payé : {name}",
+		"showAll": "Afficher les {count}",
+		"showLess": "Afficher moins"
+	},
+	"strategy": {
+		"title": "Plan pour sortir des dettes",
+		"subtitle": "Comparez l’ordre de remboursement de vos financements et la date de fin.",
+		"empty": "Vous n’avez aucun financement avec des paiements en attente.",
+		"backToDashboard": "Retour au tableau de bord",
+		"extra": "Supplément possible chaque mois",
+		"rollover": "Dès qu’un financement est soldé, son échéance sert à payer le suivant.",
+		"baseline": "Avec vos échéances actuelles, vous terminez en {date}",
+		"interest": "intérêts restants",
+		"monthsSaved": "{count, plural, =0 {Même échéance qu’actuellement} =1 {1 mois plus tôt} other {# mois plus tôt}}",
+		"interestSaved": "Intérêts économisés",
+		"order": "Ordre de remboursement",
+		"snowball": {
+			"title": "Boule de neige",
+			"description": "Le plus petit solde d’abord : des résultats plus rapides."
+		},
+		"avalanche": {
+			"title": "Avalanche",
+			"description": "Le taux le plus élevé d’abord : moins d’intérêts."
+		},
+		"withoutRate": "{count, plural, =1 {# financement sans taux ni montant financé est calculé sans intérêts.} other {# financements sans taux ni montant financé sont calculés sans intérêts.}}",
+		"disclaimer": "Estimation à taux fixe, hors frais de remboursement anticipé."
+	},
+	"importDebts": {
+		"button": "Importer",
+		"title": "Importer des financements depuis un CSV",
+		"description": "Un financement par ligne. Téléchargez le modèle, remplissez-le dans votre tableur et enregistrez-le en CSV. Dates : AAAA-MM-JJ ou JJ/MM/AAAA.",
+		"template": "Télécharger le modèle",
+		"templateName": "modele-debt-detox",
+		"file": "Fichier CSV",
+		"summary": "{ready} sur {total} prêts à importer",
+		"wrong": "{count, plural, =1 {# ligne avec erreurs} other {# lignes avec erreurs}}",
+		"line": "Ligne",
+		"duplicate": "Doublon",
+		"check": "À vérifier : {columns}",
+		"includeDuplicates": "Importer aussi les doublons ({count})",
+		"markHistory": "Marquer comme payées les échéances des mois précédents",
+		"cancel": "Annuler",
+		"submit": "Importer ({count})",
+		"done": "{count, plural, =1 {# financement importé} other {# financements importés}}",
+		"errors": {
+			"unreadable": "Fichier illisible. Il doit s’agir d’un CSV de moins de 1 Mo.",
+			"empty": "Le fichier ne contient aucun financement.",
+			"tooMany": "{max} lignes maximum par importation.",
+			"missingColumns": "Colonnes manquantes : {columns}",
+			"failed": "L’importation a échoué et rien n’a été enregistré. Réessayez."
+		},
+		"columns": {
+			"name": "Nom",
+			"entity": "Organisme",
+			"first_payment_date": "Première échéance",
+			"monthly_amount": "Mensualité",
+			"number_of_payments": "Nombre d’échéances",
+			"final_payment_date": "Dernière échéance",
+			"down_payment": "Apport",
+			"final_payment": "Paiement final",
+			"financed_amount": "Montant financé",
+			"tin": "Taux nominal",
+			"tae": "TAEG",
+			"opening_fee": "Frais de dossier",
+			"is_shared": "Partagé",
+			"autopay": "Prélèvement automatique"
+		}
 	}
 }
