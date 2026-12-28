@@ -4,7 +4,7 @@ import { MountainsIcon, SnowflakeIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useDeferredValue, useMemo, useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
-import SkeletonDebtsList from "@/components/ui/skeletons/SkeletonDebtsList";
+import SkeletonStrategy from "@/components/ui/skeletons/SkeletonStrategy";
 import { useDebtsContext } from "@/contexts/DebtsContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
@@ -36,7 +36,7 @@ export default function PayoffPlanner() {
 		[debts, payments, extra],
 	);
 
-	if (isLoading || paymentsLoading) return <SkeletonDebtsList />;
+	if (isLoading || paymentsLoading) return <SkeletonStrategy />;
 	if (error) {
 		return (
 			<div role="alert" className="alert alert-error">
@@ -162,7 +162,7 @@ export default function PayoffPlanner() {
 					<ol className="space-y-2">
 						{comparison[selected].steps.map((step, index) => (
 							<li key={step.id} className="flex items-center gap-3">
-								<span className="badge badge-primary badge-sm tabular-nums">
+								<span className="w-5 text-base-content/60 tabular-nums">
 									{index + 1}
 								</span>
 								<Link

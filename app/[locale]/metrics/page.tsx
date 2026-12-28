@@ -1,20 +1,14 @@
 "use client";
 
 import MetricsDashboard from "@/components/metrics/MetricsDashboard";
-import SkeletonDebtsList from "@/components/ui/skeletons/SkeletonDebtsList";
-import SkeletonSummaryStats from "@/components/ui/skeletons/SkeletonSummaryStats";
+import SkeletonMetrics from "@/components/ui/skeletons/SkeletonMetrics";
 import { useAuthRedirect } from "@/hooks/useAuthRedirect";
 
 export default function MetricsPage() {
 	const { user, loading } = useAuthRedirect();
 
 	if (loading) {
-		return (
-			<div className="space-y-4">
-				<SkeletonSummaryStats />
-				<SkeletonDebtsList />
-			</div>
-		);
+		return <SkeletonMetrics />;
 	}
 
 	if (!user) {

@@ -1,20 +1,12 @@
 "use client";
 
-import {
-	CalendarCheckIcon,
-	CoinsIcon,
-	PercentIcon,
-	TrendDownIcon,
-	WalletIcon,
-} from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
 import StatCard from "@/components/dashboard/StatCard";
 import DebtBreakdown from "@/components/metrics/DebtBreakdown";
 import DebtEvolutionChart from "@/components/metrics/DebtEvolutionChart";
 import UpcomingLoadChart from "@/components/metrics/UpcomingLoadChart";
-import SkeletonDebtsList from "@/components/ui/skeletons/SkeletonDebtsList";
-import SkeletonSummaryStats from "@/components/ui/skeletons/SkeletonSummaryStats";
+import SkeletonMetrics from "@/components/ui/skeletons/SkeletonMetrics";
 import { useAuth } from "@/contexts/AuthContext";
 import { useDebtsContext } from "@/contexts/DebtsContext";
 import { useCurrency } from "@/hooks/useCurrency";
@@ -38,12 +30,7 @@ export default function MetricsDashboard() {
 	const financing = useMemo(() => calculateFinancingSummary(debts), [debts]);
 
 	if (isLoading || paymentsLoading) {
-		return (
-			<div className="space-y-4">
-				<SkeletonSummaryStats />
-				<SkeletonDebtsList />
-			</div>
-		);
+		return <SkeletonMetrics />;
 	}
 
 	if (error) {
@@ -106,16 +93,12 @@ export default function MetricsDashboard() {
 							? t("kpi.debtFreeDone")
 							: t("kpi.monthsLeft", { count: summary.monthsLeft })
 					}
-					icon={<CalendarCheckIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-					variant="primary"
 				/>
 				<StatCard
 					title={t("kpi.remaining")}
 					monetary
 					value={formatCurrency(summary.remaining)}
 					description={monthChange}
-					icon={<WalletIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-					variant="secondary"
 				/>
 				<StatCard
 					title={t("kpi.yearChange")}
@@ -130,15 +113,11 @@ export default function MetricsDashboard() {
 							? t("kpi.noHistory")
 							: t("kpi.yearChangeHint")
 					}
-					icon={<TrendDownIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-					variant="accent"
 				/>
 				<StatCard
 					title={t("kpi.paidPercent")}
 					value={`${summary.paidPercent}%`}
 					description={t("kpi.paidPercentHint")}
-					icon={<PercentIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-					variant="info"
 				/>
 			</div>
 
@@ -154,8 +133,6 @@ export default function MetricsDashboard() {
 							? t("financing.missing", { count: financing.missing })
 							: t("financing.costHint")
 					}
-					icon={<CoinsIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-					variant="secondary"
 				/>
 				<StatCard
 					title={t("financing.tae")}
@@ -168,8 +145,6 @@ export default function MetricsDashboard() {
 								}).format(financing.averageTae)} %`
 					}
 					description={t("financing.taeHint")}
-					icon={<PercentIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-					variant="info"
 				/>
 			</div>
 
