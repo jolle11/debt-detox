@@ -1,10 +1,5 @@
 "use client";
 
-import {
-	CheckCircleIcon,
-	CreditCardIcon,
-	TargetIcon,
-} from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import BrandLogo from "@/components/ui/BrandLogo";
 import type { SharedProfileData } from "@/lib/shareData";
@@ -52,10 +47,7 @@ export default function SharedProfileView({
 			{/* Average progress */}
 			<div className="card bg-base-100 shadow-sm">
 				<div className="card-body p-4">
-					<h2 className="card-title text-lg mb-2">
-						<TargetIcon className="w-5 h-5" />
-						{t("globalProgress")}
-					</h2>
+					<h2 className="card-title text-lg mb-2">{t("globalProgress")}</h2>
 					<div className="space-y-4">
 						<ProgressBar percentage={data.average_progress} />
 						<div className="text-sm text-base-content/70 text-center">
@@ -69,36 +61,28 @@ export default function SharedProfileView({
 			{amounts && (
 				<div className="grid grid-cols-2 gap-3">
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
-						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
+						<div className="text-sm font-medium text-base-content/60 mb-1">
 							{t("pendingDebt")}
 						</div>
-						<div className="text-xl font-bold text-warning">
-							{money(amounts.remaining)}
-						</div>
+						<div className="text-xl font-bold">{money(amounts.remaining)}</div>
 					</div>
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
-						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
+						<div className="text-sm font-medium text-base-content/60 mb-1">
 							{t("monthlyPayment")}
 						</div>
-						<div className="text-xl font-bold text-secondary">
-							{money(amounts.monthly)}
-						</div>
+						<div className="text-xl font-bold">{money(amounts.monthly)}</div>
 					</div>
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
-						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
+						<div className="text-sm font-medium text-base-content/60 mb-1">
 							{t("totalPaid")}
 						</div>
-						<div className="text-xl font-bold text-success">
-							{money(amounts.paid)}
-						</div>
+						<div className="text-xl font-bold">{money(amounts.paid)}</div>
 					</div>
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
-						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
+						<div className="text-sm font-medium text-base-content/60 mb-1">
 							{t("originalDebt")}
 						</div>
-						<div className="text-xl font-bold text-primary">
-							{money(amounts.total)}
-						</div>
+						<div className="text-xl font-bold">{money(amounts.total)}</div>
 					</div>
 				</div>
 			)}
@@ -107,21 +91,17 @@ export default function SharedProfileView({
 			{!amounts && (
 				<div className="grid grid-cols-2 gap-3">
 					<div className="bg-base-100 rounded-xl border border-base-300 p-4">
-						<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
+						<div className="text-sm font-medium text-base-content/60 mb-1">
 							{t("active")}
 						</div>
-						<div className="text-2xl font-bold text-primary">
-							{data.active_count}
-						</div>
+						<div className="text-2xl font-bold">{data.active_count}</div>
 					</div>
 					{show.completed && (
 						<div className="bg-base-100 rounded-xl border border-base-300 p-4">
-							<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
+							<div className="text-sm font-medium text-base-content/60 mb-1">
 								{t("completed")}
 							</div>
-							<div className="text-2xl font-bold text-success">
-								{completedCount}
-							</div>
+							<div className="text-2xl font-bold">{completedCount}</div>
 						</div>
 					)}
 				</div>
@@ -129,11 +109,10 @@ export default function SharedProfileView({
 
 			{/* Completed stats */}
 			{amounts && completedCount > 0 && (
-				<div className="card bg-success/10 border-2 border-success/30 shadow-sm">
+				<div className="card bg-base-100 border border-base-300">
 					<div className="card-body p-4">
 						<div className="flex items-center gap-2 mb-2">
-							<CheckCircleIcon className="w-5 h-5 text-success" />
-							<h2 className="font-bold text-lg text-success">
+							<h2 className="font-bold text-lg">
 								{t("completedBannerTitle", {
 									count: completedCount,
 								})}
@@ -152,10 +131,7 @@ export default function SharedProfileView({
 			{active.length > 0 && (
 				<div className="card bg-base-100 shadow-sm">
 					<div className="card-body p-4">
-						<h2 className="card-title text-lg mb-3">
-							<CreditCardIcon className="w-5 h-5" />
-							{t("activeFinancing")}
-						</h2>
+						<h2 className="card-title text-lg mb-3">{t("activeFinancing")}</h2>
 						<div className="space-y-3">
 							{active.map((debt, index) => {
 								const { progress } = debt;
@@ -174,7 +150,7 @@ export default function SharedProfileView({
 											</div>
 											{debt.remaining !== undefined && (
 												<div className="text-right">
-													<div className="text-sm font-bold text-warning">
+													<div className="text-sm font-bold">
 														{money(debt.remaining)}
 													</div>
 													<div className="text-xs text-base-content/50">
@@ -194,7 +170,7 @@ export default function SharedProfileView({
 													/>
 												</div>
 											</div>
-											<span className="text-sm font-semibold text-primary min-w-[3rem] text-right">
+											<span className="text-sm font-semibold min-w-[3rem] text-right">
 												{progress.percentage}%
 											</span>
 										</div>
@@ -226,7 +202,6 @@ export default function SharedProfileView({
 				<div className="card bg-base-100 shadow-sm">
 					<div className="card-body p-4">
 						<h2 className="card-title text-lg mb-3">
-							<CheckCircleIcon className="w-5 h-5 text-success" />
 							{t("completedFinancing")}
 						</h2>
 						<div className="space-y-3">
@@ -234,7 +209,7 @@ export default function SharedProfileView({
 								<div
 									// biome-ignore lint/suspicious/noArrayIndexKey: the public data has no ids and never reorders
 									key={index}
-									className="bg-success/5 rounded-xl border border-success/20 p-3"
+									className="bg-base-200 rounded-xl border border-base-300 p-3"
 								>
 									<div className="flex justify-between items-center">
 										<div>
@@ -245,11 +220,10 @@ export default function SharedProfileView({
 										</div>
 										<div className="flex items-center gap-2">
 											{debt.total !== undefined && (
-												<span className="text-sm font-bold text-success">
+												<span className="text-sm font-bold">
 													{money(debt.total)}
 												</span>
 											)}
-											<CheckCircleIcon className="w-5 h-5 text-success" />
 										</div>
 									</div>
 								</div>

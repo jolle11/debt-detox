@@ -1,15 +1,5 @@
 "use client";
 
-import {
-	Calendar,
-	CalendarIcon,
-	CheckCircle,
-	CreditCardIcon,
-	FileTextIcon,
-	MinusCircle,
-	TargetIcon,
-	XCircle,
-} from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { displayDateOnly } from "@/lib/dateOnly";
@@ -23,17 +13,41 @@ import ProgressBar from "./ProgressBar";
 export default function SharedDebtView({ data }: { data: SharedDebtData }) {
 	const t = useTranslations("share.debt");
 	const tShare = useTranslations("share");
-	const tCommon = useTranslations("share.common");
 	const locale = getFormattingLocale(useLocale());
 	const { amounts, progress } = data;
-	const pending = data.installments.filter(
-		(row) => row.status === "overdue" || row.status === "pending",
-	).length;
 	const money = (amount: number) =>
 		new Intl.NumberFormat(locale, {
 			style: "currency",
 			currency: resolveSharedCurrency(data.currency),
 		}).format(amount);
+	const terms: [label: string, value: string][] = [];
+	if (amounts) {
+		terms.push(
+			[t("total"), money(amounts.total)],
+			[t("monthlyInstallment"), money(amounts.monthly)],
+		);
+		if (amounts.down_payment > 0)
+			terms.push([t("downPayment"), money(amounts.down_payment)]);
+		if (amounts.final_payment > 0)
+			terms.push([t("finalInstallment"), money(amounts.final_payment)]);
+		terms.push([
+			t("duration"),
+			t("durationMonths", {
+				count: data.installments.filter((row) => !row.is_final).length,
+			}),
+		]);
+	}
+	if (data.show.dates) {
+		terms.push([
+			t("firstInstallment"),
+			displayDateOnly(data.first_payment_date, locale),
+		]);
+		if (data.final_payment_date)
+			terms.push([
+				t("lastInstallment"),
+				displayDateOnly(data.final_payment_date, locale),
+			]);
+	}
 
 	return (
 		<div className="py-6 space-y-4">
@@ -48,233 +62,53 @@ export default function SharedDebtView({ data }: { data: SharedDebtData }) {
 				)}
 			</div>
 
-			{/* Remaining amount highlight */}
-			{amounts && (
-				<div className="card bg-warning/10 border-2 border-warning/30 shadow-sm">
-					<div className="card-body p-4">
-						<div className="flex items-center justify-between">
-							<div>
-								<div className="text-sm font-medium text-warning uppercase tracking-wide mb-1">
-									{t("remainingToPay")}
-								</div>
-								<div className="text-3xl font-bold text-warning">
-									{money(amounts.remaining)}
-								</div>
-								<div className="text-sm text-base-content/60 mt-1">
-									{t("remainingInstallments", {
-										count: pending,
-									})}
-								</div>
-							</div>
-							<div className="text-right">
-								<div className="text-sm text-base-content/60 mb-1">
-									{t("outOfTotal")}
-								</div>
-								<div className="text-lg font-semibold text-base-content/80">
-									{money(amounts.total)}
-								</div>
-							</div>
+			{/* What is left and how far along it is */}
+			<div className="card bg-base-100 border border-base-300">
+				<div className="card-body gap-4 p-4">
+					{amounts && (
+						<div>
+							<h2 className="text-sm text-base-content/60">
+								{t("remainingToPay")}
+							</h2>
+							<p className="text-3xl font-bold tabular-nums">
+								{money(amounts.remaining)}
+							</p>
 						</div>
-					</div>
-				</div>
-			)}
-
-			{/* Progress */}
-			<div className="card bg-base-100 shadow-sm">
-				<div className="card-body p-4">
-					<h2 className="card-title text-lg mb-2">
-						<TargetIcon className="w-5 h-5" />
-						{t("progress")}
-					</h2>
-
-					<div className="space-y-4">
-						<ProgressBar percentage={progress.percentage} />
-
-						<div className="flex justify-between items-center">
-							<span className="text-lg font-medium">
-								{t("installmentsProgress", {
-									paid: progress.paid,
-									total: progress.total,
-								})}
+					)}
+					<ProgressBar percentage={progress.percentage} />
+					<div className="flex flex-wrap justify-between gap-x-4 text-sm text-base-content/60">
+						<span>
+							{t("installmentsProgress", {
+								paid: progress.paid,
+								total: progress.total,
+							})}
+						</span>
+						{amounts && (
+							<span>
+								{t("paid")}: {money(amounts.paid)}
 							</span>
-							<span className="text-base text-base-content/70">
-								{t("remainingCount", {
-									count: pending,
-								})}
-							</span>
-						</div>
+						)}
 					</div>
 				</div>
 			</div>
 
-			{/* Quick stats (conditional on amounts) */}
-			{amounts && (
-				<div className="grid grid-cols-3 gap-3">
-					{[
-						{
-							label: t("paid"),
-							value: money(amounts.paid),
-							color: "text-success",
-						},
-						{
-							label: t("installments"),
-							value: `${progress.paid}/${progress.total}`,
-							color: "text-info",
-						},
-						{
-							label: t("monthly"),
-							value: money(amounts.monthly),
-							color: "text-secondary",
-						},
-					].map(({ label, value, color }) => (
-						<div
-							key={label}
-							className="bg-base-100 rounded-xl border border-base-300 p-4"
-						>
-							<div className="text-sm font-medium text-base-content/60 uppercase tracking-wide mb-1">
-								{label}
-							</div>
-							<div className={`text-xl font-bold ${color}`}>{value}</div>
-						</div>
-					))}
-				</div>
-			)}
-
-			{/* Payment details (conditional on amounts) */}
-			{amounts && (
-				<div className="card bg-base-100 shadow-sm">
+			{terms.length > 0 && (
+				<div className="card bg-base-100 border border-base-300">
 					<div className="card-body p-4">
-						<h2 className="card-title text-lg mb-3">
-							<CreditCardIcon className="w-5 h-5" />
-							{t("paymentDetails")}
-						</h2>
-						<div className="grid grid-cols-2 gap-3">
-							<div className="bg-base-200 rounded-xl border border-base-300 p-3">
-								<div className="text-sm text-base-content/60 uppercase tracking-wide mb-1">
-									{t("installmentsPaid")}
+						<h2 className="card-title text-lg">{t("structure")}</h2>
+						<dl>
+							{terms.map(([label, value]) => (
+								<div
+									key={label}
+									className="flex justify-between gap-4 border-b border-base-300 py-2 last:border-0"
+								>
+									<dt className="text-base-content/60">{label}</dt>
+									<dd className="text-right font-medium tabular-nums">
+										{value}
+									</dd>
 								</div>
-								<div className="text-2xl font-bold text-success">
-									{progress.paid}
-								</div>
-								<div className="text-sm text-base-content/70">
-									{t("ofInstallments", { count: progress.total })}
-								</div>
-							</div>
-							<div className="bg-base-200 rounded-xl border border-base-300 p-3">
-								<div className="text-sm text-base-content/60 uppercase tracking-wide mb-1">
-									{t("pending")}
-								</div>
-								<div className="text-2xl font-bold text-warning">{pending}</div>
-								<div className="text-sm text-base-content/70">
-									{t("remainingWord")}
-								</div>
-							</div>
-							<div className="bg-base-200 rounded-xl border border-base-300 p-3">
-								<div className="text-sm text-base-content/60 uppercase tracking-wide mb-1">
-									{t("amountPaid")}
-								</div>
-								<div className="text-lg font-bold text-success">
-									{money(amounts.paid)}
-								</div>
-							</div>
-							<div className="bg-base-200 rounded-xl border border-base-300 p-3">
-								<div className="text-sm text-base-content/60 uppercase tracking-wide mb-1">
-									{t("amountToPay")}
-								</div>
-								<div className="text-lg font-bold text-warning">
-									{money(amounts.remaining)}
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			)}
-
-			{/* Structure (conditional on amounts) */}
-			{amounts && (
-				<div className="card bg-base-100 shadow-sm">
-					<div className="card-body p-4">
-						<h2 className="card-title text-lg mb-3">
-							<FileTextIcon className="w-5 h-5" />
-							{t("structure")}
-						</h2>
-						<div className="space-y-3">
-							{amounts.down_payment > 0 && (
-								<div className="flex justify-between items-center">
-									<span className="text-base-content/70">
-										{t("downPayment")}:
-									</span>
-									<span className="font-medium">
-										{money(amounts.down_payment)}
-									</span>
-								</div>
-							)}
-							<div className="flex justify-between items-center">
-								<span className="text-base-content/70">
-									{t("monthlyInstallment")}:
-								</span>
-								<span className="font-medium">{money(amounts.monthly)}</span>
-							</div>
-							<div className="flex justify-between items-center">
-								<span className="text-base-content/70">{t("duration")}:</span>
-								<span className="font-medium">
-									{t("durationMonths", {
-										count: data.installments.filter((row) => !row.is_final)
-											.length,
-									})}
-								</span>
-							</div>
-							{amounts.final_payment > 0 && (
-								<div className="flex justify-between items-center">
-									<span className="text-base-content/70">
-										{t("finalInstallment")}:
-									</span>
-									<span className="font-medium">
-										{money(amounts.final_payment)}
-									</span>
-								</div>
-							)}
-							<div className="bg-base-300 rounded-lg p-3 mt-4">
-								<div className="flex justify-between items-center">
-									<span className="font-medium">{t("total")}:</span>
-									<span className="font-bold text-xl">
-										{money(amounts.total)}
-									</span>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			)}
-
-			{/* Dates (conditional) */}
-			{data.show.dates && (
-				<div className="card bg-base-100 shadow-sm">
-					<div className="card-body p-4">
-						<h2 className="card-title text-lg mb-3">
-							<CalendarIcon className="w-5 h-5" />
-							{t("dates")}
-						</h2>
-						<div className="space-y-4">
-							<div>
-								<div className="text-sm text-base-content/70 mb-1">
-									{t("firstInstallment")}
-								</div>
-								<div className="font-medium">
-									{displayDateOnly(data.first_payment_date, locale)}
-								</div>
-							</div>
-							<div>
-								<div className="text-sm text-base-content/70 mb-1">
-									{t("lastInstallment")}
-								</div>
-								<div className="font-medium">
-									{data.final_payment_date
-										? displayDateOnly(data.final_payment_date, locale)
-										: tCommon("notSpecified")}
-								</div>
-							</div>
-						</div>
+							))}
+						</dl>
 					</div>
 				</div>
 			)}
@@ -292,36 +126,12 @@ export default function SharedDebtView({ data }: { data: SharedDebtData }) {
 	);
 }
 
-const STATUS_STYLE = {
-	paid: {
-		icon: CheckCircle,
-		text: "text-success",
-		badge: "badge-success",
-		row: "bg-success/5",
-		label: "paidShort",
-	},
-	overdue: {
-		icon: XCircle,
-		text: "text-error",
-		badge: "badge-error",
-		row: "bg-error/5",
-		label: "overdueShort",
-	},
-	pending: {
-		icon: Calendar,
-		text: "text-warning",
-		badge: "badge-warning",
-		row: "",
-		label: "pendingShort",
-	},
-	settled: {
-		icon: MinusCircle,
-		text: "text-base-content/50",
-		badge: "badge-ghost",
-		row: "opacity-60",
-		label: "settledShort",
-	},
-} as const;
+const STATUS_LABEL = {
+	paid: "paidShort",
+	overdue: "overdueShort",
+	pending: "pendingShort",
+	settled: "settledShort",
+} as const satisfies Record<SharedInstallment["status"], string>;
 
 function SharedPaymentsList({
 	data,
@@ -334,8 +144,6 @@ function SharedPaymentsList({
 }) {
 	const t = useTranslations("share.debt");
 	const { installments, extras, show } = data;
-	const count = (status: SharedInstallment["status"]) =>
-		installments.filter((row) => row.status === status).length;
 	const extraTotal = extras.reduce(
 		(sum, extra) => sum + (extra.amount ?? 0),
 		0,
@@ -351,47 +159,12 @@ function SharedPaymentsList({
 	return (
 		<div className="card bg-base-100 shadow-sm">
 			<div className="card-body p-4">
-				<div className="flex items-center justify-between mb-4">
-					<h2 className="card-title text-lg">
-						<CreditCardIcon className="w-5 h-5" />
-						{t("paymentsList")}
-					</h2>
-					<div className="text-sm text-base-content/70">
-						{t("paymentsMade", {
-							paid: count("paid"),
-							total: installments.length,
-						})}
-					</div>
-				</div>
-
-				<div className="grid grid-cols-3 gap-3 mb-4">
-					<div className="text-center p-2 bg-success/10 rounded-lg">
-						<div className="text-lg font-bold text-success">
-							{count("paid")}
-						</div>
-						<div className="text-xs text-success/80">{t("paidShort")}</div>
-					</div>
-					<div className="text-center p-2 bg-error/10 rounded-lg">
-						<div className="text-lg font-bold text-error">
-							{count("overdue")}
-						</div>
-						<div className="text-xs text-error/80">{t("overdueShort")}</div>
-					</div>
-					<div className="text-center p-2 bg-warning/10 rounded-lg">
-						<div className="text-lg font-bold text-warning">
-							{count("overdue") + count("pending")}
-						</div>
-						<div className="text-xs text-warning/80">{t("pendingShort")}</div>
-					</div>
-				</div>
+				<h2 className="card-title text-lg mb-2">{t("paymentsList")}</h2>
 
 				{extras.length > 0 && (
 					<div className="mb-4">
-						<h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
-							<span className="badge badge-primary badge-sm">
-								{extras.length}
-							</span>
-							{t("customPayments")}
+						<h3 className="text-sm font-semibold mb-2">
+							{t("customPayments")} ({extras.length})
 						</h3>
 						{show.amounts && (
 							<div className="text-sm font-medium text-base-content/70 px-2 mb-2">
@@ -404,18 +177,15 @@ function SharedPaymentsList({
 									<div
 										// biome-ignore lint/suspicious/noArrayIndexKey: the public data has no ids and never reorders
 										key={index}
-										className="flex items-center justify-between p-2 bg-primary/5 rounded-lg border border-primary/20"
+										className="flex items-center justify-between p-2 rounded-lg border border-base-300"
 									>
-										<div className="flex items-center gap-2">
-											<CheckCircle className="w-4 h-4 text-primary" />
-											<span className="text-sm">
-												{show.dates
-													? shortDate(extra.paid_date)
-													: `#${index + 1}`}
-											</span>
-										</div>
+										<span className="text-sm">
+											{show.dates
+												? shortDate(extra.paid_date)
+												: `#${index + 1}`}
+										</span>
 										{extra.amount !== undefined && (
-											<span className="font-mono text-sm font-semibold text-primary">
+											<span className="font-mono text-sm font-semibold">
 												{money(extra.amount)}
 											</span>
 										)}
@@ -443,10 +213,8 @@ function SharedPaymentsList({
 						</thead>
 						<tbody>
 							{installments.map((row, index) => {
-								const style = STATUS_STYLE[row.status];
-								const Icon = style.icon;
 								return (
-									<tr key={row.period ?? index} className={style.row}>
+									<tr key={row.period ?? index}>
 										<td className="font-medium">
 											{row.period
 												? displayDateOnly(`${row.period}-01`, locale, {
@@ -461,12 +229,15 @@ function SharedPaymentsList({
 											)}
 										</td>
 										<td>
-											<div className="flex items-center gap-2">
-												<Icon className={`w-4 h-4 ${style.text}`} />
-												<span className={`badge badge-sm ${style.badge}`}>
-													{t(style.label)}
-												</span>
-											</div>
+											<span
+												className={
+													row.status === "overdue"
+														? "badge badge-error badge-sm"
+														: "text-base-content/60"
+												}
+											>
+												{t(STATUS_LABEL[row.status])}
+											</span>
 										</td>
 										{show.amounts && (
 											<>
@@ -481,9 +252,7 @@ function SharedPaymentsList({
 													) : (
 														<span
 															className={
-																row.actual !== row.planned
-																	? "text-warning font-medium"
-																	: ""
+																row.actual !== row.planned ? "font-bold" : ""
 															}
 														>
 															{money(row.actual)}
