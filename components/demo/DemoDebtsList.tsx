@@ -16,18 +16,14 @@ interface DemoDebtsListProps {
 	debts: Debt[];
 	payments: Payment[];
 	onDebtClick: (debt: Debt) => void;
-	onEdit?: (debt: Debt) => void;
-	onDelete?: (debt: Debt) => void;
-	onAddDebt?: () => void;
+	onReadOnly: () => void;
 }
 
 export default function DemoDebtsList({
 	debts,
 	payments,
 	onDebtClick,
-	onEdit,
-	onDelete,
-	onAddDebt,
+	onReadOnly,
 }: DemoDebtsListProps) {
 	const t = useTranslations();
 	const locale = useLocale();
@@ -76,14 +72,13 @@ export default function DemoDebtsList({
 							debt={debt}
 							payments={payments}
 							onDebtClick={onDebtClick}
-							onEdit={onEdit}
-							onDelete={onDelete}
+							onReadOnly={onReadOnly}
 						/>
 					))}
 				</div>
 
 				{filteredDebts.length === 0 && (
-					<EmptyState filterType={activeFilter} onAddDebt={onAddDebt} />
+					<EmptyState filterType={activeFilter} onAddDebt={onReadOnly} />
 				)}
 			</div>
 		</div>

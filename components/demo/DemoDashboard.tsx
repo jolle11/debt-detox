@@ -11,14 +11,10 @@ import DemoDebtsList from "./DemoDebtsList";
 import { useDemoContext } from "./DemoProvider";
 
 interface DemoDashboardProps {
-	onLoginClick: () => void;
 	onDebtClick?: (debt: Debt) => void;
 }
 
-export default function DemoDashboard({
-	onLoginClick,
-	onDebtClick,
-}: DemoDashboardProps) {
+export default function DemoDashboard({ onDebtClick }: DemoDashboardProps) {
 	const t = useTranslations();
 	const tLanding = useTranslations("landing");
 	const { debts, payments } = useDemoContext();
@@ -30,37 +26,10 @@ export default function DemoDashboard({
 		"averageProgress",
 	]);
 
-	// Handlers para la demo - no hacen nada real
-	const demoHandlers = {
-		onEdit: (_debt: Debt) => {
-			// En la demo, simplemente mostramos un mensaje
-			alert(tLanding("demo.readOnly"));
-		},
-		onDelete: (_debt: Debt) => {
-			alert(tLanding("demo.readOnly"));
-		},
-		onAddDebt: () => {
-			alert(tLanding("demo.readOnly"));
-		},
-	};
+	const notifyReadOnly = () => alert(tLanding("demo.readOnly"));
 
 	return (
 		<div className="w-full">
-			{/* Demo Badge */}
-			<div className="bg-primary/10 border border-primary/20 p-4 rounded-xl mb-6">
-				<div className="flex items-center justify-between">
-					<div>
-						<p className="text-lg font-bold">{tLanding("demo.title")}</p>
-						<p className="text-sm text-base-content/80">
-							{tLanding("demo.subtitle")}
-						</p>
-					</div>
-					<button onClick={onLoginClick} className="btn btn-primary btn-sm">
-						{tLanding("demo.cta")}
-					</button>
-				</div>
-			</div>
-
 			{/* Demo Dashboard Content */}
 			<div className="space-y-4">
 				<div className="flex justify-end">
@@ -81,9 +50,7 @@ export default function DemoDashboard({
 					debts={debts}
 					payments={payments}
 					onDebtClick={onDebtClick || (() => {})}
-					onEdit={demoHandlers.onEdit}
-					onDelete={demoHandlers.onDelete}
-					onAddDebt={demoHandlers.onAddDebt}
+					onReadOnly={notifyReadOnly}
 				/>
 			</div>
 			<DashboardWidgetEditor
@@ -96,19 +63,6 @@ export default function DemoDashboard({
 					setShowWidgetEditor(false);
 				}}
 			/>
-
-			{/* Bottom CTA */}
-			<div className="mt-8 p-6 bg-base-100 rounded-xl border-2 border-dashed border-primary/20 text-center">
-				<h3 className="text-xl font-bold mb-2">
-					{tLanding("demo.bottomCta.title")}
-				</h3>
-				<p className="text-base-content/70 mb-4">
-					{tLanding("demo.bottomCta.subtitle")}
-				</p>
-				<button onClick={onLoginClick} className="btn btn-primary btn-lg">
-					{tLanding("demo.bottomCta.button")}
-				</button>
-			</div>
 		</div>
 	);
 }

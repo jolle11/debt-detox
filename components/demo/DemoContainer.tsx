@@ -5,11 +5,7 @@ import type { Debt } from "@/lib/types";
 import DemoDashboard from "./DemoDashboard";
 import DemoDebtDetail from "./DemoDebtDetail";
 
-interface DemoContainerProps {
-	onLoginClick: () => void;
-}
-
-export default function DemoContainer({ onLoginClick }: DemoContainerProps) {
+export default function DemoContainer() {
 	const [currentView, setCurrentView] = useState<"dashboard" | "debt-detail">(
 		"dashboard",
 	);
@@ -27,15 +23,9 @@ export default function DemoContainer({ onLoginClick }: DemoContainerProps) {
 
 	if (currentView === "debt-detail" && selectedDebt) {
 		return (
-			<DemoDebtDetail
-				debt={selectedDebt}
-				onBack={handleBackToDashboard}
-				onLoginClick={onLoginClick}
-			/>
+			<DemoDebtDetail debt={selectedDebt} onBack={handleBackToDashboard} />
 		);
 	}
 
-	return (
-		<DemoDashboard onLoginClick={onLoginClick} onDebtClick={handleDebtClick} />
-	);
+	return <DemoDashboard onDebtClick={handleDebtClick} />;
 }

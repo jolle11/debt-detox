@@ -4,11 +4,7 @@ import { useTranslations } from "next-intl";
 import DemoContainer from "@/components/demo/DemoContainer";
 import { DemoProvider } from "@/components/demo/DemoProvider";
 
-interface DemoSectionProps {
-	onLoginClick: () => void;
-}
-
-export default function DemoSection({ onLoginClick }: DemoSectionProps) {
+export default function DemoSection() {
 	const tLanding = useTranslations("landing");
 
 	return (
@@ -25,7 +21,7 @@ export default function DemoSection({ onLoginClick }: DemoSectionProps) {
 
 				<div className="max-w-6xl mx-auto">
 					<DemoProvider>
-						<DemoContainer onLoginClick={onLoginClick} />
+						<DemoContainer />
 					</DemoProvider>
 				</div>
 			</div>

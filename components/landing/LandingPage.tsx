@@ -39,7 +39,7 @@ export default function LandingPage() {
 
 			<HeroSection onLoginClick={() => setShowAuthModal(true)} />
 			<DetailsSection />
-			<DemoSection onLoginClick={() => setShowAuthModal(true)} />
+			<DemoSection />
 			<CTASection onLoginClick={() => setShowAuthModal(true)} />
 			<Footer />
 

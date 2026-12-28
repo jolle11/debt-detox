@@ -3,9 +3,8 @@
 import { CalculatorIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { BrandMark, BrandName } from "@/components/ui/BrandLogo";
-import { hero, heroFeatures } from "@/data/landing";
+import { hero } from "@/data/landing";
 import { Link } from "@/i18n/routing";
-import FeatureCard from "./FeatureCard";
 
 interface HeroSectionProps {
 	onLoginClick: () => void;
@@ -31,17 +30,6 @@ export default function HeroSection({ onLoginClick }: HeroSectionProps) {
 							{tLanding(hero.subtitleKey)}
 						</p>
 					</header>
-
-					<section aria-labelledby="landing-features" className="my-16">
-						<h2 id="landing-features" className="sr-only">
-							{tLanding("features.heading")}
-						</h2>
-						<div className="grid md:grid-cols-3 gap-8">
-							{heroFeatures.map((feature) => (
-								<FeatureCard key={feature.titleKey} feature={feature} />
-							))}
-						</div>
-					</section>
 
 					<div className="space-y-4">
 						<div className="flex flex-col sm:flex-row gap-3 justify-center">
