@@ -37,7 +37,7 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 	const people = debt.participants ?? [];
 
 	return (
-		<section className="card bg-base-100 border border-base-300 p-4 mb-5 space-y-3">
+		<section className="card bg-base-100 border border-base-300 p-4 space-y-3">
 			{editing ? (
 				<SplitEditor debt={debt} onClose={() => setEditing(false)} />
 			) : (

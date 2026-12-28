@@ -1,6 +1,5 @@
 "use client";
 
-import { FlaskIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
@@ -81,10 +80,7 @@ export default function DebtSimulator({
 		<div className="card bg-base-100 shadow">
 			<div className="card-body p-5 gap-4">
 				<div>
-					<h2 className="card-title text-xl">
-						<FlaskIcon className="w-6 h-6" />
-						{t("title")}
-					</h2>
+					<h2 className="card-title text-lg">{t("title")}</h2>
 					<p className="text-sm text-base-content/60">{t("description")}</p>
 				</div>
 

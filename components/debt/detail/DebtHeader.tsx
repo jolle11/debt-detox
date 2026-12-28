@@ -13,7 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/contexts/AuthContext";
-import { type DebtHeaderProps, debtStatusConfig } from "@/data/debtDetail";
+import type { DebtHeaderProps } from "@/data/debtDetail";
 import { calculateDebtLifecycleStatus } from "@/lib/format";
 
 export default function DebtHeader({
@@ -35,7 +35,6 @@ export default function DebtHeader({
 		debt.first_payment_date,
 		payments,
 	);
-	const statusConfig = debtStatusConfig[status];
 
 	return (
 		<div className="flex items-center justify-between mb-4 gap-3">
@@ -47,8 +46,23 @@ export default function DebtHeader({
 				<div className="flex items-center gap-2 min-w-0 flex-1">
 					<div className="min-w-0 flex-1">
 						<h1 className="text-xl font-bold truncate">{debt.name}</h1>
-						<p className="text-sm text-base-content/70 truncate">
-							{debt.entity}
+						<p className="flex flex-wrap items-center gap-x-3 text-sm text-base-content/60">
+							<span className="truncate">{debt.entity}</span>
+							{debt.autopay && !debt.completed_at && (
+								<span className="flex items-center gap-1">
+									<ArrowsClockwiseIcon aria-hidden="true" />
+									{t("debt.autopay")}
+								</span>
+							)}
+							{debt.is_shared && (
+								<span className="flex items-center gap-1">
+									<UsersThreeIcon aria-hidden="true" />
+									{t("debt.shared.badge")}
+								</span>
+							)}
+							{status === "completed" && (
+								<span>{t("debtDetail.status.completed")}</span>
+							)}
 						</p>
 					</div>
 					{exportAction && <div className="flex-shrink-0">{exportAction}</div>}
@@ -64,7 +78,7 @@ export default function DebtHeader({
 										>
 											<button
 												onClick={onAddExtraPayment}
-												className="btn btn-ghost btn-sm text-primary hover:bg-primary/10"
+												className="btn btn-ghost btn-sm"
 												aria-label={t("debt.extraPayment.title")}
 											>
 												<PlusCircle className="w-4 h-4" />
@@ -76,7 +90,7 @@ export default function DebtHeader({
 										>
 											<button
 												onClick={onComplete}
-												className="btn btn-ghost btn-sm text-success hover:bg-success/10"
+												className="btn btn-ghost btn-sm"
 												aria-label={t("debt.complete.title")}
 											>
 												<CheckCircleIcon className="w-4 h-4" />
@@ -90,7 +104,7 @@ export default function DebtHeader({
 								>
 									<button
 										onClick={onShare}
-										className="btn btn-ghost btn-sm text-info hover:bg-info/10"
+										className="btn btn-ghost btn-sm"
 										aria-label={t("share.title")}
 									>
 										<ShareNetwork className="w-4 h-4" />
@@ -141,16 +155,13 @@ export default function DebtHeader({
 									{status !== "completed" && (
 										<>
 											<li>
-												<button
-													onClick={onAddExtraPayment}
-													className="text-primary"
-												>
+												<button onClick={onAddExtraPayment}>
 													<PlusCircle className="w-4 h-4" />
 													{t("debt.extraPayment.title")}
 												</button>
 											</li>
 											<li>
-												<button onClick={onComplete} className="text-success">
+												<button onClick={onComplete}>
 													<CheckCircleIcon className="w-4 h-4" />
 													{t("debt.complete.title")}
 												</button>
@@ -158,7 +169,7 @@ export default function DebtHeader({
 										</>
 									)}
 									<li>
-										<button onClick={onShare} className="text-info">
+										<button onClick={onShare}>
 											<ShareNetwork className="w-4 h-4" />
 											{t("share.title")}
 										</button>
@@ -179,23 +190,6 @@ export default function DebtHeader({
 							</div>
 						</>
 					)}
-				</div>
-			</div>
-			<div className="flex flex-col sm:flex-row items-end sm:items-center gap-2 flex-shrink-0">
-				{debt.autopay && !debt.completed_at && (
-					<div className="badge badge-info gap-1">
-						<ArrowsClockwiseIcon className="w-3.5 h-3.5" />
-						{t("debt.autopay")}
-					</div>
-				)}
-				{debt.is_shared && (
-					<div className="badge badge-secondary gap-1">
-						<UsersThreeIcon className="w-3.5 h-3.5" />
-						{t("debt.shared.badge")}
-					</div>
-				)}
-				<div className={`badge ${statusConfig.badge}`}>
-					{t(statusConfig.key)}
 				</div>
 			</div>
 		</div>

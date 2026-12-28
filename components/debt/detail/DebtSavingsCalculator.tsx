@@ -1,6 +1,5 @@
 "use client";
 
-import { PiggyBankIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
@@ -77,10 +76,7 @@ export default function DebtSavingsCalculator({
 		<div className="card bg-base-100 shadow">
 			<div className="card-body p-5 gap-4">
 				<div>
-					<h2 className="card-title text-xl">
-						<PiggyBankIcon className="w-6 h-6" />
-						{t("title")}
-					</h2>
+					<h2 className="card-title text-lg">{t("title")}</h2>
 					<p className="text-sm text-base-content/60">
 						{hasFinalPayment ? t("descriptionFinal") : t("description")}
 					</p>

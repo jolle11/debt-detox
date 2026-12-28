@@ -1,98 +1,78 @@
 "use client";
 
-import { FileTextIcon } from "@phosphor-icons/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import PrivateAmount from "@/components/ui/PrivateAmount";
-import type { DebtStructureProps } from "@/data/debtDetail";
+import { useCurrency } from "@/hooks/useCurrency";
+import { displayDateOnly } from "@/lib/dateOnly";
+import { calculateTotalAmount } from "@/lib/paymentPlan";
+import type { Debt } from "@/lib/types";
 import {
 	calculateMonthlyContribution,
 	isSplitDebt,
 } from "@/utils/debtCalculations";
 
-export default function DebtStructure({
-	debt,
-	formatCurrency,
-	totalAmount,
-}: DebtStructureProps) {
+/** The terms of the debt: amounts, length and dates. */
+export default function DebtStructure({ debt }: { debt: Debt }) {
 	const t = useTranslations();
-	const isShared = isSplitDebt(debt);
+	const locale = useLocale();
+	const { formatCurrency } = useCurrency();
+	const money = (amount: number) => (
+		<PrivateAmount>{formatCurrency(amount)}</PrivateAmount>
+	);
 
-	const structureItems = [
+	const items = [
 		{
-			key: "downPayment",
-			value: debt.down_payment,
-			show: debt.down_payment !== undefined && debt.down_payment !== null,
+			label: t("debtDetail.structure.total"),
+			value: money(calculateTotalAmount(debt)),
 		},
 		{
-			key: "monthlyPayment",
-			value: debt.monthly_amount,
-			show: true,
+			label: t("debtDetail.structure.monthlyPayment"),
+			value: money(debt.monthly_amount),
+		},
+		isSplitDebt(debt) && {
+			label: t("collaboration.yourMonthly"),
+			value: money(calculateMonthlyContribution(debt)),
+		},
+		Boolean(debt.down_payment) && {
+			label: t("debtDetail.structure.downPayment"),
+			value: money(debt.down_payment ?? 0),
+		},
+		Boolean(debt.final_payment) && {
+			label: t("debtDetail.structure.finalPayment"),
+			value: money(debt.final_payment ?? 0),
 		},
 		{
-			key: "duration",
+			label: t("debtDetail.structure.duration"),
 			value: `${debt.number_of_payments} ${t("debtDetail.structure.months")}`,
-			show: true,
-			isString: true,
 		},
 		{
-			key: "finalPayment",
-			value: debt.final_payment,
-			show: debt.final_payment !== undefined && debt.final_payment !== null,
+			label: t("debtDetail.dates.firstPayment"),
+			value: displayDateOnly(debt.first_payment_date, locale),
 		},
-	];
+		Boolean(debt.final_payment_date) && {
+			label: t("debtDetail.dates.lastPayment"),
+			value: displayDateOnly(debt.final_payment_date, locale),
+		},
+	].filter((item) => item !== false);
 
 	return (
-		<div className="card bg-base-100 shadow">
-			<div className="card-body p-5">
-				<h2 className="card-title text-xl mb-4">
-					<FileTextIcon className="w-6 h-6" />
+		<section className="card bg-base-100 border border-base-300">
+			<div className="card-body p-4 sm:p-5">
+				<h2 className="card-title text-lg">
 					{t("debtDetail.sections.structure")}
 				</h2>
-				<div className="space-y-4">
-					{structureItems.map(({ key, value, show, isString }) => {
-						if (!show) return null;
-
-						return (
-							<div key={key} className="flex justify-between items-center">
-								<span className="text-base text-base-content/70">
-									{t(`debtDetail.structure.${key}`)}:
-								</span>
-								<span className="font-medium text-lg">
-									{isString ? (
-										value
-									) : value && typeof value === "number" && value > 0 ? (
-										<PrivateAmount>{formatCurrency(value)}</PrivateAmount>
-									) : (
-										t("debtDetail.structure.notApplicable")
-									)}
-								</span>
-							</div>
-						);
-					})}
-					{isShared && (
-						<div className="flex justify-between items-center gap-4">
-							<span className="text-base text-base-content/70">
-								{t("collaboration.yourMonthly")}:
-							</span>
-							<span className="font-medium text-lg">
-								<PrivateAmount>
-									{formatCurrency(calculateMonthlyContribution(debt))}
-								</PrivateAmount>
-							</span>
+				<dl className="grid gap-x-8 sm:grid-cols-2">
+					{items.map(({ label, value }) => (
+						<div
+							key={label}
+							className="flex items-baseline justify-between gap-4 border-b border-base-300 py-2"
+						>
+							<dt className="text-sm text-base-content/60">{label}</dt>
+							<dd className="text-right font-medium tabular-nums">{value}</dd>
 						</div>
-					)}
-					<div className="bg-base-300 rounded-lg p-4 mt-6">
-						<div className="flex justify-between items-center">
-							<span className="text-base font-medium">
-								{t("debtDetail.structure.total")}:
-							</span>
-							<span className="font-bold text-2xl">
-								<PrivateAmount>{formatCurrency(totalAmount)}</PrivateAmount>
-							</span>
-						</div>
-					</div>
-				</div>
+					))}
+				</dl>
 			</div>
-		</div>
+		</section>
 	);
 }

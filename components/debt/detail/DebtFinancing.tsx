@@ -1,6 +1,5 @@
 "use client";
 
-import { ReceiptIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
@@ -33,10 +32,7 @@ export default function DebtFinancing({
 		return (
 			<div className="card bg-base-100 shadow">
 				<div className="card-body p-5">
-					<h2 className="card-title text-xl">
-						<ReceiptIcon className="w-6 h-6" />
-						{t("title")}
-					</h2>
+					<h2 className="card-title text-lg">{t("title")}</h2>
 					<p className="text-sm text-base-content/60">{t("addData")}</p>
 				</div>
 			</div>
@@ -61,10 +57,7 @@ export default function DebtFinancing({
 		<div className="card bg-base-100 shadow">
 			<div className="card-body p-5 gap-4">
 				<div>
-					<h2 className="card-title text-xl">
-						<ReceiptIcon className="w-6 h-6" />
-						{t("title")}
-					</h2>
+					<h2 className="card-title text-lg">{t("title")}</h2>
 					<p className="text-sm text-base-content/60">{t("assumption")}</p>
 				</div>
 

@@ -8,17 +8,14 @@ import DebtPaymentsList from "@/components/dashboard/DebtPaymentsList";
 import AddExtraPaymentModal from "@/components/debt/AddExtraPaymentModal";
 import CompleteDebtModal from "@/components/debt/CompleteDebtModal";
 import DeleteDebtModal from "@/components/debt/DeleteDebtModal";
-import DebtDates from "@/components/debt/detail/DebtDates";
 import DebtFinancing from "@/components/debt/detail/DebtFinancing";
 import DebtHeader from "@/components/debt/detail/DebtHeader";
 import DebtNotFound from "@/components/debt/detail/DebtNotFound";
-import DebtPaymentDetails from "@/components/debt/detail/DebtPaymentDetails";
 import DebtProductImage from "@/components/debt/detail/DebtProductImage";
-import DebtProgressSection from "@/components/debt/detail/DebtProgressSection";
-import DebtQuickStats from "@/components/debt/detail/DebtQuickStats";
 import DebtSavingsCalculator from "@/components/debt/detail/DebtSavingsCalculator";
 import DebtSimulator from "@/components/debt/detail/DebtSimulator";
 import DebtStructure from "@/components/debt/detail/DebtStructure";
+import DebtSummary from "@/components/debt/detail/DebtSummary";
 import EditDebtModal from "@/components/debt/EditDebtModal";
 import ShareDebtModal from "@/components/debt/ShareDebtModal";
 import ExportMenu from "@/components/ui/ExportMenu";
@@ -71,14 +68,6 @@ export default function DebtDetailPage() {
 		return <DebtNotFound onBack={() => router.back()} />;
 	}
 
-	const origMonthly = debt.original_monthly_amount || debt.monthly_amount;
-	const origPayments =
-		debt.original_number_of_payments || debt.number_of_payments;
-	const totalAmount =
-		(debt.down_payment || 0) +
-		origMonthly * origPayments +
-		(debt.final_payment || 0);
-
 	const paymentStats = calculatePaymentStats(debt, payments);
 	const isFullyPaid = paymentStats.pendingAmount === 0;
 	const isCompleted = Boolean(debt.completed_at);
@@ -105,8 +94,6 @@ export default function DebtDetailPage() {
 					/>
 				}
 			/>
-
-			<DebtCollaboration debt={debt} />
 
 			{/* Alert when debt is fully paid but not marked as completed */}
 			{isFullyPaid && !isCompleted && debt.user_id === user.id && (
@@ -142,41 +129,17 @@ export default function DebtDetailPage() {
 				</div>
 			)}
 
-			<DebtQuickStats
-				debt={debt}
-				payments={payments}
-				formatCurrency={formatCurrency}
-				paymentStats={paymentStats}
-				totalAmount={totalAmount}
-			/>
-
-			{/* Main Content - More compact grid */}
 			<div className="grid grid-cols-1 xl:grid-cols-4 gap-4">
-				{/* Main Content - Reorganized into 4 columns */}
 				<div className="xl:col-span-3 space-y-4">
-					<DebtProgressSection
+					<DebtSummary
 						debt={debt}
 						payments={payments}
-						formatCurrency={formatCurrency}
-						isLoading={paymentsLoading}
 						onMarkPaymentAsPaid={markPaymentAsPaid}
 					/>
 
-					<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-						<DebtPaymentDetails
-							debt={debt}
-							payments={payments}
-							formatCurrency={formatCurrency}
-							paymentStats={paymentStats}
-						/>
+					<DebtStructure debt={debt} />
 
-						<DebtStructure
-							debt={debt}
-							payments={payments}
-							formatCurrency={formatCurrency}
-							totalAmount={totalAmount}
-						/>
-					</div>
+					<DebtCollaboration debt={debt} />
 
 					<DebtFinancing
 						debt={debt}
@@ -198,13 +161,7 @@ export default function DebtDetailPage() {
 					/>
 				</div>
 
-				<div className="space-y-6">
-					<DebtDates
-						debt={debt}
-						payments={payments}
-						formatCurrency={formatCurrency}
-					/>
-
+				<div className="space-y-4">
 					<DebtSimulator
 						debt={debt}
 						payments={payments}
