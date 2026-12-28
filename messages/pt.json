@@ -19,7 +19,6 @@
 		"email": "E-mail da outra pessoa",
 		"optionalEmail": "Convidar outra pessoa (opcional)",
 		"invite": "Convidar com 50 %",
-		"inviteHelp": "Não enviamos nenhum e-mail: avisa a pessoa. Verá o convite no dashboard ao entrar com esse e-mail, mesmo que ainda não tenha conta. Expira após 7 dias; até ser aceite, não dá acesso nem altera os totais da outra pessoa.",
 		"sent": "Convite enviado",
 		"inviteError": "Não foi possível convidar. Verifica se o e-mail não é o teu e se não há convites pendentes.",
 		"actionError": "Não foi possível concluir a ação. Atualiza e tenta novamente.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "A tua parte mensal",
 		"totalMonthly": "Prestação total",
 		"recordedBy": "Registado por {name}",
-		"fullAmounts": "Valores totais do financiamento (a tua parte: {percent} %)",
-		"inviteFormHelp": "Não enviamos nenhum e-mail: avisa a pessoa. Verá o convite no dashboard ao entrar com esse e-mail, mesmo que ainda não tenha conta. Expira após 7 dias; até ser aceite, não dá acesso nem altera os totais da outra pessoa. Deixa o e-mail vazio para partilhar sem associar ninguém.",
+		"inviteFormHelp": "Não enviamos nenhum e-mail: avisa a pessoa. Verá o convite no painel e expira após 7 dias.",
 		"activity": {
 			"title": "Atividade recente",
 			"loading": "A carregar atividade…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Pagamento mensal",
-				"description": "Total mensal",
 				"catalogDescription": "Soma das prestações mensais ativas."
 			},
 			"completedDebts": {
 				"title": "Concluídas",
-				"description": "Dívidas quitadas",
 				"catalogDescription": "Número de financiamentos concluídos."
 			},
 			"averageProgress": {
 				"title": "Progresso médio",
-				"description": "De todas as dívidas ativas",
 				"catalogDescription": "Percentagem média concluída."
 			},
 			"originalDebt": {
 				"title": "Total financiado",
-				"description": "Montante original acumulado",
 				"catalogDescription": "Valor original de todos os financiamentos."
 			},
 			"totalPaid": {
 				"title": "Total pago",
-				"description": "Montante já liquidado",
 				"catalogDescription": "Montante total já pago."
 			},
 			"activeDebts": {
 				"title": "Ativas",
-				"description": "Financiamentos em curso",
 				"catalogDescription": "Número de financiamentos ainda ativos."
 			},
 			"paidThisMonth": {
 				"title": "Pago este mês",
-				"description": "Pagamentos registados este mês",
 				"catalogDescription": "Montante pago no mês atual."
 			},
 			"extraPayments": {
 				"title": "Pagamentos extra",
-				"description": "Acumulado extraordinário",
 				"catalogDescription": "Total de pagamentos extraordinários."
 			},
 			"nextCompletion": {
 				"title": "Próxima a concluir",
-				"description": "Sem data prevista",
 				"empty": "Nenhuma",
 				"catalogDescription": "Financiamento que terminará primeiro."
 			}
@@ -221,16 +210,11 @@
 			"completed": "Concluídas"
 		},
 		"debt": {
-			"totalAmount": "Valor total",
 			"paidAmount": "Valor pago",
 			"remainingAmount": "Valor pendente",
-			"expand": "Mostrar detalhes",
-			"collapse": "Ocultar detalhes",
 			"monthlyAmount": "Prestação mensal",
 			"finalPayment": "Prestação final",
-			"finalPaymentDate": "Data última prestação",
 			"progress": "Progresso",
-			"paymentsProgress": "Prestações pagas",
 			"status": {
 				"active": "Ativa",
 				"completed": "Concluída"
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Principais funcionalidades",
-			"trackProgress": {
-				"title": "Acompanhar Progresso",
-				"description": "Monitore seus pagamentos de dívidas e veja o quão perto você está da liberdade"
-			},
-			"managePayments": {
-				"title": "Gerenciar Pagamentos",
-				"description": "Controle datas de pagamento e valores de cada prestação mensal"
-			},
-			"stayMotivated": {
-				"title": "Mantenha-se Motivado",
-				"description": "O acompanhamento visual do progresso mantém você motivado em sua jornada"
-			},
 			"customDashboard": {
 				"title": "Painel à sua medida",
 				"description": "Escolha os indicadores que quer ver: dívida restante, prestações, progresso e mais."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Pagamentos extra",
 				"description": "Antecipe pagamentos e reduza o número ou o valor das prestações."
-			}
-		},
-		"details": {
-			"title": "Tudo O Que Você Precisa",
-			"subtitle": "Funcionalidades poderosas para ajudá-lo a se livrar das dívidas",
-			"amountTracking": {
-				"title": "Acompanhamento de Valores",
-				"description": "Rastreie valores iniciais e finais com cálculos automáticos"
-			},
-			"dateManagement": {
-				"title": "Gestão de Datas",
-				"description": "Defina datas de início e fim para manter-se no caminho certo"
-			},
-			"progressVisualization": {
-				"title": "Visualização de Progresso",
-				"description": "Veja seu progresso com belos gráficos e percentagens"
-			},
-			"entityDetails": {
-				"title": "Detalhes da Entidade",
-				"description": "Armazene informações da entidade contratante e detalhes financeiros"
 			},
 			"sortFilter": {
 				"title": "Encontre cada dívida",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Pronto para Começar?",
+			"title": "Começar grátis",
 			"subtitle": "Junte-se a milhares de pessoas tomando controle de seu futuro financeiro"
 		},
 		"demo": {
 			"title": "Visualização Interativa",
 			"subtitle": "Experimente o painel atualizado com dados de exemplo: filtre, ordene e abra uma dívida.",
-			"cta": "Criar Minha Conta",
-			"bottomCta": {
-				"title": "Gostou do Que Vê?",
-				"subtitle": "Crie sua conta gratuita e comece a gerenciar suas dívidas reais",
-				"button": "Começar Grátis"
-			},
 			"readOnly": "Esta é uma demonstração. Crie uma conta para gerir as suas dívidas.",
 			"sample": {
 				"laptop": {
@@ -464,7 +410,8 @@
 				"useSuggested": "Usar esta prestação"
 			},
 			"autopay": "Paga por débito direto",
-			"autopayDescription": "Cada prestação é marcada como paga na data de vencimento, a partir de hoje. A prestação final não está incluída."
+			"autopayDescription": "Cada prestação é marcada como paga na data de vencimento, a partir de hoje. A prestação final não está incluída.",
+			"moreOptions": "Mais opções"
 		},
 		"shared": {
 			"badge": "Partilhado"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Mensalidade paga",
 		"payInstallment": "Pagar prestação",
 		"markAsPaid": "Marcar como paga",
-		"allPaymentsCompleted": "Todos os pagamentos concluídos",
 		"nextPayment": "Próxima prestação",
-		"paymentsCompleted": "prestações concluídas",
 		"overdue": "{count, plural, =1 {# vencida} other {# vencidas}}",
 		"nothingDue": "Nada a pagar este mês"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Eliminar"
 		},
 		"status": {
-			"completed": "Concluído",
-			"active": "Ativo",
-			"pending": "Pendente"
-		},
-		"summary": {
-			"total": "Total",
-			"paid": "Pago",
-			"payments": "Prestações",
-			"monthly": "Mensal"
+			"completed": "Concluído"
 		},
 		"sections": {
-			"progress": "Progresso e Pagamentos",
-			"paymentDetails": "Detalhes de Pagamento",
-			"structure": "Estrutura",
-			"product": "Produto",
-			"dates": "Datas"
-		},
-		"paymentDetails": {
-			"paidPayments": "Prestações Pagas",
-			"of": "de",
-			"pending": "Pendentes",
-			"remaining": "restantes",
-			"paidAmount": "Valor Pago",
-			"toPay": "A Pagar"
+			"structure": "Condições",
+			"product": "Produto"
 		},
 		"structure": {
 			"downPayment": "Entrada",
@@ -677,13 +603,11 @@
 			"duration": "Duração",
 			"finalPayment": "Prestação final",
 			"total": "Total",
-			"months": "meses",
-			"notApplicable": "Não se aplica"
+			"months": "meses"
 		},
 		"dates": {
 			"firstPayment": "Primeira Prestação",
-			"lastPayment": "Última Prestação",
-			"notSpecified": "Não especificada"
+			"lastPayment": "Última Prestação"
 		},
 		"simulator": {
 			"title": "Simulador «e se…?»",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Listagem de Pagamentos",
-		"paymentsCompleted": "pagamentos realizados",
-		"statsPaid": "Pagos",
-		"statsOverdue": "Vencidos",
-		"statsPending": "Pendentes",
-		"extraPaymentsTitle": "Pagamentos Personalizados",
+		"extraPaymentsTitle": "Pagamentos extra",
 		"extraPaymentsTotalLabel": "Total pagamentos extras",
 		"extraPayment": "pagamento extra",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagamento extra)} other {(+ # pagamentos extras)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Pagamento extra eliminado. O plano tinha sido editado depois, por isso as prestações atuais mantêm-se."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Prestações",
-		"remaining": "restantes"
+		"paymentsLabel": "Prestações"
 	},
 	"error": {
 		"title": "Algo correu mal",
@@ -818,42 +737,24 @@
 			"title": "Link indisponivel",
 			"description": "O link existe, mas nao foi possivel carregar o conteudo partilhado. Verifica a configuracao de acesso ou tenta novamente mais tarde."
 		},
-		"common": {
-			"notSpecified": "Não especificada"
-		},
 		"debt": {
 			"remainingToPay": "Por pagar",
-			"remainingInstallments": "{count, plural, =1 {# prestação restante} other {# prestações restantes}}",
-			"outOfTotal": "de um total de",
-			"progress": "Progresso",
 			"installmentsProgress": "Prestações: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# restante} other {# restantes}}",
 			"paid": "Pago",
-			"installments": "Prestações",
-			"monthly": "Mensal",
-			"paymentDetails": "Detalhes dos pagamentos",
-			"installmentsPaid": "Prestações pagas",
-			"ofInstallments": "de {count}",
-			"pending": "Pendentes",
-			"remainingWord": "restantes",
-			"amountPaid": "Montante pago",
-			"amountToPay": "Por pagar",
-			"structure": "Estrutura",
+			"structure": "Condições",
 			"downPayment": "Entrada",
 			"monthlyInstallment": "Prestação mensal",
 			"duration": "Duração",
 			"durationMonths": "{count, plural, =1 {# mês} other {# meses}}",
 			"finalInstallment": "Prestação final",
 			"total": "Total",
-			"dates": "Datas",
 			"firstInstallment": "Primeira prestação",
 			"lastInstallment": "Última prestação",
 			"paymentsList": "Lista de pagamentos",
-			"paymentsMade": "{paid}/{total} pagamentos registados",
-			"paidShort": "Pagos",
-			"overdueShort": "Vencidos",
-			"pendingShort": "Pendentes",
-			"customPayments": "Pagamentos personalizados",
+			"paidShort": "Pago",
+			"overdueShort": "Vencido",
+			"pendingShort": "Pendente",
+			"customPayments": "Pagamentos extra",
 			"totalExtraPayments": "Total de pagamentos extra: {amount}",
 			"period": "Período",
 			"status": "Estado",

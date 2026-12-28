@@ -19,7 +19,6 @@
 		"email": "E-Mail der anderen Person",
 		"optionalEmail": "Eine andere Person einladen (optional)",
 		"invite": "Mit 50 % einladen",
-		"inviteHelp": "Wir senden keine E-Mail, sag also Bescheid. Die Einladung erscheint im Dashboard, sobald sich die Person mit dieser Adresse anmeldet, auch wenn sie noch kein Konto hat. Sie läuft nach 7 Tagen ab; bis zur Annahme gibt es keinen Zugriff und keine Änderung der Summen.",
 		"sent": "Einladung gesendet",
 		"inviteError": "Einladung nicht möglich. Prüfe, ob es nicht deine eigene E-Mail ist und keine Einladung aussteht.",
 		"actionError": "Aktion fehlgeschlagen. Aktualisiere die Seite und versuche es erneut.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "Dein monatlicher Anteil",
 		"totalMonthly": "Gesamtrate",
 		"recordedBy": "Erfasst von {name}",
-		"fullAmounts": "Gesamtbeträge der Finanzierung (dein Anteil: {percent} %)",
-		"inviteFormHelp": "Wir senden keine E-Mail, sag also Bescheid. Die Einladung erscheint im Dashboard, sobald sich die Person mit dieser Adresse anmeldet, auch wenn sie noch kein Konto hat. Sie läuft nach 7 Tagen ab; bis zur Annahme gibt es keinen Zugriff und keine Änderung der Summen. Ohne E-Mail kannst du sie teilen, ohne jemanden zu verknüpfen.",
+		"inviteFormHelp": "Wir senden keine E-Mail, sag also Bescheid. Die Einladung erscheint im Dashboard der Person und läuft nach 7 Tagen ab.",
 		"activity": {
 			"title": "Letzte Aktivität",
 			"loading": "Aktivität wird geladen…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Monatliche Zahlung",
-				"description": "Monatliche Summe",
 				"catalogDescription": "Summe der aktiven Monatsraten."
 			},
 			"completedDebts": {
 				"title": "Abgeschlossen",
-				"description": "Bezahlte Schulden",
 				"catalogDescription": "Anzahl abgeschlossener Finanzierungen."
 			},
 			"averageProgress": {
 				"title": "Durchschnittsfortschritt",
-				"description": "Über alle aktiven Schulden",
 				"catalogDescription": "Durchschnittlicher Abschlussgrad."
 			},
 			"originalDebt": {
 				"title": "Gesamtfinanzierung",
-				"description": "Ursprünglicher Gesamtbetrag",
 				"catalogDescription": "Ursprünglicher Wert aller Finanzierungen."
 			},
 			"totalPaid": {
 				"title": "Insgesamt bezahlt",
-				"description": "Bereits beglichener Betrag",
 				"catalogDescription": "Bisher insgesamt gezahlter Betrag."
 			},
 			"activeDebts": {
 				"title": "Aktiv",
-				"description": "Laufende Finanzierungen",
 				"catalogDescription": "Anzahl noch aktiver Finanzierungen."
 			},
 			"paidThisMonth": {
 				"title": "Diesen Monat bezahlt",
-				"description": "Diesen Monat erfasste Zahlungen",
 				"catalogDescription": "Im aktuellen Monat gezahlter Betrag."
 			},
 			"extraPayments": {
 				"title": "Sonderzahlungen",
-				"description": "Zusätzlicher Gesamtbetrag",
 				"catalogDescription": "Summe aller Sonderzahlungen."
 			},
 			"nextCompletion": {
 				"title": "Nächster Abschluss",
-				"description": "Kein Datum geplant",
 				"empty": "Keine",
 				"catalogDescription": "Finanzierung, die zuerst endet."
 			}
@@ -221,15 +210,10 @@
 			"completed": "Abgeschlossen"
 		},
 		"debt": {
-			"totalAmount": "Gesamtbetrag",
 			"paidAmount": "Bezahlter Betrag",
 			"remainingAmount": "Ausstehender Betrag",
-			"expand": "Details anzeigen",
-			"collapse": "Details ausblenden",
 			"monthlyAmount": "Monatliche Rate",
 			"finalPayment": "Schlusszahlung",
-			"finalPaymentDate": "Datum Schlusszahlung",
-			"paymentsProgress": "Bezahlte Raten",
 			"progress": "Fortschritt",
 			"status": {
 				"active": "Aktiv",
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Wichtigste Funktionen",
-			"trackProgress": {
-				"title": "Fortschritt Verfolgen",
-				"description": "Überwachen Sie Ihre Schuldenzahlungen und sehen Sie, wie nah Sie der Freiheit sind"
-			},
-			"managePayments": {
-				"title": "Zahlungen Verwalten",
-				"description": "Kontrollieren Sie Zahlungstermine und Beträge für jede monatliche Rate"
-			},
-			"stayMotivated": {
-				"title": "Bleiben Sie Motiviert",
-				"description": "Visuelle Fortschrittsverfolgung hält Sie auf Ihrem Weg motiviert"
-			},
 			"customDashboard": {
 				"title": "Dein Dashboard",
 				"description": "Wähle Kennzahlen wie Restschuld, Raten und Fortschritt selbst aus."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Sonderzahlungen",
 				"description": "Zahle früher und verringere die Anzahl oder Höhe der Raten."
-			}
-		},
-		"details": {
-			"title": "Alles Was Sie Brauchen",
-			"subtitle": "Mächtige Funktionen, um Ihnen zu helfen, schuldenfrei zu werden",
-			"amountTracking": {
-				"title": "Betragsverfolgung",
-				"description": "Verfolgen Sie Anfangs- und Endbeträge mit automatischen Berechnungen"
-			},
-			"dateManagement": {
-				"title": "Datumsverwaltung",
-				"description": "Setzen Sie Start- und Enddaten, um auf Kurs zu bleiben"
-			},
-			"progressVisualization": {
-				"title": "Fortschrittsvisualisierung",
-				"description": "Sehen Sie Ihren Fortschritt mit schönen Diagrammen und Prozentsätzen"
-			},
-			"entityDetails": {
-				"title": "Entitätsdetails",
-				"description": "Speichern Sie Informationen zur Vertragspartei und Finanzdetails"
 			},
 			"sortFilter": {
 				"title": "Schulden schnell finden",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Bereit Loszulegen?",
+			"title": "Kostenlos starten",
 			"subtitle": "Treten Sie Tausenden von Menschen bei, die die Kontrolle über ihre finanzielle Zukunft übernehmen"
 		},
 		"demo": {
 			"title": "Interaktive Vorschau",
 			"subtitle": "Teste das aktuelle Dashboard mit Beispieldaten: filtern, sortieren und Details öffnen.",
-			"cta": "Mein Konto Erstellen",
-			"bottomCta": {
-				"title": "Gefällt Ihnen Was Sie Sehen?",
-				"subtitle": "Erstellen Sie Ihr kostenloses Konto und verwalten Sie Ihre echten Schulden",
-				"button": "Kostenlos Starten"
-			},
 			"readOnly": "Dies ist eine Demo. Erstelle ein Konto, um deine Schulden zu verwalten.",
 			"sample": {
 				"laptop": {
@@ -454,7 +400,8 @@
 				"useSuggested": "Diese Rate verwenden"
 			},
 			"autopay": "Wird per Lastschrift bezahlt",
-			"autopayDescription": "Jede Rate wird ab heute am Fälligkeitstag als bezahlt markiert. Die Schlusszahlung ist nicht enthalten."
+			"autopayDescription": "Jede Rate wird ab heute am Fälligkeitstag als bezahlt markiert. Die Schlusszahlung ist nicht enthalten.",
+			"moreOptions": "Weitere Optionen"
 		},
 		"shared": {
 			"badge": "Geteilt"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Monatliche Rate bezahlt",
 		"payInstallment": "Rate bezahlen",
 		"markAsPaid": "Als bezahlt markieren",
-		"allPaymentsCompleted": "Alle Zahlungen abgeschlossen",
 		"nextPayment": "Nächste Zahlung",
-		"paymentsCompleted": "Zahlungen abgeschlossen",
 		"overdue": "{count, plural, =1 {# überfällig} other {# überfällig}}",
 		"nothingDue": "Diesen Monat nichts fällig"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Löschen"
 		},
 		"status": {
-			"completed": "Abgeschlossen",
-			"active": "Aktiv",
-			"pending": "Ausstehend"
-		},
-		"summary": {
-			"total": "Gesamt",
-			"paid": "Bezahlt",
-			"payments": "Raten",
-			"monthly": "Monatlich"
+			"completed": "Abgeschlossen"
 		},
 		"sections": {
-			"progress": "Fortschritt und Zahlungen",
-			"paymentDetails": "Zahlungsdetails",
-			"structure": "Struktur",
-			"product": "Produkt",
-			"dates": "Daten"
-		},
-		"paymentDetails": {
-			"paidPayments": "Bezahlte Raten",
-			"of": "von",
-			"pending": "Ausstehend",
-			"remaining": "verbleibend",
-			"paidAmount": "Bezahlter Betrag",
-			"toPay": "Zu bezahlen"
+			"structure": "Konditionen",
+			"product": "Produkt"
 		},
 		"structure": {
 			"downPayment": "Anzahlung",
@@ -677,13 +603,11 @@
 			"duration": "Laufzeit",
 			"finalPayment": "Schlusszahlung",
 			"total": "Gesamt",
-			"months": "Monate",
-			"notApplicable": "Nicht zutreffend"
+			"months": "Monate"
 		},
 		"dates": {
 			"firstPayment": "Erste Rate",
-			"lastPayment": "Letzte Rate",
-			"notSpecified": "Nicht angegeben"
+			"lastPayment": "Letzte Rate"
 		},
 		"simulator": {
 			"title": "Was-wäre-wenn-Simulator",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Zahlungsliste",
-		"paymentsCompleted": "Zahlungen abgeschlossen",
-		"statsPaid": "Bezahlt",
-		"statsOverdue": "Überfällig",
-		"statsPending": "Ausstehend",
-		"extraPaymentsTitle": "Benutzerdefinierte Zahlungen",
+		"extraPaymentsTitle": "Sonderzahlungen",
 		"extraPaymentsTotalLabel": "Gesamte Zusatzzahlungen",
 		"extraPayment": "Zusatzzahlung",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 Zusatzzahlung)} other {(+ # Zusatzzahlungen)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Sonderzahlung gelöscht. Der Plan wurde danach bearbeitet, daher bleiben die aktuellen Raten bestehen."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Raten",
-		"remaining": "verbleibend"
+		"paymentsLabel": "Raten"
 	},
 	"error": {
 		"title": "Etwas ist schiefgelaufen",
@@ -818,41 +737,23 @@
 			"title": "Link nicht verfuegbar",
 			"description": "Der Link existiert, aber der geteilte Inhalt konnte nicht geladen werden. Pruefe die Zugriffsregeln oder versuche es spaeter erneut."
 		},
-		"common": {
-			"notSpecified": "Nicht angegeben"
-		},
 		"debt": {
 			"remainingToPay": "Noch offen",
-			"remainingInstallments": "{count, plural, =1 {# verbleibende Rate} other {# verbleibende Raten}}",
-			"outOfTotal": "von insgesamt",
-			"progress": "Fortschritt",
 			"installmentsProgress": "Raten: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {Noch #} other {Noch #}}",
 			"paid": "Bezahlt",
-			"installments": "Raten",
-			"monthly": "Monatlich",
-			"paymentDetails": "Zahlungsdetails",
-			"installmentsPaid": "Bezahlte Raten",
-			"ofInstallments": "von {count}",
-			"pending": "Offen",
-			"remainingWord": "verbleibend",
-			"amountPaid": "Bezahlter Betrag",
-			"amountToPay": "Offener Betrag",
-			"structure": "Struktur",
+			"structure": "Konditionen",
 			"downPayment": "Anzahlung",
 			"monthlyInstallment": "Monatsrate",
 			"duration": "Laufzeit",
 			"durationMonths": "{count, plural, =1 {# Monat} other {# Monate}}",
 			"finalInstallment": "Schlussrate",
 			"total": "Gesamt",
-			"dates": "Daten",
 			"firstInstallment": "Erste Rate",
 			"lastInstallment": "Letzte Rate",
 			"paymentsList": "Zahlungsliste",
-			"paymentsMade": "{paid}/{total} Zahlungen erfasst",
 			"paidShort": "Bezahlt",
 			"overdueShort": "Überfällig",
-			"pendingShort": "Offen",
+			"pendingShort": "Ausstehend",
 			"customPayments": "Sonderzahlungen",
 			"totalExtraPayments": "Gesamte Sonderzahlungen: {amount}",
 			"period": "Zeitraum",

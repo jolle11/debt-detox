@@ -19,7 +19,6 @@
 		"email": "Email dell'altra persona",
 		"optionalEmail": "Invita un'altra persona (facoltativo)",
 		"invite": "Invita al 50 %",
-		"inviteHelp": "Non inviamo email: avvisa tu la persona. Vedrà l'invito nella sua dashboard accedendo con quell'indirizzo, anche se non ha ancora un account. Scade dopo 7 giorni; finché non accetta non avrà accesso e i suoi totali non cambieranno.",
 		"sent": "Invito inviato",
 		"inviteError": "Impossibile invitare. Verifica che l'email non sia la tua e che non ci sia un invito in sospeso.",
 		"actionError": "Impossibile eseguire l'azione. Aggiorna e riprova.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "La tua rata mensile",
 		"totalMonthly": "Rata totale",
 		"recordedBy": "Registrato da {name}",
-		"fullAmounts": "Importi totali del finanziamento (la tua parte: {percent} %)",
-		"inviteFormHelp": "Non inviamo email: avvisa tu la persona. Vedrà l'invito nella sua dashboard accedendo con quell'indirizzo, anche se non ha ancora un account. Scade dopo 7 giorni; finché non accetta non avrà accesso e i suoi totali non cambieranno. Puoi lasciare l'email vuota e condividerla senza collegare nessuno.",
+		"inviteFormHelp": "Non inviamo email: avvisa tu la persona. Vedrà l’invito nella sua dashboard e scade dopo 7 giorni.",
 		"activity": {
 			"title": "Attività recente",
 			"loading": "Caricamento attività…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Pagamento mensile",
-				"description": "Totale mensile",
 				"catalogDescription": "Somma delle rate mensili attive."
 			},
 			"completedDebts": {
 				"title": "Completati",
-				"description": "Debiti estinti",
 				"catalogDescription": "Numero di finanziamenti conclusi."
 			},
 			"averageProgress": {
 				"title": "Avanzamento medio",
-				"description": "Di tutti i debiti attivi",
 				"catalogDescription": "Percentuale media completata."
 			},
 			"originalDebt": {
 				"title": "Totale finanziato",
-				"description": "Importo originale accumulato",
 				"catalogDescription": "Valore originale di tutti i finanziamenti."
 			},
 			"totalPaid": {
 				"title": "Totale pagato",
-				"description": "Capitale già rimborsato",
 				"catalogDescription": "Importo totale che hai già pagato."
 			},
 			"activeDebts": {
 				"title": "Attivi",
-				"description": "Finanziamenti in corso",
 				"catalogDescription": "Numero di finanziamenti ancora attivi."
 			},
 			"paidThisMonth": {
 				"title": "Pagato questo mese",
-				"description": "Pagamenti registrati questo mese",
 				"catalogDescription": "Importo versato nel mese corrente."
 			},
 			"extraPayments": {
 				"title": "Versamenti extra",
-				"description": "Totale straordinario",
 				"catalogDescription": "Totale dei pagamenti straordinari effettuati."
 			},
 			"nextCompletion": {
 				"title": "Il prossimo a concludersi",
-				"description": "Nessuna data prevista",
 				"empty": "Nessuno",
 				"catalogDescription": "Il finanziamento che terminerà per primo."
 			}
@@ -221,16 +210,11 @@
 			"completed": "Completati"
 		},
 		"debt": {
-			"totalAmount": "Importo totale",
 			"paidAmount": "Importo pagato",
 			"remainingAmount": "Importo residuo",
-			"expand": "Mostra dettagli",
-			"collapse": "Nascondi dettagli",
 			"monthlyAmount": "Rata mensile",
 			"finalPayment": "Rata finale",
-			"finalPaymentDate": "Data ultima rata",
 			"progress": "Avanzamento",
-			"paymentsProgress": "Rate pagate",
 			"status": {
 				"active": "Attivo",
 				"completed": "Completato"
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Funzionalità principali",
-			"trackProgress": {
-				"title": "Segui i progressi",
-				"description": "Monitora i pagamenti dei tuoi debiti e scopri quanto sei vicino alla libertà"
-			},
-			"managePayments": {
-				"title": "Gestisci i pagamenti",
-				"description": "Controlla date e importi di ogni rata mensile"
-			},
-			"stayMotivated": {
-				"title": "Resta motivato",
-				"description": "Il monitoraggio visivo dei progressi ti mantiene motivato lungo il percorso"
-			},
 			"customDashboard": {
 				"title": "Dashboard su misura",
 				"description": "Scegli gli indicatori che vuoi vedere: debito residuo, rate, avanzamento e altro."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Pagamenti extra",
 				"description": "Anticipa denaro e decidi se ridurre il numero di rate o l'importo mensile."
-			}
-		},
-		"details": {
-			"title": "Tutto ciò che ti serve",
-			"subtitle": "Funzionalità potenti per aiutarti a liberarti dai debiti",
-			"amountTracking": {
-				"title": "Monitoraggio degli importi",
-				"description": "Tieni traccia degli importi iniziali e finali con calcoli automatici"
-			},
-			"dateManagement": {
-				"title": "Gestione delle date",
-				"description": "Imposta date di inizio e fine per restare sulla strada giusta"
-			},
-			"progressVisualization": {
-				"title": "Visualizzazione dei progressi",
-				"description": "Guarda i tuoi progressi con grafici e percentuali"
-			},
-			"entityDetails": {
-				"title": "Dettagli dell'ente",
-				"description": "Salva le informazioni sull'ente erogatore e i dettagli finanziari"
 			},
 			"sortFilter": {
 				"title": "Trova ogni finanziamento",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Pronto a iniziare?",
+			"title": "Inizia gratis",
 			"subtitle": "Crea il tuo account gratuito e inizia a organizzare i tuoi finanziamenti."
 		},
 		"demo": {
 			"title": "Anteprima interattiva",
 			"subtitle": "Prova la dashboard aggiornata con dati di esempio: filtra, ordina e apri un finanziamento.",
-			"cta": "Crea il mio account",
-			"bottomCta": {
-				"title": "Ti piace quello che vedi?",
-				"subtitle": "Crea il tuo account gratuito e inizia a gestire i tuoi debiti reali",
-				"button": "Inizia gratis"
-			},
 			"readOnly": "Questa è una demo. Crea un account per gestire i tuoi finanziamenti.",
 			"sample": {
 				"laptop": {
@@ -464,7 +410,8 @@
 				"useSuggested": "Usa questa rata"
 			},
 			"autopay": "Pagata con addebito diretto",
-			"autopayDescription": "Ogni rata viene segnata come pagata alla scadenza, a partire da oggi. La rata finale non è inclusa."
+			"autopayDescription": "Ogni rata viene segnata come pagata alla scadenza, a partire da oggi. La rata finale non è inclusa.",
+			"moreOptions": "Altre opzioni"
 		},
 		"shared": {
 			"badge": "Condiviso"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Mensilità pagata",
 		"payInstallment": "Paga rata",
 		"markAsPaid": "Segna come pagata",
-		"allPaymentsCompleted": "Tutti i pagamenti completati",
 		"nextPayment": "Prossima rata",
-		"paymentsCompleted": "rate completate",
 		"overdue": "{count, plural, =1 {# scaduta} other {# scadute}}",
 		"nothingDue": "Nessuna rata questo mese"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Elimina"
 		},
 		"status": {
-			"completed": "Completato",
-			"active": "Attivo",
-			"pending": "In sospeso"
-		},
-		"summary": {
-			"total": "Totale",
-			"paid": "Pagato",
-			"payments": "Rate",
-			"monthly": "Mensile"
+			"completed": "Completato"
 		},
 		"sections": {
-			"progress": "Avanzamento e pagamenti",
-			"paymentDetails": "Dettagli di pagamento",
-			"structure": "Struttura",
-			"product": "Prodotto",
-			"dates": "Date"
-		},
-		"paymentDetails": {
-			"paidPayments": "Rate pagate",
-			"of": "di",
-			"pending": "Da pagare",
-			"remaining": "restanti",
-			"paidAmount": "Importo pagato",
-			"toPay": "Da pagare"
+			"structure": "Condizioni",
+			"product": "Prodotto"
 		},
 		"structure": {
 			"downPayment": "Anticipo",
@@ -677,13 +603,11 @@
 			"duration": "Durata",
 			"finalPayment": "Rata finale",
 			"total": "Totale",
-			"months": "mesi",
-			"notApplicable": "Non applicabile"
+			"months": "mesi"
 		},
 		"dates": {
 			"firstPayment": "Prima rata",
-			"lastPayment": "Ultima rata",
-			"notSpecified": "Non specificata"
+			"lastPayment": "Ultima rata"
 		},
 		"simulator": {
 			"title": "Simulatore e se…?",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Elenco dei pagamenti",
-		"paymentsCompleted": "pagamenti effettuati",
-		"statsPaid": "Pagati",
-		"statsOverdue": "Scaduti",
-		"statsPending": "Da pagare",
-		"extraPaymentsTitle": "Pagamenti personalizzati",
+		"extraPaymentsTitle": "Pagamenti extra",
 		"extraPaymentsTotalLabel": "Totale pagamenti extra",
 		"extraPayment": "pagamento extra",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagamento extra)} other {(+ # pagamenti extra)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Pagamento extra eliminato. Il piano era stato modificato in seguito, quindi le rate attuali restano invariate."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Rate",
-		"remaining": "restanti"
+		"paymentsLabel": "Rate"
 	},
 	"error": {
 		"title": "Qualcosa è andato storto",
@@ -818,42 +737,24 @@
 			"title": "Link non disponibile",
 			"description": "Il link esiste, ma non è stato possibile caricare il contenuto condiviso. Controlla le impostazioni di accesso o riprova più tardi."
 		},
-		"common": {
-			"notSpecified": "Non specificata"
-		},
 		"debt": {
 			"remainingToPay": "Da pagare",
-			"remainingInstallments": "{count, plural, =1 {# rata restante} other {# rate restanti}}",
-			"outOfTotal": "su un totale di",
-			"progress": "Avanzamento",
 			"installmentsProgress": "Rate: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# restante} other {# restanti}}",
 			"paid": "Pagato",
-			"installments": "Rate",
-			"monthly": "Mensile",
-			"paymentDetails": "Dettagli di pagamento",
-			"installmentsPaid": "Rate pagate",
-			"ofInstallments": "di {count}",
-			"pending": "Da pagare",
-			"remainingWord": "restanti",
-			"amountPaid": "Importo pagato",
-			"amountToPay": "Da pagare",
-			"structure": "Struttura",
+			"structure": "Condizioni",
 			"downPayment": "Anticipo",
 			"monthlyInstallment": "Rata mensile",
 			"duration": "Durata",
 			"durationMonths": "{count, plural, =1 {# mese} other {# mesi}}",
 			"finalInstallment": "Rata finale",
 			"total": "Totale",
-			"dates": "Date",
 			"firstInstallment": "Prima rata",
 			"lastInstallment": "Ultima rata",
 			"paymentsList": "Elenco dei pagamenti",
-			"paymentsMade": "{paid}/{total} pagamenti effettuati",
-			"paidShort": "Pagati",
-			"overdueShort": "Scaduti",
+			"paidShort": "Pagato",
+			"overdueShort": "Scaduto",
 			"pendingShort": "Da pagare",
-			"customPayments": "Pagamenti personalizzati",
+			"customPayments": "Pagamenti extra",
 			"totalExtraPayments": "Totale pagamenti extra: {amount}",
 			"period": "Periodo",
 			"status": "Stato",

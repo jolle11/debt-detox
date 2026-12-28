@@ -19,7 +19,6 @@
 		"email": "E-mail van de andere persoon",
 		"optionalEmail": "Iemand anders uitnodigen (optioneel)",
 		"invite": "Uitnodigen voor 50%",
-		"inviteHelp": "We sturen geen e-mail, dus laat het zelf weten. De uitnodiging verschijnt op het dashboard zodra diegene met dat adres inlogt, ook als er nog geen account is. Ze verloopt na 7 dagen; tot acceptatie is er geen toegang en veranderen de totalen niet.",
 		"sent": "Uitnodiging verzonden",
 		"inviteError": "Uitnodigen mislukt. Controleer of het niet je eigen e-mailadres is en er geen uitnodiging openstaat.",
 		"actionError": "Actie mislukt. Vernieuw de pagina en probeer opnieuw.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "Jouw maandelijkse aandeel",
 		"totalMonthly": "Totale termijn",
 		"recordedBy": "Geregistreerd door {name}",
-		"fullAmounts": "Totaalbedragen van de financiering (jouw deel: {percent}%)",
-		"inviteFormHelp": "We sturen geen e-mail, dus laat het zelf weten. De uitnodiging verschijnt op het dashboard zodra diegene met dat adres inlogt, ook als er nog geen account is. Ze verloopt na 7 dagen; tot acceptatie is er geen toegang en veranderen de totalen niet. Laat het e-mailadres leeg om te delen zonder iemand te koppelen.",
+		"inviteFormHelp": "We sturen geen e-mail, dus laat het zelf weten. De uitnodiging verschijnt op het dashboard van die persoon en verloopt na 7 dagen.",
 		"activity": {
 			"title": "Recente activiteit",
 			"loading": "Activiteit laden…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Maandbetaling",
-				"description": "Maandelijks totaal",
 				"catalogDescription": "Som van actieve maandtermijnen."
 			},
 			"completedDebts": {
 				"title": "Voltooid",
-				"description": "Afgeloste schulden",
 				"catalogDescription": "Aantal afgeronde financieringen."
 			},
 			"averageProgress": {
 				"title": "Gemiddelde voortgang",
-				"description": "Over alle actieve schulden",
 				"catalogDescription": "Gemiddeld voltooiingspercentage."
 			},
 			"originalDebt": {
 				"title": "Totaal gefinancierd",
-				"description": "Gecombineerd oorspronkelijk bedrag",
 				"catalogDescription": "Oorspronkelijke waarde van alle financieringen."
 			},
 			"totalPaid": {
 				"title": "Totaal betaald",
-				"description": "Reeds afgelost bedrag",
 				"catalogDescription": "Totaalbedrag dat al is betaald."
 			},
 			"activeDebts": {
 				"title": "Actief",
-				"description": "Lopende financieringen",
 				"catalogDescription": "Aantal nog actieve financieringen."
 			},
 			"paidThisMonth": {
 				"title": "Deze maand betaald",
-				"description": "Betalingen deze maand",
 				"catalogDescription": "Bedrag betaald in de huidige maand."
 			},
 			"extraPayments": {
 				"title": "Extra betalingen",
-				"description": "Cumulatief extra bedrag",
 				"catalogDescription": "Totaal van buitengewone betalingen."
 			},
 			"nextCompletion": {
 				"title": "Eerstvolgende afronding",
-				"description": "Geen datum gepland",
 				"empty": "Geen",
 				"catalogDescription": "Financiering die als eerste eindigt."
 			}
@@ -221,16 +210,11 @@
 			"completed": "Voltooid"
 		},
 		"debt": {
-			"totalAmount": "Totaalbedrag",
 			"paidAmount": "Betaald bedrag",
 			"remainingAmount": "Resterend bedrag",
-			"expand": "Details tonen",
-			"collapse": "Details verbergen",
 			"monthlyAmount": "Maandelijkse termijn",
 			"finalPayment": "Eindtermijn",
-			"finalPaymentDate": "Datum laatste termijn",
 			"progress": "Voortgang",
-			"paymentsProgress": "Betaalde termijnen",
 			"status": {
 				"active": "Actief",
 				"completed": "Voltooid"
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Belangrijkste functies",
-			"trackProgress": {
-				"title": "Voortgang Volgen",
-				"description": "Houd uw schuldbetalingen bij en zie hoe dicht u bij vrijheid bent"
-			},
-			"managePayments": {
-				"title": "Betalingen Beheren",
-				"description": "Controleer betalingsdata en bedragen van elke maandelijkse termijn"
-			},
-			"stayMotivated": {
-				"title": "Blijf Gemotiveerd",
-				"description": "Visuele voortgangsregistratie houdt u gemotiveerd op uw reis"
-			},
 			"customDashboard": {
 				"title": "Jouw dashboard",
 				"description": "Kies welke cijfers je ziet: resterende schuld, termijnen, voortgang en meer."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Extra betalingen",
 				"description": "Betaal vooruit en verlaag het aantal termijnen of het maandbedrag."
-			}
-		},
-		"details": {
-			"title": "Alles Wat U Nodig Heeft",
-			"subtitle": "Krachtige functies om u te helpen van schulden af te komen",
-			"amountTracking": {
-				"title": "Bedrag Bijhouden",
-				"description": "Volg begin- en eindbedragen met automatische berekeningen"
-			},
-			"dateManagement": {
-				"title": "Datumbeheer",
-				"description": "Stel begin- en einddata in om op koers te blijven"
-			},
-			"progressVisualization": {
-				"title": "Voortgangsvisualisatie",
-				"description": "Zie uw voortgang met mooie grafieken en percentages"
-			},
-			"entityDetails": {
-				"title": "Entiteitsdetails",
-				"description": "Bewaar informatie over contracterende entiteit en financiële details"
 			},
 			"sortFilter": {
 				"title": "Vind elke schuld",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Klaar om te Beginnen?",
+			"title": "Gratis beginnen",
 			"subtitle": "Sluit u aan bij duizenden mensen die controle over hun financiële toekomst nemen"
 		},
 		"demo": {
 			"title": "Interactief Voorbeeld",
 			"subtitle": "Probeer het actuele dashboard met voorbeeldgegevens: filter, sorteer en open een schuld.",
-			"cta": "Mijn Account Aanmaken",
-			"bottomCta": {
-				"title": "Bevalt Wat U Ziet?",
-				"subtitle": "Maak uw gratis account aan en begin met het beheren van uw echte schulden",
-				"button": "Gratis Beginnen"
-			},
 			"readOnly": "Dit is een demo. Maak een account aan om je eigen schulden te beheren.",
 			"sample": {
 				"laptop": {
@@ -464,7 +410,8 @@
 				"useSuggested": "Deze termijn gebruiken"
 			},
 			"autopay": "Betaald via automatische incasso",
-			"autopayDescription": "Elke termijn wordt vanaf vandaag op de vervaldag als betaald gemarkeerd. De eindtermijn telt niet mee."
+			"autopayDescription": "Elke termijn wordt vanaf vandaag op de vervaldag als betaald gemarkeerd. De eindtermijn telt niet mee.",
+			"moreOptions": "Meer opties"
 		},
 		"shared": {
 			"badge": "Gedeeld"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Maandelijkse betaling gedaan",
 		"payInstallment": "Termijn betalen",
 		"markAsPaid": "Markeren als betaald",
-		"allPaymentsCompleted": "Alle betalingen voltooid",
 		"nextPayment": "Volgende termijn",
-		"paymentsCompleted": "termijnen voltooid",
 		"overdue": "{count, plural, =1 {# achterstallig} other {# achterstallig}}",
 		"nothingDue": "Deze maand niets te betalen"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Verwijderen"
 		},
 		"status": {
-			"completed": "Voltooid",
-			"active": "Actief",
-			"pending": "In afwachting"
-		},
-		"summary": {
-			"total": "Totaal",
-			"paid": "Betaald",
-			"payments": "Termijnen",
-			"monthly": "Maandelijks"
+			"completed": "Voltooid"
 		},
 		"sections": {
-			"progress": "Voortgang en Betalingen",
-			"paymentDetails": "Betalingsdetails",
-			"structure": "Structuur",
-			"product": "Product",
-			"dates": "Data"
-		},
-		"paymentDetails": {
-			"paidPayments": "Betaalde Termijnen",
-			"of": "van",
-			"pending": "In afwachting",
-			"remaining": "resterend",
-			"paidAmount": "Betaald Bedrag",
-			"toPay": "Te Betalen"
+			"structure": "Voorwaarden",
+			"product": "Product"
 		},
 		"structure": {
 			"downPayment": "Aanbetaling",
@@ -677,13 +603,11 @@
 			"duration": "Looptijd",
 			"finalPayment": "Eindtermijn",
 			"total": "Totaal",
-			"months": "maanden",
-			"notApplicable": "Niet van toepassing"
+			"months": "maanden"
 		},
 		"dates": {
 			"firstPayment": "Eerste Termijn",
-			"lastPayment": "Laatste Termijn",
-			"notSpecified": "Niet gespecificeerd"
+			"lastPayment": "Laatste Termijn"
 		},
 		"simulator": {
 			"title": "Wat-als-simulator",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Betalingsoverzicht",
-		"paymentsCompleted": "betalingen gedaan",
-		"statsPaid": "Betaald",
-		"statsOverdue": "Achterstallig",
-		"statsPending": "In afwachting",
-		"extraPaymentsTitle": "Aangepaste Betalingen",
+		"extraPaymentsTitle": "Extra betalingen",
 		"extraPaymentsTotalLabel": "Totaal extra betalingen",
 		"extraPayment": "extra betaling",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 extra betaling)} other {(+ # extra betalingen)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Extra betaling verwijderd. Het plan was daarna bewerkt, dus de huidige termijnen blijven staan."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Termijnen",
-		"remaining": "resterend"
+		"paymentsLabel": "Termijnen"
 	},
 	"error": {
 		"title": "Er is iets misgegaan",
@@ -818,41 +737,23 @@
 			"title": "Link niet beschikbaar",
 			"description": "De link bestaat, maar de gedeelde inhoud kon niet worden geladen. Controleer de toegangsconfiguratie of probeer het later opnieuw."
 		},
-		"common": {
-			"notSpecified": "Niet opgegeven"
-		},
 		"debt": {
 			"remainingToPay": "Nog te betalen",
-			"remainingInstallments": "{count, plural, =1 {# termijn resterend} other {# termijnen resterend}}",
-			"outOfTotal": "van een totaal van",
-			"progress": "Voortgang",
 			"installmentsProgress": "Termijnen: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# resterend} other {# resterend}}",
 			"paid": "Betaald",
-			"installments": "Termijnen",
-			"monthly": "Maandelijks",
-			"paymentDetails": "Betalingsdetails",
-			"installmentsPaid": "Betaalde termijnen",
-			"ofInstallments": "van {count}",
-			"pending": "Openstaand",
-			"remainingWord": "resterend",
-			"amountPaid": "Betaald bedrag",
-			"amountToPay": "Nog te betalen",
-			"structure": "Opbouw",
+			"structure": "Voorwaarden",
 			"downPayment": "Aanbetaling",
 			"monthlyInstallment": "Maandtermijn",
 			"duration": "Looptijd",
 			"durationMonths": "{count, plural, =1 {# maand} other {# maanden}}",
 			"finalInstallment": "Slottermijn",
 			"total": "Totaal",
-			"dates": "Datums",
 			"firstInstallment": "Eerste termijn",
 			"lastInstallment": "Laatste termijn",
 			"paymentsList": "Betalingslijst",
-			"paymentsMade": "{paid}/{total} betalingen geregistreerd",
 			"paidShort": "Betaald",
 			"overdueShort": "Achterstallig",
-			"pendingShort": "Openstaand",
+			"pendingShort": "In afwachting",
 			"customPayments": "Extra betalingen",
 			"totalExtraPayments": "Totaal extra betalingen: {amount}",
 			"period": "Periode",

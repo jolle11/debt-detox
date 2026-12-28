@@ -19,7 +19,6 @@
 		"email": "The other person’s email",
 		"optionalEmail": "Invite someone else (optional)",
 		"invite": "Invite with a 50% share",
-		"inviteHelp": "We don’t send an email, so let them know. They will see the invitation on their dashboard when they sign in with that address, even if they have no account yet. It expires after 7 days; until they accept, they have no access and their totals stay unchanged.",
 		"sent": "Invitation sent",
 		"inviteError": "Could not invite. Check that the email isn’t your own and that there is no pending invitation.",
 		"actionError": "Could not complete the action. Refresh and try again.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "Your monthly share",
 		"totalMonthly": "Total installment",
 		"recordedBy": "Recorded by {name}",
-		"fullAmounts": "Total financing amounts (your share: {percent}%)",
-		"inviteFormHelp": "We don’t send an email, so let them know. They will see the invitation on their dashboard when they sign in with that address, even if they have no account yet. It expires after 7 days; until they accept, they have no access and their totals stay unchanged. Leave the email empty to share it without linking anyone.",
+		"inviteFormHelp": "We don’t send an email, so let them know. The invitation appears on their dashboard and expires after 7 days.",
 		"activity": {
 			"title": "Recent activity",
 			"loading": "Loading activity…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Monthly payment",
-				"description": "Monthly total",
 				"catalogDescription": "Sum of active monthly installments."
 			},
 			"completedDebts": {
 				"title": "Completed",
-				"description": "Debts paid off",
 				"catalogDescription": "Number of completed financing plans."
 			},
 			"averageProgress": {
 				"title": "Average progress",
-				"description": "Across all active debts",
 				"catalogDescription": "Average completion percentage."
 			},
 			"originalDebt": {
 				"title": "Total financed",
-				"description": "Combined original amount",
 				"catalogDescription": "Original value of all financing plans."
 			},
 			"totalPaid": {
 				"title": "Total paid",
-				"description": "Amount already settled",
 				"catalogDescription": "Total amount you have already paid."
 			},
 			"activeDebts": {
 				"title": "Active",
-				"description": "Ongoing financing plans",
 				"catalogDescription": "Number of financing plans still active."
 			},
 			"paidThisMonth": {
 				"title": "Paid this month",
-				"description": "Payments recorded this month",
 				"catalogDescription": "Amount paid during the current month."
 			},
 			"extraPayments": {
 				"title": "Extra payments",
-				"description": "Cumulative extra amount",
 				"catalogDescription": "Total extraordinary payments made."
 			},
 			"nextCompletion": {
 				"title": "Next to complete",
-				"description": "No expected date",
 				"empty": "None",
 				"catalogDescription": "Financing plan due to finish first."
 			}
@@ -221,15 +210,10 @@
 			"completed": "Completed"
 		},
 		"debt": {
-			"totalAmount": "Total amount",
 			"paidAmount": "Paid amount",
 			"remainingAmount": "Remaining amount",
-			"expand": "Show details",
-			"collapse": "Hide details",
 			"monthlyAmount": "Monthly payment",
 			"finalPayment": "Final payment",
-			"finalPaymentDate": "Final payment date",
-			"paymentsProgress": "Payments completed",
 			"progress": "Progress",
 			"status": {
 				"active": "Active",
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Key features",
-			"trackProgress": {
-				"title": "Track Progress",
-				"description": "Monitor your debt payments and see how close you are to freedom"
-			},
-			"managePayments": {
-				"title": "Manage Payments",
-				"description": "Control payment dates and amounts for each monthly installment"
-			},
-			"stayMotivated": {
-				"title": "Stay Motivated",
-				"description": "Visual progress tracking keeps you motivated on your journey"
-			},
 			"customDashboard": {
 				"title": "Your own dashboard",
 				"description": "Choose the metrics you want to see: remaining debt, installments, progress, and more."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Extra payments",
 				"description": "Pay ahead and choose whether to reduce installments or the monthly amount."
-			}
-		},
-		"details": {
-			"title": "Everything You Need",
-			"subtitle": "Powerful features to help you become debt-free",
-			"amountTracking": {
-				"title": "Amount Tracking",
-				"description": "Track initial and final amounts with automatic calculations"
-			},
-			"dateManagement": {
-				"title": "Date Management",
-				"description": "Set start and end dates to stay on track"
-			},
-			"progressVisualization": {
-				"title": "Progress Visualization",
-				"description": "See your progress with beautiful charts and percentages"
-			},
-			"entityDetails": {
-				"title": "Entity Details",
-				"description": "Store contracting entity info and financial details"
 			},
 			"sortFilter": {
 				"title": "Find any debt",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Ready to Get Started?",
+			"title": "Start free",
 			"subtitle": "Create your free account and start organizing your debts."
 		},
 		"demo": {
 			"title": "Interactive Preview",
 			"subtitle": "Try the updated dashboard with sample data: filter, sort, and open a debt.",
-			"cta": "Create My Account",
-			"bottomCta": {
-				"title": "Like What You See?",
-				"subtitle": "Create your free account and start managing your real debts",
-				"button": "Start Free"
-			},
 			"readOnly": "This is a demo. Create an account to manage your own debts.",
 			"sample": {
 				"laptop": {
@@ -454,7 +400,8 @@
 				"useSuggested": "Use this installment"
 			},
 			"autopay": "Paid by direct debit",
-			"autopayDescription": "Each installment is marked as paid on its due date, starting today. The final payment is not included."
+			"autopayDescription": "Each installment is marked as paid on its due date, starting today. The final payment is not included.",
+			"moreOptions": "More options"
 		},
 		"shared": {
 			"badge": "Shared"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Monthly payment paid",
 		"payInstallment": "Pay installment",
 		"markAsPaid": "Mark as paid",
-		"allPaymentsCompleted": "All payments completed",
 		"nextPayment": "Next payment",
-		"paymentsCompleted": "payments completed",
 		"overdue": "{count, plural, =1 {# overdue} other {# overdue}}",
 		"nothingDue": "Nothing due this month"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Delete"
 		},
 		"status": {
-			"completed": "Completed",
-			"active": "Active",
-			"pending": "Pending"
-		},
-		"summary": {
-			"total": "Total",
-			"paid": "Paid",
-			"payments": "Payments",
-			"monthly": "Monthly"
+			"completed": "Completed"
 		},
 		"sections": {
-			"progress": "Progress and Payments",
-			"paymentDetails": "Payment Details",
-			"structure": "Structure",
-			"product": "Product",
-			"dates": "Dates"
-		},
-		"paymentDetails": {
-			"paidPayments": "Paid Payments",
-			"of": "of",
-			"pending": "Pending",
-			"remaining": "remaining",
-			"paidAmount": "Paid Amount",
-			"toPay": "To Pay"
+			"structure": "Terms",
+			"product": "Product"
 		},
 		"structure": {
 			"downPayment": "Down Payment",
@@ -677,13 +603,11 @@
 			"duration": "Duration",
 			"finalPayment": "Final Payment",
 			"total": "Total",
-			"months": "months",
-			"notApplicable": "Not applicable"
+			"months": "months"
 		},
 		"dates": {
 			"firstPayment": "First Payment",
-			"lastPayment": "Last Payment",
-			"notSpecified": "Not specified"
+			"lastPayment": "Last Payment"
 		},
 		"simulator": {
 			"title": "What-if simulator",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Payment List",
-		"paymentsCompleted": "payments completed",
-		"statsPaid": "Paid",
-		"statsOverdue": "Overdue",
-		"statsPending": "Pending",
-		"extraPaymentsTitle": "Custom Payments",
+		"extraPaymentsTitle": "Extra payments",
 		"extraPaymentsTotalLabel": "Total extra payments",
 		"extraPayment": "extra payment",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 extra payment)} other {(+ # extra payments)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Extra payment deleted. The plan had been edited since, so the current installments stay as they are."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Payments",
-		"remaining": "remaining"
+		"paymentsLabel": "Payments"
 	},
 	"error": {
 		"title": "Something went wrong",
@@ -818,42 +737,24 @@
 			"title": "Link unavailable",
 			"description": "The link exists, but its shared content could not be loaded. Check the access configuration or try again later."
 		},
-		"common": {
-			"notSpecified": "Not specified"
-		},
 		"debt": {
 			"remainingToPay": "Remaining to pay",
-			"remainingInstallments": "{count, plural, =1 {# installment remaining} other {# installments remaining}}",
-			"outOfTotal": "out of a total of",
-			"progress": "Progress",
 			"installmentsProgress": "Installments: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# remaining} other {# remaining}}",
 			"paid": "Paid",
-			"installments": "Installments",
-			"monthly": "Monthly",
-			"paymentDetails": "Payment details",
-			"installmentsPaid": "Installments paid",
-			"ofInstallments": "out of {count}",
-			"pending": "Pending",
-			"remainingWord": "remaining",
-			"amountPaid": "Amount paid",
-			"amountToPay": "Amount to pay",
-			"structure": "Structure",
+			"structure": "Terms",
 			"downPayment": "Down payment",
 			"monthlyInstallment": "Monthly installment",
 			"duration": "Duration",
 			"durationMonths": "{count, plural, =1 {# month} other {# months}}",
 			"finalInstallment": "Final installment",
 			"total": "Total",
-			"dates": "Dates",
 			"firstInstallment": "First installment",
 			"lastInstallment": "Last installment",
 			"paymentsList": "Payments list",
-			"paymentsMade": "{paid}/{total} payments made",
 			"paidShort": "Paid",
 			"overdueShort": "Overdue",
 			"pendingShort": "Pending",
-			"customPayments": "Custom payments",
+			"customPayments": "Extra payments",
 			"totalExtraPayments": "Total extra payments: {amount}",
 			"period": "Period",
 			"status": "Status",

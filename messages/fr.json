@@ -19,7 +19,6 @@
 		"email": "E-mail de l’autre personne",
 		"optionalEmail": "Inviter une autre personne (facultatif)",
 		"invite": "Inviter à 50 %",
-		"inviteHelp": "Nous n’envoyons pas d’e-mail : prévenez la personne. Elle verra l’invitation dans son tableau de bord en se connectant avec cette adresse, même si elle n’a pas encore de compte. Elle expire après 7 jours ; aucun accès ni changement de ses totaux avant acceptation.",
 		"sent": "Invitation envoyée",
 		"inviteError": "Invitation impossible. Vérifiez que l’e-mail n’est pas le vôtre et qu’aucune invitation n’est en attente.",
 		"actionError": "Action impossible. Actualisez et réessayez.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "Votre part mensuelle",
 		"totalMonthly": "Mensualité totale",
 		"recordedBy": "Enregistré par {name}",
-		"fullAmounts": "Montants totaux du financement (votre part : {percent} %)",
-		"inviteFormHelp": "Nous n’envoyons pas d’e-mail : prévenez la personne. Elle verra l’invitation dans son tableau de bord en se connectant avec cette adresse, même si elle n’a pas encore de compte. Elle expire après 7 jours ; aucun accès ni changement de ses totaux avant acceptation. Laissez l’e-mail vide pour partager sans lier de compte.",
+		"inviteFormHelp": "Nous n’envoyons pas d’e-mail : prévenez la personne. L’invitation apparaît dans son tableau de bord et expire après 7 jours.",
 		"activity": {
 			"title": "Activité récente",
 			"loading": "Chargement de l'activité…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Paiement mensuel",
-				"description": "Total mensuel",
 				"catalogDescription": "Somme des mensualités actives."
 			},
 			"completedDebts": {
 				"title": "Terminées",
-				"description": "Dettes remboursées",
 				"catalogDescription": "Nombre de financements terminés."
 			},
 			"averageProgress": {
 				"title": "Progression moyenne",
-				"description": "Sur toutes les dettes actives",
 				"catalogDescription": "Pourcentage moyen de progression."
 			},
 			"originalDebt": {
 				"title": "Total financé",
-				"description": "Montant initial cumulé",
 				"catalogDescription": "Valeur initiale de tous les financements."
 			},
 			"totalPaid": {
 				"title": "Total payé",
-				"description": "Montant déjà réglé",
 				"catalogDescription": "Montant total déjà payé."
 			},
 			"activeDebts": {
 				"title": "Actives",
-				"description": "Financements en cours",
 				"catalogDescription": "Nombre de financements encore actifs."
 			},
 			"paidThisMonth": {
 				"title": "Payé ce mois-ci",
-				"description": "Paiements enregistrés ce mois",
 				"catalogDescription": "Montant payé pendant le mois en cours."
 			},
 			"extraPayments": {
 				"title": "Paiements extra",
-				"description": "Cumul extraordinaire",
 				"catalogDescription": "Total des paiements extraordinaires."
 			},
 			"nextCompletion": {
 				"title": "Prochaine à terminer",
-				"description": "Aucune date prévue",
 				"empty": "Aucune",
 				"catalogDescription": "Financement qui se terminera en premier."
 			}
@@ -221,15 +210,10 @@
 			"completed": "Terminées"
 		},
 		"debt": {
-			"totalAmount": "Montant total",
 			"paidAmount": "Montant payé",
 			"remainingAmount": "Montant restant",
-			"expand": "Afficher les détails",
-			"collapse": "Masquer les détails",
 			"monthlyAmount": "Paiement mensuel",
 			"finalPayment": "Paiement final",
-			"finalPaymentDate": "Date dernier paiement",
-			"paymentsProgress": "Paiements effectués",
 			"progress": "Progrès",
 			"status": {
 				"active": "Active",
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Fonctionnalités principales",
-			"trackProgress": {
-				"title": "Suivre le Progrès",
-				"description": "Surveillez vos paiements de dettes et voyez à quel point vous êtes proche de la liberté"
-			},
-			"managePayments": {
-				"title": "Gérer les Paiements",
-				"description": "Contrôlez les dates de paiement et les montants de chaque mensualité"
-			},
-			"stayMotivated": {
-				"title": "Restez Motivé",
-				"description": "Le suivi visuel du progrès vous maintient motivé dans votre parcours"
-			},
 			"customDashboard": {
 				"title": "Un tableau de bord à votre image",
 				"description": "Choisissez les indicateurs à afficher : solde restant, mensualités, progression et plus."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Paiements supplémentaires",
 				"description": "Payez en avance et réduisez le nombre de mensualités ou leur montant."
-			}
-		},
-		"details": {
-			"title": "Tout Ce Dont Vous Avez Besoin",
-			"subtitle": "Fonctionnalités puissantes pour vous aider à devenir libre de dettes",
-			"amountTracking": {
-				"title": "Suivi des Montants",
-				"description": "Suivez les montants initiaux et finaux avec calculs automatiques"
-			},
-			"dateManagement": {
-				"title": "Gestion des Dates",
-				"description": "Définissez les dates de début et de fin pour rester sur la bonne voie"
-			},
-			"progressVisualization": {
-				"title": "Visualisation du Progrès",
-				"description": "Voyez votre progrès avec de beaux graphiques et pourcentages"
-			},
-			"entityDetails": {
-				"title": "Détails de l'Entité",
-				"description": "Stockez les informations de l'entité contractante et les détails financiers"
 			},
 			"sortFilter": {
 				"title": "Retrouvez chaque dette",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Prêt à Commencer ?",
+			"title": "Commencer gratuitement",
 			"subtitle": "Rejoignez des milliers de personnes prenant le contrôle de leur avenir financier"
 		},
 		"demo": {
 			"title": "Aperçu Interactif",
 			"subtitle": "Essayez le tableau de bord avec des données fictives : filtrez, triez et ouvrez une dette.",
-			"cta": "Créer Mon Compte",
-			"bottomCta": {
-				"title": "Vous Aimez Ce Que Vous Voyez ?",
-				"subtitle": "Créez votre compte gratuit et commencez à gérer vos vraies dettes",
-				"button": "Commencer Gratuitement"
-			},
 			"readOnly": "Ceci est une démo. Créez un compte pour gérer vos propres dettes.",
 			"sample": {
 				"laptop": {
@@ -454,7 +400,8 @@
 				"useSuggested": "Utiliser cette échéance"
 			},
 			"autopay": "Payée par prélèvement automatique",
-			"autopayDescription": "Chaque échéance est marquée comme payée à sa date, à partir d'aujourd'hui. Le paiement final n'est pas inclus."
+			"autopayDescription": "Chaque échéance est marquée comme payée à sa date, à partir d'aujourd'hui. Le paiement final n'est pas inclus.",
+			"moreOptions": "Plus d’options"
 		},
 		"shared": {
 			"badge": "Partagé"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Paiement mensuel payé",
 		"payInstallment": "Payer la mensualité",
 		"markAsPaid": "Marquer comme payé",
-		"allPaymentsCompleted": "Tous les paiements terminés",
 		"nextPayment": "Prochain paiement",
-		"paymentsCompleted": "paiements terminés",
 		"overdue": "{count, plural, =1 {# en retard} other {# en retard}}",
 		"nothingDue": "Rien à payer ce mois-ci"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Supprimer"
 		},
 		"status": {
-			"completed": "Terminé",
-			"active": "Actif",
-			"pending": "En attente"
-		},
-		"summary": {
-			"total": "Total",
-			"paid": "Payé",
-			"payments": "Paiements",
-			"monthly": "Mensuel"
+			"completed": "Terminé"
 		},
 		"sections": {
-			"progress": "Progrès et Paiements",
-			"paymentDetails": "Détails de Paiement",
-			"structure": "Structure",
-			"product": "Produit",
-			"dates": "Dates"
-		},
-		"paymentDetails": {
-			"paidPayments": "Paiements Effectués",
-			"of": "de",
-			"pending": "En attente",
-			"remaining": "restants",
-			"paidAmount": "Montant Payé",
-			"toPay": "À Payer"
+			"structure": "Conditions",
+			"product": "Produit"
 		},
 		"structure": {
 			"downPayment": "Acompte",
@@ -677,13 +603,11 @@
 			"duration": "Durée",
 			"finalPayment": "Paiement Final",
 			"total": "Total",
-			"months": "mois",
-			"notApplicable": "Non applicable"
+			"months": "mois"
 		},
 		"dates": {
 			"firstPayment": "Premier Paiement",
-			"lastPayment": "Dernier Paiement",
-			"notSpecified": "Non spécifiée"
+			"lastPayment": "Dernier Paiement"
 		},
 		"simulator": {
 			"title": "Simulateur « et si… ? »",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Liste des Paiements",
-		"paymentsCompleted": "paiements effectués",
-		"statsPaid": "Payés",
-		"statsOverdue": "En retard",
-		"statsPending": "En attente",
-		"extraPaymentsTitle": "Paiements Personnalisés",
+		"extraPaymentsTitle": "Paiements supplémentaires",
 		"extraPaymentsTotalLabel": "Total paiements supplémentaires",
 		"extraPayment": "paiement supplémentaire",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 paiement supplémentaire)} other {(+ # paiements supplémentaires)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Paiement supplémentaire supprimé. Le plan avait été modifié depuis : les échéances actuelles sont conservées."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Paiements",
-		"remaining": "restants"
+		"paymentsLabel": "Paiements"
 	},
 	"error": {
 		"title": "Quelque chose s'est mal passé",
@@ -818,42 +737,24 @@
 			"title": "Lien indisponible",
 			"description": "Le lien existe, mais son contenu partagé n'a pas pu être chargé. Vérifiez la configuration d'accès ou réessayez plus tard."
 		},
-		"common": {
-			"notSpecified": "Non précisée"
-		},
 		"debt": {
 			"remainingToPay": "Reste à payer",
-			"remainingInstallments": "{count, plural, =1 {# échéance restante} other {# échéances restantes}}",
-			"outOfTotal": "sur un total de",
-			"progress": "Progression",
 			"installmentsProgress": "Échéances : {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# restante} other {# restantes}}",
 			"paid": "Payé",
-			"installments": "Échéances",
-			"monthly": "Mensuel",
-			"paymentDetails": "Détails des paiements",
-			"installmentsPaid": "Échéances payées",
-			"ofInstallments": "sur {count}",
-			"pending": "En attente",
-			"remainingWord": "restantes",
-			"amountPaid": "Montant payé",
-			"amountToPay": "Montant restant",
-			"structure": "Structure",
+			"structure": "Conditions",
 			"downPayment": "Acompte",
 			"monthlyInstallment": "Mensualité",
 			"duration": "Durée",
 			"durationMonths": "{count, plural, =1 {# mois} other {# mois}}",
 			"finalInstallment": "Dernière échéance",
 			"total": "Total",
-			"dates": "Dates",
 			"firstInstallment": "Première échéance",
 			"lastInstallment": "Dernière échéance",
 			"paymentsList": "Liste des paiements",
-			"paymentsMade": "{paid}/{total} paiements enregistrés",
-			"paidShort": "Payés",
+			"paidShort": "Payé",
 			"overdueShort": "En retard",
 			"pendingShort": "En attente",
-			"customPayments": "Paiements personnalisés",
+			"customPayments": "Paiements supplémentaires",
 			"totalExtraPayments": "Total des paiements supplémentaires : {amount}",
 			"period": "Période",
 			"status": "Statut",

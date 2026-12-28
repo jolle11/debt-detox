@@ -19,7 +19,6 @@
 		"email": "Correu de l'altra persona",
 		"optionalEmail": "Convidar una altra persona (opcional)",
 		"invite": "Convidar al 50 %",
-		"inviteHelp": "No enviem cap correu: avisa-la tu. Veurà la invitació al seu tauler quan entri amb aquest correu, encara que no tingui compte. Caduca als 7 dies i fins que no l'accepti no tindrà accés ni canviaran els seus totals.",
 		"sent": "Invitació enviada",
 		"inviteError": "No s'ha pogut convidar. Comprova que el correu no és el teu i que no hi ha cap invitació pendent.",
 		"actionError": "No s'ha pogut fer l'acció. Actualitza i torna-ho a provar.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "La teva quota mensual",
 		"totalMonthly": "Quota total",
 		"recordedBy": "Registrat per {name}",
-		"fullAmounts": "Imports totals del finançament (la teva part: {percent} %)",
-		"inviteFormHelp": "No enviem cap correu: avisa-la tu. Veurà la invitació al seu tauler quan entri amb aquest correu, encara que no tingui compte. Caduca als 7 dies i fins que no l'accepti no tindrà accés ni canviaran els seus totals. Pots deixar el correu buit i compartir-la sense vincular ningú.",
+		"inviteFormHelp": "No enviem cap correu: avisa-la tu. Veurà la invitació al seu tauler i caduca als 7 dies.",
 		"activity": {
 			"title": "Activitat recent",
 			"loading": "Carregant l'activitat…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Pagament mensual",
-				"description": "Total mensual",
 				"catalogDescription": "Suma de les quotes mensuals actives."
 			},
 			"completedDebts": {
 				"title": "Completats",
-				"description": "Deutes saldats",
 				"catalogDescription": "Nombre de finançaments finalitzats."
 			},
 			"averageProgress": {
 				"title": "Progrés mitjà",
-				"description": "De tots els deutes actius",
 				"catalogDescription": "Percentatge mitjà completat."
 			},
 			"originalDebt": {
 				"title": "Total finançat",
-				"description": "Import original acumulat",
 				"catalogDescription": "Valor original de tots els finançaments."
 			},
 			"totalPaid": {
 				"title": "Total pagat",
-				"description": "Capital ja liquidat",
 				"catalogDescription": "Import total que ja has pagat."
 			},
 			"activeDebts": {
 				"title": "Actius",
-				"description": "Finançaments en curs",
 				"catalogDescription": "Nombre de finançaments encara actius."
 			},
 			"paidThisMonth": {
 				"title": "Pagat aquest mes",
-				"description": "Pagaments registrats aquest mes",
 				"catalogDescription": "Import abonat durant el mes actual."
 			},
 			"extraPayments": {
 				"title": "Aportacions extra",
-				"description": "Acumulat extraordinari",
 				"catalogDescription": "Total de pagaments extraordinaris fets."
 			},
 			"nextCompletion": {
 				"title": "El proper a completar-se",
-				"description": "Sense data prevista",
 				"empty": "Cap",
 				"catalogDescription": "Finançament que acabarà primer."
 			}
@@ -221,16 +210,11 @@
 			"completed": "Completats"
 		},
 		"debt": {
-			"totalAmount": "Import total",
 			"paidAmount": "Import pagat",
 			"remainingAmount": "Import pendent",
-			"expand": "Mostrar els detalls",
-			"collapse": "Amagar els detalls",
 			"monthlyAmount": "Quota mensual",
 			"finalPayment": "Quota final",
-			"finalPaymentDate": "Data de l'última quota",
 			"progress": "Progrés",
-			"paymentsProgress": "Quotes pagades",
 			"status": {
 				"active": "Actiu",
 				"completed": "Completat"
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Característiques principals",
-			"trackProgress": {
-				"title": "Segueix el progrés",
-				"description": "Controla els pagaments dels teus deutes i mira com d'a prop ets de la llibertat"
-			},
-			"managePayments": {
-				"title": "Gestiona els pagaments",
-				"description": "Controla les dates i els imports de cada quota mensual"
-			},
-			"stayMotivated": {
-				"title": "Mantén la motivació",
-				"description": "El seguiment visual del progrés et manté motivat durant el camí"
-			},
 			"customDashboard": {
 				"title": "Tauler a la teva mida",
 				"description": "Tria els indicadors que vols veure: deute pendent, quotes, progrés i més."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Pagaments extra",
 				"description": "Avança diners i decideix si redueixes quotes o l'import mensual."
-			}
-		},
-		"details": {
-			"title": "Tot el que necessites",
-			"subtitle": "Funcionalitats potents per ajudar-te a alliberar-te dels deutes",
-			"amountTracking": {
-				"title": "Seguiment d'imports",
-				"description": "Fes el seguiment dels imports inicials i finals amb càlculs automàtics"
-			},
-			"dateManagement": {
-				"title": "Gestió de dates",
-				"description": "Estableix dates d'inici i de fi per mantenir-te en el bon camí"
-			},
-			"progressVisualization": {
-				"title": "Visualització del progrés",
-				"description": "Mira el teu progrés amb gràfics i percentatges"
-			},
-			"entityDetails": {
-				"title": "Detalls de l'entitat",
-				"description": "Desa la informació de l'entitat contractant i els detalls financers"
 			},
 			"sortFilter": {
 				"title": "Troba cada finançament",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "A punt per començar?",
+			"title": "Començar gratis",
 			"subtitle": "Crea el teu compte gratuït i comença a organitzar els teus finançaments."
 		},
 		"demo": {
 			"title": "Vista prèvia interactiva",
 			"subtitle": "Prova el tauler actualitzat amb dades d'exemple: filtra, ordena i obre un finançament.",
-			"cta": "Crear el meu compte",
-			"bottomCta": {
-				"title": "T'agrada el que veus?",
-				"subtitle": "Crea el teu compte gratuït i comença a gestionar els teus deutes reals",
-				"button": "Començar gratis"
-			},
 			"readOnly": "Això és una demo. Crea un compte per gestionar els teus propis finançaments.",
 			"sample": {
 				"laptop": {
@@ -464,7 +410,8 @@
 				"useSuggested": "Fer servir aquesta quota"
 			},
 			"autopay": "Quotes domiciliades",
-			"autopayDescription": "Cada quota es marca com a pagada sola el dia que venç, des d'avui. La quota final no s'hi inclou."
+			"autopayDescription": "Cada quota es marca com a pagada sola el dia que venç, des d'avui. La quota final no s'hi inclou.",
+			"moreOptions": "Més opcions"
 		},
 		"shared": {
 			"badge": "Compartit"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Mensualitat pagada",
 		"payInstallment": "Pagar la quota",
 		"markAsPaid": "Marcar com a pagada",
-		"allPaymentsCompleted": "Tots els pagaments completats",
 		"nextPayment": "Propera quota",
-		"paymentsCompleted": "quotes completades",
 		"overdue": "{count, plural, =1 {# vençuda} other {# vençudes}}",
 		"nothingDue": "Cap quota aquest mes"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Eliminar"
 		},
 		"status": {
-			"completed": "Completat",
-			"active": "Actiu",
-			"pending": "Pendent"
-		},
-		"summary": {
-			"total": "Total",
-			"paid": "Pagat",
-			"payments": "Quotes",
-			"monthly": "Mensual"
+			"completed": "Completat"
 		},
 		"sections": {
-			"progress": "Progrés i pagaments",
-			"paymentDetails": "Detalls del pagament",
-			"structure": "Estructura",
-			"product": "Producte",
-			"dates": "Dates"
-		},
-		"paymentDetails": {
-			"paidPayments": "Quotes pagades",
-			"of": "de",
-			"pending": "Pendents",
-			"remaining": "restants",
-			"paidAmount": "Import pagat",
-			"toPay": "Per pagar"
+			"structure": "Condicions",
+			"product": "Producte"
 		},
 		"structure": {
 			"downPayment": "Entrada",
@@ -677,13 +603,11 @@
 			"duration": "Durada",
 			"finalPayment": "Quota final",
 			"total": "Total",
-			"months": "mesos",
-			"notApplicable": "No s'aplica"
+			"months": "mesos"
 		},
 		"dates": {
 			"firstPayment": "Primera quota",
-			"lastPayment": "Última quota",
-			"notSpecified": "No especificada"
+			"lastPayment": "Última quota"
 		},
 		"simulator": {
 			"title": "Simulador i si…?",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Llista de pagaments",
-		"paymentsCompleted": "pagaments fets",
-		"statsPaid": "Pagats",
-		"statsOverdue": "Vençuts",
-		"statsPending": "Pendents",
-		"extraPaymentsTitle": "Pagaments personalitzats",
+		"extraPaymentsTitle": "Pagaments extra",
 		"extraPaymentsTotalLabel": "Total de pagaments extra",
 		"extraPayment": "pagament extra",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagament extra)} other {(+ # pagaments extra)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Pagament extra eliminat. El pla s'havia editat després, així que es mantenen les quotes actuals."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Quotes",
-		"remaining": "restants"
+		"paymentsLabel": "Quotes"
 	},
 	"error": {
 		"title": "Alguna cosa ha anat malament",
@@ -818,42 +737,24 @@
 			"title": "Enllaç no disponible",
 			"description": "L'enllaç existeix, però no s'ha pogut carregar el contingut compartit. Revisa la configuració d'accés o torna-ho a provar més tard."
 		},
-		"common": {
-			"notSpecified": "No especificada"
-		},
 		"debt": {
 			"remainingToPay": "Pendent de pagament",
-			"remainingInstallments": "{count, plural, =1 {# quota restant} other {# quotes restants}}",
-			"outOfTotal": "d'un total de",
-			"progress": "Progrés",
 			"installmentsProgress": "Quotes: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# restant} other {# restants}}",
 			"paid": "Pagat",
-			"installments": "Quotes",
-			"monthly": "Mensual",
-			"paymentDetails": "Detalls del pagament",
-			"installmentsPaid": "Quotes pagades",
-			"ofInstallments": "de {count}",
-			"pending": "Pendents",
-			"remainingWord": "restants",
-			"amountPaid": "Import pagat",
-			"amountToPay": "Per pagar",
-			"structure": "Estructura",
+			"structure": "Condicions",
 			"downPayment": "Entrada",
 			"monthlyInstallment": "Quota mensual",
 			"duration": "Durada",
 			"durationMonths": "{count, plural, =1 {# mes} other {# mesos}}",
 			"finalInstallment": "Quota final",
 			"total": "Total",
-			"dates": "Dates",
 			"firstInstallment": "Primera quota",
 			"lastInstallment": "Última quota",
 			"paymentsList": "Llista de pagaments",
-			"paymentsMade": "{paid}/{total} pagaments fets",
-			"paidShort": "Pagats",
-			"overdueShort": "Vençuts",
-			"pendingShort": "Pendents",
-			"customPayments": "Pagaments personalitzats",
+			"paidShort": "Pagat",
+			"overdueShort": "Vençut",
+			"pendingShort": "Pendent",
+			"customPayments": "Pagaments extra",
 			"totalExtraPayments": "Total de pagaments extra: {amount}",
 			"period": "Període",
 			"status": "Estat",

@@ -19,7 +19,6 @@
 		"email": "Correo da outra persoa",
 		"optionalEmail": "Invitar outra persoa (opcional)",
 		"invite": "Invitar ao 50 %",
-		"inviteHelp": "Non enviamos ningún correo: avísaa ti. Verá a invitación no seu panel ao entrar con ese correo, aínda que non teña conta. Caduca aos 7 días e ata que a acepte non terá acceso nin cambiarán os seus totais.",
 		"sent": "Invitación enviada",
 		"inviteError": "Non se puido invitar. Comproba que o correo non é o teu e que non hai unha invitación pendente.",
 		"actionError": "Non se puido realizar a acción. Actualiza e téntao de novo.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "A túa cota mensual",
 		"totalMonthly": "Cota total",
 		"recordedBy": "Rexistrado por {name}",
-		"fullAmounts": "Importes totais do financiamento (a túa parte: {percent} %)",
-		"inviteFormHelp": "Non enviamos ningún correo: avísaa ti. Verá a invitación no seu panel ao entrar con ese correo, aínda que non teña conta. Caduca aos 7 días e ata que a acepte non terá acceso nin cambiarán os seus totais. Podes deixar o correo baleiro e compartila sen vincular a ninguén.",
+		"inviteFormHelp": "Non enviamos ningún correo: avísaa ti. Verá a invitación no seu panel e caduca aos 7 días.",
 		"activity": {
 			"title": "Actividade recente",
 			"loading": "Cargando a actividade…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Pagamento mensual",
-				"description": "Total mensual",
 				"catalogDescription": "Suma das cotas mensuais activas."
 			},
 			"completedDebts": {
 				"title": "Completados",
-				"description": "Débedas saldadas",
 				"catalogDescription": "Número de financiamentos rematados."
 			},
 			"averageProgress": {
 				"title": "Progreso medio",
-				"description": "De todas as débedas activas",
 				"catalogDescription": "Porcentaxe media completada."
 			},
 			"originalDebt": {
 				"title": "Total financiado",
-				"description": "Importe orixinal acumulado",
 				"catalogDescription": "Valor orixinal de todos os financiamentos."
 			},
 			"totalPaid": {
 				"title": "Total pagado",
-				"description": "Capital xa liquidado",
 				"catalogDescription": "Importe total que xa pagaches."
 			},
 			"activeDebts": {
 				"title": "Activos",
-				"description": "Financiamentos en curso",
 				"catalogDescription": "Número de financiamentos aínda activos."
 			},
 			"paidThisMonth": {
 				"title": "Pagado este mes",
-				"description": "Pagamentos rexistrados este mes",
 				"catalogDescription": "Importe aboado durante o mes actual."
 			},
 			"extraPayments": {
 				"title": "Achegas extra",
-				"description": "Acumulado extraordinario",
 				"catalogDescription": "Total de pagamentos extraordinarios realizados."
 			},
 			"nextCompletion": {
 				"title": "Próximo en completarse",
-				"description": "Sen data prevista",
 				"empty": "Ningún",
 				"catalogDescription": "Financiamento que rematará primeiro."
 			}
@@ -221,16 +210,11 @@
 			"completed": "Completados"
 		},
 		"debt": {
-			"totalAmount": "Importe total",
 			"paidAmount": "Importe pagado",
 			"remainingAmount": "Importe pendente",
-			"expand": "Amosar os detalles",
-			"collapse": "Ocultar os detalles",
 			"monthlyAmount": "Cota mensual",
 			"finalPayment": "Cota final",
-			"finalPaymentDate": "Data da última cota",
 			"progress": "Progreso",
-			"paymentsProgress": "Cotas pagadas",
 			"status": {
 				"active": "Activo",
 				"completed": "Completado"
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Características principais",
-			"trackProgress": {
-				"title": "Segue o progreso",
-				"description": "Controla os pagamentos das túas débedas e mira canto che falta para a liberdade"
-			},
-			"managePayments": {
-				"title": "Xestiona os pagamentos",
-				"description": "Controla as datas e os importes de cada cota mensual"
-			},
-			"stayMotivated": {
-				"title": "Mantén a motivación",
-				"description": "O seguimento visual do progreso mantente motivado durante o camiño"
-			},
 			"customDashboard": {
 				"title": "Panel á túa medida",
 				"description": "Escolle os indicadores que queres ver: débeda pendente, cotas, progreso e máis."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Pagamentos extra",
 				"description": "Adianta diñeiro e decide se reduces cotas ou o importe mensual."
-			}
-		},
-		"details": {
-			"title": "Todo o que necesitas",
-			"subtitle": "Funcionalidades potentes para axudarche a liberarte das débedas",
-			"amountTracking": {
-				"title": "Seguimento de importes",
-				"description": "Fai o seguimento dos importes iniciais e finais con cálculos automáticos"
-			},
-			"dateManagement": {
-				"title": "Xestión de datas",
-				"description": "Establece datas de inicio e fin para manterte no bo camiño"
-			},
-			"progressVisualization": {
-				"title": "Visualización do progreso",
-				"description": "Mira o teu progreso con gráficos e porcentaxes"
-			},
-			"entityDetails": {
-				"title": "Detalles da entidade",
-				"description": "Garda a información da entidade contratante e os detalles financeiros"
 			},
 			"sortFilter": {
 				"title": "Atopa cada financiamento",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Listo para comezar?",
+			"title": "Comezar gratis",
 			"subtitle": "Crea a túa conta gratuíta e comeza a organizar os teus financiamentos."
 		},
 		"demo": {
 			"title": "Vista previa interactiva",
 			"subtitle": "Proba o panel actualizado con datos de exemplo: filtra, ordena e abre un financiamento.",
-			"cta": "Crear a miña conta",
-			"bottomCta": {
-				"title": "Gústache o que ves?",
-				"subtitle": "Crea a túa conta gratuíta e comeza a xestionar as túas débedas reais",
-				"button": "Comezar gratis"
-			},
 			"readOnly": "Isto é unha demo. Crea unha conta para xestionar os teus propios financiamentos.",
 			"sample": {
 				"laptop": {
@@ -464,7 +410,8 @@
 				"useSuggested": "Usar esta cota"
 			},
 			"autopay": "Cotas domiciliadas",
-			"autopayDescription": "Cada cota márcase como pagada soa o día que vence, desde hoxe. A cota final non se inclúe."
+			"autopayDescription": "Cada cota márcase como pagada soa o día que vence, desde hoxe. A cota final non se inclúe.",
+			"moreOptions": "Máis opcións"
 		},
 		"shared": {
 			"badge": "Compartido"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Mensualidade pagada",
 		"payInstallment": "Pagar a cota",
 		"markAsPaid": "Marcar como pagada",
-		"allPaymentsCompleted": "Todos os pagamentos completados",
 		"nextPayment": "Próxima cota",
-		"paymentsCompleted": "cotas completadas",
 		"overdue": "{count, plural, =1 {# vencida} other {# vencidas}}",
 		"nothingDue": "Sen cota este mes"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Eliminar"
 		},
 		"status": {
-			"completed": "Completado",
-			"active": "Activo",
-			"pending": "Pendente"
-		},
-		"summary": {
-			"total": "Total",
-			"paid": "Pagado",
-			"payments": "Cotas",
-			"monthly": "Mensual"
+			"completed": "Completado"
 		},
 		"sections": {
-			"progress": "Progreso e pagamentos",
-			"paymentDetails": "Detalles do pagamento",
-			"structure": "Estrutura",
-			"product": "Produto",
-			"dates": "Datas"
-		},
-		"paymentDetails": {
-			"paidPayments": "Cotas pagadas",
-			"of": "de",
-			"pending": "Pendentes",
-			"remaining": "restantes",
-			"paidAmount": "Importe pagado",
-			"toPay": "Por pagar"
+			"structure": "Condicións",
+			"product": "Produto"
 		},
 		"structure": {
 			"downPayment": "Entrada",
@@ -677,13 +603,11 @@
 			"duration": "Duración",
 			"finalPayment": "Cota final",
 			"total": "Total",
-			"months": "meses",
-			"notApplicable": "Non se aplica"
+			"months": "meses"
 		},
 		"dates": {
 			"firstPayment": "Primeira cota",
-			"lastPayment": "Última cota",
-			"notSpecified": "Non especificada"
+			"lastPayment": "Última cota"
 		},
 		"simulator": {
 			"title": "Simulador e se…?",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Listaxe de pagamentos",
-		"paymentsCompleted": "pagamentos realizados",
-		"statsPaid": "Pagados",
-		"statsOverdue": "Vencidos",
-		"statsPending": "Pendentes",
-		"extraPaymentsTitle": "Pagamentos personalizados",
+		"extraPaymentsTitle": "Pagamentos extra",
 		"extraPaymentsTotalLabel": "Total de pagamentos extra",
 		"extraPayment": "pagamento extra",
 		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagamento extra)} other {(+ # pagamentos extra)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Pagamento extra eliminado. O plan editárase despois, así que se manteñen as cotas actuais."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Cotas",
-		"remaining": "restantes"
+		"paymentsLabel": "Cotas"
 	},
 	"error": {
 		"title": "Algo foi mal",
@@ -818,42 +737,24 @@
 			"title": "Ligazón non dispoñible",
 			"description": "A ligazón existe, pero non se puido cargar o contido compartido. Revisa a configuración de acceso ou téntao de novo máis tarde."
 		},
-		"common": {
-			"notSpecified": "Non especificada"
-		},
 		"debt": {
 			"remainingToPay": "Pendente de pagamento",
-			"remainingInstallments": "{count, plural, =1 {# cota restante} other {# cotas restantes}}",
-			"outOfTotal": "dun total de",
-			"progress": "Progreso",
 			"installmentsProgress": "Cotas: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# restante} other {# restantes}}",
 			"paid": "Pagado",
-			"installments": "Cotas",
-			"monthly": "Mensual",
-			"paymentDetails": "Detalles do pagamento",
-			"installmentsPaid": "Cotas pagadas",
-			"ofInstallments": "de {count}",
-			"pending": "Pendentes",
-			"remainingWord": "restantes",
-			"amountPaid": "Importe pagado",
-			"amountToPay": "Por pagar",
-			"structure": "Estrutura",
+			"structure": "Condicións",
 			"downPayment": "Entrada",
 			"monthlyInstallment": "Cota mensual",
 			"duration": "Duración",
 			"durationMonths": "{count, plural, =1 {# mes} other {# meses}}",
 			"finalInstallment": "Cota final",
 			"total": "Total",
-			"dates": "Datas",
 			"firstInstallment": "Primeira cota",
 			"lastInstallment": "Última cota",
 			"paymentsList": "Listaxe de pagamentos",
-			"paymentsMade": "{paid}/{total} pagamentos realizados",
-			"paidShort": "Pagados",
-			"overdueShort": "Vencidos",
-			"pendingShort": "Pendentes",
-			"customPayments": "Pagamentos personalizados",
+			"paidShort": "Pagado",
+			"overdueShort": "Vencido",
+			"pendingShort": "Pendente",
+			"customPayments": "Pagamentos extra",
 			"totalExtraPayments": "Total de pagamentos extra: {amount}",
 			"period": "Período",
 			"status": "Estado",

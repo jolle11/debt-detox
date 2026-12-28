@@ -19,7 +19,6 @@
 		"email": "Beste pertsonaren posta",
 		"optionalEmail": "Gonbidatu beste pertsona bat (aukerakoa)",
 		"invite": "Gonbidatu % 50ean",
-		"inviteHelp": "Ez dugu mezurik bidaltzen: abisatu zuk. Gonbidapena bere panelean ikusiko du posta horrekin sartzean, oraindik konturik ez badu ere. 7 egunean iraungiko da eta onartu arte ez du sarbiderik izango, ezta bere guztizkoak aldatuko ere.",
 		"sent": "Gonbidapena bidalita",
 		"inviteError": "Ezin izan da gonbidatu. Egiaztatu posta ez dela zurea eta ez dagoela gonbidapenik zain.",
 		"actionError": "Ezin izan da ekintza egin. Eguneratu eta saiatu berriro.",
@@ -28,8 +27,7 @@
 		"yourMonthly": "Zure hileko kuota",
 		"totalMonthly": "Kuota osoa",
 		"recordedBy": "{name}(e)k erregistratua",
-		"fullAmounts": "Finantziazioaren zenbateko osoak (zure zatia: % {percent})",
-		"inviteFormHelp": "Ez dugu mezurik bidaltzen: abisatu zuk. Gonbidapena bere panelean ikusiko du posta horrekin sartzean, oraindik konturik ez badu ere. 7 egunean iraungiko da eta onartu arte ez du sarbiderik izango, ezta bere guztizkoak aldatuko ere. Posta hutsik utz dezakezu inor lotu gabe partekatzeko.",
+		"inviteFormHelp": "Ez dugu mezurik bidaltzen: abisatu zuk. Gonbidapena bere panelean ikusiko du eta 7 egunean iraungiko da.",
 		"activity": {
 			"title": "Azken jarduera",
 			"loading": "Jarduera kargatzen…",
@@ -170,47 +168,38 @@
 			},
 			"monthlyPayment": {
 				"title": "Hileko ordainketa",
-				"description": "Hileko guztizkoa",
 				"catalogDescription": "Hileko kuota aktiboen batura."
 			},
 			"completedDebts": {
 				"title": "Osatuak",
-				"description": "Kitatutako zorrak",
 				"catalogDescription": "Amaitutako finantziazioen kopurua."
 			},
 			"averageProgress": {
 				"title": "Batez besteko aurrerapena",
-				"description": "Zor aktibo guztietatik",
 				"catalogDescription": "Osatutako batez besteko ehunekoa."
 			},
 			"originalDebt": {
 				"title": "Finantzatutakoa guztira",
-				"description": "Jatorrizko zenbateko metatua",
 				"catalogDescription": "Finantziazio guztien jatorrizko balioa."
 			},
 			"totalPaid": {
 				"title": "Ordaindutakoa guztira",
-				"description": "Dagoeneko kitatutako kapitala",
 				"catalogDescription": "Dagoeneko ordaindu duzun zenbateko osoa."
 			},
 			"activeDebts": {
 				"title": "Aktiboak",
-				"description": "Martxan dauden finantziazioak",
 				"catalogDescription": "Oraindik aktibo dauden finantziazioen kopurua."
 			},
 			"paidThisMonth": {
 				"title": "Hilabete honetan ordaindua",
-				"description": "Hilabete honetan erregistratutako ordainketak",
 				"catalogDescription": "Uneko hilabetean ordaindutako zenbatekoa."
 			},
 			"extraPayments": {
 				"title": "Ekarpen gehigarriak",
-				"description": "Ezohiko metatua",
 				"catalogDescription": "Egindako ezohiko ordainketen guztizkoa."
 			},
 			"nextCompletion": {
 				"title": "Hurrengo osatuko dena",
-				"description": "Aurreikusitako datarik gabe",
 				"empty": "Bat ere ez",
 				"catalogDescription": "Lehenik amaituko den finantziazioa."
 			}
@@ -221,16 +210,11 @@
 			"completed": "Osatuak"
 		},
 		"debt": {
-			"totalAmount": "Zenbateko osoa",
 			"paidAmount": "Ordaindutako zenbatekoa",
 			"remainingAmount": "Ordaintzeko zenbatekoa",
-			"expand": "Erakutsi xehetasunak",
-			"collapse": "Ezkutatu xehetasunak",
 			"monthlyAmount": "Hileko kuota",
 			"finalPayment": "Azken kuota",
-			"finalPaymentDate": "Azken kuotaren data",
 			"progress": "Aurrerapena",
-			"paymentsProgress": "Ordaindutako kuotak",
 			"status": {
 				"active": "Aktiboa",
 				"completed": "Osatua"
@@ -333,18 +317,6 @@
 		},
 		"features": {
 			"heading": "Ezaugarri nagusiak",
-			"trackProgress": {
-				"title": "Jarraitu aurrerapena",
-				"description": "Kontrolatu zure zorren ordainketak eta ikusi zein gertu zauden askatasunetik"
-			},
-			"managePayments": {
-				"title": "Kudeatu ordainketak",
-				"description": "Kontrolatu hileko kuota bakoitzaren datak eta zenbatekoak"
-			},
-			"stayMotivated": {
-				"title": "Mantendu motibazioa",
-				"description": "Aurrerapenaren jarraipen bisualak motibatuta mantentzen zaitu bidean"
-			},
 			"customDashboard": {
 				"title": "Zure neurrirako panela",
 				"description": "Aukeratu ikusi nahi dituzun adierazleak: ordaintzeko zorra, kuotak, aurrerapena eta gehiago."
@@ -356,26 +328,6 @@
 			"extraPayments": {
 				"title": "Ordainketa gehigarriak",
 				"description": "Aurreratu dirua eta erabaki kuotak edo hileko zenbatekoa murriztu nahi dituzun."
-			}
-		},
-		"details": {
-			"title": "Behar duzun guztia",
-			"subtitle": "Funtzionalitate ahaltsuak zorretatik askatzen laguntzeko",
-			"amountTracking": {
-				"title": "Zenbatekoen jarraipena",
-				"description": "Egin hasierako eta amaierako zenbatekoen jarraipena kalkulu automatikoekin"
-			},
-			"dateManagement": {
-				"title": "Daten kudeaketa",
-				"description": "Ezarri hasiera- eta amaiera-datak bide onetik jarraitzeko"
-			},
-			"progressVisualization": {
-				"title": "Aurrerapenaren bistaratzea",
-				"description": "Ikusi zure aurrerapena grafiko eta ehunekoekin"
-			},
-			"entityDetails": {
-				"title": "Erakundearen xehetasunak",
-				"description": "Gorde erakunde kontratatzailearen informazioa eta xehetasun finantzarioak"
 			},
 			"sortFilter": {
 				"title": "Aurkitu finantziazio bakoitza",
@@ -391,18 +343,12 @@
 			}
 		},
 		"cta": {
-			"title": "Hasteko prest?",
+			"title": "Hasi doan",
 			"subtitle": "Sortu zure doako kontua eta hasi zure finantziazioak antolatzen."
 		},
 		"demo": {
 			"title": "Aurrebista interaktiboa",
 			"subtitle": "Probatu panel eguneratua adibide-datuekin: iragazi, ordenatu eta ireki finantziazio bat.",
-			"cta": "Sortu nire kontua",
-			"bottomCta": {
-				"title": "Gustatzen zaizu ikusten duzuna?",
-				"subtitle": "Sortu zure doako kontua eta hasi zure benetako zorrak kudeatzen",
-				"button": "Hasi doan"
-			},
 			"readOnly": "Hau demo bat da. Sortu kontu bat zure finantziazioak kudeatzeko.",
 			"sample": {
 				"laptop": {
@@ -464,7 +410,8 @@
 				"useSuggested": "Erabili kuota hau"
 			},
 			"autopay": "Kuota helbideratuak",
-			"autopayDescription": "Kuota bakoitza epemugan markatzen da ordainduta, gaurtik aurrera. Azken kuota ez da sartzen."
+			"autopayDescription": "Kuota bakoitza epemugan markatzen da ordainduta, gaurtik aurrera. Azken kuota ez da sartzen.",
+			"moreOptions": "Aukera gehiago"
 		},
 		"shared": {
 			"badge": "Partekatua"
@@ -620,9 +567,7 @@
 		"monthlyPaid": "Hilekoa ordainduta",
 		"payInstallment": "Ordaindu kuota",
 		"markAsPaid": "Markatu ordaindutzat",
-		"allPaymentsCompleted": "Ordainketa guztiak osatuta",
 		"nextPayment": "Hurrengo kuota",
-		"paymentsCompleted": "kuota osatuta",
 		"overdue": "{count, plural, =1 {# iraungita} other {# iraungita}}",
 		"nothingDue": "Hilabete honetan kuotarik ez"
 	},
@@ -646,30 +591,11 @@
 			"delete": "Ezabatu"
 		},
 		"status": {
-			"completed": "Osatua",
-			"active": "Aktiboa",
-			"pending": "Zain"
-		},
-		"summary": {
-			"total": "Guztira",
-			"paid": "Ordaindua",
-			"payments": "Kuotak",
-			"monthly": "Hilekoa"
+			"completed": "Osatua"
 		},
 		"sections": {
-			"progress": "Aurrerapena eta ordainketak",
-			"paymentDetails": "Ordainketaren xehetasunak",
-			"structure": "Egitura",
-			"product": "Produktua",
-			"dates": "Datak"
-		},
-		"paymentDetails": {
-			"paidPayments": "Ordaindutako kuotak",
-			"of": "/",
-			"pending": "Ordaintzeko",
-			"remaining": "falta dira",
-			"paidAmount": "Ordaindutako zenbatekoa",
-			"toPay": "Ordaintzeko"
+			"structure": "Baldintzak",
+			"product": "Produktua"
 		},
 		"structure": {
 			"downPayment": "Sarrera",
@@ -677,13 +603,11 @@
 			"duration": "Iraupena",
 			"finalPayment": "Azken kuota",
 			"total": "Guztira",
-			"months": "hilabete",
-			"notApplicable": "Ez dagokio"
+			"months": "hilabete"
 		},
 		"dates": {
 			"firstPayment": "Lehen kuota",
-			"lastPayment": "Azken kuota",
-			"notSpecified": "Zehaztu gabe"
+			"lastPayment": "Azken kuota"
 		},
 		"simulator": {
 			"title": "Eta baldin eta…? simulagailua",
@@ -737,11 +661,7 @@
 	},
 	"paymentsList": {
 		"title": "Ordainketen zerrenda",
-		"paymentsCompleted": "ordainketa eginda",
-		"statsPaid": "Ordainduak",
-		"statsOverdue": "Epez kanpo",
-		"statsPending": "Ordaintzeko",
-		"extraPaymentsTitle": "Ordainketa pertsonalizatuak",
+		"extraPaymentsTitle": "Ordainketa gehigarriak",
 		"extraPaymentsTotalLabel": "Ordainketa gehigarriak guztira",
 		"extraPayment": "ordainketa gehigarria",
 		"hasExtraPayments": "{count, plural, =1 {(+ ordainketa gehigarri 1)} other {(+ # ordainketa gehigarri)}}",
@@ -771,8 +691,7 @@
 		"planNotRestored": "Ordainketa gehigarria ezabatu da. Plana gero editatu zenez, uneko kuotak mantentzen dira."
 	},
 	"debtProgress": {
-		"paymentsLabel": "Kuotak",
-		"remaining": "falta dira"
+		"paymentsLabel": "Kuotak"
 	},
 	"error": {
 		"title": "Zerbait gaizki joan da",
@@ -818,42 +737,24 @@
 			"title": "Esteka ez dago erabilgarri",
 			"description": "Esteka badago, baina ezin izan da partekatutako edukia kargatu. Berrikusi sarbide-ezarpenak edo saiatu berriro geroago."
 		},
-		"common": {
-			"notSpecified": "Zehaztu gabe"
-		},
 		"debt": {
 			"remainingToPay": "Ordaintzeko",
-			"remainingInstallments": "{count, plural, =1 {Kuota # falta da} other {# kuota falta dira}}",
-			"outOfTotal": "guztira",
-			"progress": "Aurrerapena",
 			"installmentsProgress": "Kuotak: {paid}/{total}",
-			"remainingCount": "{count, plural, =1 {# falta da} other {# falta dira}}",
 			"paid": "Ordaindua",
-			"installments": "Kuotak",
-			"monthly": "Hilekoa",
-			"paymentDetails": "Ordainketaren xehetasunak",
-			"installmentsPaid": "Ordaindutako kuotak",
-			"ofInstallments": "/ {count}",
-			"pending": "Ordaintzeko",
-			"remainingWord": "falta dira",
-			"amountPaid": "Ordaindutako zenbatekoa",
-			"amountToPay": "Ordaintzeko",
-			"structure": "Egitura",
+			"structure": "Baldintzak",
 			"downPayment": "Sarrera",
 			"monthlyInstallment": "Hileko kuota",
 			"duration": "Iraupena",
 			"durationMonths": "{count, plural, =1 {hilabete #} other {# hilabete}}",
 			"finalInstallment": "Azken kuota",
 			"total": "Guztira",
-			"dates": "Datak",
 			"firstInstallment": "Lehen kuota",
 			"lastInstallment": "Azken kuota",
 			"paymentsList": "Ordainketen zerrenda",
-			"paymentsMade": "{paid}/{total} ordainketa eginda",
-			"paidShort": "Ordainduak",
+			"paidShort": "Ordaindua",
 			"overdueShort": "Epez kanpo",
 			"pendingShort": "Ordaintzeko",
-			"customPayments": "Ordainketa pertsonalizatuak",
+			"customPayments": "Ordainketa gehigarriak",
 			"totalExtraPayments": "Ordainketa gehigarriak guztira: {amount}",
 			"period": "Aldia",
 			"status": "Egoera",
