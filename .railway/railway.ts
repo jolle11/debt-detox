@@ -41,6 +41,8 @@ export default defineRailway(() => {
 			startCommand: "HOSTNAME=0.0.0.0 node .next/standalone/server.js",
 			healthcheckPath: "/api/health",
 			healthcheckTimeout: 60,
+			// Stops the web when there is no traffic; the next visit wakes it up.
+			sleepApplication: true,
 		},
 		variables: {
 			NEXT_PUBLIC_POCKETBASE_URL: preserve(),
