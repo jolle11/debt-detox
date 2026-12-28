@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import FinancingFields from "@/components/debt/FinancingFields";
+import Disclosure from "@/components/ui/Disclosure";
 import FormCheckbox from "@/components/ui/FormCheckbox";
 import FormInput from "@/components/ui/FormInput";
 import { useCurrency } from "@/hooks/useCurrency";
@@ -152,185 +153,184 @@ export default function EditDebtForm({
 	};
 
 	return (
-		<div className="card bg-base-100 shadow-xl">
-			<div className="card-body">
-				<form onSubmit={handleSubmit(onFormSubmit)} className="space-y-4">
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-						<FormInput
-							label={t("debt.create.name")}
-							registration={register("name")}
-							placeholder={t("debt.create.namePlaceholder")}
-							error={errors.name?.message ? tv("required") : undefined}
-						/>
+		<form onSubmit={handleSubmit(onFormSubmit)} className="space-y-4">
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+				<FormInput
+					label={t("debt.create.name")}
+					registration={register("name")}
+					placeholder={t("debt.create.namePlaceholder")}
+					error={errors.name?.message ? tv("required") : undefined}
+				/>
 
-						<FormInput
-							label={t("debt.create.entity")}
-							registration={register("entity")}
-							placeholder={t("debt.create.entityPlaceholder")}
-							error={errors.entity?.message ? tv("required") : undefined}
-						/>
-					</div>
-
-					{/* Entrada */}
-					<div className="grid grid-cols-1 gap-4">
-						<FormInput
-							label={t("debt.create.downPayment")}
-							type="number"
-							step="0.01"
-							min="0"
-							registration={register("down_payment")}
-							placeholder="0.00"
-						/>
-					</div>
-
-					{/* Fechas de cuotas */}
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-						<FormInput
-							label={t("debt.create.firstPaymentDate")}
-							type="date"
-							registration={register("first_payment_date")}
-							error={
-								errors.first_payment_date?.message ? tv("required") : undefined
-							}
-						/>
-
-						<FormInput
-							label={t("debt.create.finalPaymentDate")}
-							type="date"
-							registration={register("final_payment_date")}
-							error={
-								errors.final_payment_date
-									? tv(
-											errors.final_payment_date.message === "mismatch"
-												? "paymentPlanMismatch"
-												: "finalDateAfterFirst",
-										)
-									: undefined
-							}
-						/>
-					</div>
-
-					{/* Importes y cuotas */}
-					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-						<FormInput
-							label={t("debt.create.monthlyAmount")}
-							type="number"
-							step="0.01"
-							min="0.01"
-							registration={register("monthly_amount")}
-							placeholder="0.00"
-							error={
-								errors.monthly_amount?.message ? tv("positive") : undefined
-							}
-						/>
-
-						<FormInput
-							label={t("debt.create.numberOfPayments")}
-							type="number"
-							step="1"
-							min="1"
-							registration={register("number_of_payments")}
-							placeholder="12"
-							error={
-								errors.number_of_payments?.message ? tv("positive") : undefined
-							}
-						/>
-					</div>
-
-					<div className="grid grid-cols-1 gap-4">
-						<FormInput
-							label={t("debt.create.finalPayment")}
-							type="number"
-							step="0.01"
-							min="0"
-							registration={register("final_payment")}
-							placeholder="0.00"
-						/>
-					</div>
-
-					{asksAboutTotal && (
-						<FormCheckbox
-							label={t("debt.edit.correctTotal")}
-							description={t("debt.edit.correctTotalDescription")}
-							registration={register("correct_total")}
-						/>
-					)}
-
-					<FinancingFields
-						fields={{
-							financed_amount: {
-								registration: register("financed_amount"),
-								error: errors.financed_amount ? tv("positive") : undefined,
-							},
-							tin: {
-								registration: register("tin"),
-								error: errors.tin ? tv("positive") : undefined,
-							},
-							tae: {
-								registration: register("tae"),
-								error: errors.tae ? tv("positive") : undefined,
-							},
-							opening_fee: {
-								registration: register("opening_fee"),
-								error: errors.opening_fee ? tv("positive") : undefined,
-							},
-						}}
-						defaultOpen={Boolean(debt.financed_amount || debt.tin || debt.tae)}
-						suggestedMonthly={suggestedMonthly}
-						suggestedLabel={
-							suggestedMonthly === null
-								? null
-								: formatCurrency(suggestedMonthly)
-						}
-						onUseSuggestion={(amount) =>
-							setValue("monthly_amount", amount, { shouldValidate: true })
-						}
-					/>
-
-					<FormCheckbox
-						label={t("debt.create.autopay")}
-						description={t("debt.create.autopayDescription")}
-						registration={register("autopay")}
-					/>
-
-					<FormCheckbox
-						label={t("debt.create.shared")}
-						description={t("debt.create.sharedDescription")}
-						registration={register("is_shared")}
-						disabled={hasParticipants(debt)}
-					/>
-
-					<div className="rounded-xl border border-base-300 p-4 space-y-2">
-						<FormInput
-							label={tc("optionalEmail")}
-							type="email"
-							registration={register("invite_email")}
-							error={errors.invite_email ? tv("email") : undefined}
-						/>
-						<p className="text-sm text-base-content/60">
-							{tc("inviteFormHelp")}
-						</p>
-					</div>
-
-					<div className="card-actions justify-end mt-8">
-						<button
-							type="button"
-							className="btn btn-ghost"
-							onClick={onCancel}
-							disabled={isSubmitting}
-						>
-							{t("common.cancel")}
-						</button>
-						<button
-							type="submit"
-							className="btn btn-primary"
-							disabled={isSubmitting}
-						>
-							{isSubmitting ? t("debt.edit.submitting") : t("debt.edit.submit")}
-						</button>
-					</div>
-				</form>
+				<FormInput
+					label={t("debt.create.entity")}
+					registration={register("entity")}
+					placeholder={t("debt.create.entityPlaceholder")}
+					error={errors.entity?.message ? tv("required") : undefined}
+				/>
 			</div>
-		</div>
+
+			{/* Fechas de cuotas */}
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+				<FormInput
+					label={t("debt.create.firstPaymentDate")}
+					type="date"
+					registration={register("first_payment_date")}
+					error={
+						errors.first_payment_date?.message ? tv("required") : undefined
+					}
+				/>
+
+				<FormInput
+					label={t("debt.create.finalPaymentDate")}
+					type="date"
+					registration={register("final_payment_date")}
+					error={
+						errors.final_payment_date
+							? tv(
+									errors.final_payment_date.message === "mismatch"
+										? "paymentPlanMismatch"
+										: "finalDateAfterFirst",
+								)
+							: undefined
+					}
+				/>
+			</div>
+
+			{/* Importes y cuotas */}
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+				<FormInput
+					label={t("debt.create.monthlyAmount")}
+					type="number"
+					step="0.01"
+					min="0.01"
+					registration={register("monthly_amount")}
+					placeholder="0.00"
+					error={errors.monthly_amount?.message ? tv("positive") : undefined}
+				/>
+
+				<FormInput
+					label={t("debt.create.numberOfPayments")}
+					type="number"
+					step="1"
+					min="1"
+					registration={register("number_of_payments")}
+					placeholder="12"
+					error={
+						errors.number_of_payments?.message ? tv("positive") : undefined
+					}
+				/>
+			</div>
+
+			{asksAboutTotal && (
+				<FormCheckbox
+					label={t("debt.edit.correctTotal")}
+					description={t("debt.edit.correctTotalDescription")}
+					registration={register("correct_total")}
+				/>
+			)}
+
+			<FinancingFields
+				fields={{
+					financed_amount: {
+						registration: register("financed_amount"),
+						error: errors.financed_amount ? tv("positive") : undefined,
+					},
+					tin: {
+						registration: register("tin"),
+						error: errors.tin ? tv("positive") : undefined,
+					},
+					tae: {
+						registration: register("tae"),
+						error: errors.tae ? tv("positive") : undefined,
+					},
+					opening_fee: {
+						registration: register("opening_fee"),
+						error: errors.opening_fee ? tv("positive") : undefined,
+					},
+				}}
+				defaultOpen={Boolean(debt.financed_amount || debt.tin || debt.tae)}
+				suggestedMonthly={suggestedMonthly}
+				suggestedLabel={
+					suggestedMonthly === null ? null : formatCurrency(suggestedMonthly)
+				}
+				onUseSuggestion={(amount) =>
+					setValue("monthly_amount", amount, { shouldValidate: true })
+				}
+			/>
+
+			<Disclosure
+				title={t("debt.create.moreOptions")}
+				defaultOpen={Boolean(
+					debt.down_payment ||
+						debt.final_payment ||
+						debt.autopay ||
+						debt.is_shared,
+				)}
+				hasError={Boolean(
+					errors.down_payment || errors.final_payment || errors.invite_email,
+				)}
+			>
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<FormInput
+						label={t("debt.create.downPayment")}
+						type="number"
+						step="0.01"
+						min="0"
+						registration={register("down_payment")}
+						placeholder="0.00"
+					/>
+					<FormInput
+						label={t("debt.create.finalPayment")}
+						type="number"
+						step="0.01"
+						min="0"
+						registration={register("final_payment")}
+						placeholder="0.00"
+					/>
+				</div>
+
+				<FormCheckbox
+					label={t("debt.create.autopay")}
+					description={t("debt.create.autopayDescription")}
+					registration={register("autopay")}
+				/>
+
+				<FormCheckbox
+					label={t("debt.create.shared")}
+					description={t("debt.create.sharedDescription")}
+					registration={register("is_shared")}
+					disabled={hasParticipants(debt)}
+				/>
+
+				<div className="space-y-2">
+					<FormInput
+						label={tc("optionalEmail")}
+						type="email"
+						registration={register("invite_email")}
+						error={errors.invite_email ? tv("email") : undefined}
+					/>
+					<p className="text-sm text-base-content/60">{tc("inviteFormHelp")}</p>
+				</div>
+			</Disclosure>
+
+			<div className="card-actions justify-end mt-8">
+				<button
+					type="button"
+					className="btn btn-ghost"
+					onClick={onCancel}
+					disabled={isSubmitting}
+				>
+					{t("common.cancel")}
+				</button>
+				<button
+					type="submit"
+					className="btn btn-primary"
+					disabled={isSubmitting}
+				>
+					{isSubmitting ? t("debt.edit.submitting") : t("debt.edit.submit")}
+				</button>
+			</div>
+		</form>
 	);
 }

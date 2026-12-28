@@ -9,18 +9,9 @@ import ts from "typescript";
 const mocks = {
 	"@/components/ui/PrivateAmount": "export default function PrivateAmount() {}",
 	"@phosphor-icons/react":
-		'export const ArrowsClockwiseIcon = "autopay"; export const CaretDownIcon = "caret"; export const UsersThreeIcon = "users";',
+		'export const ArrowsClockwiseIcon = "autopay"; export const CaretRightIcon = "caret"; export const UsersThreeIcon = "users";',
 	"@/hooks/useCurrency":
 		"export const useCurrency = () => ({formatCurrency: x => x + ' EUR'});",
-	"@/i18n/routing": 'export const Link = "a";',
-	...Object.fromEntries(
-		[
-			"./DebtActions",
-			"./DebtInfo",
-			"./DebtPaymentStatus",
-			"./DebtProgressWithPayments",
-		].map((name) => [name, "export default function Child() {}"]),
-	),
 	"react/jsx-runtime":
 		"export const jsx = (type, props) => ({type,props}); export const jsxs = jsx; export const Fragment = 0;",
 	react:
@@ -139,8 +130,8 @@ for (const criterion of DEBT_SORT_KEYS) {
 	});
 }
 
-const { default: DebtCard } = await import(
-	"../../components/dashboard/DebtCard.tsx"
+const { default: DebtRow } = await import(
+	"../../components/dashboard/DebtRow.tsx"
 );
 function text(node) {
 	if (node == null || typeof node === "boolean") return "";
@@ -176,11 +167,11 @@ for (const linked of [false, true]) {
 			// biome-ignore lint/correctness/useHookAtTopLevel: the test harness renders the hook once per iteration
 			const hook = useDebtSorting([debt], []);
 			const card = text(
-				DebtCard({
+				DebtRow({
 					debt,
 					payments: [],
 					sortBy: hook.preference.by,
-					onMarkPaymentAsPaid: async () => {},
+					name: debt.name,
 				}),
 			);
 			assert.ok(card.includes(linked ? "50 EUR" : "100 EUR"), card);

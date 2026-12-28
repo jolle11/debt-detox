@@ -11,8 +11,7 @@ import DebtsList from "@/components/dashboard/DebtsList";
 import SummaryStats from "@/components/dashboard/SummaryStats";
 import UpcomingPayments from "@/components/dashboard/UpcomingPayments";
 import ExportMenu from "@/components/ui/ExportMenu";
-import SkeletonDebtsList from "@/components/ui/skeletons/SkeletonDebtsList";
-import SkeletonSummaryStats from "@/components/ui/skeletons/SkeletonSummaryStats";
+import SkeletonDashboard from "@/components/ui/skeletons/SkeletonDashboard";
 import { useDebtsContext } from "@/contexts/DebtsContext";
 import { useDashboardWidgets } from "@/hooks/useDashboardWidgets";
 import { usePayments } from "@/hooks/usePayments";
@@ -78,10 +77,7 @@ export default function Dashboard() {
 			<div className="space-y-4">
 				<InvitationInbox />
 				{isLoading || paymentsLoading ? (
-					<>
-						<SkeletonSummaryStats />
-						<SkeletonDebtsList />
-					</>
+					<SkeletonDashboard widgets={widgets.length} />
 				) : error ? (
 					<div className="alert alert-error">
 						<span>{error}</span>

@@ -115,7 +115,7 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 							</span>
 							<button
 								type="button"
-								className="btn btn-xs btn-success"
+								className="btn btn-xs btn-primary"
 								disabled={busyKey !== null}
 								onClick={async () => {
 									await onMarkPaid(id, entries);
@@ -187,7 +187,7 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 							{canPay && (
 								<button
 									type="button"
-									className="btn btn-ghost btn-sm btn-square text-success"
+									className="btn btn-ghost btn-sm btn-square text-primary"
 									disabled={busyKey !== null}
 									onClick={() => onMarkPaid(key, [entry])}
 									title={t("markOne", { name: debt.name })}

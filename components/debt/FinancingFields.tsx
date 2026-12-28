@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { UseFormRegisterReturn } from "react-hook-form";
+import Disclosure from "@/components/ui/Disclosure";
 import FormInput from "@/components/ui/FormInput";
 
 type FieldName = "financed_amount" | "tin" | "tae" | "opening_fee";
@@ -34,41 +35,39 @@ export default function FinancingFields({
 	];
 
 	return (
-		<details
-			className="rounded-xl border border-base-300 p-4"
-			open={defaultOpen || hasError}
+		<Disclosure
+			title={t("title")}
+			defaultOpen={defaultOpen}
+			hasError={hasError}
 		>
-			<summary className="cursor-pointer font-medium">{t("title")}</summary>
-			<div className="mt-3 space-y-3">
-				<p className="text-sm text-base-content/60">{t("help")}</p>
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-					{inputs.map(({ name, label, max }) => (
-						<FormInput
-							key={name}
-							label={label}
-							type="number"
-							step="0.01"
-							min="0"
-							max={max}
-							registration={fields[name].registration}
-							error={fields[name].error}
-							placeholder="0.00"
-						/>
-					))}
-				</div>
-				{suggestedMonthly !== null && suggestedLabel && (
-					<div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-						<span>{t("suggested", { amount: suggestedLabel })}</span>
-						<button
-							type="button"
-							className="btn btn-outline btn-xs"
-							onClick={() => onUseSuggestion(suggestedMonthly)}
-						>
-							{t("useSuggested")}
-						</button>
-					</div>
-				)}
+			<p className="text-sm text-base-content/60">{t("help")}</p>
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+				{inputs.map(({ name, label, max }) => (
+					<FormInput
+						key={name}
+						label={label}
+						type="number"
+						step="0.01"
+						min="0"
+						max={max}
+						registration={fields[name].registration}
+						error={fields[name].error}
+						placeholder="0.00"
+					/>
+				))}
 			</div>
-		</details>
+			{suggestedMonthly !== null && suggestedLabel && (
+				<div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+					<span>{t("suggested", { amount: suggestedLabel })}</span>
+					<button
+						type="button"
+						className="btn btn-outline btn-xs"
+						onClick={() => onUseSuggestion(suggestedMonthly)}
+					>
+						{t("useSuggested")}
+					</button>
+				</div>
+			)}
+		</Disclosure>
 	);
 }

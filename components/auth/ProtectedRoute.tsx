@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import SkeletonAuthCheck from "@/components/ui/skeletons/SkeletonAuthCheck";
+import SkeletonDashboard from "@/components/ui/skeletons/SkeletonDashboard";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface ProtectedRouteProps {
@@ -18,7 +18,7 @@ export default function ProtectedRoute({
 	const t = useTranslations("auth.restricted");
 
 	if (loading) {
-		return <SkeletonAuthCheck />;
+		return <SkeletonDashboard />;
 	}
 
 	if (!user) {

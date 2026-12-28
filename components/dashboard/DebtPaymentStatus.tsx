@@ -14,14 +14,6 @@ interface DebtPaymentStatusProps {
 	compact?: boolean;
 }
 
-const BADGES = {
-	completed: "badge-success",
-	notStarted: "badge-neutral",
-	overdue: "badge-error",
-	paid: "badge-success",
-	none: "badge-ghost",
-} as const;
-
 const LABELS = {
 	completed: "completed",
 	notStarted: "pendingStart",
@@ -42,12 +34,15 @@ export default function DebtPaymentStatus({
 	const { status, due, overdueCount } = getMonthPaymentStatus(debt, payments);
 
 	if (status !== "due") {
-		return (
-			<div
-				className={`badge ${BADGES[status]} ${compact ? "badge-sm whitespace-nowrap" : "badge-lg"}`}
+		const label = t(LABELS[status], { count: overdueCount });
+		return status === "overdue" ? (
+			<span
+				className={`badge badge-error whitespace-nowrap ${compact ? "badge-sm" : ""}`}
 			>
-				{t(LABELS[status], { count: overdueCount })}
-			</div>
+				{label}
+			</span>
+		) : (
+			<span className="text-sm text-base-content/60">{label}</span>
 		);
 	}
 

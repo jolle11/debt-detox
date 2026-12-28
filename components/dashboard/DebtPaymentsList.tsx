@@ -4,8 +4,6 @@ import {
 	ArrowCounterClockwise,
 	Calendar,
 	CheckCircle,
-	CreditCard,
-	MinusCircle,
 	PencilSimple,
 	Trash,
 	WarningCircle,
@@ -37,45 +35,12 @@ interface DebtPaymentsListProps {
 	readOnly?: boolean;
 }
 
-const STATUS_STYLE: Record<
-	InstallmentStatus,
-	{
-		icon: typeof CheckCircle;
-		text: string;
-		badge: string;
-		row: string;
-		label: string;
-	}
-> = {
-	paid: {
-		icon: CheckCircle,
-		text: "text-success",
-		badge: "badge-success",
-		row: "bg-success/5",
-		label: "statusPaid",
-	},
-	overdue: {
-		icon: XCircle,
-		text: "text-error",
-		badge: "badge-error",
-		row: "bg-error/5",
-		label: "statusOverdue",
-	},
-	pending: {
-		icon: Calendar,
-		text: "text-warning",
-		badge: "badge-warning",
-		row: "",
-		label: "statusPending",
-	},
-	settled: {
-		icon: MinusCircle,
-		text: "text-base-content/50",
-		badge: "badge-ghost",
-		row: "opacity-60",
-		label: "statusSettled",
-	},
-};
+const STATUS_LABEL = {
+	paid: "statusPaid",
+	overdue: "statusOverdue",
+	pending: "statusPending",
+	settled: "statusSettled",
+} as const satisfies Record<InstallmentStatus, string>;
 
 function AmountEditor({
 	initial,
@@ -165,10 +130,6 @@ export default function DebtPaymentsList({
 	const ownPayments = payments.filter((p) => p.debt_id === debt.id);
 	const rows = buildInstallmentRows(debt, ownPayments);
 	const extraPayments = ownPayments.filter((p) => p.is_extra_payment && p.paid);
-	const count = (status: InstallmentStatus) =>
-		rows.filter((row) => row.status === status).length;
-	const paidCount = count("paid");
-	const overdueCount = count("overdue");
 	const extraTotal = extraPayments.reduce((sum, p) => sum + paidAmount(p), 0);
 	// The down payment has no row, so the totals leave it out.
 	const plannedTotal = calculateTotalAmount(debt) - (debt.down_payment || 0);
@@ -236,40 +197,12 @@ export default function DebtPaymentsList({
 	return (
 		<div className="card bg-base-100 shadow-sm">
 			<div className="card-body p-4">
-				<div className="flex items-center justify-between mb-4">
-					<h2 className="card-title text-lg">
-						<CreditCard className="w-5 h-5" />
-						{t("title")}
-					</h2>
-					<div className="text-sm text-base-content/70">
-						{paidCount}/{rows.length} {t("paymentsCompleted")}
-					</div>
-				</div>
-
-				<div className="grid grid-cols-3 gap-3 mb-4">
-					<div className="text-center p-2 bg-success/10 rounded-lg">
-						<div className="text-lg font-bold text-success">{paidCount}</div>
-						<div className="text-xs text-success/80">{t("statsPaid")}</div>
-					</div>
-					<div className="text-center p-2 bg-error/10 rounded-lg">
-						<div className="text-lg font-bold text-error">{overdueCount}</div>
-						<div className="text-xs text-error/80">{t("statsOverdue")}</div>
-					</div>
-					<div className="text-center p-2 bg-warning/10 rounded-lg">
-						<div className="text-lg font-bold text-warning">
-							{overdueCount + count("pending")}
-						</div>
-						<div className="text-xs text-warning/80">{t("statsPending")}</div>
-					</div>
-				</div>
+				<h2 className="card-title text-lg mb-2">{t("title")}</h2>
 
 				{extraPayments.length > 0 && (
 					<div className="mb-4">
-						<h3 className="text-sm font-semibold mb-2 flex items-center gap-2">
-							<span className="badge badge-primary badge-sm">
-								{extraPayments.length}
-							</span>
-							{t("extraPaymentsTitle")}
+						<h3 className="text-sm font-semibold mb-2">
+							{t("extraPaymentsTitle")} ({extraPayments.length})
 						</h3>
 						<div className="grid grid-cols-1 gap-2">
 							<div className="text-sm font-medium text-base-content/70 px-2">
@@ -281,14 +214,11 @@ export default function DebtPaymentsList({
 								return (
 									<div
 										key={id}
-										className="flex items-center justify-between p-2 bg-primary/5 rounded-lg border border-primary/20"
+										className="flex items-center justify-between p-2 rounded-lg border border-base-300"
 									>
-										<div className="flex items-center gap-2">
-											<CheckCircle className="w-4 h-4 text-primary" />
-											<span className="text-sm">
-												{formatPaymentDate(payment.paid_date)}
-											</span>
-										</div>
+										<span className="text-sm">
+											{formatPaymentDate(payment.paid_date)}
+										</span>
 										{editingId === id ? (
 											<AmountEditor
 												initial={paidAmount(payment)}
@@ -297,7 +227,7 @@ export default function DebtPaymentsList({
 											/>
 										) : (
 											<div className="flex items-center gap-2">
-												<span className="font-mono text-sm font-semibold text-primary">
+												<span className="font-mono text-sm font-semibold">
 													<PrivateAmount>
 														{formatCurrency(paidAmount(payment))}
 													</PrivateAmount>
@@ -351,8 +281,6 @@ export default function DebtPaymentsList({
 						<tbody>
 							{rows.map((row) => {
 								const { payment, status, period } = row;
-								const style = STATUS_STYLE[status];
-								const Icon = style.icon;
 								const id = payment?.id ?? "";
 								const isPaid = status === "paid" && payment;
 								const planned = isPaid
@@ -364,32 +292,30 @@ export default function DebtPaymentsList({
 								).length;
 
 								return (
-									<tr key={period} className={style.row}>
+									<tr key={period}>
 										<td>
-											<div className="flex items-center gap-2">
-												<Calendar className="w-4 h-4 text-base-content/50" />
-												<div>
-													<span className="font-medium">
-														{displayDateOnly(row.date, locale, {
-															month: "long",
-															year: "numeric",
-														})}
-													</span>
-													{row.isFinal && (
-														<span className="block text-xs text-base-content/60">
-															{t("finalPayment")}
-														</span>
-													)}
-												</div>
-											</div>
+											<span className="font-medium">
+												{displayDateOnly(row.date, locale, {
+													month: "long",
+													year: "numeric",
+												})}
+											</span>
+											{row.isFinal && (
+												<span className="block text-xs text-base-content/60">
+													{t("finalPayment")}
+												</span>
+											)}
 										</td>
 										<td>
-											<div className="flex items-center gap-2">
-												<Icon className={`w-4 h-4 ${style.text}`} />
-												<span className={`badge badge-sm ${style.badge}`}>
-													{t(style.label)}
-												</span>
-											</div>
+											<span
+												className={
+													status === "overdue"
+														? "badge badge-error badge-sm"
+														: "text-base-content/60"
+												}
+											>
+												{t(STATUS_LABEL[status])}
+											</span>
 										</td>
 										<td className="text-right font-mono text-sm">
 											{status === "settled" ? (
@@ -400,11 +326,7 @@ export default function DebtPaymentsList({
 										</td>
 										<td className="text-right font-mono text-sm">
 											{isPaid ? (
-												<span
-													className={
-														actual !== planned ? "text-warning font-medium" : ""
-													}
-												>
+												<span className={actual !== planned ? "font-bold" : ""}>
 													<PrivateAmount>
 														{formatCurrency(actual)}
 													</PrivateAmount>
@@ -413,7 +335,7 @@ export default function DebtPaymentsList({
 												dash
 											)}
 											{!isPaid && monthExtras > 0 && (
-												<span className="block text-xs text-primary">
+												<span className="block text-xs text-base-content/60">
 													{t("hasExtraPayments", { count: monthExtras })}
 												</span>
 											)}
@@ -458,7 +380,7 @@ export default function DebtPaymentsList({
 																type="button"
 																onClick={() => handleUnmark(id)}
 																disabled={busyKey === id}
-																className="btn btn-xs btn-ghost text-warning"
+																className="btn btn-xs btn-ghost"
 																title={t("actions.unmark")}
 																aria-label={t("actions.unmark")}
 															>
@@ -479,7 +401,7 @@ export default function DebtPaymentsList({
 																	)
 																}
 																disabled={busyKey === period}
-																className="btn btn-xs btn-success"
+																className="btn btn-xs btn-ghost"
 																title={t("actions.markPaid")}
 																aria-label={t("actions.markPaid")}
 															>
