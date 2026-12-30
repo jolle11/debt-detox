@@ -30,13 +30,11 @@ export function usesDecimalComma(locale: string): boolean {
 	return new Intl.NumberFormat(locale).format(1.5).includes(",");
 }
 
+/** Two decimals unless turned off, so amounts line up in a column. */
 export function resolveAmountDecimals(
-	value: number,
 	amountFormat: AmountFormat = "automatic",
 ): number {
-	if (amountFormat === "two_decimals") return 2;
-	if (amountFormat === "no_decimals") return 0;
-	return value % 1 === 0 ? 0 : 2;
+	return amountFormat === "no_decimals" ? 0 : 2;
 }
 
 export function formatNumber(
@@ -47,7 +45,22 @@ export function formatNumber(
 	return new Intl.NumberFormat(locale, {
 		minimumFractionDigits: decimals,
 		maximumFractionDigits: decimals,
+		// Spanish leaves 9074,50 without its separator otherwise.
+		useGrouping: "always",
 	}).format(value);
+}
+
+/** `value` goes from 0 to 100. */
+export function formatPercent(
+	value: number,
+	locale: string = "es-ES",
+	decimals: number = 0,
+): string {
+	return new Intl.NumberFormat(locale, {
+		style: "percent",
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals,
+	}).format(value / 100);
 }
 
 export function formatCurrency(
@@ -56,10 +69,11 @@ export function formatCurrency(
 	locale: string = "es-ES",
 	amountFormat: AmountFormat = "automatic",
 ): string {
-	const decimals = resolveAmountDecimals(value, amountFormat);
+	const decimals = resolveAmountDecimals(amountFormat);
 	const formatted = formatNumber(value, decimals, locale);
 	const currencySymbol = userCurrency ? getCurrencySymbol(userCurrency) : "€";
-	return `${formatted} ${currencySymbol}`;
+	// Non-breaking space: the symbol never drops to the next line.
+	return `${formatted}\u00a0${currencySymbol}`;
 }
 
 export function formatInteger(value: number, locale: string = "es-ES"): string {

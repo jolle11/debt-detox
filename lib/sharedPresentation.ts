@@ -91,3 +91,16 @@ export function extractUserLocale(
 
 	return undefined;
 }
+
+export function formatSharedAmount(
+	amount: number,
+	currency: string | undefined,
+	locale: string,
+): string {
+	return new Intl.NumberFormat(locale, {
+		style: "currency",
+		currency: resolveSharedCurrency(currency),
+		// Same separators as the amounts inside the app.
+		useGrouping: "always",
+	}).format(amount);
+}

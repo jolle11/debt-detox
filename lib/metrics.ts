@@ -235,3 +235,21 @@ export function filterEvolutionRange(
 	);
 	return visible.length < 2 ? points : visible;
 }
+
+const YEAR_LABEL_WIDTH = 44;
+
+/**
+ * Which points of a monthly series get a year label: each January, or every few
+ * years when they don't fit. The first month only if January is far enough.
+ */
+export function yearTickIndexes(
+	periods: string[],
+	pointWidth: number,
+): number[] {
+	const step = Math.max(1, Math.ceil(YEAR_LABEL_WIDTH / (12 * pointWidth)));
+	const ticks = periods
+		.flatMap((period, index) => (period.endsWith("-01") ? [index] : []))
+		.filter((_, index) => index % step === 0);
+	const first = ticks[0] ?? Number.POSITIVE_INFINITY;
+	return first * pointWidth >= YEAR_LABEL_WIDTH ? [0, ...ticks] : ticks;
+}

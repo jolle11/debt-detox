@@ -27,13 +27,21 @@ export function displayDateOnly(
 	locale: string,
 	options: Intl.DateTimeFormatOptions = {
 		day: "numeric",
-		month: "long",
+		month: "short",
 		year: "numeric",
 	},
 ): string {
 	return (
 		parseDateOnly(dateString ?? "")?.toLocaleDateString(locale, options) ?? ""
 	);
+}
+
+/** A `YYYY-MM` month in the reader's language. */
+export function displayMonth(period: string, locale: string): string {
+	return displayDateOnly(`${period.slice(0, 7)}-01`, locale, {
+		month: "short",
+		year: "numeric",
+	});
 }
 
 export function parseDateOnly(dateString: string): Date | null {

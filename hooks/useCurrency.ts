@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import {
 	type AmountFormat,
 	formatCurrency as baseFormatCurrency,
+	formatPercent as baseFormatPercent,
 	type NumberFormat,
 	resolveNumberLocale,
 } from "@/lib/format";
@@ -23,10 +24,14 @@ export function useCurrency() {
 		return baseFormatCurrency(value, userCurrency, numberLocale, amountFormat);
 	};
 
+	const formatPercent = (value: number, decimals?: number) =>
+		baseFormatPercent(value, numberLocale, decimals);
+
 	return {
 		currency: userCurrency,
 		amountFormat,
 		numberFormat,
 		formatCurrency,
+		formatPercent,
 	};
 }
