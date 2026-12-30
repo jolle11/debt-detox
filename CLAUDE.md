@@ -48,7 +48,8 @@ The debt-detox app is designed to help users track and manage their financial co
 - **Planning**: `lib/upcomingPayments.ts`, `lib/payoffStrategy.ts` and `lib/importDebts.ts` (CSV)
 - **Modals**: wrap them in `components/ui/Modal.tsx` (focus, Escape, dialog role)
 - **Translations**: every key must exist in the 10 `messages/*.json`; `tests/unit/messages.test.mjs` checks it
-- **Styling**: Tailwind CSS v4 with DaisyUI
+- **Styling**: Tailwind CSS v4 with DaisyUI; colors and radii in `app/globals.css`. Cards use `card panel`, 2-4 option choices `components/ui/SegmentedControl.tsx`, amounts `font-mono` (Inconsolata) and the rest Archivo (`lib/fonts.ts`)
+- **View state**: filters and ranges live in the URL through `hooks/useUrlState.ts`
 - **Lint/format**: Biome; commits follow Conventional Commits (commitlint + husky)
 
 ## Key Configuration
