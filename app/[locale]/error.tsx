@@ -18,11 +18,9 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
 
 	return (
 		<div className="min-h-screen bg-base-200 flex items-center justify-center p-4">
-			<div className="card bg-base-100 shadow-xl max-w-md w-full">
+			<div className="card panel max-w-md w-full">
 				<div className="card-body text-center gap-4">
-					<h2 className="card-title text-2xl justify-center text-error">
-						{t("title")}
-					</h2>
+					<h2 className="card-title text-lg justify-center">{t("title")}</h2>
 					<p className="text-base-content/70">{t("description")}</p>
 					<div className="card-actions justify-center gap-2">
 						<button className="btn btn-primary" onClick={reset}>

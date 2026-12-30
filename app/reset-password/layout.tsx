@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Inconsolata } from "next/font/google";
 import { headers } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import "../globals.css";
+import { fontVariables } from "@/lib/fonts";
 import { NO_INDEX_ROBOTS } from "@/lib/seo";
 import { resolveRequestLocale } from "@/lib/sharedPresentation";
-
-const inconsolata = Inconsolata({
-	variable: "--font-inconsolata",
-	subsets: ["latin"],
-});
 
 async function getResetIntl() {
 	const requestHeaders = await headers();
@@ -34,14 +29,8 @@ export default async function ResetPasswordLayout({
 	const { locale, messages } = await getResetIntl();
 
 	return (
-		<html lang={locale}>
-			<body
-				className={`${inconsolata.variable} antialiased`}
-				style={{
-					fontFamily:
-						"var(--font-inconsolata), Inconsolata, ui-sans-serif, system-ui, sans-serif",
-				}}
-			>
+		<html lang={locale} className={fontVariables}>
+			<body className="antialiased">
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<main className="min-h-screen bg-base-200 flex items-center justify-center p-4">
 						{children}

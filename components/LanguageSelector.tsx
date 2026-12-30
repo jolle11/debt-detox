@@ -6,16 +6,16 @@ import { startTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/routing";
 
 const languages = [
-	{ code: "es", name: "Español", flag: "🇪🇸", nativeName: "Español" },
-	{ code: "en", name: "English", flag: "🇺🇸", nativeName: "English" },
-	{ code: "fr", name: "Français", flag: "🇫🇷", nativeName: "Français" },
-	{ code: "de", name: "Deutsch", flag: "🇩🇪", nativeName: "Deutsch" },
-	{ code: "pt", name: "Português", flag: "🇵🇹", nativeName: "Português" },
-	{ code: "nl", name: "Nederlands", flag: "🇳🇱", nativeName: "Nederlands" },
-	{ code: "it", name: "Italiano", flag: "🇮🇹", nativeName: "Italiano" },
-	{ code: "ca", name: "Català", flag: "CA", nativeName: "Català" },
-	{ code: "gl", name: "Galego", flag: "GL", nativeName: "Galego" },
-	{ code: "eu", name: "Euskara", flag: "EU", nativeName: "Euskara" },
+	{ code: "es", name: "Español" },
+	{ code: "en", name: "English" },
+	{ code: "fr", name: "Français" },
+	{ code: "de", name: "Deutsch" },
+	{ code: "pt", name: "Português" },
+	{ code: "nl", name: "Nederlands" },
+	{ code: "it", name: "Italiano" },
+	{ code: "ca", name: "Català" },
+	{ code: "gl", name: "Galego" },
+	{ code: "eu", name: "Euskara" },
 ];
 
 export default function LanguageSelector() {
@@ -38,36 +38,29 @@ export default function LanguageSelector() {
 				tabIndex={0}
 				role="button"
 				aria-haspopup="menu"
-				aria-label={currentLanguage?.nativeName}
+				aria-label={currentLanguage?.name}
 				className="btn btn-ghost btn-sm gap-2"
 			>
 				<TranslateIcon size={16} />
-				<span className="hidden sm:inline">{currentLanguage?.nativeName}</span>
-				<span className="sm:hidden">{currentLanguage?.flag}</span>
+				<span className="hidden sm:inline">{currentLanguage?.name}</span>
+				<span className="uppercase sm:hidden">{locale}</span>
 				<CaretDownIcon size={12} />
 			</div>
 
 			<ul
 				tabIndex={-1}
 				onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
-				className="dropdown-content menu z-50 p-2 shadow bg-base-100 rounded-box w-48 mt-1 border border-base-300 max-h-[70vh] overflow-y-auto flex-nowrap"
+				className="dropdown-content menu panel z-50 p-2 shadow-md w-48 mt-1 max-h-[70vh] overflow-y-auto flex-nowrap"
 			>
 				{languages.map((language) => (
 					<li key={language.code}>
 						<button
 							type="button"
 							onClick={() => handleLanguageChange(language.code)}
-							className={`flex items-center w-full gap-3 ${
-								locale === language.code
-									? "bg-primary text-primary-content"
-									: "hover:bg-base-200"
-							} rounded-lg transition-colors`}
+							lang={language.code}
+							aria-current={locale === language.code || undefined}
 						>
-							<span className="text-lg">{language.flag}</span>
-							<div className="flex flex-col items-start">
-								<span className="font-medium">{language.nativeName}</span>
-								<span className="text-xs opacity-70">{language.code}</span>
-							</div>
+							{language.name}
 							{locale === language.code && (
 								<CheckIcon size={16} className="ml-auto" />
 							)}

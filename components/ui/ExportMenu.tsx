@@ -103,7 +103,7 @@ export default function ExportMenu({
 					{t("button")}
 				</button>
 			)}
-			<ul className="menu dropdown-content bg-base-100 rounded-box z-10 w-48 p-2 shadow border border-base-300">
+			<ul className="menu dropdown-content panel z-10 w-48 p-2 shadow-md">
 				<li>
 					<button type="button" onClick={exportCsv}>
 						<FileCsvIcon className="w-4 h-4" />

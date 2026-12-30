@@ -14,7 +14,7 @@ export default function FormCheckbox({
 	disabled,
 }: FormCheckboxProps) {
 	return (
-		<label className="flex items-start gap-3 p-4 rounded-xl border border-base-300 cursor-pointer hover:bg-base-200/50 transition-colors">
+		<label className="flex items-start gap-3 p-4 rounded-lg border border-base-300 cursor-pointer hover:bg-base-200/50 transition-colors">
 			<input
 				type="checkbox"
 				className="checkbox checkbox-primary mt-0.5"
@@ -23,7 +23,7 @@ export default function FormCheckbox({
 			/>
 			<span>
 				<span className="block font-medium">{label}</span>
-				<span className="block text-sm text-base-content/60">
+				<span className="block text-sm text-base-content/70">
 					{description}
 				</span>
 			</span>

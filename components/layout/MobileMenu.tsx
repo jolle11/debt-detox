@@ -1,10 +1,6 @@
 "use client";
 
-import {
-	CalculatorIcon,
-	ShareNetwork,
-	SignOutIcon,
-} from "@phosphor-icons/react";
+import { PlusIcon, SignOutIcon, XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "@/components/LanguageSelector";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -13,6 +9,13 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useSwipe } from "@/hooks/useSwipe";
 import { Link } from "@/i18n/routing";
 import UserAvatar from "../ui/UserAvatar";
+
+const USER_LINKS = [
+	{ href: "/profile", label: "nav.profile" },
+	{ href: "/metrics", label: "nav.metrics" },
+	{ href: "/strategy", label: "nav.strategy" },
+	{ href: "/simulator", label: "nav.simulator" },
+] as const;
 
 interface MobileMenuProps {
 	isOpen: boolean;
@@ -76,8 +79,8 @@ export default function MobileMenu({
 
 			{/* Drawer */}
 			<div
-				className={`md:hidden fixed top-0 right-0 h-full w-72 bg-base-200 z-50 shadow-2xl transition-transform duration-300 ease-in-out ${
-					isOpen ? "translate-x-0" : "translate-x-full"
+				className={`md:hidden fixed top-0 right-0 h-full w-72 bg-base-100 z-50 border-l border-base-300 transition-[transform,visibility] duration-300 ease-in-out ${
+					isOpen ? "translate-x-0" : "invisible translate-x-full"
 				}`}
 			>
 				<div className="flex flex-col h-full p-4 overflow-y-auto">
@@ -89,8 +92,9 @@ export default function MobileMenu({
 						<button
 							className="btn btn-ghost btn-sm btn-square"
 							onClick={onClose}
+							aria-label={t("auth.session.close")}
 						>
-							✕
+							<XIcon className="h-5 w-5" />
 						</button>
 					</div>
 
@@ -101,81 +105,58 @@ export default function MobileMenu({
 					</div>
 
 					{user ? (
-						<div className="space-y-3 flex-1">
-							<div className="flex items-center gap-3 p-3 bg-base-100 rounded-lg">
-								<UserAvatar user={user} size="md" />
-								<div className="flex-1 min-w-0">
-									<div className="font-semibold truncate">
+						<>
+							<div className="mb-4 flex items-center gap-3">
+								<UserAvatar user={user} size="sm" />
+								<div className="min-w-0 flex-1">
+									<div className="truncate font-semibold">
 										{user.name || user.email}
 									</div>
-									<div className="text-xs text-base-content/70 truncate">
-										{user.email}
-									</div>
+									{user.name && (
+										<div className="truncate text-xs text-base-content/70">
+											{user.email}
+										</div>
+									)}
 								</div>
 							</div>
 
 							<button
+								type="button"
 								className="btn btn-primary w-full"
 								onClick={handleCreateDebtModalOpen}
 							>
-								+ {t("nav.addDebt")}
+								<PlusIcon className="h-4 w-4" />
+								{t("nav.addDebt")}
 							</button>
 
-							<Link
-								href="/profile"
-								className="btn btn-outline w-full"
-								onClick={onClose}
-							>
-								{t("nav.profile") || "Profile"}
-							</Link>
-
-							<Link
-								href="/metrics"
-								className="btn btn-outline w-full"
-								onClick={onClose}
-							>
-								{t("nav.metrics")}
-							</Link>
-
-							<Link
-								href="/strategy"
-								className="btn btn-outline w-full"
-								onClick={onClose}
-							>
-								{t("nav.strategy")}
-							</Link>
-
-							<Link
-								href="/simulator"
-								className="btn btn-outline w-full gap-2"
-								onClick={onClose}
-							>
-								<CalculatorIcon className="w-4 h-4" />
-								{t("nav.simulator")}
-							</Link>
+							<ul className="menu menu-lg -mx-2 mt-2 w-auto p-0 text-base">
+								{USER_LINKS.map(({ href, label }) => (
+									<li key={href}>
+										<Link href={href} onClick={onClose}>
+											{t(label)}
+										</Link>
+									</li>
+								))}
+								<li>
+									<button type="button" onClick={handleShareProfileModalOpen}>
+										{t("shareProfile.title")}
+									</button>
+								</li>
+							</ul>
 
 							<button
-								className="btn btn-outline w-full gap-2"
-								onClick={handleShareProfileModalOpen}
-							>
-								<ShareNetwork className="w-4 h-4" />
-								{t("shareProfile.title")}
-							</button>
-
-							{/* Spacer to push logout to bottom */}
-							<div className="flex-1" />
-
-							<button
+								type="button"
 								onClick={handleLogout}
-								className="btn btn-outline btn-error w-full mt-auto"
+								className="btn btn-ghost mt-auto justify-start"
 							>
 								<SignOutIcon className="h-4 w-4" />
 								{t("auth.logout")}
 							</button>
-						</div>
+						</>
 					) : (
 						<div className="space-y-3">
 							<button
+								type="button"
 								className="btn btn-primary w-full"
 								onClick={handleAuthModalOpen}
 							>
@@ -183,10 +164,9 @@ export default function MobileMenu({
 							</button>
 							<Link
 								href="/simulator"
-								className="btn btn-outline w-full gap-2"
+								className="btn btn-ghost w-full"
 								onClick={onClose}
 							>
-								<CalculatorIcon className="w-4 h-4" />
 								{t("nav.simulator")}
 							</Link>
 						</div>

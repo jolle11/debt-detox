@@ -30,7 +30,7 @@ export default function AmountPrivacyToggle({
 				type="checkbox"
 				role="switch"
 				aria-checked={hidden}
-				className="toggle toggle-primary toggle-sm shrink-0"
+				className="toggle toggle-sm shrink-0"
 				aria-labelledby="profile-privacy-title"
 				aria-describedby="profile-privacy-description"
 				checked={hidden}

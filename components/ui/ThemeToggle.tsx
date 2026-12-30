@@ -1,6 +1,7 @@
 "use client";
 
 import {
+	CheckIcon,
 	DesktopIcon,
 	type Icon,
 	MoonIcon,
@@ -32,7 +33,7 @@ export default function ThemeToggle() {
 			</button>
 			<ul
 				tabIndex={-1}
-				className="menu dropdown-content bg-base-100 rounded-box z-[1] w-40 p-2 shadow border border-base-300"
+				className="menu dropdown-content panel z-[1] w-40 p-2 shadow-md"
 			>
 				{themes.map(({ value, label, icon: ThemeIcon }) => (
 					<li key={value}>
@@ -44,9 +45,7 @@ export default function ThemeToggle() {
 						>
 							<ThemeIcon className="w-4 h-4" />
 							<span>{label}</span>
-							{theme === value && (
-								<span className="ml-auto text-primary">✓</span>
-							)}
+							{theme === value && <CheckIcon className="ml-auto h-4 w-4" />}
 						</button>
 					</li>
 				))}

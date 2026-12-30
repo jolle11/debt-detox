@@ -10,7 +10,11 @@ export default function PrivateAmount({ children }: { children: ReactNode }) {
 	const hidden = user?.hide_amounts === true;
 
 	return (
-		<span className="inline-block" data-private-amount data-hidden={hidden}>
+		<span
+			className="inline-block whitespace-nowrap font-mono tabular-nums"
+			data-private-amount
+			data-hidden={hidden}
+		>
 			<span
 				aria-hidden={hidden || undefined}
 				className={

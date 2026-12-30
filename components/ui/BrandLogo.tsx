@@ -1,4 +1,3 @@
-import { Archivo } from "next/font/google";
 import {
 	BRAND_LAYER_X,
 	BRAND_LAYERS,
@@ -6,8 +5,6 @@ import {
 	getLayerRadius,
 } from "@/lib/brand";
 import { SITE_NAME } from "@/lib/seo";
-
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
 
 interface BrandMarkProps {
 	className?: string;
@@ -44,7 +41,7 @@ export function BrandMark({
 export function BrandName({ className = "" }: { className?: string }) {
 	return (
 		<span
-			className={`${archivo.className} font-extrabold tracking-tight ${className}`}
+			className={`font-extrabold tracking-tight ${className}`}
 			style={{ fontStretch: "112.5%" }}
 		>
 			{SITE_NAME}

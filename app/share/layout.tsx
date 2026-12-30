@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Inconsolata } from "next/font/google";
 import { headers } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import "../globals.css";
+import { fontVariables } from "@/lib/fonts";
 import { NO_INDEX_ROBOTS, SITE_NAME } from "@/lib/seo";
 import { resolveRequestLocale } from "@/lib/sharedPresentation";
-
-const inconsolata = Inconsolata({
-	variable: "--font-inconsolata",
-	subsets: ["latin"],
-});
 
 async function getShareIntl() {
 	const requestHeaders = await headers();
@@ -36,14 +31,8 @@ export default async function ShareLayout({
 	const { locale, messages } = await getShareIntl();
 
 	return (
-		<html lang={locale}>
-			<body
-				className={`${inconsolata.variable} antialiased`}
-				style={{
-					fontFamily:
-						"var(--font-inconsolata), Inconsolata, ui-sans-serif, system-ui, sans-serif",
-				}}
-			>
+		<html lang={locale} className={fontVariables}>
+			<body className="antialiased">
 				<div className="min-h-screen bg-base-200">
 					<NextIntlClientProvider
 						locale={locale}

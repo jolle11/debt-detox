@@ -4,7 +4,7 @@ import SkeletonPaymentsList from "./SkeletonPaymentsList";
 /** Same blocks as the debt page: header, summary, terms and installments. */
 export default function SkeletonDebtDetail() {
 	return (
-		<div className="container mx-auto px-4 py-6">
+		<div>
 			<div className="flex items-center gap-3 mb-4">
 				<Skeleton className="h-8 w-16" />
 				<div className="space-y-2">
@@ -15,7 +15,7 @@ export default function SkeletonDebtDetail() {
 
 			<div className="grid grid-cols-1 xl:grid-cols-4 gap-4">
 				<div className="xl:col-span-3 space-y-4">
-					<div className="card bg-base-100 border border-base-300">
+					<div className="card panel">
 						<div className="card-body gap-5 p-4 sm:p-5">
 							<div className="flex flex-wrap items-end justify-between gap-4">
 								<div className="space-y-2">
@@ -34,7 +34,7 @@ export default function SkeletonDebtDetail() {
 						</div>
 					</div>
 
-					<div className="card bg-base-100 border border-base-300">
+					<div className="card panel">
 						<div className="card-body p-4 sm:p-5">
 							<Skeleton className="h-7 w-32" />
 							<div className="grid gap-x-8 sm:grid-cols-2">

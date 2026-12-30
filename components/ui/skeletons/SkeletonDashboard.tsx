@@ -18,8 +18,8 @@ export default function SkeletonDashboard({ widgets = 4 }) {
 					className={summaryGridClass(widgets)}
 				/>
 			)}
-			<div className="card bg-base-100 border border-base-300">
-				<div className="card-body p-4 gap-4">
+			<div className="card panel">
+				<div className="card-body p-4 sm:p-5 gap-4">
 					<Skeleton className="h-7 w-40" />
 					<Skeleton className="h-5 w-48" />
 					{Array.from({ length: 2 }).map((_, index) => (
@@ -32,7 +32,7 @@ export default function SkeletonDashboard({ widgets = 4 }) {
 					))}
 				</div>
 			</div>
-			<Skeleton className="h-[74px] w-full rounded-box" />
+			<Skeleton className="h-[74px] w-full sm:h-[82px] rounded-box" />
 			<SkeletonDebtsList />
 		</div>
 	);

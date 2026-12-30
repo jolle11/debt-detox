@@ -1,10 +1,6 @@
 "use client";
 
-import {
-	CalculatorIcon,
-	ShareNetwork,
-	SignOutIcon,
-} from "@phosphor-icons/react";
+import { PlusIcon, ShareNetwork, SignOutIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import AuthModal from "@/components/auth/AuthModal";
@@ -32,12 +28,12 @@ export default function Header() {
 
 	return (
 		<>
-			<header className="sticky top-0 z-30 bg-base-200 shadow-lg">
+			<header className="sticky top-0 z-30 border-b border-base-300 bg-base-100">
 				<div className="navbar container mx-auto gap-2">
 					<div className="flex-1">
 						<Link
 							href={user ? "/dashboard" : "/"}
-							className="btn btn-ghost text-xl font-bold"
+							className="btn btn-ghost px-2 text-lg font-bold"
 						>
 							<BrandLogo />
 						</Link>
@@ -58,19 +54,12 @@ export default function Header() {
 									<ShareNetwork className="w-4 h-4" />
 									{t("shareProfile.button")}
 								</button>
-								<Link
-									href="/simulator"
-									className="btn btn-ghost btn-sm btn-square"
-									title={t("nav.simulator")}
-									aria-label={t("nav.simulator")}
-								>
-									<CalculatorIcon className="w-4 h-4" />
-								</Link>
 								<button
 									className="btn btn-primary btn-sm"
 									onClick={() => setShowCreateDebtModal(true)}
 								>
-									+ {t("nav.addDebt")}
+									<PlusIcon className="w-4 h-4" />
+									{t("nav.addDebt")}
 								</button>
 								<div className="dropdown dropdown-end">
 									<button type="button" className="btn btn-ghost btn-sm gap-2">
@@ -81,50 +70,25 @@ export default function Header() {
 									</button>
 									<ul
 										tabIndex={-1}
-										className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow-xl border-2 border-primary/20"
+										className="dropdown-content menu panel z-[1] w-56 p-2 shadow-md"
 									>
-										<li className="menu-title">
-											<span className="font-bold text-primary text-sm">
-												{user.email}
-											</span>
+										<li className="menu-title truncate font-normal text-base-content/70">
+											{user.email}
 										</li>
 										<li>
-											<Link
-												href="/profile"
-												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
-											>
-												{t("nav.profile") || "Profile"}
-											</Link>
+											<Link href="/profile">{t("nav.profile")}</Link>
 										</li>
 										<li>
-											<Link
-												href="/metrics"
-												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
-											>
-												{t("nav.metrics")}
-											</Link>
+											<Link href="/metrics">{t("nav.metrics")}</Link>
 										</li>
 										<li>
-											<Link
-												href="/strategy"
-												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
-											>
-												{t("nav.strategy")}
-											</Link>
+											<Link href="/strategy">{t("nav.strategy")}</Link>
 										</li>
 										<li>
-											<Link
-												href="/simulator"
-												className="font-medium hover:bg-primary hover:text-primary-content active:bg-primary/90 transition-all duration-200 hover:scale-[1.02]"
-											>
-												{t("nav.simulator")}
-											</Link>
+											<Link href="/simulator">{t("nav.simulator")}</Link>
 										</li>
 										<li>
-											<button
-												onClick={logout}
-												className="text-error font-bold hover:bg-error hover:text-error-content active:bg-error/90 transition-all duration-200 hover:scale-[1.02]"
-											>
+											<button type="button" onClick={logout}>
 												<SignOutIcon className="h-4 w-4" />
 												{t("auth.logout")}
 											</button>

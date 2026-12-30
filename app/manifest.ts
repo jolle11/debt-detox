@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { BRAND_COLORS } from "@/lib/brand";
 import { SITE_NAME } from "@/lib/seo";
 
-const backgroundColor = "#fdf4ef";
+const backgroundColor = "#f6f6f7";
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {

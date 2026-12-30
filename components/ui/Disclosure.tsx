@@ -22,7 +22,7 @@ export default function Disclosure({
 
 	return (
 		<details
-			className="rounded-xl border border-base-300 p-4"
+			className="rounded-lg border border-base-300 p-4"
 			open={isOpen}
 			onToggle={(event) => {
 				if (event.target === event.currentTarget)

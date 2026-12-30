@@ -29,7 +29,7 @@ export default function UserAvatar({ user, size = "sm" }: UserAvatarProps) {
 
 	return (
 		<div
-			className={`${sizeClasses[size]} bg-primary text-primary-content rounded-full shrink-0 flex items-center justify-center font-semibold`}
+			className={`${sizeClasses[size]} bg-base-300 text-base-content rounded-full shrink-0 flex items-center justify-center font-semibold`}
 		>
 			<span className={textClasses[size]}>{initial}</span>
 		</div>

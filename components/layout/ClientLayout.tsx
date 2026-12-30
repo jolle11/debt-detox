@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import SessionGuard from "@/components/auth/SessionGuard";
 import Header from "@/components/layout/Header";
 import ServiceWorkerRegistration from "@/components/pwa/ServiceWorkerRegistration";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { DebtsProvider } from "@/contexts/DebtsContext";
 import { useAuthSync } from "@/hooks/useAuthSync";
@@ -41,12 +42,7 @@ function AppToaster() {
 			theme={theme}
 			richColors
 			closeButton
-			toastOptions={{
-				style: {
-					fontFamily:
-						"var(--font-inconsolata), Inconsolata, ui-sans-serif, system-ui, sans-serif",
-				},
-			}}
+			toastOptions={{ style: { fontFamily: "var(--font-sans)" } }}
 		/>
 	);
 }
@@ -78,11 +74,16 @@ function AppLayout({ children }: ClientLayoutProps) {
 		return <>{children}</>;
 	}
 
-	// Show loading state while checking auth for protected app routes.
+	// The pages show their own skeleton until the auth check ends.
 	if (loading) {
 		return (
-			<div className="min-h-screen bg-base-200 flex items-center justify-center">
-				<div className="loading loading-spinner loading-lg text-primary"></div>
+			<div className="min-h-screen bg-base-200">
+				<div className="border-b border-base-300 bg-base-100">
+					<div className="navbar container mx-auto px-6 text-lg font-bold">
+						<BrandLogo />
+					</div>
+				</div>
+				<main className="container mx-auto p-4">{children}</main>
 			</div>
 		);
 	}

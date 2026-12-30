@@ -3,8 +3,8 @@ import Skeleton from "./Skeleton";
 /** Same shape as DebtPaymentsList. */
 export default function SkeletonPaymentsList() {
 	return (
-		<div className="card bg-base-100 shadow-sm">
-			<div className="card-body p-4">
+		<div className="card panel">
+			<div className="card-body p-4 sm:p-5">
 				<Skeleton className="h-7 w-40 mb-2" />
 				<div className="divide-y divide-base-300">
 					{Array.from({ length: 7 }).map((_, index) => (

@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Inconsolata } from "next/font/google";
 import "../globals.css";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import ClientLayout from "@/components/layout/ClientLayout";
 import { routing } from "@/i18n/routing";
+import { fontVariables } from "@/lib/fonts";
 import {
 	getLocaleSeo,
 	getOpenGraphAlternateLocales,
 	SITE_NAME,
 } from "@/lib/seo";
-
-const inconsolata = Inconsolata({
-	variable: "--font-inconsolata",
-	subsets: ["latin"],
-});
 
 export async function generateMetadata({
 	params,
@@ -63,7 +58,7 @@ export default async function LocaleLayout({
 	const { debt: _debt, profile: _profile, ...share } = messages.share;
 
 	return (
-		<html lang={locale}>
+		<html lang={locale} className={fontVariables}>
 			<head>
 				<script defer src="https://assets.onedollarstats.com/stonks.js" />
 				<script
@@ -72,13 +67,7 @@ export default async function LocaleLayout({
 					data-website-id="f17fd756-bf3a-47e8-9f20-840ef9418a0f"
 				/>
 			</head>
-			<body
-				className={`${inconsolata.variable} antialiased`}
-				style={{
-					fontFamily:
-						"var(--font-inconsolata), Inconsolata, ui-sans-serif, system-ui, sans-serif",
-				}}
-			>
+			<body className="antialiased">
 				<NextIntlClientProvider messages={{ ...messages, share }}>
 					<ClientLayout>{children}</ClientLayout>
 				</NextIntlClientProvider>
