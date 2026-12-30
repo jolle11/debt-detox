@@ -57,8 +57,8 @@ export default function ResetPasswordForm() {
 	const isInvalid = token === "" || status === "invalid";
 
 	return (
-		<div className="card bg-base-100 shadow-xl w-full max-w-md">
-			<div className="card-body gap-4">
+		<div className="card panel w-full max-w-md">
+			<div className="card-body gap-4 sm:p-5">
 				<BrandLogo small />
 				<h1 className="text-2xl font-bold">{t("title")}</h1>
 				{status === "done" ? (

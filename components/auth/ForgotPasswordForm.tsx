@@ -38,7 +38,7 @@ export default function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
 	};
 
 	return (
-		<div className="w-full max-w-md mx-auto space-y-6">
+		<div className="w-full space-y-6">
 			{result === "sent" ? (
 				<output className="alert alert-success">{t("sent")}</output>
 			) : (
@@ -69,7 +69,7 @@ export default function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
 			)}
 			<button
 				type="button"
-				className="link link-primary link-hover text-sm font-medium block mx-auto"
+				className="link text-sm font-medium block mx-auto"
 				onClick={onBack}
 			>
 				{t("back")}

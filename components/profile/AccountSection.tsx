@@ -1,6 +1,5 @@
 "use client";
 
-import { DownloadSimpleIcon, SignOutIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import type { RecordModel } from "pocketbase";
 import { useState } from "react";
@@ -98,22 +97,21 @@ export default function AccountSection({ user }: AccountSectionProps) {
 	return (
 		<>
 			<SettingRow label={t("exportData")} description={t("exportDescription")}>
-				<div className="join">
+				<div className="flex gap-2">
 					{(["csv", "json"] as const).map((format) => (
 						<button
 							key={format}
 							type="button"
-							className="btn btn-outline btn-sm join-item"
+							className="btn btn-outline btn-sm"
 							disabled={exporting}
 							onClick={() => exportData(format)}
 						>
-							{format === "csv" && <DownloadSimpleIcon size={16} />}
 							{format.toUpperCase()}
 						</button>
 					))}
 				</div>
 			</SettingRow>
-			<SettingRow label={ta("logout")}>
+			<SettingRow label={t("session")}>
 				<button
 					type="button"
 					className="btn btn-outline btn-sm"
@@ -122,8 +120,7 @@ export default function AccountSection({ user }: AccountSectionProps) {
 						router.push("/");
 					}}
 				>
-					<SignOutIcon size={16} />
-					{t("signOut")}
+					{ta("logout")}
 				</button>
 			</SettingRow>
 		</>

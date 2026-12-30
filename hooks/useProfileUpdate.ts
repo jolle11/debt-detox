@@ -8,15 +8,16 @@ import pb from "@/lib/pocketbase";
 interface UseProfileUpdateOptions {
 	user: RecordModel;
 	refreshUser?: () => Promise<void>;
+	/** Only when the page itself doesn't show the change. */
 	successMessage?: string;
-	errorMessage?: string;
+	errorMessage: string;
 }
 
 export function useProfileUpdate({
 	user,
 	refreshUser,
-	successMessage = "Updated successfully!",
-	errorMessage = "Failed to update",
+	successMessage,
+	errorMessage,
 }: UseProfileUpdateOptions) {
 	const [isEditing, setIsEditing] = useState(false);
 	const [loading, setLoading] = useState(false);
@@ -33,11 +34,11 @@ export function useProfileUpdate({
 				await refreshUser();
 			}
 
-			toast.success(successMessage);
+			if (successMessage) toast.success(successMessage);
 			setIsEditing(false);
 			return true;
-		} catch (error) {
-			toast.error(error instanceof Error ? error.message : errorMessage);
+		} catch {
+			toast.error(errorMessage);
 			return false;
 		} finally {
 			setLoading(false);

@@ -28,7 +28,7 @@ export default function SettingRow({
 					</p>
 				)}
 				{description && (
-					<p className="mt-0.5 text-xs text-base-content/60">{description}</p>
+					<p className="mt-0.5 text-xs text-base-content/70">{description}</p>
 				)}
 			</div>
 			{children}

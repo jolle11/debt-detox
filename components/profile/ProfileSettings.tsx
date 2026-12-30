@@ -17,29 +17,19 @@ interface ProfileSettingsProps {
 function SettingsCard({
 	id,
 	title,
-	hint,
 	children,
 }: {
 	id: string;
 	title: string;
-	hint?: string;
 	children: ReactNode;
 }) {
 	return (
-		<section aria-labelledby={id} className="card bg-base-100 shadow-xl">
-			<div className="card-body gap-0 p-5 sm:p-6">
-				<h2
-					id={id}
-					className="text-xs font-medium uppercase tracking-wider text-base-content/50"
-				>
+		<section aria-labelledby={id} className="card panel">
+			<div className="card-body gap-0 p-4 sm:p-5">
+				<h2 id={id} className="text-lg font-semibold">
 					{title}
-					{hint && (
-						<span className="ml-2 normal-case tracking-normal italic">
-							— {hint}
-						</span>
-					)}
 				</h2>
-				<div className="divide-y divide-base-200">{children}</div>
+				<div className="divide-y divide-base-300">{children}</div>
 			</div>
 		</section>
 	);
@@ -52,22 +42,20 @@ export default function ProfileSettings({
 	const t = useTranslations("profile");
 
 	return (
-		<>
-			<SettingsCard
-				id="profile-preferences"
-				title={t("groups.preferences")}
-				hint={t("autosaveHint")}
-			>
+		<div className="grid items-start gap-4 lg:grid-cols-2">
+			<SettingsCard id="profile-preferences" title={t("groups.preferences")}>
 				<PreferencesSection user={user} refreshUser={refreshUser} />
 			</SettingsCard>
-			<SettingsCard id="profile-security" title={t("groups.security")}>
-				<EmailSection user={user} />
-				<PasswordSection user={user} />
-			</SettingsCard>
-			<SettingsCard id="profile-account" title={t("groups.account")}>
-				<AccountSection user={user} />
-			</SettingsCard>
-			<DangerZone user={user} />
-		</>
+			<div className="space-y-4">
+				<SettingsCard id="profile-security" title={t("groups.security")}>
+					<EmailSection user={user} />
+					<PasswordSection user={user} />
+				</SettingsCard>
+				<SettingsCard id="profile-account" title={t("groups.account")}>
+					<AccountSection user={user} />
+					<DangerZone user={user} />
+				</SettingsCard>
+			</div>
+		</div>
 	);
 }

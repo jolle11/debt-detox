@@ -1,12 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { SpinnerIcon, UserPlusIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/hooks/useToast";
 import { type RegisterFormData, registerSchema } from "@/lib/schemas";
 
 interface RegisterFormProps {
@@ -23,7 +22,6 @@ export default function RegisterForm({
 	const { register: registerUser } = useAuth();
 	const t = useTranslations("auth.register");
 	const tv = useTranslations("validation");
-	const toast = useToast();
 
 	const {
 		register,
@@ -43,24 +41,23 @@ export default function RegisterForm({
 				data.passwordConfirm,
 				data.name,
 			);
-			toast.success("registerSuccess");
 			onSuccess?.();
 		} catch (err) {
 			const message = (err as { data?: { message?: string } })?.data?.message;
-			toast.error("genericError", message || t("error"));
+			toast.error(message || t("error"));
 		} finally {
 			setLoading(false);
 		}
 	};
 
 	return (
-		<div className="w-full max-w-md mx-auto">
+		<div className="w-full">
 			<form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
 				<div className="space-y-4">
 					<div className="form-control">
 						<label htmlFor="register-name" className="label">
 							<span className="label-text font-medium">{t("name")}</span>
-							<span className="label-text-alt text-xs text-base-content/60">
+							<span className="label-text-alt text-xs text-base-content/70">
 								{t("nameOptional")}
 							</span>
 						</label>
@@ -68,7 +65,7 @@ export default function RegisterForm({
 							id="register-name"
 							type="text"
 							placeholder={t("name")}
-							className="input input-bordered w-full focus:input-primary"
+							className="input input-bordered w-full"
 							{...register("name")}
 						/>
 					</div>
@@ -79,8 +76,7 @@ export default function RegisterForm({
 						<input
 							id="register-email"
 							type="email"
-							placeholder="tu@email.com"
-							className={`input input-bordered w-full focus:input-primary ${errors.email ? "input-error" : ""}`}
+							className={`input input-bordered w-full ${errors.email ? "input-error" : ""}`}
 							{...register("email")}
 						/>
 						{errors.email && (
@@ -97,7 +93,7 @@ export default function RegisterForm({
 							id="register-password"
 							type="password"
 							placeholder="••••••••"
-							className={`input input-bordered w-full focus:input-primary ${errors.password ? "input-error" : ""}`}
+							className={`input input-bordered w-full ${errors.password ? "input-error" : ""}`}
 							{...register("password")}
 						/>
 						{errors.password && (
@@ -118,7 +114,7 @@ export default function RegisterForm({
 							id="register-password-confirm"
 							type="password"
 							placeholder="••••••••"
-							className={`input input-bordered w-full focus:input-primary ${errors.passwordConfirm ? "input-error" : ""}`}
+							className={`input input-bordered w-full ${errors.passwordConfirm ? "input-error" : ""}`}
 							{...register("passwordConfirm")}
 						/>
 						{errors.passwordConfirm && (
@@ -138,14 +134,11 @@ export default function RegisterForm({
 				>
 					{loading ? (
 						<>
-							<SpinnerIcon size={20} className="animate-spin mr-2" />
+							<span className="loading loading-spinner loading-sm" />
 							{t("submitting")}
 						</>
 					) : (
-						<>
-							<UserPlusIcon size={20} className="mr-2" />
-							{t("submit")}
-						</>
+						t("submit")
 					)}
 				</button>
 
@@ -156,7 +149,7 @@ export default function RegisterForm({
 						</span>
 						<button
 							type="button"
-							className="link link-primary link-hover text-sm font-medium"
+							className="link text-sm font-medium"
 							onClick={onToggleForm}
 						>
 							{t("signInLink")}

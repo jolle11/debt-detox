@@ -1,5 +1,6 @@
 "use client";
 
+import { XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Modal from "@/components/ui/Modal";
@@ -31,20 +32,24 @@ export default function AuthModal({
 
 	return (
 		<Modal onClose={onClose}>
-			<div className="modal-box relative max-w-lg">
-				<button
-					className="btn btn-sm btn-circle absolute right-2 top-2 z-10"
-					onClick={onClose}
-					aria-label={t("session.close")}
-				>
-					✕
-				</button>
-
-				<div className="text-center mb-6">
-					<h3 className="font-bold text-2xl mb-2">{t(`${mode}.title`)}</h3>
-					<p className="text-base-content/70 text-sm">
-						{t(`${mode}.subtitle`)}
-					</p>
+			<div className="modal-box max-w-md">
+				<div className="mb-6">
+					<div className="flex items-center justify-between gap-4">
+						<h3 className="font-bold text-lg">{t(`${mode}.title`)}</h3>
+						<button
+							type="button"
+							className="btn btn-ghost btn-sm btn-circle"
+							onClick={onClose}
+							aria-label={t("session.close")}
+						>
+							<XIcon size={20} />
+						</button>
+					</div>
+					{mode === "forgot" && (
+						<p className="mt-1 text-sm text-base-content/70">
+							{t("forgot.subtitle")}
+						</p>
+					)}
 				</div>
 
 				{mode === "login" ? (

@@ -2,10 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import type { RecordModel } from "pocketbase";
+import PrivateAmount from "@/components/ui/PrivateAmount";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import { useProfileUpdate } from "@/hooks/useProfileUpdate";
 import { CURRENCIES } from "@/lib/currencies";
 import {
-	AMOUNT_FORMATS,
 	type AmountFormat,
 	formatCurrency,
 	NUMBER_FORMATS,
@@ -25,7 +26,6 @@ export default function PreferencesSection({
 	refreshUser,
 }: PreferencesSectionProps) {
 	const t = useTranslations("profile");
-	const tp = useTranslations("privacy");
 	const locale = useLocale();
 	const currency = user.currency || "EUR";
 	const amountFormat = (user.amount_format || "automatic") as AmountFormat;
@@ -34,19 +34,8 @@ export default function PreferencesSection({
 	const { loading, handleUpdate } = useProfileUpdate({
 		user,
 		refreshUser,
-		successMessage: t("saved"),
 		errorMessage: t("updateError"),
 	});
-
-	const preview =
-		user.hide_amounts === true
-			? "•••••"
-			: formatCurrency(
-					1234.56,
-					currency,
-					resolveNumberLocale(locale, numberFormat),
-					amountFormat,
-				);
 
 	return (
 		<>
@@ -60,63 +49,51 @@ export default function PreferencesSection({
 				>
 					{CURRENCIES.map((curr) => (
 						<option key={curr.code} value={curr.code}>
-							{curr.code} — {curr.name}
+							{curr.name} ({curr.code})
 						</option>
 					))}
 				</select>
 			</SettingRow>
-			<SettingRow label={t("numberFormat")} labelId="profile-number-format">
-				<fieldset className="join" aria-labelledby="profile-number-format">
-					{NUMBER_FORMATS.map((format) => (
-						<input
-							key={format}
-							type="radio"
-							name="profile-number-format"
-							className="btn btn-sm join-item checked:btn-primary"
-							aria-label={
-								format === "locale"
-									? t("numberFormatShort")
-									: t(`numberFormatOptions.${format}`)
-							}
-							checked={numberFormat === format}
-							disabled={loading}
-							onChange={() => handleUpdate({ number_format: format })}
-						/>
-					))}
-				</fieldset>
+			<SettingRow label={t("numberFormat")}>
+				<SegmentedControl
+					label={t("numberFormat")}
+					options={NUMBER_FORMATS.map((format) => ({
+						id: format,
+						label:
+							format === "locale"
+								? t("numberFormatShort")
+								: t(`numberFormatOptions.${format}`),
+					}))}
+					value={numberFormat}
+					disabled={loading}
+					onChange={(format) => handleUpdate({ number_format: format })}
+				/>
 			</SettingRow>
 			<SettingRow label={t("amountFormat")} htmlFor="profile-amount-format">
-				<select
+				<input
 					id="profile-amount-format"
-					className="select select-bordered select-sm w-44"
-					value={amountFormat}
+					type="checkbox"
+					className="toggle toggle-sm"
+					checked={amountFormat !== "no_decimals"}
 					disabled={loading}
-					onChange={(e) => handleUpdate({ amount_format: e.target.value })}
-				>
-					{AMOUNT_FORMATS.map((format) => (
-						<option key={format} value={format}>
-							{t(`amountFormatOptions.${format}`)}
-						</option>
-					))}
-				</select>
+					onChange={(event) =>
+						handleUpdate({
+							amount_format: event.target.checked ? "automatic" : "no_decimals",
+						})
+					}
+				/>
 			</SettingRow>
 			<PrivacySection />
-			<div
-				className="mt-2 flex items-center justify-between gap-3 rounded-box bg-primary/10 p-3"
-				aria-live="polite"
-			>
-				<span className="text-sm">{t("amountFormatPreview")}</span>
-				<span className="font-mono text-lg font-semibold">
-					{user.hide_amounts === true ? (
-						<>
-							<span aria-hidden="true">{preview}</span>
-							<span className="sr-only">{tp("hiddenAmount")}</span>
-						</>
-					) : (
-						preview
+			<SettingRow label={t("amountFormatPreview")}>
+				<PrivateAmount>
+					{formatCurrency(
+						1234.56,
+						currency,
+						resolveNumberLocale(locale, numberFormat),
+						amountFormat,
 					)}
-				</span>
-			</div>
+				</PrivateAmount>
+			</SettingRow>
 		</>
 	);
 }

@@ -8,6 +8,7 @@ import Modal from "@/components/ui/Modal";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "@/i18n/routing";
 import pb from "@/lib/pocketbase";
+import SettingRow from "./SettingRow";
 
 interface DangerZoneProps {
 	user: RecordModel;
@@ -32,28 +33,18 @@ export default function DangerZone({ user }: DangerZoneProps) {
 			await pb.collection(user.collectionName || "users").delete(user.id);
 			logout();
 			router.push("/");
-		} catch (error) {
-			toast.error(
-				(error instanceof Error && error.message) || t("deleteAccountError"),
-			);
+		} catch {
+			toast.error(t("deleteAccountError"));
 			setDeleting(false);
 		}
 	};
 
 	return (
-		<section
-			aria-labelledby="profile-danger"
-			className="card border border-error/40 bg-error/5"
-		>
-			<div className="card-body flex-row flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
-				<div className="min-w-0">
-					<h2 id="profile-danger" className="text-sm font-medium text-error">
-						{t("deleteAccount")}
-					</h2>
-					<p className="mt-0.5 text-xs text-base-content/60">
-						{t("deleteAccountDescription")}
-					</p>
-				</div>
+		<>
+			<SettingRow
+				label={t("deleteAccount")}
+				description={t("deleteAccountDescription")}
+			>
 				<button
 					type="button"
 					className="btn btn-outline btn-error btn-sm"
@@ -61,7 +52,7 @@ export default function DangerZone({ user }: DangerZoneProps) {
 				>
 					{t("delete")}
 				</button>
-			</div>
+			</SettingRow>
 			{open && (
 				<Modal onClose={close}>
 					<div className="modal-box">
@@ -109,6 +100,6 @@ export default function DangerZone({ user }: DangerZoneProps) {
 					/>
 				</Modal>
 			)}
-		</section>
+		</>
 	);
 }

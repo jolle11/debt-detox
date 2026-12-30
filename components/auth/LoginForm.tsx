@@ -1,12 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { SignInIcon, SpinnerIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
-import { useToast } from "@/hooks/useToast";
 import { type LoginFormData, loginSchema } from "@/lib/schemas";
 
 const MAX_ATTEMPTS_BEFORE_LOCKOUT = 3;
@@ -31,7 +30,6 @@ export default function LoginForm({
 	const { login } = useAuth();
 	const t = useTranslations("auth.login");
 	const tv = useTranslations("validation");
-	const toast = useToast();
 
 	const {
 		register,
@@ -70,7 +68,6 @@ export default function LoginForm({
 		try {
 			await login(data.email, data.password);
 			setFailedAttempts(0);
-			toast.success("loginSuccess");
 			onSuccess?.();
 		} catch (err) {
 			const newAttempts = failedAttempts + 1;
@@ -84,7 +81,6 @@ export default function LoginForm({
 
 			const { status } = err as { status?: number };
 			toast.error(
-				"genericError",
 				t(
 					status === 429
 						? "rateLimited"
@@ -99,7 +95,7 @@ export default function LoginForm({
 	};
 
 	return (
-		<div className="w-full max-w-md mx-auto">
+		<div className="w-full">
 			<form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
 				<div className="space-y-4">
 					<div className="form-control">
@@ -110,8 +106,7 @@ export default function LoginForm({
 							id="login-email"
 							type="email"
 							autoComplete="email"
-							placeholder="tu@email.com"
-							className={`input input-bordered w-full focus:input-primary ${errors.email ? "input-error" : ""}`}
+							className={`input input-bordered w-full ${errors.email ? "input-error" : ""}`}
 							disabled={isLocked}
 							{...register("email")}
 						/>
@@ -130,7 +125,7 @@ export default function LoginForm({
 							type="password"
 							autoComplete="current-password"
 							placeholder="••••••••"
-							className={`input input-bordered w-full focus:input-primary ${errors.password ? "input-error" : ""}`}
+							className={`input input-bordered w-full ${errors.password ? "input-error" : ""}`}
 							disabled={isLocked}
 							{...register("password")}
 						/>
@@ -147,7 +142,7 @@ export default function LoginForm({
 				{onForgotPassword && (
 					<button
 						type="button"
-						className="link link-primary link-hover text-sm font-medium"
+						className="link text-sm font-medium"
 						onClick={onForgotPassword}
 					>
 						{t("forgotLink")}
@@ -185,14 +180,13 @@ export default function LoginForm({
 				>
 					{loading ? (
 						<>
-							<SpinnerIcon size={20} className="animate-spin mr-2" />
+							<span className="loading loading-spinner loading-sm" />
 							{t("submitting")}
 						</>
+					) : isLocked ? (
+						`${lockoutSeconds}s`
 					) : (
-						<>
-							<SignInIcon size={20} className="mr-2" />
-							{isLocked ? `${lockoutSeconds}s` : t("submit")}
-						</>
+						t("submit")
 					)}
 				</button>
 
@@ -203,7 +197,7 @@ export default function LoginForm({
 						</span>
 						<button
 							type="button"
-							className="link link-primary link-hover text-sm font-medium"
+							className="link text-sm font-medium"
 							onClick={onToggleForm}
 						>
 							{t("signUpLink")}

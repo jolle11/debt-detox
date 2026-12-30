@@ -27,10 +27,8 @@ export default function EmailSection({ user }: EmailSectionProps) {
 			toast.success(t("emailChangeRequested"));
 			setIsEditing(false);
 			setEmail("");
-		} catch (error) {
-			toast.error(
-				(error instanceof Error && error.message) || t("emailChangeError"),
-			);
+		} catch {
+			toast.error(t("emailChangeError"));
 		} finally {
 			setLoading(false);
 		}
@@ -63,7 +61,7 @@ export default function EmailSection({ user }: EmailSectionProps) {
 					onChange={(e) => setEmail(e.target.value)}
 				/>
 			</label>
-			<p className="text-xs text-base-content/60">{t("emailChangeHint")}</p>
+			<p className="text-xs text-base-content/70">{t("emailChangeHint")}</p>
 		</ProfileForm>
 	);
 }
