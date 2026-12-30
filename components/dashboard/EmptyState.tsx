@@ -1,4 +1,4 @@
-import { ChartBarIcon, PlusIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import type { DebtFilterType } from "@/hooks/useDebtFilter";
 
@@ -40,16 +40,13 @@ export default function EmptyState({
 	const content = getEmptyStateContent();
 
 	return (
-		<div className="text-center py-12">
-			<div className="mb-4">
-				<ChartBarIcon size={64} className="mx-auto text-base-content/30" />
-			</div>
-			<h3 className="text-xl font-semibold mb-2">{content.title}</h3>
+		<div className="text-center py-8">
+			<h3 className="font-semibold mb-1">{content.title}</h3>
 			<p className="text-base-content/70 mb-4 max-w-md mx-auto">
 				{content.description}
 			</p>
 			{content.buttonText && (
-				<button className="btn btn-primary gap-2" onClick={onAddDebt}>
+				<button className="btn btn-outline btn-sm" onClick={onAddDebt}>
 					<PlusIcon size={16} />
 					{content.buttonText}
 				</button>

@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import type { MarkPaymentAsPaidFn } from "@/hooks/usePayments";
 import { Link } from "@/i18n/routing";
 import type { DebtSortKey } from "@/lib/debtSorting";
 import type { Debt, Payment } from "@/lib/types";
@@ -14,7 +13,6 @@ interface DebtCardProps {
 	sortBy?: DebtSortKey;
 	debt: Debt;
 	payments: Payment[];
-	onMarkPaymentAsPaid: MarkPaymentAsPaidFn;
 	onEdit?: (debt: Debt) => void;
 	onDelete?: (debt: Debt) => void;
 	onComplete?: (debt: Debt) => void;
@@ -24,7 +22,6 @@ export default function DebtCard({
 	sortBy,
 	debt,
 	payments,
-	onMarkPaymentAsPaid,
 	onEdit,
 	onDelete,
 	onComplete,
@@ -46,14 +43,7 @@ export default function DebtCard({
 					{debt.name}
 				</Link>
 			}
-			status={
-				<DebtPaymentStatus
-					debt={debt}
-					payments={debtPayments}
-					onMarkPaymentAsPaid={onMarkPaymentAsPaid}
-					compact
-				/>
-			}
+			status={<DebtPaymentStatus debt={debt} payments={debtPayments} />}
 			actions={
 				<DebtActions
 					debt={debt}

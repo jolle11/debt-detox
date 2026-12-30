@@ -62,7 +62,7 @@ export default function DashboardWidgetEditor({
 			<div className="modal-box max-w-2xl max-h-[90vh]">
 				<div className="flex items-start justify-between gap-4">
 					<div>
-						<h2 id="widget-editor-title" className="text-xl font-bold">
+						<h2 id="widget-editor-title" className="text-lg font-bold">
 							{t("title")}
 						</h2>
 						<p className="text-sm text-base-content/70 mt-1">
@@ -81,7 +81,7 @@ export default function DashboardWidgetEditor({
 				<div className="mt-6">
 					<h3 className="font-semibold">{t("selected")}</h3>
 					{draft.length === 0 ? (
-						<div className="border border-dashed border-base-300 rounded-xl p-6 text-center text-sm text-base-content/60 mt-3">
+						<div className="border border-dashed border-base-300 rounded-lg p-6 text-center text-sm text-base-content/70 mt-3">
 							{t("empty")}
 						</div>
 					) : (
@@ -96,7 +96,7 @@ export default function DashboardWidgetEditor({
 									className="flex items-center gap-2 rounded-lg border border-base-300 bg-base-100 p-2"
 								>
 									<DotsSixVerticalIcon
-										className="w-5 h-5 text-base-content/40 cursor-grab shrink-0"
+										className="w-5 h-5 text-base-content/70 cursor-grab shrink-0"
 										aria-hidden="true"
 									/>
 									<span className="flex-1 text-sm font-medium">
@@ -138,22 +138,22 @@ export default function DashboardWidgetEditor({
 				<div className="mt-6">
 					<h3 className="font-semibold">{t("available")}</h3>
 					{available.length === 0 ? (
-						<p className="text-sm text-base-content/60 mt-2">{t("allAdded")}</p>
+						<p className="text-sm text-base-content/70 mt-2">{t("allAdded")}</p>
 					) : (
 						<div className="grid sm:grid-cols-2 gap-2 mt-3">
 							{available.map((id) => (
 								<button
 									key={id}
 									type="button"
-									className="flex items-start gap-3 rounded-lg border border-base-300 p-3 text-left hover:border-primary hover:bg-primary/5 transition-colors"
+									className="flex items-start gap-3 rounded-lg border border-base-300 p-3 text-left hover:bg-base-200"
 									onClick={() => setDraft([...draft, id])}
 								>
-									<PlusIcon className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+									<PlusIcon className="w-5 h-5 shrink-0 mt-0.5" />
 									<span>
 										<span className="block text-sm font-semibold">
 											{tw(`${id}.title`)}
 										</span>
-										<span className="block text-xs text-base-content/60 mt-0.5">
+										<span className="block text-xs text-base-content/70 mt-0.5">
 											{tw(`${id}.catalogDescription`)}
 										</span>
 									</span>
@@ -173,7 +173,7 @@ export default function DashboardWidgetEditor({
 					<div className="flex gap-2">
 						<button
 							type="button"
-							className="btn"
+							className="btn btn-ghost"
 							disabled={isSaving}
 							onClick={onClose}
 						>

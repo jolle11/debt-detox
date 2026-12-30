@@ -15,13 +15,13 @@ export default function StatCard({
 	description,
 }: StatCardProps) {
 	return (
-		<div className="min-w-0 bg-base-100 rounded-xl border border-base-300 p-3 sm:p-4 [overflow-wrap:anywhere]">
-			<div className="text-xs sm:text-sm text-base-content/60">{title}</div>
-			<div className="mt-1 text-base sm:text-xl lg:text-2xl font-bold tabular-nums">
+		<div className="panel min-w-0 p-3 sm:p-4 [overflow-wrap:anywhere]">
+			<div className="text-sm text-base-content/70">{title}</div>
+			<div className="mt-1 font-mono text-lg font-bold tabular-nums sm:text-2xl">
 				{monetary ? <PrivateAmount>{value}</PrivateAmount> : value}
 			</div>
 			{description && (
-				<div className="mt-1 text-xs text-base-content/60">{description}</div>
+				<div className="mt-1 text-xs text-base-content/70">{description}</div>
 			)}
 		</div>
 	);

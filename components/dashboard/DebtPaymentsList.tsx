@@ -2,12 +2,10 @@
 
 import {
 	ArrowCounterClockwise,
-	Calendar,
-	CheckCircle,
+	CheckIcon,
 	PencilSimple,
 	Trash,
-	WarningCircle,
-	XCircle,
+	XIcon,
 } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
@@ -18,7 +16,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { useToast } from "@/hooks/useToast";
-import { displayDateOnly } from "@/lib/dateOnly";
+import { displayDateOnly, displayMonth } from "@/lib/dateOnly";
+import { relevantInstallments } from "@/lib/installmentWindow";
 import {
 	buildInstallmentRows,
 	calculateTotalAmount,
@@ -76,25 +75,25 @@ function AmountEditor({
 				value={value}
 				onChange={(event) => setValue(event.target.value)}
 				aria-label={t("editAmount")}
-				className="input input-xs input-bordered w-24 font-mono"
+				className="input input-sm input-bordered w-24 font-mono"
 			/>
 			<button
 				type="submit"
 				disabled={isSaving}
-				className="btn btn-xs btn-success"
+				className="btn btn-sm btn-square btn-neutral"
 				title={t("save")}
 				aria-label={t("save")}
 			>
-				<CheckCircle className="w-3 h-3" />
+				<CheckIcon className="h-4 w-4" />
 			</button>
 			<button
 				type="button"
 				onClick={onCancel}
-				className="btn btn-xs btn-ghost"
+				className="btn btn-sm btn-square btn-ghost"
 				title={t("cancel")}
 				aria-label={t("cancel")}
 			>
-				<XCircle className="w-3 h-3" />
+				<XIcon className="h-4 w-4" />
 			</button>
 		</form>
 	);
@@ -124,6 +123,7 @@ export default function DebtPaymentsList({
 	const [editingId, setEditingId] = useState<string | null>(null);
 	const [pendingUnmarkId, setPendingUnmarkId] = useState<string | null>(null);
 	const [busyKey, setBusyKey] = useState<string | null>(null);
+	const [isExpanded, setIsExpanded] = useState(false);
 
 	if (isLoading) return <SkeletonPaymentsList />;
 
@@ -138,12 +138,7 @@ export default function DebtPaymentsList({
 		extraTotal,
 	);
 
-	const formatPaymentDate = (date?: string) =>
-		displayDateOnly(date, locale, {
-			day: "numeric",
-			month: "short",
-			year: "numeric",
-		});
+	const formatPaymentDate = (date?: string) => displayDateOnly(date, locale);
 
 	const run = async (key: string, action: () => Promise<void>) => {
 		setBusyKey(key);
@@ -151,7 +146,7 @@ export default function DebtPaymentsList({
 			await action();
 			return true;
 		} catch {
-			toast.error("genericError");
+			toast.error("paymentUpdateError");
 			return false;
 		} finally {
 			setBusyKey(null);
@@ -179,7 +174,7 @@ export default function DebtPaymentsList({
 			toast.error(
 				(error as { status?: number }).status === 400
 					? "extraPaymentDeleteOrder"
-					: "genericError",
+					: "paymentUpdateError",
 			);
 		} finally {
 			setBusyKey(null);
@@ -192,29 +187,27 @@ export default function DebtPaymentsList({
 	};
 
 	const isReactivating = busyKey === "reactivate";
-	const dash = <span className="text-base-content/40">-</span>;
+	const relevantRows = relevantInstallments(rows);
+	const visibleRows = (!isExpanded && relevantRows) || rows;
 
 	return (
-		<div className="card bg-base-100 shadow-sm">
-			<div className="card-body p-4">
-				<h2 className="card-title text-lg mb-2">{t("title")}</h2>
+		<div className="card panel">
+			<div className="card-body p-4 sm:p-5">
+				<h2 className="card-title text-lg">{t("title")}</h2>
 
 				{extraPayments.length > 0 && (
 					<div className="mb-4">
-						<h3 className="text-sm font-semibold mb-2">
-							{t("extraPaymentsTitle")} ({extraPayments.length})
+						<h3 className="flex justify-between gap-4 font-semibold">
+							{t("extraPaymentsTitle")}
+							<PrivateAmount>{formatCurrency(extraTotal)}</PrivateAmount>
 						</h3>
-						<div className="grid grid-cols-1 gap-2">
-							<div className="text-sm font-medium text-base-content/70 px-2">
-								{t("extraPaymentsTotalLabel")}:{" "}
-								<PrivateAmount>{formatCurrency(extraTotal)}</PrivateAmount>
-							</div>
+						<div className="divide-y divide-base-300">
 							{extraPayments.map((payment) => {
 								const id = payment.id ?? "";
 								return (
 									<div
 										key={id}
-										className="flex items-center justify-between p-2 rounded-lg border border-base-300"
+										className="flex items-center justify-between py-2"
 									>
 										<span className="text-sm">
 											{formatPaymentDate(payment.paid_date)}
@@ -227,7 +220,7 @@ export default function DebtPaymentsList({
 											/>
 										) : (
 											<div className="flex items-center gap-2">
-												<span className="font-mono text-sm font-semibold">
+												<span className="text-sm">
 													<PrivateAmount>
 														{formatCurrency(paidAmount(payment))}
 													</PrivateAmount>
@@ -237,21 +230,21 @@ export default function DebtPaymentsList({
 														<button
 															type="button"
 															onClick={() => setEditingId(id)}
-															className="btn btn-xs btn-ghost"
+															className="btn btn-sm btn-square btn-ghost"
 															title={t("actions.editAmount")}
 															aria-label={t("actions.editAmount")}
 														>
-															<PencilSimple className="w-3 h-3" />
+															<PencilSimple className="h-4 w-4" />
 														</button>
 														<button
 															type="button"
 															onClick={() => handleDeleteExtraPayment(id)}
 															disabled={busyKey === id}
-															className="btn btn-xs btn-ghost text-error"
+															className="btn btn-sm btn-square btn-ghost"
 															title={t("actions.deleteExtra")}
 															aria-label={t("actions.deleteExtra")}
 														>
-															<Trash className="w-3 h-3" />
+															<Trash className="h-4 w-4" />
 														</button>
 													</>
 												)}
@@ -264,178 +257,200 @@ export default function DebtPaymentsList({
 					</div>
 				)}
 
-				<div className="overflow-x-auto">
-					<table className="table table-sm">
-						<thead>
-							<tr>
-								<th>{t("headers.period")}</th>
-								<th>{t("headers.status")}</th>
-								<th className="text-right">{t("headers.plannedAmount")}</th>
-								<th className="text-right">{t("headers.actualAmount")}</th>
-								<th>{t("headers.paymentDate")}</th>
-								{!readOnly && (
-									<th className="text-center">{t("headers.actions")}</th>
-								)}
-							</tr>
-						</thead>
-						<tbody>
-							{rows.map((row) => {
-								const { payment, status, period } = row;
-								const id = payment?.id ?? "";
-								const isPaid = status === "paid" && payment;
-								const planned = isPaid
-									? payment.planned_amount || row.amount
-									: row.amount;
-								const actual = isPaid ? paidAmount(payment) : 0;
-								const monthExtras = extraPayments.filter(
-									(p) => p.year === row.year && p.month === row.month,
-								).length;
+				<table className="table table-sm">
+					<thead>
+						<tr>
+							<th className="pl-0">{t("headers.period")}</th>
+							<th className="hidden sm:table-cell">{t("headers.status")}</th>
+							<th className="hidden text-right sm:table-cell">
+								{t("headers.plannedAmount")}
+							</th>
+							<th className="text-right">
+								<span className="sm:hidden">{t("headers.amount")}</span>
+								<span className="hidden sm:inline">
+									{t("headers.actualAmount")}
+								</span>
+							</th>
+							<th className="hidden sm:table-cell">
+								{t("headers.paymentDate")}
+							</th>
+							{!readOnly && (
+								<th className="pr-0">
+									<span className="sr-only">{t("headers.actions")}</span>
+								</th>
+							)}
+						</tr>
+					</thead>
+					<tbody>
+						{visibleRows.map((row) => {
+							const { payment, status, period } = row;
+							const id = payment?.id ?? "";
+							const isPaid = status === "paid" && payment;
+							const planned = isPaid
+								? payment.planned_amount || row.amount
+								: row.amount;
+							const actual = isPaid ? paidAmount(payment) : 0;
+							const paidOn =
+								isPaid && payment.paid_date
+									? formatPaymentDate(payment.paid_date)
+									: null;
+							const monthExtras = extraPayments.filter(
+								(p) => p.year === row.year && p.month === row.month,
+							).length;
+							const statusLabel = (
+								<span
+									className={
+										status === "overdue"
+											? "badge badge-error badge-sm"
+											: "text-base-content/70"
+									}
+								>
+									{t(STATUS_LABEL[status])}
+								</span>
+							);
 
-								return (
-									<tr key={period}>
-										<td>
-											<span className="font-medium">
-												{displayDateOnly(row.date, locale, {
-													month: "long",
-													year: "numeric",
-												})}
+							return (
+								<tr key={period} className="hover:bg-base-200">
+									<td className="pl-0">
+										<span className="font-medium">
+											{displayMonth(row.date, locale)}
+										</span>
+										{row.isFinal && (
+											<span className="block text-xs text-base-content/70">
+												{t("finalPayment")}
 											</span>
-											{row.isFinal && (
-												<span className="block text-xs text-base-content/60">
-													{t("finalPayment")}
+										)}
+										<span className="block text-xs sm:hidden">
+											{statusLabel}
+											{paidOn && (
+												<span className="ml-2 text-base-content/70">
+													{paidOn}
 												</span>
 											)}
-										</td>
-										<td>
-											<span
-												className={
-													status === "overdue"
-														? "badge badge-error badge-sm"
-														: "text-base-content/60"
-												}
-											>
-												{t(STATUS_LABEL[status])}
+										</span>
+									</td>
+									<td className="hidden sm:table-cell">{statusLabel}</td>
+									<td className="hidden text-right sm:table-cell">
+										{status !== "settled" && (
+											<PrivateAmount>{formatCurrency(planned)}</PrivateAmount>
+										)}
+									</td>
+									<td className="text-right">
+										{isPaid ? (
+											<span className={actual !== planned ? "font-bold" : ""}>
+												<PrivateAmount>{formatCurrency(actual)}</PrivateAmount>
 											</span>
-										</td>
-										<td className="text-right font-mono text-sm">
-											{status === "settled" ? (
-												dash
-											) : (
-												<PrivateAmount>{formatCurrency(planned)}</PrivateAmount>
-											)}
-										</td>
-										<td className="text-right font-mono text-sm">
-											{isPaid ? (
-												<span className={actual !== planned ? "font-bold" : ""}>
+										) : (
+											status !== "settled" && (
+												<span className="sm:hidden">
 													<PrivateAmount>
-														{formatCurrency(actual)}
+														{formatCurrency(planned)}
 													</PrivateAmount>
 												</span>
-											) : (
-												dash
-											)}
-											{!isPaid && monthExtras > 0 && (
-												<span className="block text-xs text-base-content/60">
-													{t("hasExtraPayments", { count: monthExtras })}
-												</span>
-											)}
-										</td>
-										<td className="text-sm text-base-content/70">
-											{isPaid && payment.paid_date ? (
-												<>
-													{formatPaymentDate(payment.paid_date)}
-													{payment.recorded_by_name && (
-														<span className="block text-xs text-base-content/60">
-															{tc("recordedBy", {
-																name: payment.recorded_by_name,
-															})}
-														</span>
-													)}
-												</>
-											) : (
-												dash
-											)}
-										</td>
-										{!readOnly && (
-											<td>
-												<div className="flex items-center justify-center gap-1">
-													{isPaid && editingId === id ? (
-														<AmountEditor
-															initial={actual}
-															onSave={(amount) => handleSaveAmount(id, amount)}
-															onCancel={() => setEditingId(null)}
-														/>
-													) : isPaid ? (
-														<>
-															<button
-																type="button"
-																onClick={() => setEditingId(id)}
-																className="btn btn-xs btn-ghost"
-																title={t("actions.editAmount")}
-																aria-label={t("actions.editAmount")}
-															>
-																<PencilSimple className="w-3 h-3" />
-															</button>
-															<button
-																type="button"
-																onClick={() => handleUnmark(id)}
-																disabled={busyKey === id}
-																className="btn btn-xs btn-ghost"
-																title={t("actions.unmark")}
-																aria-label={t("actions.unmark")}
-															>
-																<ArrowCounterClockwise className="w-3 h-3" />
-															</button>
-														</>
-													) : (
-														status !== "settled" && (
-															<button
-																type="button"
-																onClick={() =>
-																	run(period, () =>
-																		markPaymentAsPaid(
-																			debt.id ?? "",
-																			row.month,
-																			row.year,
-																		),
-																	)
-																}
-																disabled={busyKey === period}
-																className="btn btn-xs btn-ghost"
-																title={t("actions.markPaid")}
-																aria-label={t("actions.markPaid")}
-															>
-																<CheckCircle className="w-3 h-3" />
-															</button>
-														)
-													)}
-												</div>
-											</td>
+											)
 										)}
-									</tr>
-								);
-							})}
-						</tbody>
-						<tfoot>
-							<tr className="font-medium border-t-2">
-								<td colSpan={2}>{t("totalLabel")}</td>
-								<td className="text-right font-mono">
-									<PrivateAmount>{formatCurrency(plannedTotal)}</PrivateAmount>
-								</td>
-								<td className="text-right font-mono">
-									<PrivateAmount>{formatCurrency(paidTotal)}</PrivateAmount>
-								</td>
-								<td colSpan={readOnly ? 1 : 2}></td>
-							</tr>
-						</tfoot>
-					</table>
-				</div>
+										{!isPaid && monthExtras > 0 && (
+											<span className="block text-xs text-base-content/70">
+												{t("hasExtraPayments", { count: monthExtras })}
+											</span>
+										)}
+									</td>
+									<td className="hidden text-base-content/70 sm:table-cell">
+										{paidOn}
+										{isPaid && payment.recorded_by_name && (
+											<span className="block text-xs">
+												{tc("recordedBy", { name: payment.recorded_by_name })}
+											</span>
+										)}
+									</td>
+									{!readOnly && (
+										<td className="pr-0">
+											<div className="flex items-center justify-end">
+												{isPaid && editingId === id ? (
+													<AmountEditor
+														initial={actual}
+														onSave={(amount) => handleSaveAmount(id, amount)}
+														onCancel={() => setEditingId(null)}
+													/>
+												) : isPaid ? (
+													<>
+														<button
+															type="button"
+															onClick={() => setEditingId(id)}
+															className="btn btn-ghost btn-sm btn-square"
+															title={t("actions.editAmount")}
+															aria-label={t("actions.editAmount")}
+														>
+															<PencilSimple className="h-4 w-4" />
+														</button>
+														<button
+															type="button"
+															onClick={() => handleUnmark(id)}
+															disabled={busyKey === id}
+															className="btn btn-ghost btn-sm btn-square"
+															title={t("actions.unmark")}
+															aria-label={t("actions.unmark")}
+														>
+															<ArrowCounterClockwise className="h-4 w-4" />
+														</button>
+													</>
+												) : (
+													status !== "settled" && (
+														<button
+															type="button"
+															onClick={() =>
+																run(period, () =>
+																	markPaymentAsPaid(
+																		debt.id ?? "",
+																		row.month,
+																		row.year,
+																	),
+																)
+															}
+															disabled={busyKey === period}
+															className="btn btn-ghost btn-sm btn-square"
+															title={t("actions.markPaid")}
+															aria-label={t("actions.markPaid")}
+														>
+															<CheckIcon className="h-4 w-4" />
+														</button>
+													)
+												)}
+											</div>
+										</td>
+									)}
+								</tr>
+							);
+						})}
+					</tbody>
+					<tfoot>
+						<tr className="text-base-content">
+							<td className="pl-0">{t("totalLabel")}</td>
+							<td className="hidden sm:table-cell" />
+							<td className="hidden text-right sm:table-cell">
+								<PrivateAmount>{formatCurrency(plannedTotal)}</PrivateAmount>
+							</td>
+							<td className="text-right">
+								<PrivateAmount>{formatCurrency(paidTotal)}</PrivateAmount>
+							</td>
+							<td className="hidden sm:table-cell" />
+							{!readOnly && <td />}
+						</tr>
+					</tfoot>
+				</table>
+
+				{relevantRows && (
+					<button
+						type="button"
+						className="btn btn-ghost btn-sm self-start"
+						onClick={() => setIsExpanded((value) => !value)}
+					>
+						{isExpanded ? t("showLess") : t("showAll", { count: rows.length })}
+					</button>
+				)}
 
 				{rows.length === 0 && (
-					<div className="text-center py-8 text-base-content/50">
-						<Calendar className="w-12 h-12 mx-auto mb-3 opacity-50" />
-						<p>{t("noPayments")}</p>
-					</div>
+					<p className="py-4 text-base-content/70">{t("noPayments")}</p>
 				)}
 			</div>
 
@@ -445,11 +460,10 @@ export default function DebtPaymentsList({
 					onClose={isReactivating ? undefined : () => setPendingUnmarkId(null)}
 				>
 					<div className="modal-box max-w-md">
-						<div className="flex items-center gap-3 mb-4">
-							<WarningCircle size={28} className="text-warning flex-shrink-0" />
-							<h3 className="text-lg font-bold">{tDebt("reactivate.title")}</h3>
-						</div>
-						<p className="text-base-content/80 mb-4">
+						<h3 className="mb-4 text-lg font-bold">
+							{tDebt("reactivate.title")}
+						</h3>
+						<p className="text-base-content/70 mb-4">
 							{tDebt("reactivate.description")}
 						</p>
 						<div className="modal-action flex-wrap gap-2">
@@ -463,14 +477,12 @@ export default function DebtPaymentsList({
 							</button>
 							<button
 								type="button"
-								className="btn btn-warning"
+								className="btn btn-primary"
 								onClick={handleConfirmReactivate}
 								disabled={isReactivating}
 							>
-								{isReactivating ? (
+								{isReactivating && (
 									<span className="loading loading-spinner loading-sm"></span>
-								) : (
-									<ArrowCounterClockwise size={20} />
 								)}
 								{tDebt("reactivate.confirm")}
 							</button>

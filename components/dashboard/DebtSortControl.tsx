@@ -33,7 +33,7 @@ export default function DebtSortControl({
 	};
 	return (
 		<div
-			className="mb-4 flex w-full flex-wrap items-center gap-2 lg:mb-6 lg:w-auto"
+			className="flex w-full flex-wrap items-center gap-2 lg:w-auto"
 			aria-busy={isSaving}
 		>
 			<label

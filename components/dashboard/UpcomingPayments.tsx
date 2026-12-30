@@ -1,10 +1,6 @@
 "use client";
 
-import {
-	ArrowsClockwiseIcon,
-	CalendarCheckIcon,
-	CheckCircleIcon,
-} from "@phosphor-icons/react";
+import { ArrowsClockwiseIcon, CheckIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
@@ -53,9 +49,8 @@ export default function UpcomingPayments({
 					month,
 				})),
 			);
-			toast.success("paymentMarkedPaid");
 		} catch {
-			toast.error("genericError");
+			toast.error("markPaidError");
 		} finally {
 			setBusyKey(null);
 		}
@@ -63,12 +58,9 @@ export default function UpcomingPayments({
 	const shared = { busyKey, onMarkPaid: markPaid };
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
-			<div className="card-body p-4 gap-4">
-				<h2 className="card-title text-lg">
-					<CalendarCheckIcon className="w-5 h-5" aria-hidden="true" />
-					{t("title")}
-				</h2>
+		<section className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-4">
+				<h2 className="card-title text-lg">{t("title")}</h2>
 				<Group id="overdue" entries={groups.overdue} {...shared} />
 				<Group id="thisMonth" entries={groups.thisMonth} {...shared} />
 				<Group id="nextMonth" entries={groups.nextMonth} {...shared} />
@@ -103,8 +95,10 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 				<h3
 					className={`text-sm font-semibold ${id === "overdue" ? "text-error" : ""}`}
 				>
-					{t(id)} ({entries.length}) ·{" "}
-					<PrivateAmount>{formatCurrency(total)}</PrivateAmount>
+					{t(id)}
+					<span className="ml-2 font-normal text-base-content/70">
+						<PrivateAmount>{formatCurrency(total)}</PrivateAmount>
+					</span>
 				</h3>
 				{canPay &&
 					entries.length > 1 &&
@@ -115,7 +109,7 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 							</span>
 							<button
 								type="button"
-								className="btn btn-xs btn-primary"
+								className="btn btn-sm btn-neutral"
 								disabled={busyKey !== null}
 								onClick={async () => {
 									await onMarkPaid(id, entries);
@@ -129,7 +123,7 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 							</button>
 							<button
 								type="button"
-								className="btn btn-xs btn-ghost"
+								className="btn btn-sm btn-ghost"
 								disabled={busyKey === id}
 								onClick={() => setIsConfirming(false)}
 							>
@@ -139,7 +133,7 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 					) : (
 						<button
 							type="button"
-							className="btn btn-xs btn-outline"
+							className="btn btn-sm btn-ghost"
 							disabled={busyKey !== null}
 							onClick={() => setIsConfirming(true)}
 						>
@@ -147,29 +141,30 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 						</button>
 					))}
 			</div>
-			<ul className="mt-2 divide-y divide-base-300">
+			<ul className="mt-1">
 				{visible.map((entry) => {
 					const key = keyOf(entry);
 					const { debt } = entry;
 					return (
-						<li key={key} className="flex items-center gap-3 py-2">
-							<span className="w-14 shrink-0 text-xs text-base-content/60">
-								{displayDateOnly(entry.date, locale, {
-									day: "numeric",
-									month: "short",
-									// Late payments can go back more than a year.
-									...(id === "overdue" && { year: "2-digit" }),
-								})}
+						<li
+							key={key}
+							className="relative -mx-2 flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-base-200"
+						>
+							<span className="hidden w-24 shrink-0 text-sm text-base-content/70 sm:block">
+								{displayDateOnly(entry.date, locale)}
 							</span>
 							<span className="min-w-0 flex-1">
 								<Link
 									href={`/debt/${debt.id}`}
-									className="block truncate text-sm font-medium hover:text-primary hover:underline"
+									className="block truncate font-medium after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2"
 								>
 									{debt.name}
 								</Link>
+								<span className="block text-xs text-base-content/70 sm:hidden">
+									{displayDateOnly(entry.date, locale)}
+								</span>
 								{(entry.isFinal || debt.autopay) && (
-									<span className="flex items-center gap-1 text-xs text-base-content/60">
+									<span className="flex items-center gap-1 text-xs text-base-content/70">
 										{entry.isFinal ? (
 											t("finalPayment")
 										) : (
@@ -181,13 +176,13 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 									</span>
 								)}
 							</span>
-							<span className="text-sm font-semibold tabular-nums">
+							<span className="font-semibold">
 								<PrivateAmount>{formatCurrency(entry.myAmount)}</PrivateAmount>
 							</span>
 							{canPay && (
 								<button
 									type="button"
-									className="btn btn-ghost btn-sm btn-square text-primary"
+									className="btn btn-outline btn-sm relative max-sm:btn-square"
 									disabled={busyKey !== null}
 									onClick={() => onMarkPaid(key, [entry])}
 									title={t("markOne", { name: debt.name })}
@@ -196,8 +191,9 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 									{busyKey === key ? (
 										<span className="loading loading-spinner loading-xs" />
 									) : (
-										<CheckCircleIcon size={20} />
+										<CheckIcon size={16} className="sm:hidden" />
 									)}
+									<span className="hidden sm:inline">{t("markPaid")}</span>
 								</button>
 							)}
 						</li>
@@ -207,7 +203,7 @@ function Group({ id, entries, busyKey, onMarkPaid }: GroupProps) {
 			{entries.length > COLLAPSED_ROWS && (
 				<button
 					type="button"
-					className="btn btn-ghost btn-xs"
+					className="btn btn-ghost btn-sm"
 					onClick={() => setIsExpanded((value) => !value)}
 				>
 					{isExpanded ? t("showLess") : t("showAll", { count: entries.length })}

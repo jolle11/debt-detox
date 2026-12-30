@@ -85,7 +85,7 @@ export default function DebtActions({
 			{menuOpen && (
 				<ul
 					id={menuId}
-					className="menu absolute right-0 top-full z-20 w-52 rounded-box bg-base-100 p-2 shadow"
+					className="menu panel absolute right-0 top-full z-20 w-52 p-2 shadow-md"
 				>
 					{actions
 						.filter((action) => canManage || action.key === "viewDetails")

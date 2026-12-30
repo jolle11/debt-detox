@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRightIcon, ChartLineIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { Link } from "@/i18n/routing";
@@ -39,15 +38,9 @@ export default function DebtEvolutionMini({
 	const lastActual = points.findLastIndex((p) => !p.projected);
 
 	return (
-		<Link
-			href="/metrics"
-			className="card bg-base-100 border border-base-300 hover:shadow-lg transition-shadow duration-200"
-		>
-			<div className="card-body flex-row flex-wrap items-center gap-x-6 gap-y-2 p-4">
-				<div className="flex items-center gap-2 font-semibold">
-					<ChartLineIcon className="w-5 h-5" />
-					{t("evolution.title")}
-				</div>
+		<Link href="/metrics" className="card panel hover:bg-base-200">
+			<div className="card-body flex-row flex-wrap items-center gap-x-6 gap-y-2 p-4 sm:p-5">
+				<h2 className="font-semibold">{t("evolution.title")}</h2>
 				<svg
 					viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
 					preserveAspectRatio="none"
@@ -76,9 +69,8 @@ export default function DebtEvolutionMini({
 						/>
 					)}
 				</svg>
-				<span className="ml-auto sm:ml-0 flex items-center gap-1 text-sm text-base-content/70">
+				<span className="ml-auto text-sm text-base-content/70 sm:ml-0">
 					{t("viewMetrics")}
-					<ArrowRightIcon className="w-4 h-4" />
 				</span>
 			</div>
 		</Link>

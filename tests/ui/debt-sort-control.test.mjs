@@ -17,7 +17,7 @@ const mocks = {
 	react:
 		'export const useId = () => "sort-control"; export const useMemo = f => f(); export const useState = x => [x, () => {}];',
 	"next-intl":
-		'export const useTranslations = () => key => key; export const useLocale = () => "es";',
+		'export const useTranslations = () => Object.assign(key => key, { rich: (key, values) => [key, values.amount?.()] }); export const useLocale = () => "es";',
 	sonner: "export const toast = { error: () => {} };",
 	"@/contexts/AuthContext":
 		"export const useAuth = () => globalThis.__sortAuth;",

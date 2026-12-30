@@ -66,7 +66,6 @@ export default function Dashboard() {
 	const {
 		payments,
 		isLoading: paymentsLoading,
-		markPaymentAsPaid,
 		markPaymentsAsPaid,
 	} = usePayments();
 
@@ -125,7 +124,6 @@ export default function Dashboard() {
 						<DebtsList
 							debts={debts}
 							payments={payments}
-							onMarkPaymentAsPaid={markPaymentAsPaid}
 							onEdit={setEditingDebt}
 							onDelete={setDeletingDebt}
 							onComplete={setCompletingDebt}
@@ -186,7 +184,6 @@ export default function Dashboard() {
 					onSave={async (nextWidgets) => {
 						try {
 							await saveWidgets(nextWidgets);
-							toast.success(t("saved"));
 							setShowWidgetEditor(false);
 						} catch {
 							toast.error(t("saveError"));

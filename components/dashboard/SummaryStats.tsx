@@ -6,7 +6,7 @@ import {
 	type DashboardWidgetId,
 	summaryGridClass,
 } from "@/lib/dashboardWidgets";
-import { parseDateOnly } from "@/lib/dateOnly";
+import { displayDateOnly } from "@/lib/dateOnly";
 import { resolveFinalPaymentDate } from "@/lib/debtDates";
 import type { Debt, Payment } from "@/lib/types";
 
@@ -28,11 +28,11 @@ export default function SummaryStats({
 }: SummaryStatsProps) {
 	const t = useTranslations("dashboard.widgets");
 	const locale = useLocale();
-	const { formatCurrency } = useCurrency();
+	const { formatCurrency, formatPercent } = useCurrency();
 	const metrics = calculateDashboardMetrics(debts, payments);
 	const nextDate = metrics.nextCompletion
-		? parseDateOnly(resolveFinalPaymentDate(metrics.nextCompletion))
-		: null;
+		? displayDateOnly(resolveFinalPaymentDate(metrics.nextCompletion), locale)
+		: "";
 	const cards: Record<
 		DashboardWidgetId,
 		{
@@ -58,7 +58,7 @@ export default function SummaryStats({
 		},
 		averageProgress: {
 			title: t("averageProgress.title"),
-			value: `${metrics.averageProgress}%`,
+			value: formatPercent(metrics.averageProgress),
 		},
 		originalDebt: {
 			title: t("originalDebt.title"),
@@ -83,11 +83,7 @@ export default function SummaryStats({
 		nextCompletion: {
 			title: t("nextCompletion.title"),
 			value: metrics.nextCompletion?.name ?? t("nextCompletion.empty"),
-			description: nextDate
-				? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
-						nextDate,
-					)
-				: undefined,
+			description: nextDate || undefined,
 		},
 	};
 

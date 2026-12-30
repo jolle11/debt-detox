@@ -20,7 +20,7 @@ import {
 
 /** Stretches the name's link or button over the whole row. */
 export const ROW_TARGET =
-	"block max-w-full truncate text-left after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary";
+	"block max-w-full truncate text-left after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary";
 
 interface DebtRowProps {
 	debt: Debt;
@@ -56,34 +56,33 @@ export default function DebtRow({
 
 	// The slots are positioned so they stay above the stretched link.
 	return (
-		<article className="relative grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-1 gap-y-2 rounded-xl border border-base-300 bg-base-100 p-3 transition-colors hover:bg-base-200 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] sm:gap-x-4 sm:px-4">
+		<article className="relative grid grid-cols-[minmax(0,1fr)_2rem_1.125rem] items-center gap-x-2 gap-y-1 rounded-lg border border-base-300 bg-base-100 p-3 hover:bg-base-200 sm:grid-cols-[minmax(0,1fr)_auto_9rem_2rem_1.125rem] sm:gap-x-4 sm:px-4">
 			<div className="min-w-0">
 				<div className="flex items-center gap-2">
 					<h3
-						className={`min-w-0 text-sm font-semibold sm:text-base ${debt.completed_at ? "text-base-content/60" : ""}`}
+						className={`min-w-0 text-base font-semibold ${debt.completed_at ? "text-base-content/70" : ""}`}
 					>
 						{name}
 					</h3>
 					{debt.autopay && !debt.completed_at && (
 						<ArrowsClockwiseIcon
 							size={16}
-							className="shrink-0 text-base-content/60"
+							className="shrink-0 text-base-content/70"
 							aria-label={t("debt.autopay")}
 						/>
 					)}
 					{debt.is_shared && (
 						<UsersThreeIcon
 							size={16}
-							className="shrink-0 text-base-content/60"
+							className="shrink-0 text-base-content/70"
 							aria-label={t("debt.shared.badge")}
 						/>
 					)}
 				</div>
-				<p className="truncate text-xs text-base-content/60">
+				<p className="truncate text-xs text-base-content/70">
 					{debt.entity}
 					{hasParticipants(debt) && (
-						<>
-							{" · "}
+						<span className="ml-2">
 							{t("collaboration.with", {
 								name: otherParticipantNames(
 									debt,
@@ -91,22 +90,26 @@ export default function DebtRow({
 									t("collaboration.member"),
 								),
 							})}
-						</>
+						</span>
 					)}
 				</p>
 			</div>
 
 			<div className="col-start-1 row-start-2 min-w-0 sm:col-start-2 sm:row-start-1 sm:text-right">
-				<p className="text-sm font-semibold tabular-nums sm:text-base">
+				<p className="text-base font-semibold">
 					<PrivateAmount>{formatCurrency(amount)}</PrivateAmount>
 					{isPartial && (
-						<span className="text-xs font-normal text-base-content/60">
-							{" / "}
-							<PrivateAmount>{formatCurrency(fullAmount)}</PrivateAmount>
+						<span className="text-xs font-normal text-base-content/70">
+							{" "}
+							{t.rich("collaboration.ofTotal", {
+								amount: () => (
+									<PrivateAmount>{formatCurrency(fullAmount)}</PrivateAmount>
+								),
+							})}
 						</span>
 					)}
 				</p>
-				<p className="text-xs text-base-content/60">
+				<p className="text-xs text-base-content/70">
 					{t(
 						isMonthly
 							? isPartial
@@ -119,7 +122,7 @@ export default function DebtRow({
 				</p>
 			</div>
 
-			<div className="relative col-span-2 col-start-2 row-start-2 justify-self-end sm:col-span-1 sm:col-start-3 sm:row-start-1">
+			<div className="col-span-2 col-start-2 row-start-2 justify-self-end whitespace-nowrap sm:text-right sm:col-span-1 sm:col-start-3 sm:row-start-1">
 				{status}
 			</div>
 			<div className="relative col-start-2 row-start-1 sm:col-start-4">
@@ -127,7 +130,7 @@ export default function DebtRow({
 			</div>
 			<CaretRightIcon
 				size={18}
-				className="col-start-3 row-start-1 text-base-content/40 sm:col-start-5"
+				className="col-start-3 row-start-1 text-base-content/70 sm:col-start-5"
 				aria-hidden="true"
 			/>
 		</article>
