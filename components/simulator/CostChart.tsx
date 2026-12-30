@@ -1,8 +1,8 @@
 "use client";
 
-import { CoinsIcon } from "@phosphor-icons/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { SimulationResult } from "@/lib/financingSimulator";
+import { formatPercent } from "@/lib/format";
 import { scenarioColor } from "./scenarioColors";
 
 interface Series {
@@ -22,6 +22,7 @@ export default function CostChart({
 	formatCurrency: (value: number) => string;
 }) {
 	const t = useTranslations("financingSimulator.charts");
+	const locale = useLocale();
 	if (series.length === 0) return null;
 
 	const totals = series.map((s) => s.downPayment + s.result.totalPaid);
@@ -34,22 +35,16 @@ export default function CostChart({
 	];
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
-			<div className="card-body p-4 sm:p-6 gap-4">
-				<div>
-					<h2 className="card-title text-lg">
-						<CoinsIcon className="w-5 h-5" />
-						{t("costTitle")}
-					</h2>
-					<p className="text-sm text-base-content/60">{t("costSubtitle")}</p>
-				</div>
+		<section className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-4 sm:p-5">
+				<h2 className="card-title text-lg">{t("costTitle")}</h2>
 
 				<div className="space-y-4">
 					{series.map((s, i) => (
 						<div key={s.id} className="space-y-1">
 							<div className="flex justify-between text-sm gap-2">
 								<span className="font-medium truncate">{s.name}</span>
-								<span className="text-base-content/70 whitespace-nowrap">
+								<span className="whitespace-nowrap font-mono font-medium">
 									{formatCurrency(totals[i])}
 								</span>
 							</div>
@@ -79,12 +74,10 @@ export default function CostChart({
 										/>
 									))}
 							</div>
-							<div className="text-xs text-base-content/60">
+							<div className="text-xs text-base-content/70">
 								{t("interestShare", {
 									amount: formatCurrency(s.result.totalCost),
-									percent: s.result.costPercent.toLocaleString(undefined, {
-										maximumFractionDigits: 1,
-									}),
+									percent: formatPercent(s.result.costPercent, locale, 2),
 								})}
 							</div>
 						</div>

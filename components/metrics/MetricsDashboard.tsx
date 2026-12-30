@@ -12,13 +12,15 @@ import { useDebtsContext } from "@/contexts/DebtsContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
 import { Link } from "@/i18n/routing";
+import { displayMonth } from "@/lib/dateOnly";
 import { calculateFinancingSummary } from "@/lib/financing";
 import { calculateMetricsSummary } from "@/lib/metrics";
 
 export default function MetricsDashboard() {
 	const t = useTranslations("metrics");
+	const tCommon = useTranslations("common");
 	const locale = useLocale();
-	const { formatCurrency } = useCurrency();
+	const { formatCurrency, formatPercent } = useCurrency();
 	const { user } = useAuth();
 	const { debts, isLoading, error } = useDebtsContext();
 	const { payments, isLoading: paymentsLoading } = usePayments();
@@ -41,21 +43,16 @@ export default function MetricsDashboard() {
 		);
 	}
 
-	const heading = (
-		<div>
-			<h1 className="text-2xl font-bold">{t("title")}</h1>
-			<p className="text-sm text-base-content/60">{t("subtitle")}</p>
-		</div>
-	);
+	const heading = <h1 className="text-2xl font-bold">{t("title")}</h1>;
 
 	if (debts.length === 0) {
 		return (
 			<div className="space-y-4">
 				{heading}
-				<div className="card bg-base-100 border border-base-300">
+				<div className="card panel">
 					<div className="card-body items-center text-center">
 						<p className="text-base-content/70">{t("empty")}</p>
-						<Link href="/dashboard" className="btn btn-primary btn-sm">
+						<Link href="/dashboard" className="btn btn-outline btn-sm">
 							{t("backToDashboard")}
 						</Link>
 					</div>
@@ -74,10 +71,7 @@ export default function MetricsDashboard() {
 					amount: hideAmounts ? "••••" : signed(summary.changeFromLastMonth),
 				});
 	const debtFreeDate = summary.debtFreePeriod
-		? new Date(`${summary.debtFreePeriod}-01T00:00:00`).toLocaleDateString(
-				locale,
-				{ month: "short", year: "numeric" },
-			)
+		? displayMonth(summary.debtFreePeriod, locale)
 		: t("kpi.debtFreeNow");
 
 	return (
@@ -105,18 +99,18 @@ export default function MetricsDashboard() {
 					monetary={summary.changeFromLastYear !== null}
 					value={
 						summary.changeFromLastYear === null
-							? "—"
+							? tCommon("noData")
 							: signed(summary.changeFromLastYear)
 					}
 					description={
 						summary.changeFromLastYear === null
-							? t("kpi.noHistory")
+							? undefined
 							: t("kpi.yearChangeHint")
 					}
 				/>
 				<StatCard
 					title={t("kpi.paidPercent")}
-					value={`${summary.paidPercent}%`}
+					value={formatPercent(summary.paidPercent)}
 					description={t("kpi.paidPercentHint")}
 				/>
 			</div>
@@ -126,7 +120,9 @@ export default function MetricsDashboard() {
 					title={t("financing.cost")}
 					monetary={financing.included > 0}
 					value={
-						financing.included > 0 ? formatCurrency(financing.totalCost) : "—"
+						financing.included > 0
+							? formatCurrency(financing.totalCost)
+							: tCommon("noData")
 					}
 					description={
 						financing.missing > 0
@@ -138,11 +134,8 @@ export default function MetricsDashboard() {
 					title={t("financing.tae")}
 					value={
 						financing.averageTae === null
-							? "—"
-							: `${new Intl.NumberFormat(locale, {
-									minimumFractionDigits: 2,
-									maximumFractionDigits: 2,
-								}).format(financing.averageTae)} %`
+							? tCommon("noData")
+							: formatPercent(financing.averageTae, 2)
 					}
 					description={t("financing.taeHint")}
 				/>
@@ -150,7 +143,7 @@ export default function MetricsDashboard() {
 
 			<DebtEvolutionChart debts={debts} payments={payments} />
 
-			<div className="grid gap-4 lg:grid-cols-2">
+			<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 				<UpcomingLoadChart debts={debts} payments={payments} />
 				<DebtBreakdown debts={debts} payments={payments} />
 			</div>

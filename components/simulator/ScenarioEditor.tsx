@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyIcon, PlusCircleIcon, TrashIcon } from "@phosphor-icons/react";
+import { CopyIcon, TrashIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import type {
 	SimulationResult,
@@ -60,10 +60,7 @@ export default function ScenarioEditor({
 	};
 
 	return (
-		<article
-			className="card bg-base-100 border border-base-300 border-t-4"
-			style={{ borderTopColor: color }}
-		>
+		<article className="card panel">
 			<div className="card-body p-4 gap-3">
 				<div className="flex items-center gap-2">
 					<span
@@ -92,7 +89,7 @@ export default function ScenarioEditor({
 					</button>
 					<button
 						type="button"
-						className="btn btn-ghost btn-xs btn-square text-error"
+						className="btn btn-ghost btn-xs btn-square"
 						title={t("remove")}
 						aria-label={t("remove")}
 						disabled={!canRemove}
@@ -120,7 +117,7 @@ export default function ScenarioEditor({
 									onChange={(event) => setNumber(field, event.target.value)}
 								/>
 								{suffix && (
-									<span className="text-base-content/50 text-xs">{suffix}</span>
+									<span className="text-base-content/70 text-xs">{suffix}</span>
 								)}
 							</label>
 						</label>
@@ -141,14 +138,14 @@ export default function ScenarioEditor({
 				</div>
 
 				{result ? (
-					<div className="rounded-xl bg-base-200 p-3 text-center">
-						<div className="text-xs text-base-content/60">
+					<div className="rounded-lg bg-base-200 p-3">
+						<div className="text-xs text-base-content/70">
 							{t("results.monthly")}
 						</div>
-						<div className="text-2xl font-bold" style={{ color }}>
+						<div className="font-mono text-2xl font-bold">
 							{formatCurrency(result.monthly)}
 						</div>
-						<div className="text-xs text-base-content/60 mt-1">
+						<div className="mt-1 text-xs text-base-content/70">
 							{t("results.monthlyDetail", {
 								months: result.rows.length,
 								total: formatCurrency(result.totalPaid),
@@ -165,7 +162,6 @@ export default function ScenarioEditor({
 					disabled={!result}
 					onClick={onCreateDebt}
 				>
-					<PlusCircleIcon className="w-4 h-4" />
 					{t("createDebt")}
 				</button>
 			</div>

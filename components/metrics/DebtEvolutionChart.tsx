@@ -1,16 +1,20 @@
 "use client";
 
-import { ChartLineIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCurrency } from "@/hooks/useCurrency";
+import { useElementWidth } from "@/hooks/useElementWidth";
+import { useUrlState } from "@/hooks/useUrlState";
+import { displayMonth } from "@/lib/dateOnly";
 import { calculateDebtEvolution } from "@/lib/debtEvolution";
 import {
 	calculateDebtStarts,
 	filterEvolutionRange,
 	niceMax,
+	yearTickIndexes,
 } from "@/lib/metrics";
 import type { Debt, Payment } from "@/lib/types";
 
@@ -19,17 +23,17 @@ interface DebtEvolutionChartProps {
 	payments: Payment[];
 }
 
-const WIDTH = 720;
 const HEIGHT = 240;
 const PAD = { top: 16, right: 16, bottom: 28, left: 64 };
-const PLOT_W = WIDTH - PAD.left - PAD.right;
 const PLOT_H = HEIGHT - PAD.top - PAD.bottom;
 
-const RANGES = [
-	{ id: "range1y", months: 12 },
-	{ id: "range3y", months: 36 },
-	{ id: "rangeAll", months: null },
-] as const;
+const RANGES = ["all", "3y", "1y"] as const;
+const RANGE_MONTHS = { all: null, "3y": 36, "1y": 12 } as const;
+const RANGE_LABELS = {
+	all: "rangeAll",
+	"3y": "range3y",
+	"1y": "range1y",
+} as const;
 
 export default function DebtEvolutionChart({
 	debts,
@@ -42,13 +46,14 @@ export default function DebtEvolutionChart({
 	const { user } = useAuth();
 	const hideAmounts = user?.hide_amounts === true;
 
-	const [range, setRange] = useState<(typeof RANGES)[number]>(RANGES[2]);
+	const [range, setRange] = useUrlState("range", RANGES, "all");
+	const [chartRef, width] = useElementWidth(720);
 
 	const points = useMemo(
 		() =>
 			filterEvolutionRange(
 				calculateDebtEvolution(debts, payments),
-				range.months,
+				RANGE_MONTHS[range],
 			),
 		[debts, payments, range],
 	);
@@ -56,8 +61,9 @@ export default function DebtEvolutionChart({
 
 	if (points.length < 2) return null;
 
+	const plotW = width - PAD.left - PAD.right;
 	const max = niceMax(Math.max(...points.map((p) => p.remaining)));
-	const x = (i: number) => PAD.left + (i / (points.length - 1)) * PLOT_W;
+	const x = (i: number) => PAD.left + (i / (points.length - 1)) * plotW;
 	const y = (value: number) => PAD.top + PLOT_H - (value / max) * PLOT_H;
 	const path = (from: number, to: number) =>
 		points
@@ -72,21 +78,17 @@ export default function DebtEvolutionChart({
 		notation: "compact",
 		maximumFractionDigits: 1,
 	});
-	const monthLabel = (period: string) =>
-		new Date(`${period}-01T00:00:00`).toLocaleDateString(locale, {
-			month: "short",
-			year: "numeric",
-		});
-	const yearTicks = points
-		.map((p, i) => ({ p, i }))
-		.filter(({ p }, idx) => idx === 0 || p.period.endsWith("-01"));
-	const yearStep = Math.max(1, Math.ceil(yearTicks.length / 8));
+	const monthLabel = (period: string) => displayMonth(period, locale);
+	const yearTicks = yearTickIndexes(
+		points.map((p) => p.period),
+		plotW / (points.length - 1),
+	);
 
 	const onPointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
 		const rect = event.currentTarget.getBoundingClientRect();
-		const ratio = ((event.clientX - rect.left) / rect.width) * WIDTH;
+		const ratio = ((event.clientX - rect.left) / rect.width) * width;
 		const index = Math.round(
-			((ratio - PAD.left) / PLOT_W) * (points.length - 1),
+			((ratio - PAD.left) / plotW) * (points.length - 1),
 		);
 		setHover(Math.min(points.length - 1, Math.max(0, index)));
 	};
@@ -99,17 +101,32 @@ export default function DebtEvolutionChart({
 		.filter(({ p, i }) => i > 0 && starts.has(p.period));
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
-			<div className="card-body p-4 sm:p-6 gap-3">
-				<div className="flex flex-wrap items-start justify-between gap-2">
-					<div>
-						<h2 className="card-title text-lg">
-							<ChartLineIcon className="w-5 h-5" />
-							{t("title")}
-						</h2>
-						<p className="text-sm text-base-content/60">{t("subtitle")}</p>
-					</div>
-					<div className="flex items-center gap-4 text-xs text-base-content/70">
+		<section className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-3">
+				<div className="flex flex-wrap items-center justify-between gap-2">
+					<h2 className="card-title text-lg">{t("title")}</h2>
+					<SegmentedControl
+						label={t("title")}
+						options={RANGES.map((id) => ({ id, label: t(RANGE_LABELS[id]) }))}
+						value={range}
+						onChange={setRange}
+					/>
+				</div>
+				<div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-base-content/70">
+					<span className="flex items-center gap-1.5">
+						<svg width="20" height="4" aria-hidden="true">
+							<line
+								x1="0"
+								y1="2"
+								x2="20"
+								y2="2"
+								stroke="var(--color-primary)"
+								strokeWidth="2"
+							/>
+						</svg>
+						{t("actual")}
+					</span>
+					{hasProjection && (
 						<span className="flex items-center gap-1.5">
 							<svg width="20" height="4" aria-hidden="true">
 								<line
@@ -119,61 +136,34 @@ export default function DebtEvolutionChart({
 									y2="2"
 									stroke="var(--color-primary)"
 									strokeWidth="2"
+									strokeDasharray="4 3"
 								/>
 							</svg>
-							{t("actual")}
+							{t("projected")}
 						</span>
-						{hasProjection && (
-							<span className="flex items-center gap-1.5">
-								<svg width="20" height="4" aria-hidden="true">
-									<line
-										x1="0"
-										y1="2"
-										x2="20"
-										y2="2"
-										stroke="var(--color-primary)"
-										strokeWidth="2"
-										strokeDasharray="4 3"
-									/>
-								</svg>
-								{t("projected")}
-							</span>
-						)}
-						{markers.length > 0 && (
-							<span className="flex items-center gap-1.5">
-								<svg width="10" height="10" aria-hidden="true">
-									<circle
-										cx="5"
-										cy="5"
-										r="4"
-										fill="var(--color-base-100)"
-										stroke="var(--color-primary)"
-										strokeWidth="2"
-									/>
-								</svg>
-								{t("newDebt")}
-							</span>
-						)}
-						<div className="join">
-							{RANGES.map((option) => (
-								<button
-									key={option.id}
-									type="button"
-									aria-pressed={range.id === option.id}
-									className={`btn btn-xs join-item ${range.id === option.id ? "btn-primary" : "btn-ghost"}`}
-									onClick={() => setRange(option)}
-								>
-									{t(option.id)}
-								</button>
-							))}
-						</div>
-					</div>
+					)}
+					{markers.length > 0 && (
+						<span className="flex items-center gap-1.5">
+							<svg width="10" height="10" aria-hidden="true">
+								<circle
+									cx="5"
+									cy="5"
+									r="4"
+									fill="var(--color-base-100)"
+									stroke="var(--color-primary)"
+									strokeWidth="2"
+								/>
+							</svg>
+							{t("newDebt")}
+						</span>
+					)}
 				</div>
 
-				<div className="relative">
+				<div ref={chartRef} className="relative">
 					<svg
-						viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-						className="w-full h-auto touch-none select-none"
+						viewBox={`0 0 ${width} ${HEIGHT}`}
+						height={HEIGHT}
+						className="w-full touch-pan-y select-none"
 						role="img"
 						aria-label={t("title")}
 						onPointerMove={onPointerMove}
@@ -183,7 +173,7 @@ export default function DebtEvolutionChart({
 							<g key={value}>
 								<line
 									x1={PAD.left}
-									x2={WIDTH - PAD.right}
+									x2={width - PAD.right}
 									y1={y(value)}
 									y2={y(value)}
 									stroke="currentColor"
@@ -194,25 +184,23 @@ export default function DebtEvolutionChart({
 									y={y(value)}
 									textAnchor="end"
 									dominantBaseline="middle"
-									className="fill-base-content/60 text-[11px]"
+									className="fill-base-content/70 text-xs"
 								>
 									{hideAmounts ? "••" : compact.format(value)}
 								</text>
 							</g>
 						))}
-						{yearTicks
-							.filter((_, idx) => idx % yearStep === 0)
-							.map(({ p, i }) => (
-								<text
-									key={p.period}
-									x={x(i)}
-									y={HEIGHT - 8}
-									textAnchor={i === 0 ? "start" : "middle"}
-									className="fill-base-content/60 text-[11px]"
-								>
-									{p.period.slice(0, 4)}
-								</text>
-							))}
+						{yearTicks.map((i) => (
+							<text
+								key={points[i].period}
+								x={x(i)}
+								y={HEIGHT - 8}
+								textAnchor="middle"
+								className="fill-base-content/70 text-xs"
+							>
+								{points[i].period.slice(0, 4)}
+							</text>
+						))}
 
 						{lastActual >= 0 && (
 							<>
@@ -288,16 +276,18 @@ export default function DebtEvolutionChart({
 						<div
 							className="absolute top-0 pointer-events-none rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-xs shadow-md"
 							style={{
-								left: `${(x(hoverIndex) / WIDTH) * 100}%`,
+								left: `${(x(hoverIndex) / width) * 100}%`,
 								transform:
 									hoverIndex > points.length / 2
 										? "translateX(calc(-100% - 8px))"
 										: "translateX(8px)",
 							}}
 						>
-							<div className="text-base-content/60">
+							<div className="text-base-content/70">
 								{monthLabel(hovered.period)}
-								{hovered.projected && ` · ${t("projected")}`}
+								{hovered.projected && (
+									<span className="ml-2">{t("projected")}</span>
+								)}
 							</div>
 							<div className="font-semibold text-base-content">
 								<PrivateAmount>
@@ -305,7 +295,7 @@ export default function DebtEvolutionChart({
 								</PrivateAmount>
 							</div>
 							{hoverIndex > 0 && starts.has(hovered.period) && (
-								<div className="max-w-48 text-base-content/60">
+								<div className="max-w-48 text-base-content/70">
 									{t("newDebtNames", {
 										names: starts.get(hovered.period)?.join(", ") ?? "",
 									})}
@@ -316,7 +306,7 @@ export default function DebtEvolutionChart({
 				</div>
 
 				<details className="text-sm">
-					<summary className="cursor-pointer text-base-content/60">
+					<summary className="cursor-pointer text-base-content/70">
 						{t("showTable")}
 					</summary>
 					<div className="max-h-64 overflow-y-auto mt-2">
@@ -333,9 +323,8 @@ export default function DebtEvolutionChart({
 										<td>
 											{monthLabel(p.period)}
 											{p.projected && (
-												<span className="text-base-content/50">
-													{" "}
-													· {t("projected")}
+												<span className="ml-2 text-base-content/70">
+													{t("projected")}
 												</span>
 											)}
 										</td>

@@ -1,22 +1,18 @@
 "use client";
 
-import {
-	CalculatorIcon,
-	FileCodeIcon,
-	FileCsvIcon,
-	PlusIcon,
-	TableIcon,
-} from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import AuthModal from "@/components/auth/AuthModal";
 import CreateDebtModal from "@/components/debt/CreateDebtModal";
 import LanguageSelector from "@/components/LanguageSelector";
 import BrandLogo from "@/components/ui/BrandLogo";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCurrency } from "@/hooks/useCurrency";
 import { Link } from "@/i18n/routing";
+import { displayMonth } from "@/lib/dateOnly";
 import { downloadFile } from "@/lib/exportDebts";
 import {
 	buildSimulationCsv,
@@ -32,7 +28,6 @@ import BalanceChart from "./BalanceChart";
 import CostChart from "./CostChart";
 import ScenarioComparison from "./ScenarioComparison";
 import ScenarioEditor from "./ScenarioEditor";
-import { scenarioColor } from "./scenarioColors";
 
 const STORAGE_KEY = "debt-detox:financing-simulator";
 // Signing in swaps the page layout and remounts it, so the pending debt waits here.
@@ -153,7 +148,7 @@ export default function FinancingSimulator() {
 								? {
 										...base,
 										id: undefined,
-										name: base.name ? `${base.name} (2)` : "",
+										name: base.name ? `${base.name} 2` : "",
 									}
 								: {},
 						),
@@ -197,19 +192,15 @@ export default function FinancingSimulator() {
 			"application/json;charset=utf-8",
 		);
 
-	const monthLabel = (period: string) =>
-		new Date(`${period}-01T00:00:00`).toLocaleDateString(locale, {
-			month: "short",
-			year: "numeric",
-		});
+	const monthLabel = (period: string) => displayMonth(period, locale);
 
 	const isGuest = !loading && !user;
 
 	return (
-		<div className={isGuest ? "min-h-screen bg-base-200" : undefined}>
+		<div className={isGuest ? "bg-base-200" : undefined}>
 			{isGuest && (
-				<header className="bg-base-100/80 backdrop-blur border-b border-base-300 sticky top-0 z-30">
-					<div className="container mx-auto px-2 sm:px-4 h-14 flex items-center gap-1 sm:gap-2">
+				<header className="bg-base-100 border-b border-base-300 sticky top-0 z-30">
+					<div className="navbar container mx-auto gap-1 sm:gap-2">
 						<Link
 							href="/"
 							className="btn btn-ghost text-lg font-bold px-2 shrink-0"
@@ -219,7 +210,6 @@ export default function FinancingSimulator() {
 						</Link>
 						<div className="flex-1 min-w-0" />
 						<LanguageSelector />
-						<ThemeToggle />
 						<button
 							type="button"
 							className="btn btn-primary btn-sm whitespace-nowrap"
@@ -231,51 +221,33 @@ export default function FinancingSimulator() {
 						>
 							{t("signIn")}
 						</button>
+						<ThemeToggle />
 					</div>
 				</header>
 			)}
 
-			<div className={`space-y-6 ${isGuest ? "container mx-auto p-4" : ""}`}>
+			<div className={`space-y-4 ${isGuest ? "container mx-auto p-4" : ""}`}>
 				<div className="flex flex-col sm:flex-row sm:items-end gap-3 justify-between">
 					<div>
-						<h1 className="text-2xl sm:text-3xl font-bold flex items-center gap-2">
-							<CalculatorIcon className="w-7 h-7 text-primary" />
-							{t("title")}
-						</h1>
+						<h1 className="text-2xl font-bold">{t("title")}</h1>
 						<p className="text-base-content/70 mt-1">{t("subtitle")}</p>
 					</div>
 					<div className="flex flex-wrap gap-2">
 						<button
 							type="button"
-							className="btn btn-sm btn-ghost gap-1"
+							className="btn btn-sm btn-ghost"
 							onClick={exportCsv}
 							disabled={series.length === 0}
 						>
-							<FileCsvIcon className="w-4 h-4" />
 							CSV
 						</button>
 						<button
 							type="button"
-							className="btn btn-sm btn-ghost gap-1"
+							className="btn btn-sm btn-ghost"
 							onClick={exportJson}
 							disabled={series.length === 0}
 						>
-							<FileCodeIcon className="w-4 h-4" />
 							JSON
-						</button>
-						<button
-							type="button"
-							className="btn btn-sm btn-primary gap-1"
-							onClick={() => add()}
-							disabled={scenarios.length >= MAX_SCENARIOS}
-							title={
-								scenarios.length >= MAX_SCENARIOS
-									? t("maxScenarios", { max: MAX_SCENARIOS })
-									: undefined
-							}
-						>
-							<PlusIcon className="w-4 h-4" />
-							{t("addScenario")}
 						</button>
 					</div>
 				</div>
@@ -299,10 +271,10 @@ export default function FinancingSimulator() {
 					{scenarios.length < MAX_SCENARIOS && (
 						<button
 							type="button"
-							className="card border-2 border-dashed border-base-300 min-h-48 flex items-center justify-center gap-2 text-base-content/60 hover:border-primary hover:text-primary transition-colors"
+							className="card min-h-32 cursor-pointer items-center justify-center gap-2 border border-dashed border-base-content/40 text-base-content/70 hover:bg-base-100 hover:text-base-content"
 							onClick={() => add()}
 						>
-							<PlusIcon className="w-8 h-8" />
+							<PlusIcon className="h-5 w-5" />
 							<span className="font-medium">{t("addScenario")}</span>
 						</button>
 					)}
@@ -311,7 +283,7 @@ export default function FinancingSimulator() {
 				{series.length > 0 && (
 					<>
 						<ScenarioComparison items={items} formatCurrency={formatCurrency} />
-						<div className="grid gap-6 lg:grid-cols-2">
+						<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
 							<BalanceChart series={series} formatCurrency={formatCurrency} />
 							<CostChart series={series} formatCurrency={formatCurrency} />
 						</div>
@@ -319,37 +291,27 @@ export default function FinancingSimulator() {
 				)}
 
 				{scheduleItem?.result && (
-					<section className="card bg-base-100 border border-base-300">
-						<div className="card-body p-4 sm:p-6 gap-3">
+					<section className="card panel">
+						<div className="card-body p-4 sm:p-5 gap-3">
 							<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-								<h2 className="card-title text-lg">
-									<TableIcon className="w-5 h-5" />
-									{t("schedule.title")}
-								</h2>
+								<h2 className="card-title text-lg">{t("schedule.title")}</h2>
 								{series.length > 1 && (
-									<div className="join">
-										{series.map((s) => (
-											<button
-												key={s.id}
-												type="button"
-												className={`btn btn-xs join-item ${s.id === scheduleItem.scenario.id ? "btn-active" : ""}`}
-												onClick={() => setScheduleId(s.id)}
-											>
-												<span
-													className="w-2 h-2 rounded-full"
-													style={{ background: scenarioColor(s.index) }}
-												/>
-												{s.name}
-											</button>
-										))}
-									</div>
+									<SegmentedControl
+										label={t("schedule.title")}
+										options={series.map(({ id, name }) => ({
+											id,
+											label: name,
+										}))}
+										value={scheduleItem.scenario.id}
+										onChange={setScheduleId}
+									/>
 								)}
 							</div>
-							<div className="max-h-96 overflow-y-auto">
+							<div className="max-h-96 overflow-auto">
 								<table className="table table-xs table-pin-rows">
 									<thead>
 										<tr>
-											<th>#</th>
+											<th className="w-8" />
 											<th>{t("export.columns.period")}</th>
 											<th className="text-right">
 												{t("export.columns.payment")}
@@ -368,18 +330,18 @@ export default function FinancingSimulator() {
 									<tbody>
 										{scheduleItem.result.rows.map((row, i) => (
 											<tr key={row.period}>
-												<td className="text-base-content/50">{i + 1}</td>
+												<td className="text-base-content/70">{i + 1}</td>
 												<td>{monthLabel(row.period)}</td>
-												<td className="text-right">
+												<td className="font-mono text-right">
 													{formatCurrency(row.payment)}
 												</td>
-												<td className="text-right text-error/80">
+												<td className="font-mono text-right">
 													{formatCurrency(row.interest)}
 												</td>
-												<td className="text-right">
+												<td className="font-mono text-right">
 													{formatCurrency(row.capital)}
 												</td>
-												<td className="text-right font-medium">
+												<td className="font-mono text-right font-medium">
 													{formatCurrency(row.balance)}
 												</td>
 											</tr>
@@ -391,9 +353,7 @@ export default function FinancingSimulator() {
 					</section>
 				)}
 
-				<p className="text-xs text-base-content/50 text-center pb-4">
-					{t("disclaimer")}
-				</p>
+				<p className="text-xs text-base-content/70">{t("disclaimer")}</p>
 			</div>
 
 			<AuthModal

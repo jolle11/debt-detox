@@ -95,24 +95,23 @@ export default async function SimulatorPage({
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
 			/>
 			<FinancingSimulator />
-			<section className="container mx-auto px-4 py-10 max-w-3xl">
-				<h2 className="text-2xl font-bold mb-4">{seo.faqTitle}</h2>
-				<div className="space-y-2">
-					{seo.faq.map(({ question, answer }) => (
-						<details
-							key={question}
-							className="collapse collapse-arrow bg-base-100 border border-base-300"
-						>
-							<summary className="collapse-title font-semibold">
-								{question}
-							</summary>
-							<div className="collapse-content text-base-content/80">
-								<p>{answer}</p>
-							</div>
-						</details>
-					))}
-				</div>
-			</section>
+			<div className="bg-base-200">
+				<section className="container mx-auto px-4 py-10">
+					<h2 className="text-lg font-bold mb-3">{seo.faqTitle}</h2>
+					<div className="space-y-2">
+						{seo.faq.map(({ question, answer }) => (
+							<details key={question} className="collapse collapse-arrow panel">
+								<summary className="collapse-title font-semibold">
+									{question}
+								</summary>
+								<div className="collapse-content text-base-content/70">
+									<p>{answer}</p>
+								</div>
+							</details>
+						))}
+					</div>
+				</section>
+			</div>
 		</>
 	);
 }

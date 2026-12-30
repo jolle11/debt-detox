@@ -1,10 +1,11 @@
 "use client";
 
-import { ChartBarHorizontalIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import { useCurrency } from "@/hooks/useCurrency";
+import { useUrlState } from "@/hooks/useUrlState";
 import { type BreakdownGroup, calculateBreakdown } from "@/lib/metrics";
 import type { Debt, Payment } from "@/lib/types";
 
@@ -17,8 +18,8 @@ const GROUPS: BreakdownGroup[] = ["debt", "entity"];
 
 export default function DebtBreakdown({ debts, payments }: DebtBreakdownProps) {
 	const t = useTranslations("metrics.breakdown");
-	const { formatCurrency } = useCurrency();
-	const [group, setGroup] = useState<BreakdownGroup>("debt");
+	const { formatCurrency, formatPercent } = useCurrency();
+	const [group, setGroup] = useUrlState("group", GROUPS, "debt");
 	const rows = useMemo(
 		() => calculateBreakdown(debts, payments, group),
 		[debts, payments, group],
@@ -26,33 +27,20 @@ export default function DebtBreakdown({ debts, payments }: DebtBreakdownProps) {
 	const total = rows.reduce((sum, row) => sum + row.remaining, 0);
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
-			<div className="card-body p-4 sm:p-6 gap-3">
-				<div className="flex flex-wrap items-start justify-between gap-2">
-					<div>
-						<h2 className="card-title text-lg">
-							<ChartBarHorizontalIcon className="w-5 h-5" />
-							{t("title")}
-						</h2>
-						<p className="text-sm text-base-content/60">{t("subtitle")}</p>
-					</div>
-					<div className="join">
-						{GROUPS.map((option) => (
-							<button
-								key={option}
-								type="button"
-								aria-pressed={group === option}
-								className={`btn btn-xs join-item ${group === option ? "btn-primary" : "btn-ghost"}`}
-								onClick={() => setGroup(option)}
-							>
-								{t(option)}
-							</button>
-						))}
-					</div>
+		<section className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-3">
+				<div className="flex flex-wrap items-center justify-between gap-2">
+					<h2 className="card-title text-lg">{t("title")}</h2>
+					<SegmentedControl
+						label={t("title")}
+						options={GROUPS.map((id) => ({ id, label: t(id) }))}
+						value={group}
+						onChange={setGroup}
+					/>
 				</div>
 
 				{rows.length === 0 ? (
-					<p className="text-sm text-base-content/60">{t("empty")}</p>
+					<p className="text-sm text-base-content/70">{t("empty")}</p>
 				) : (
 					<ul className="space-y-3 max-h-80 overflow-y-auto">
 						{rows.map((row) => {
@@ -67,8 +55,8 @@ export default function DebtBreakdown({ debts, payments }: DebtBreakdownProps) {
 											<PrivateAmount>
 												{formatCurrency(row.remaining)}
 											</PrivateAmount>
-											<span className="ml-2 font-normal text-base-content/60">
-												{Math.round(percent)}%
+											<span className="ml-2 font-normal text-base-content/70">
+												{formatPercent(percent)}
 											</span>
 										</span>
 									</div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { ChartLineDownIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { useElementWidth } from "@/hooks/useElementWidth";
 import type { SimulationResult } from "@/lib/financingSimulator";
 import { niceMax } from "@/lib/metrics";
 import { scenarioColor } from "./scenarioColors";
@@ -14,10 +14,8 @@ interface Series {
 	result: SimulationResult;
 }
 
-const WIDTH = 720;
 const HEIGHT = 260;
 const PAD = { top: 16, right: 16, bottom: 28, left: 56 };
-const PLOT_W = WIDTH - PAD.left - PAD.right;
 const PLOT_H = HEIGHT - PAD.top - PAD.bottom;
 
 /** Outstanding capital month by month, one line per scenario. */
@@ -31,11 +29,13 @@ export default function BalanceChart({
 	const t = useTranslations("financingSimulator.charts");
 	const locale = useLocale();
 	const [hover, setHover] = useState<number | null>(null);
+	const [chartRef, width] = useElementWidth(720);
 	if (series.length === 0) return null;
 
+	const plotW = width - PAD.left - PAD.right;
 	const months = Math.max(...series.map((s) => s.result.rows.length));
 	const max = niceMax(Math.max(...series.map((s) => s.result.financed)));
-	const x = (month: number) => PAD.left + (month / months) * PLOT_W;
+	const x = (month: number) => PAD.left + (month / months) * plotW;
 	const y = (value: number) => PAD.top + PLOT_H - (value / max) * PLOT_H;
 	const compact = new Intl.NumberFormat(locale, {
 		notation: "compact",
@@ -43,29 +43,25 @@ export default function BalanceChart({
 	});
 	const balanceAt = (s: Series, month: number) =>
 		month === 0 ? s.result.financed : (s.result.rows[month - 1]?.balance ?? 0);
-	const yearStep = months > 120 ? 24 : 12;
+	// One label a year, or every few years when they don't fit.
+	const yearStep = 12 * Math.max(1, Math.ceil(72 / (12 * (plotW / months))));
 
 	const onPointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
 		const rect = event.currentTarget.getBoundingClientRect();
-		const ratio = ((event.clientX - rect.left) / rect.width) * WIDTH;
-		const month = Math.round(((ratio - PAD.left) / PLOT_W) * months);
+		const ratio = ((event.clientX - rect.left) / rect.width) * width;
+		const month = Math.round(((ratio - PAD.left) / plotW) * months);
 		setHover(Math.min(months, Math.max(0, month)));
 	};
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
-			<div className="card-body p-4 sm:p-6 gap-3">
-				<div>
-					<h2 className="card-title text-lg">
-						<ChartLineDownIcon className="w-5 h-5" />
-						{t("balanceTitle")}
-					</h2>
-					<p className="text-sm text-base-content/60">{t("balanceSubtitle")}</p>
-				</div>
-				<div className="relative">
+		<section className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-3">
+				<h2 className="card-title text-lg">{t("balanceTitle")}</h2>
+				<div ref={chartRef} className="relative">
 					<svg
-						viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-						className="w-full h-auto touch-none select-none"
+						viewBox={`0 0 ${width} ${HEIGHT}`}
+						height={HEIGHT}
+						className="w-full touch-pan-y select-none"
 						role="img"
 						aria-label={t("balanceTitle")}
 						onPointerMove={onPointerMove}
@@ -75,7 +71,7 @@ export default function BalanceChart({
 							<g key={f}>
 								<line
 									x1={PAD.left}
-									x2={WIDTH - PAD.right}
+									x2={width - PAD.right}
 									y1={y(f * max)}
 									y2={y(f * max)}
 									stroke="currentColor"
@@ -86,7 +82,7 @@ export default function BalanceChart({
 									y={y(f * max)}
 									textAnchor="end"
 									dominantBaseline="middle"
-									className="fill-base-content/60 text-[11px]"
+									className="fill-base-content/70 text-xs"
 								>
 									{compact.format(f * max)}
 								</text>
@@ -101,7 +97,7 @@ export default function BalanceChart({
 								x={x(month)}
 								y={HEIGHT - 8}
 								textAnchor="middle"
-								className="fill-base-content/60 text-[11px]"
+								className="fill-base-content/70 text-xs"
 							>
 								{t("monthTick", { month })}
 							</text>
@@ -160,14 +156,14 @@ export default function BalanceChart({
 						<div
 							className="absolute top-0 pointer-events-none rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-xs shadow-md space-y-0.5"
 							style={{
-								left: `${(x(hover) / WIDTH) * 100}%`,
+								left: `${(x(hover) / width) * 100}%`,
 								transform:
 									hover > months / 2
 										? "translateX(calc(-100% - 8px))"
 										: "translateX(8px)",
 							}}
 						>
-							<div className="text-base-content/60">
+							<div className="text-base-content/70">
 								{t("monthLabel", { month: hover })}
 							</div>
 							{series.map((s) => (
@@ -177,7 +173,7 @@ export default function BalanceChart({
 										style={{ background: scenarioColor(s.index) }}
 									/>
 									<span className="text-base-content/70">{s.name}</span>
-									<span className="font-semibold ml-auto pl-2">
+									<span className="ml-auto pl-2 font-mono font-semibold">
 										{formatCurrency(balanceAt(s, hover))}
 									</span>
 								</div>

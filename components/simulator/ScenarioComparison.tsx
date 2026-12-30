@@ -1,11 +1,12 @@
 "use client";
 
-import { TrophyIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
+import { displayMonth } from "@/lib/dateOnly";
 import type {
 	SimulationResult,
 	SimulationScenario,
 } from "@/lib/financingSimulator";
+import { formatPercent } from "@/lib/format";
 import { scenarioColor } from "./scenarioColors";
 
 interface Item {
@@ -57,22 +58,19 @@ export default function ScenarioComparison({
 	formatCurrency: (value: number) => string;
 }) {
 	const t = useTranslations("financingSimulator");
+	const tc = useTranslations("common");
 	const locale = useLocale();
 	const valid = items.filter((item) => item.result);
 
 	const formatValue = (metric: Metric, item: Item) => {
 		const result = item.result;
-		if (!result) return "—";
+		if (!result) return tc("noData");
 		if (metric.format === "date")
-			return new Date(`${result.lastPaymentDate}T00:00:00`).toLocaleDateString(
-				locale,
-				{ month: "short", year: "numeric" },
-			);
+			return displayMonth(result.lastPaymentDate, locale);
 		const value = metric.value(result);
-		if (value === null) return "—";
+		if (value === null) return tc("noData");
 		if (metric.format === "currency") return formatCurrency(value);
-		if (metric.format === "percent")
-			return `${value.toLocaleString(locale, { maximumFractionDigits: 2 })} %`;
+		if (metric.format === "percent") return formatPercent(value, locale, 2);
 		return String(value);
 	};
 
@@ -91,14 +89,9 @@ export default function ScenarioComparison({
 	};
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
-			<div className="card-body p-4 sm:p-6 gap-3">
-				<div>
-					<h2 className="card-title text-lg">{t("comparison.title")}</h2>
-					<p className="text-sm text-base-content/60">
-						{t("comparison.subtitle")}
-					</p>
-				</div>
+		<section className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-3">
+				<h2 className="card-title text-lg">{t("comparison.title")}</h2>
 				<div className="overflow-x-auto">
 					<table className="table table-sm">
 						<thead>
@@ -122,20 +115,19 @@ export default function ScenarioComparison({
 							{METRICS.map((metric) => {
 								const best = bestIndex(metric);
 								return (
-									<tr key={metric.id}>
+									<tr key={metric.id} className="hover:bg-base-200">
 										<th className="font-medium text-base-content/70 whitespace-nowrap">
 											{t(`results.${metric.id}`)}
 										</th>
 										{items.map((item, index) => (
 											<td
 												key={item.scenario.id}
-												className={`text-right whitespace-nowrap ${best === index ? "font-bold text-success" : ""}`}
+												className={`text-right font-mono whitespace-nowrap ${best === index ? "font-bold text-success" : ""}`}
 											>
 												{best === index && (
-													<TrophyIcon
-														className="inline w-3.5 h-3.5 mr-1 -mt-0.5"
-														aria-label={t("comparison.best")}
-													/>
+													<span className="sr-only">
+														{t("comparison.best")}{" "}
+													</span>
 												)}
 												{formatValue(metric, item)}
 											</td>
