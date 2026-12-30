@@ -1,26 +1,21 @@
 {
 	"collaboration": {
 		"title": "Compartir amb una persona",
-		"invitations": "Invitacions a finançaments",
-		"acceptHelp": "En acceptar veuràs el finançament i tot el seu historial. Tots podreu registrar i corregir quotes; el creador gestionarà les condicions, el repartiment i l'accés.",
-		"from": "Invitació de {name} · la teva part: {percent} %",
+		"invitations": "Invitacions a deutes",
+		"acceptHelp": "En acceptar veuràs el deute i tot el seu historial. Tots podreu registrar i corregir quotes; el creador gestionarà les condicions, el repartiment i l'accés.",
+		"from": "Invitació de {name}. La teva part: {percent} %",
 		"accept": "Acceptar",
 		"reject": "Rebutjar",
-		"accepted": "Invitació acceptada",
-		"rejected": "Invitació rebutjada",
 		"with": "Compartit amb {name}",
 		"member": "Participant",
-		"paymentHelp": "Els imports del detall són els totals del finançament. Marcar una quota registra el pagament complet a l'entitat per a tothom; no registra transferències entre vosaltres.",
+		"paymentHelp": "Els imports del detall són els totals del deute. Marcar una quota registra el pagament complet a l'entitat per a tothom; no registra transferències entre vosaltres.",
 		"removeHelp": "Aquesta persona perdrà l'accés i el seu percentatge passarà a tu. Es conservaran els pagaments i qui els va registrar.",
 		"remove": "Retirar l'accés",
 		"cancel": "Cancel·lar",
-		"pending": "Invitació pendent per a {name} · caduca el {date}",
+		"pending": "Invitació pendent per a {name}. Caduca el {date}",
 		"cancelInvitation": "Cancel·lar la invitació",
 		"email": "Correu de l'altra persona",
 		"optionalEmail": "Convidar una altra persona (opcional)",
-		"invite": "Convidar al 50 %",
-		"sent": "Invitació enviada",
-		"inviteError": "No s'ha pogut convidar. Comprova que el correu no és el teu i que no hi ha cap invitació pendent.",
 		"actionError": "No s'ha pogut fer l'acció. Actualitza i torna-ho a provar.",
 		"loadError": "No s'han pogut carregar les invitacions.",
 		"yourRemaining": "El teu import pendent",
@@ -39,8 +34,8 @@
 				"amount_changed": "ha corregit l'import de la quota de {period}",
 				"extra_added": "ha afegit un pagament extra",
 				"extra_deleted": "ha eliminat un pagament extra",
-				"debt_completed": "ha completat el finançament",
-				"debt_reactivated": "ha reactivat el finançament",
+				"debt_completed": "ha completat el deute",
+				"debt_reactivated": "ha reactivat el deute",
 				"debt_edited": "ha editat les condicions",
 				"historical_confirmed": "ha confirmat les quotes anteriors",
 				"split_changed": "ha canviat el repartiment de la quota",
@@ -65,9 +60,9 @@
 			"incomesPrivate": "Els sous no es desen.",
 			"save": "Desar el repartiment",
 			"cancel": "Cancel·lar",
-			"saved": "Repartiment desat",
 			"error": "No s'ha pogut desar el repartiment. Actualitza i torna-ho a provar."
-		}
+		},
+		"ofTotal": "de <amount></amount>"
 	},
 	"debtSort": {
 		"label": "Ordenar per",
@@ -109,17 +104,16 @@
 				"desc": "De major a menor"
 			},
 			"name": {
-				"asc": "A–Z",
-				"desc": "Z–A"
+				"asc": "A a Z",
+				"desc": "Z a A"
 			}
 		}
 	},
 	"privacy": {
-		"title": "Privacitat dels imports",
 		"hide": "Amagar els imports",
 		"show": "Mostrar els imports",
 		"hiddenAmount": "Import amagat",
-		"description": "Amaga els imports amb punts al resum, als deutes i als pagaments. Es desa al teu compte i es manté entre dispositius. Els camps d'edició continuen visibles perquè els puguis revisar.",
+		"description": "Es veuen punts en lloc de xifres a tots els teus dispositius.",
 		"saveError": "No s'ha pogut desar la preferència. Torna-ho a provar."
 	},
 	"nav": {
@@ -130,17 +124,7 @@
 		"strategy": "Pla de pagament"
 	},
 	"dashboard": {
-		"title": "Els teus finançaments",
-		"stats": {
-			"totalDebt": "Deute total",
-			"monthlyPayment": "Pagament mensual",
-			"completed": "Completats",
-			"averageProgress": "Progrés mitjà",
-			"activeDebts": "{count, plural, =0 {Sense deutes actius} =1 {# deute actiu} other {# deutes actius}}",
-			"monthlyTotal": "Total mensual",
-			"paidOff": "Deutes saldats",
-			"ofAllDebts": "De tots els deutes"
-		},
+		"title": "Els teus deutes",
 		"customize": {
 			"button": "Personalitzar el resum",
 			"addWidgets": "Afegir ginys",
@@ -154,7 +138,6 @@
 			"cancel": "Cancel·lar",
 			"save": "Desar",
 			"close": "Tancar",
-			"saved": "Resum actualitzat",
 			"saveError": "No s'ha pogut desar la configuració",
 			"moveUp": "Pujar {name}",
 			"moveDown": "Baixar {name}",
@@ -172,7 +155,7 @@
 			},
 			"completedDebts": {
 				"title": "Completats",
-				"catalogDescription": "Nombre de finançaments finalitzats."
+				"catalogDescription": "Nombre de deutes finalitzats."
 			},
 			"averageProgress": {
 				"title": "Progrés mitjà",
@@ -180,7 +163,7 @@
 			},
 			"originalDebt": {
 				"title": "Total finançat",
-				"catalogDescription": "Valor original de tots els finançaments."
+				"catalogDescription": "Valor original de tots els deutes."
 			},
 			"totalPaid": {
 				"title": "Total pagat",
@@ -188,7 +171,7 @@
 			},
 			"activeDebts": {
 				"title": "Actius",
-				"catalogDescription": "Nombre de finançaments encara actius."
+				"catalogDescription": "Nombre de deutes encara actius."
 			},
 			"paidThisMonth": {
 				"title": "Pagat aquest mes",
@@ -201,7 +184,7 @@
 			"nextCompletion": {
 				"title": "El proper a completar-se",
 				"empty": "Cap",
-				"catalogDescription": "Finançament que acabarà primer."
+				"catalogDescription": "Deute que acabarà primer."
 			}
 		},
 		"tabs": {
@@ -215,21 +198,16 @@
 			"monthlyAmount": "Quota mensual",
 			"finalPayment": "Quota final",
 			"progress": "Progrés",
-			"status": {
-				"active": "Actiu",
-				"completed": "Completat"
-			},
 			"actions": {
 				"label": "Accions",
 				"viewDetails": "Veure els detalls",
-				"recordPayment": "Registrar un pagament",
 				"edit": "Editar",
 				"delete": "Eliminar",
-				"complete": "Completar el finançament"
+				"complete": "Completar el deute"
 			}
 		},
 		"empty": {
-			"title": "No tens cap finançament registrat",
+			"title": "No tens cap deute registrat",
 			"description": "Afegeix el teu primer deute o préstec per començar a fer-ne el seguiment",
 			"addButton": "Afegir el primer deute"
 		}
@@ -241,15 +219,14 @@
 	},
 	"auth": {
 		"login": {
-			"title": "Benvingut!",
-			"subtitle": "Accedeix al teu compte per gestionar els teus deutes",
+			"title": "Iniciar sessió",
 			"email": "Correu electrònic",
 			"password": "Contrasenya",
 			"submit": "Iniciar sessió",
 			"submitting": "Iniciant sessió...",
 			"noAccount": "No tens compte?",
 			"signUpLink": "Registra't aquí",
-			"error": "Error en iniciar sessió",
+			"error": "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
 			"tooManyAttempts": "Massa intents fallits. Espera {seconds}s abans de tornar-ho a provar.",
 			"forgotLink": "Has oblidat la contrasenya?",
 			"invalidCredentials": "El correu o la contrasenya no són correctes.",
@@ -257,7 +234,6 @@
 		},
 		"register": {
 			"title": "Crear un compte",
-			"subtitle": "Uneix-te per prendre el control de les teves finances",
 			"name": "Nom",
 			"nameOptional": "opcional",
 			"email": "Correu electrònic",
@@ -267,24 +243,20 @@
 			"submitting": "Creant el compte...",
 			"hasAccount": "Ja tens compte?",
 			"signInLink": "Inicia sessió",
-			"error": "Error en registrar-se",
+			"error": "No s'ha pogut crear el compte. Torna-ho a provar.",
 			"passwordMismatch": "Les contrasenyes no coincideixen"
 		},
 		"logout": "Tancar sessió",
 		"loginButton": "Iniciar sessió",
-		"loginRegisterButton": "Iniciar sessió / Registre",
 		"restricted": {
 			"title": "Accés restringit",
 			"message": "Has d'iniciar sessió per accedir a aquesta pàgina."
 		},
 		"welcome": {
-			"title": "Benvingut a Debt Detox!",
-			"message": "Pren el control dels teus compromisos financers. Inicia sessió per començar a gestionar els teus deutes i préstecs."
+			"title": "Benvingut a Debt Detox"
 		},
 		"session": {
 			"expired": "La teva sessió ha caducat. Torna a iniciar sessió.",
-			"checking": "Verificant la sessió...",
-			"invalid": "Sessió no vàlida",
 			"close": "Tancar"
 		},
 		"forgot": {
@@ -311,9 +283,13 @@
 	"landing": {
 		"hero": {
 			"tagline": "Controla deutes, préstecs i quotes",
-			"subtitle": "Organitza els teus finançaments, pagaments i progrés en un sol lloc.",
-			"features": "Gratuït • Sense tarifes ocultes • Les teves dades són privades",
-			"simulate": "Simular un finançament"
+			"subtitle": "Organitza els teus deutes, pagaments i progrés en un sol lloc.",
+			"simulate": "Simular un finançament",
+			"points": {
+				"free": "Gratuït",
+				"noFees": "Sense tarifes ocultes",
+				"private": "Les teves dades són privades"
+			}
 		},
 		"features": {
 			"heading": "Característiques principals",
@@ -330,12 +306,12 @@
 				"description": "Avança diners i decideix si redueixes quotes o l'import mensual."
 			},
 			"sortFilter": {
-				"title": "Troba cada finançament",
+				"title": "Troba cada deute",
 				"description": "Filtra per estat i ordena per pagament pendent, import, data o progrés."
 			},
 			"monthlyPayments": {
 				"title": "Quotes al dia",
-				"description": "Marca la quota del mes i revisa l'historial de pagaments de cada finançament."
+				"description": "Marca la quota del mes i revisa l'historial de pagaments de cada deute."
 			},
 			"privacy": {
 				"title": "Privacitat a un toc",
@@ -344,12 +320,11 @@
 		},
 		"cta": {
 			"title": "Començar gratis",
-			"subtitle": "Crea el teu compte gratuït i comença a organitzar els teus finançaments."
+			"subtitle": "Crea el teu compte gratuït i comença a organitzar els teus deutes."
 		},
 		"demo": {
 			"title": "Vista prèvia interactiva",
-			"subtitle": "Prova el tauler actualitzat amb dades d'exemple: filtra, ordena i obre un finançament.",
-			"readOnly": "Això és una demo. Crea un compte per gestionar els teus propis finançaments.",
+			"readOnly": "Això és una demo. Crea un compte per gestionar els teus propis deutes.",
 			"sample": {
 				"laptop": {
 					"name": "Portàtil",
@@ -378,11 +353,13 @@
 		"cancel": "Cancel·lar",
 		"delete": "Eliminar",
 		"edit": "Editar",
-		"back": "Tornar"
+		"back": "Tornar",
+		"close": "Tancar",
+		"noData": "Sense dades"
 	},
 	"debt": {
 		"create": {
-			"title": "Nou finançament",
+			"title": "Nou deute",
 			"name": "Nom del producte",
 			"namePlaceholder": "Ex.: Préstec hipotecari",
 			"entity": "Entitat financera",
@@ -393,11 +370,10 @@
 			"monthlyAmount": "Import mensual",
 			"numberOfPayments": "Nombre de quotes",
 			"finalPayment": "Import de l'última quota (opcional)",
-			"submit": "Crear el finançament",
+			"submit": "Crear el deute",
 			"submitting": "Creant...",
-			"success": "Finançament creat correctament!",
-			"error": "Error en crear el finançament",
-			"shared": "Finançament compartit",
+			"error": "No s'ha pogut crear el deute. Torna-ho a provar.",
+			"shared": "Deute compartit",
 			"sharedDescription": "Només se sumarà el 50 % de la quota al total mensual que pagues.",
 			"financing": {
 				"title": "Dades financeres (opcional)",
@@ -417,34 +393,31 @@
 			"badge": "Compartit"
 		},
 		"edit": {
-			"title": "Editar el finançament",
+			"title": "Editar el deute",
 			"submit": "Desar els canvis",
 			"submitting": "Desant...",
-			"success": "Finançament actualitzat correctament!",
-			"error": "Error en actualitzar el finançament",
+			"error": "No s'han pogut desar els canvis del deute. Torna-ho a provar.",
 			"correctTotal": "Corregir també l'import total",
 			"correctTotalDescription": "Deixa-ho marcat si les dades eren errònies. Desmarca-ho si han canviat les quotes però continues devent el mateix."
 		},
 		"delete": {
-			"title": "Eliminar el finançament",
-			"confirmation": "Segur que vols eliminar aquest finançament?",
-			"description": "S'eliminarà permanentment el finançament \"{name}\" i totes les seves dades associades.",
+			"title": "Eliminar el deute",
+			"description": "S'eliminarà permanentment el deute \"{name}\" i totes les seves dades associades.",
 			"warning": "Aquesta acció no es pot desfer.",
 			"confirm": "Sí, eliminar",
 			"cancel": "Cancel·lar",
-			"success": "Finançament eliminat correctament!",
-			"error": "Error en eliminar el finançament"
+			"error": "No s'ha pogut eliminar el deute. Torna-ho a provar."
 		},
 		"complete": {
-			"title": "Completar el finançament",
-			"confirmMessage": "Segur que vols completar el finançament de \"{name}\" amb {entity}?",
+			"title": "Completar el deute",
+			"confirmMessage": "Segur que vols completar el deute \"{name}\" amb {entity}?",
 			"remainingAmount": "Import pendent que es registrarà com a últim pagament:",
 			"finalPaymentNote": "Es crearà automàticament un pagament final amb aquest import i el deute es marcarà com a completat.",
 			"confirm": "Completar",
-			"success": "Finançament completat correctament"
+			"error": "No s'ha pogut completar el deute. Torna-ho a provar."
 		},
 		"extraPayment": {
-			"title": "Afegir un pagament personalitzat",
+			"title": "Afegir un pagament extra",
 			"amountLabel": "Import del pagament extra",
 			"amountPlaceholder": "0.00",
 			"description": "Redueix el saldo pendent sense marcar quotes com a pagades",
@@ -453,7 +426,7 @@
 			"noRemainingAmount": "No hi ha saldo pendent. El deute ja està completament pagat.",
 			"confirm": "Afegir el pagament",
 			"invalidAmount": "Introdueix un import vàlid",
-			"error": "Error en afegir el pagament extra",
+			"error": "No s'ha pogut afegir el pagament extra. Torna-ho a provar.",
 			"success": "Pagament extra afegit correctament",
 			"strategyLabel": "Què vols fer amb les quotes?",
 			"strategyNone": "Només registrar l'aportació",
@@ -467,13 +440,14 @@
 		},
 		"historicalPayments": {
 			"title": "Quotes anteriors",
-			"description": "Aquest finançament té {count} {count, plural, =1 {quota} other {quotes}} de mesos anteriors per un total de {amount}. Vols marcar-les com a pagades?",
+			"description": "Aquest deute té {count} {count, plural, =1 {quota} other {quotes}} de mesos anteriors per un total de {amount}. Vols marcar-les com a pagades?",
 			"confirm": "Marcar {count} {count, plural, =1 {quota} other {quotes}} com a pagades",
-			"skip": "No, les marcaré jo"
+			"skip": "No, les marcaré jo",
+			"error": "No s'han pogut marcar les quotes anteriors. Torna-ho a provar."
 		},
 		"reactivate": {
-			"title": "Reactivar el finançament",
-			"description": "Aquest finançament està marcat com a completat. Si desmarques un pagament, tornarà a estar en curs. Vols continuar?",
+			"title": "Reactivar el deute",
+			"description": "Aquest deute està marcat com a completat. Si desmarques un pagament, tornarà a estar en curs. Vols continuar?",
 			"confirm": "Sí, reactivar",
 			"cancel": "Cancel·lar"
 		},
@@ -481,43 +455,29 @@
 	},
 	"profile": {
 		"groups": {
-			"personal": "Dades personals",
 			"preferences": "Preferències",
 			"security": "Seguretat",
 			"account": "Dades i compte"
 		},
 		"edit": "Editar",
 		"title": "Perfil d'usuari",
-		"subtitle": "Gestiona la configuració del teu compte",
-		"profileInfo": "Informació del perfil",
 		"name": "Nom",
 		"email": "Correu electrònic",
 		"password": "Contrasenya",
 		"currency": "Moneda",
-		"editCurrency": "Editar la moneda",
-		"noName": "Sense nom establert",
-		"editProfile": "Editar el perfil",
 		"namePlaceholder": "Introdueix el teu nom",
 		"emailPlaceholder": "Introdueix el teu correu electrònic",
 		"save": "Desar",
 		"cancel": "Cancel·lar",
 		"changePassword": "Canviar la contrasenya",
-		"resetPassword": "Restablir la contrasenya",
 		"currentPassword": "Contrasenya actual",
 		"newPassword": "Contrasenya nova",
 		"confirmPassword": "Confirmar la contrasenya nova",
-		"passwordDescription": "Canvia la teva contrasenya actual",
-		"profileUpdated": "Perfil actualitzat correctament!",
-		"updateError": "Error en actualitzar el perfil",
-		"passwordChanged": "Contrasenya canviada correctament!",
+		"updateError": "No s'han pogut desar els canvis del perfil. Torna-ho a provar.",
+		"passwordChanged": "Contrasenya canviada correctament",
 		"passwordError": "Error en canviar la contrasenya",
 		"passwordMismatch": "Les contrasenyes no coincideixen",
-		"currencyUpdated": "Moneda actualitzada correctament!",
-		"currencyError": "Error en actualitzar la moneda",
-		"amountFormat": "Format dels imports",
-		"editAmountFormat": "Editar el format",
-		"amountFormatUpdated": "Format dels imports actualitzat!",
-		"amountFormatError": "Error en actualitzar el format dels imports",
+		"amountFormat": "Mostrar decimals",
 		"numberFormat": "Separadors",
 		"amountFormatPreview": "Vista prèvia",
 		"numberFormatOptions": {
@@ -525,18 +485,7 @@
 			"comma_decimal": "1.234,56",
 			"dot_decimal": "1,234.56"
 		},
-		"amountFormatOptions": {
-			"automatic": "Decimals automàtics",
-			"two_decimals": "Sempre dos decimals",
-			"no_decimals": "Sense decimals"
-		},
-		"editName": "Editar el nom",
-		"notLoggedIn": "No has iniciat sessió",
-		"loginRequired": "Inicia sessió per veure el teu perfil",
-		"memberSince": "Membre des del {date}",
 		"shareProfile": "Compartir",
-		"saved": "Desat",
-		"autosaveHint": "es desa en canviar",
 		"numberFormatShort": "Idioma",
 		"change": "Canviar",
 		"changeEmail": "Canviar el correu electrònic",
@@ -547,13 +496,13 @@
 		"exportData": "Exportar els meus deutes",
 		"exportDescription": "Descarrega els teus deutes i pagaments",
 		"exportError": "No s'han pogut exportar les teves dades",
-		"signOut": "Sortir",
 		"delete": "Eliminar",
 		"deleteAccount": "Eliminar el compte",
 		"deleteAccountDescription": "Esborra permanentment els teus deutes, pagaments i dades",
 		"deleteAccountConfirmTitle": "Vols eliminar el teu compte?",
 		"deleteAccountConfirmText": "No es pot desfer. Escriu {email} per confirmar-ho.",
-		"deleteAccountError": "No s'ha pogut eliminar el compte"
+		"deleteAccountError": "No s'ha pogut eliminar el compte",
+		"session": "Sessió"
 	},
 	"theme": {
 		"light": "Clar",
@@ -565,30 +514,21 @@
 		"completed": "Completat",
 		"pendingStart": "Pendent d'inici",
 		"monthlyPaid": "Mensualitat pagada",
-		"payInstallment": "Pagar la quota",
 		"markAsPaid": "Marcar com a pagada",
 		"nextPayment": "Propera quota",
 		"overdue": "{count, plural, =1 {# vençuda} other {# vençudes}}",
-		"nothingDue": "Cap quota aquest mes"
+		"nothingDue": "Cap quota aquest mes",
+		"dueOn": "Venç el {date}"
 	},
 	"debtDetail": {
-		"title": "Detall del deute",
 		"fullyPaidAlert": {
-			"title": "Finançament completament pagat!",
-			"description": "Has pagat l'import total. Marca el finançament com a completat per finalitzar-lo.",
+			"title": "Deute completament pagat",
+			"description": "Has pagat l'import total. Marca el deute com a completat per finalitzar-lo.",
 			"completeButton": "Completar ara"
 		},
 		"notFound": {
-			"title": "Finançament no trobat",
-			"description": "No s'ha pogut trobar el finançament sol·licitat.",
-			"backButton": "Tornar"
-		},
-		"navigation": {
-			"back": "Tornar"
-		},
-		"actions": {
-			"edit": "Editar",
-			"delete": "Eliminar"
+			"title": "Deute no trobat",
+			"description": "No s'ha pogut trobar el deute sol·licitat."
 		},
 		"status": {
 			"completed": "Completat"
@@ -632,7 +572,7 @@
 			"saved": "Estalviat",
 			"targetDate": "Data objectiu",
 			"progress": "Progrés",
-			"reached": "Objectiu assolit!",
+			"reached": "Objectiu assolit",
 			"monthlyNeeded": "Estalvi mensual necessari",
 			"stillToSave": "Falta per estalviar",
 			"monthsLeft": "{count, plural, =0 {Venç aquest mes} =1 {Queda # mes} other {Queden # mesos}}"
@@ -662,22 +602,21 @@
 	"paymentsList": {
 		"title": "Llista de pagaments",
 		"extraPaymentsTitle": "Pagaments extra",
-		"extraPaymentsTotalLabel": "Total de pagaments extra",
-		"extraPayment": "pagament extra",
-		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagament extra)} other {(+ # pagaments extra)}}",
+		"hasExtraPayments": "{count, plural, =1 {1 pagament extra} other {# pagaments extra}}",
 		"headers": {
 			"period": "Període",
 			"status": "Estat",
 			"plannedAmount": "Import previst",
 			"actualAmount": "Import real",
 			"paymentDate": "Data de pagament",
-			"actions": "Accions"
+			"actions": "Accions",
+			"amount": "Import"
 		},
 		"statusPaid": "Pagat",
 		"statusOverdue": "Vençut",
 		"statusPending": "Pendent",
 		"totalLabel": "Total",
-		"noPayments": "No hi ha pagaments registrats per a aquest finançament.",
+		"noPayments": "No hi ha pagaments registrats per a aquest deute.",
 		"actions": {
 			"editAmount": "Editar import",
 			"deleteExtra": "Eliminar pagament extra",
@@ -688,26 +627,25 @@
 		},
 		"statusSettled": "Saldada",
 		"finalPayment": "Quota final",
-		"planNotRestored": "Pagament extra eliminat. El pla s'havia editat després, així que es mantenen les quotes actuals."
+		"planNotRestored": "Pagament extra eliminat. El pla s'havia editat després, així que es mantenen les quotes actuals.",
+		"showAll": "Veure les {count} quotes",
+		"showLess": "Veure'n menys"
 	},
 	"debtProgress": {
-		"paymentsLabel": "Quotes"
+		"installments": "{paid} de {total} quotes"
 	},
 	"error": {
 		"title": "Alguna cosa ha anat malament",
 		"description": "S'ha produït un error inesperat.",
 		"retry": "Tornar-ho a provar",
 		"backHome": "Tornar a l'inici",
-		"debtNotLoaded": "No s'ha pogut carregar el finançament.",
+		"debtNotLoaded": "No s'ha pogut carregar el deute.",
 		"back": "Tornar"
 	},
 	"share": {
 		"title": "Compartir",
-		"description": "Genera un enllaç temporal per compartir el progrés d'aquest finançament.",
 		"visibleFields": "Camps visibles",
 		"fields": {
-			"name": "Nom del producte",
-			"progress": "Progrés (sempre visible)",
 			"entity": "Entitat financera",
 			"amounts": "Imports i quantitats",
 			"dates": "Dates de pagament"
@@ -720,15 +658,13 @@
 			"never": "Mai"
 		},
 		"generate": "Generar l'enllaç",
-		"error": "Error en generar l'enllaç",
 		"activeLinks": "Enllaços actius",
 		"expiresAt": "Caduca:",
 		"neverExpires": "No caduca",
 		"revoke": "Revocar",
 		"metaTitle": "Vista compartida",
-		"ogDebtTitle": "T'han compartit un finançament",
-		"ogProfileTitle": "T'han compartit un resum de finançaments",
-		"sharedWithBrand": "Compartit amb Debt Detox",
+		"ogDebtTitle": "T'han compartit un deute",
+		"ogProfileTitle": "T'han compartit un resum de deutes",
 		"expired": {
 			"title": "Enllaç caducat",
 			"description": "Aquest enllaç ha caducat o no és vàlid. Demana al propietari que en generi un de nou."
@@ -739,7 +675,7 @@
 		},
 		"debt": {
 			"remainingToPay": "Pendent de pagament",
-			"installmentsProgress": "Quotes: {paid}/{total}",
+			"installmentsProgress": "{paid} de {total} quotes",
 			"paid": "Pagat",
 			"structure": "Condicions",
 			"downPayment": "Entrada",
@@ -755,74 +691,56 @@
 			"overdueShort": "Vençut",
 			"pendingShort": "Pendent",
 			"customPayments": "Pagaments extra",
-			"totalExtraPayments": "Total de pagaments extra: {amount}",
 			"period": "Període",
 			"status": "Estat",
 			"plannedAmount": "Import previst",
 			"actualAmount": "Import real",
 			"paymentDate": "Data de pagament",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# pagament extra} other {# pagaments extra}})",
-			"settledShort": "Saldada"
+			"settledShort": "Saldada",
+			"progress": "Progrés",
+			"showAll": "Veure les {count} quotes",
+			"showLess": "Veure'n menys"
 		},
 		"profile": {
 			"titleFallback": "Resum financer",
-			"activeSummary": "{count, plural, =0 {Sense finançaments actius} =1 {# finançament actiu} other {# finançaments actius}}",
+			"activeSummary": "{count, plural, =0 {Sense deutes actius} =1 {# deute actiu} other {# deutes actius}}",
 			"completedSummary": "{count, plural, =1 {# completat} other {# completats}}",
 			"globalProgress": "Progrés global",
-			"averageProgressDescription": "Progrés mitjà de tots els finançaments actius",
 			"pendingDebt": "Deute pendent",
 			"monthlyPayment": "Pagament mensual",
 			"totalPaid": "Total pagat",
 			"originalDebt": "Deute original",
 			"active": "Actius",
 			"completed": "Completats",
-			"completedBannerTitle": "{count, plural, =1 {# finançament completat} other {# finançaments completats}}",
+			"completedBannerTitle": "{count, plural, =1 {# deute completat} other {# deutes completats}}",
 			"totalLiquidated": "Total liquidat: {amount}",
-			"activeFinancing": "Finançaments actius",
+			"activeFinancing": "Deutes actius",
 			"completedFinancing": "Completats",
 			"pendingShort": "pendent",
 			"perMonth": "{amount}/mes",
-			"installmentsProgress": "{paid}/{total} quotes"
-		}
+			"installmentsProgress": "{paid} de {total} quotes"
+		},
+		"copy": "Copiar",
+		"copied": "Copiat",
+		"alwaysVisible": "El nom i el progrés es veuen sempre."
 	},
 	"shareProfile": {
 		"title": "Compartir el resum",
 		"button": "Compartir",
-		"description": "Genera un enllaç temporal per compartir el teu resum financer global.",
-		"visibleFields": "Camps visibles",
 		"fields": {
-			"stats": "Estadístiques generals (sempre visible)",
-			"progress": "Progrés global (sempre visible)",
-			"debtList": "Llista de finançaments",
+			"debtList": "Llista de deutes",
 			"amounts": "Imports i quantitats",
-			"completed": "Finançaments completats"
+			"completed": "Deutes completats"
 		},
-		"error": "Error en generar l'enllaç"
+		"alwaysVisible": "El nombre de deutes i el progrés global es veuen sempre."
 	},
 	"toast": {
-		"debtCreated": "Finançament creat correctament",
-		"debtUpdated": "Finançament actualitzat correctament",
-		"debtDeleted": "Finançament eliminat correctament",
-		"debtCompleted": "Finançament completat correctament",
-		"debtReactivated": "Finançament reactivat correctament",
-		"extraPaymentAdded": "Pagament extra afegit correctament",
 		"extraPaymentDeleteOrder": "Elimina primer els pagaments extra més recents que van modificar el pla",
-		"historicalPaymentsMarked": "Quotes històriques marcades com a pagades",
-		"linkGenerated": "Enllaç per compartir generat",
-		"linkCopied": "Enllaç copiat al porta-retalls",
-		"linkRevoked": "Enllaç revocat",
-		"profileUpdated": "Perfil actualitzat correctament",
-		"passwordChanged": "Contrasenya canviada correctament",
-		"currencyUpdated": "Moneda actualitzada correctament",
-		"loginSuccess": "Benvingut de nou!",
-		"registerSuccess": "Compte creat correctament!",
-		"logoutSuccess": "Sessió tancada correctament",
-		"sessionExpired": "La teva sessió ha caducat. Torna a iniciar sessió.",
-		"paymentMarkedPaid": "Pagament marcat com a pagat",
-		"paymentMarkedUnpaid": "Pagament desmarcat",
-		"genericError": "Alguna cosa ha fallat. Torna-ho a provar.",
-		"networkError": "Error de connexió. Comprova la teva connexió a internet.",
-		"clipboardError": "No s'ha pogut copiar al porta-retalls"
+		"clipboardError": "No s'ha pogut copiar al porta-retalls",
+		"markPaidError": "No s'ha pogut marcar la quota com a pagada. Torna-ho a provar.",
+		"paymentUpdateError": "No s'ha pogut desar el canvi del pagament. Torna-ho a provar.",
+		"shareLinkError": "No s'ha pogut crear l'enllaç. Torna-ho a provar.",
+		"revokeLinkError": "No s'ha pogut revocar l'enllaç. Continua actiu."
 	},
 	"validation": {
 		"required": "Aquest camp és obligatori",
@@ -839,13 +757,13 @@
 	},
 	"emptyStates": {
 		"active": {
-			"title": "No tens cap finançament actiu",
-			"description": "Tots els teus finançaments estan completats o no en tens cap de registrat",
-			"buttonText": "Afegir un finançament"
+			"title": "No tens cap deute actiu",
+			"description": "Tots els teus deutes estan completats o no en tens cap de registrat",
+			"buttonText": "Afegir un deute"
 		},
 		"completed": {
-			"title": "No tens cap finançament completat",
-			"description": "Encara no has completat cap finançament"
+			"title": "No tens cap deute completat",
+			"description": "Encara no has completat cap deute"
 		}
 	},
 	"export": {
@@ -898,21 +816,19 @@
 		},
 		"evolution": {
 			"title": "Evolució del deute",
-			"subtitle": "Deute pendent al final de cada mes, real i projectat segons el pla",
 			"actual": "Real",
 			"projected": "Projectat",
 			"showTable": "Veure com a taula",
 			"month": "Mes",
 			"remaining": "Pendent",
 			"newDebt": "Deute nou",
-			"range1y": "1A",
-			"range3y": "3A",
+			"range1y": "1 any",
+			"range3y": "3 anys",
 			"rangeAll": "Tot",
 			"newDebtNames": "Nou: {names}"
 		},
 		"load": {
 			"title": "Propers pagaments",
-			"subtitle": "El que pagaràs cada mes segons el pla",
 			"relief": "A partir del {date} pagues {amount} menys al mes",
 			"empty": "No hi ha pagaments propers.",
 			"showTable": "Veure com a taula",
@@ -921,7 +837,6 @@
 		},
 		"breakdown": {
 			"title": "On és el teu deute",
-			"subtitle": "Saldo pendent i pes sobre el total",
 			"debt": "Deute",
 			"entity": "Entitat",
 			"noEntity": "Sense entitat",
@@ -940,7 +855,6 @@
 		"metaTitle": "Simulador de finançaments i préstecs",
 		"subtitle": "Compara ofertes de préstec abans de signar: quota, interessos, TAE i cost real.",
 		"addScenario": "Afegir un escenari",
-		"maxScenarios": "Màxim {max} escenaris",
 		"defaultName": "Escenari {number}",
 		"name": "Nom de l'escenari",
 		"duplicate": "Duplicar",
@@ -958,7 +872,7 @@
 		"invalid": "Revisa les dades: l'import finançat i el termini han de ser més grans que 0.",
 		"results": {
 			"monthly": "Quota mensual",
-			"monthlyDetail": "{months} quotes · {total} en total",
+			"monthlyDetail": "{months} quotes, {total} en total",
 			"financed": "Import finançat",
 			"months": "Nre. de quotes",
 			"interest": "Interessos",
@@ -970,21 +884,18 @@
 		},
 		"comparison": {
 			"title": "Comparativa",
-			"subtitle": "La millor opció de cada fila apareix destacada.",
 			"best": "Millor opció"
 		},
 		"charts": {
 			"balanceTitle": "Capital pendent",
-			"balanceSubtitle": "Com baixa el deute mes a mes en cada escenari.",
 			"monthTick": "M{month}",
 			"monthLabel": "Mes {month}",
 			"costTitle": "Quant pagues en realitat?",
-			"costSubtitle": "Desglossament del total: entrada, capital, interessos i comissions.",
 			"downPayment": "Entrada",
 			"capital": "Capital",
 			"interest": "Interessos",
 			"fee": "Comissions",
-			"interestShare": "Et costa {amount} ({percent} % del finançat)"
+			"interestShare": "Et costa {amount} ({percent} del finançat)"
 		},
 		"schedule": {
 			"title": "Quadre d'amortització"
@@ -999,7 +910,7 @@
 				"balance": "Pendent"
 			}
 		},
-		"createDebt": "Crear un finançament amb aquestes dades",
+		"createDebt": "Crear un deute amb aquestes dades",
 		"disclaimer": "Simulació orientativa amb sistema d'amortització francès a tipus fix. Les condicions reals les fixa cada entitat."
 	},
 	"upcoming": {
@@ -1015,17 +926,18 @@
 		"cancel": "Cancel·lar",
 		"markOne": "Marcar com a pagat: {name}",
 		"showAll": "Veure'ls tots ({count})",
-		"showLess": "Veure'n menys"
+		"showLess": "Veure'n menys",
+		"markPaid": "Marcar com a pagada"
 	},
 	"strategy": {
 		"title": "Pla per sortir de deutes",
-		"subtitle": "Compara en quin ordre liquidar els teus finançaments i quan acabaries.",
-		"empty": "No tens finançaments amb pagaments pendents.",
+		"subtitle": "Compara en quin ordre liquidar els teus deutes i quan acabaries.",
+		"empty": "No tens deutes amb pagaments pendents.",
 		"backToDashboard": "Tornar al tauler",
 		"extra": "Extra que pots pagar cada mes",
-		"rollover": "En liquidar un finançament, la seva quota passa a pagar el següent.",
+		"rollover": "En liquidar un deute, la seva quota passa a pagar el següent.",
 		"baseline": "Amb les quotes actuals acabes el {date}",
-		"interest": "interessos pendents",
+		"interest": "Interessos pendents",
 		"monthsSaved": "{count, plural, =0 {Mateix termini que ara} =1 {1 mes abans} other {# mesos abans}}",
 		"interestSaved": "Estalvi en interessos",
 		"order": "Ordre en què es liquiden",
@@ -1037,13 +949,13 @@
 			"title": "Allau",
 			"description": "Primer la d'interès més alt: pagues menys interessos."
 		},
-		"withoutRate": "{count, plural, =1 {# finançament sense TIN ni import finançat es calcula sense interessos.} other {# finançaments sense TIN ni import finançat es calculen sense interessos.}}",
+		"withoutRate": "{count, plural, =1 {# deute sense TIN ni import finançat es calcula sense interessos.} other {# deutes sense TIN ni import finançat es calculen sense interessos.}}",
 		"disclaimer": "Estimació amb tipus fix i sense comissions per amortització anticipada."
 	},
 	"importDebts": {
 		"button": "Importar",
-		"title": "Importar finançaments des de CSV",
-		"description": "Un finançament per fila. Descarrega la plantilla, omple-la al full de càlcul i desa-la com a CSV. Les dates poden ser AAAA-MM-DD o DD/MM/AAAA.",
+		"title": "Importar deutes des de CSV",
+		"description": "Un deute per fila. Descarrega la plantilla, omple-la al full de càlcul i desa-la com a CSV. Les dates poden ser AAAA-MM-DD o DD/MM/AAAA.",
 		"template": "Descarregar plantilla",
 		"templateName": "plantilla-debt-detox",
 		"file": "Fitxer CSV",
@@ -1056,10 +968,10 @@
 		"markHistory": "Marcar com a pagades les quotes de mesos anteriors",
 		"cancel": "Cancel·lar",
 		"submit": "Importar ({count})",
-		"done": "{count, plural, =1 {# finançament importat} other {# finançaments importats}}",
+		"done": "{count, plural, =1 {# deute importat} other {# deutes importats}}",
 		"errors": {
 			"unreadable": "No s'ha pogut llegir el fitxer. Ha de ser un CSV de menys d'1 MB.",
-			"empty": "El fitxer no té cap finançament.",
+			"empty": "El fitxer no té cap deute.",
 			"tooMany": "Es poden importar {max} files com a màxim alhora.",
 			"missingColumns": "Falten columnes: {columns}",
 			"failed": "No s'ha pogut importar i no s'ha desat res. Torna-ho a provar."

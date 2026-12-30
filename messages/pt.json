@@ -1,26 +1,21 @@
 {
 	"collaboration": {
 		"title": "Partilhar com uma pessoa",
-		"invitations": "Convites para financiamentos",
-		"acceptHelp": "Ao aceitar verás o financiamento e todo o histórico. Todos podem registar e corrigir prestações; o criador gere as condições, a repartição e o acesso.",
-		"from": "Convite de {name} · a tua parte: {percent} %",
+		"invitations": "Convites para dívidas",
+		"acceptHelp": "Ao aceitar verás a dívida e todo o histórico. Todos podem registar e corrigir prestações; o criador gere as condições, a repartição e o acesso.",
+		"from": "Convite de {name}. A tua parte: {percent} %",
 		"accept": "Aceitar",
 		"reject": "Recusar",
-		"accepted": "Convite aceite",
-		"rejected": "Convite recusado",
 		"with": "Partilhado com {name}",
 		"member": "Participante",
-		"paymentHelp": "Os valores do detalhe são os totais do financiamento. Marcar uma prestação regista o pagamento completo à entidade para todos; não regista transferências entre vós.",
+		"paymentHelp": "Os valores do detalhe são os totais da dívida. Marcar uma prestação regista o pagamento completo à entidade para todos; não regista transferências entre vós.",
 		"removeHelp": "Esta pessoa perderá o acesso e a sua percentagem passará para ti. Os pagamentos e quem os registou são mantidos.",
 		"remove": "Retirar acesso",
 		"cancel": "Cancelar",
-		"pending": "Convite pendente para {name} · expira em {date}",
+		"pending": "Convite pendente para {name}. Expira em {date}",
 		"cancelInvitation": "Cancelar convite",
 		"email": "E-mail da outra pessoa",
 		"optionalEmail": "Convidar outra pessoa (opcional)",
-		"invite": "Convidar com 50 %",
-		"sent": "Convite enviado",
-		"inviteError": "Não foi possível convidar. Verifica se o e-mail não é o teu e se não há convites pendentes.",
 		"actionError": "Não foi possível concluir a ação. Atualiza e tenta novamente.",
 		"loadError": "Não foi possível carregar os convites.",
 		"yourRemaining": "O teu valor pendente",
@@ -39,8 +34,8 @@
 				"amount_changed": "corrigiu o valor da prestação de {period}",
 				"extra_added": "adicionou um pagamento extra",
 				"extra_deleted": "eliminou um pagamento extra",
-				"debt_completed": "concluiu o financiamento",
-				"debt_reactivated": "reativou o financiamento",
+				"debt_completed": "concluiu a dívida",
+				"debt_reactivated": "reativou a dívida",
 				"debt_edited": "editou as condições",
 				"historical_confirmed": "confirmou as prestações anteriores",
 				"split_changed": "alterou a repartição da prestação",
@@ -65,9 +60,9 @@
 			"incomesPrivate": "Os salários não são guardados.",
 			"save": "Guardar repartição",
 			"cancel": "Cancelar",
-			"saved": "Repartição guardada",
 			"error": "Não foi possível guardar a repartição. Atualiza e tenta novamente."
-		}
+		},
+		"ofTotal": "de <amount></amount>"
 	},
 	"debtSort": {
 		"label": "Ordenar por",
@@ -109,38 +104,27 @@
 				"desc": "Maior para menor"
 			},
 			"name": {
-				"asc": "A–Z",
-				"desc": "Z–A"
+				"asc": "A a Z",
+				"desc": "Z a A"
 			}
 		}
 	},
 	"privacy": {
-		"title": "Privacidade dos valores",
 		"hide": "Ocultar valores",
 		"show": "Mostrar valores",
 		"hiddenAmount": "Valor oculto",
-		"description": "Oculta os valores com pontos no resumo, nas dívidas e nos pagamentos. A preferência é guardada na tua conta entre dispositivos. Os campos de edição continuam visíveis para revisão.",
+		"description": "Aparecem pontos em vez de números em todos os teus dispositivos.",
 		"saveError": "Não foi possível guardar a preferência. Tenta novamente."
 	},
 	"nav": {
-		"addDebt": "Adicionar Dívida",
+		"addDebt": "Adicionar dívida",
 		"profile": "Perfil",
 		"metrics": "Métricas",
 		"simulator": "Simulador",
 		"strategy": "Plano de pagamento"
 	},
 	"dashboard": {
-		"title": "Seus Financiamentos",
-		"stats": {
-			"totalDebt": "Dívida Total",
-			"monthlyPayment": "Pagamento Mensal",
-			"completed": "Concluídas",
-			"averageProgress": "Progresso Médio",
-			"activeDebts": "{count, plural, =0 {Sem dívidas ativas} =1 {# dívida ativa} other {# dívidas ativas}}",
-			"monthlyTotal": "Total mensal",
-			"paidOff": "Dívidas quitadas",
-			"ofAllDebts": "De todas as dívidas"
-		},
+		"title": "Suas dívidas",
 		"customize": {
 			"button": "Personalizar resumo",
 			"addWidgets": "Adicionar widgets",
@@ -154,7 +138,6 @@
 			"cancel": "Cancelar",
 			"save": "Guardar",
 			"close": "Fechar",
-			"saved": "Resumo atualizado",
 			"saveError": "Não foi possível guardar a configuração",
 			"moveUp": "Subir {name}",
 			"moveDown": "Descer {name}",
@@ -172,7 +155,7 @@
 			},
 			"completedDebts": {
 				"title": "Concluídas",
-				"catalogDescription": "Número de financiamentos concluídos."
+				"catalogDescription": "Número de dívidas concluídas."
 			},
 			"averageProgress": {
 				"title": "Progresso médio",
@@ -180,7 +163,7 @@
 			},
 			"originalDebt": {
 				"title": "Total financiado",
-				"catalogDescription": "Valor original de todos os financiamentos."
+				"catalogDescription": "Valor original de todas as dívidas."
 			},
 			"totalPaid": {
 				"title": "Total pago",
@@ -188,7 +171,7 @@
 			},
 			"activeDebts": {
 				"title": "Ativas",
-				"catalogDescription": "Número de financiamentos ainda ativos."
+				"catalogDescription": "Número de dívidas ainda ativas."
 			},
 			"paidThisMonth": {
 				"title": "Pago este mês",
@@ -201,7 +184,7 @@
 			"nextCompletion": {
 				"title": "Próxima a concluir",
 				"empty": "Nenhuma",
-				"catalogDescription": "Financiamento que terminará primeiro."
+				"catalogDescription": "Dívida que terminará primeiro."
 			}
 		},
 		"tabs": {
@@ -215,23 +198,18 @@
 			"monthlyAmount": "Prestação mensal",
 			"finalPayment": "Prestação final",
 			"progress": "Progresso",
-			"status": {
-				"active": "Ativa",
-				"completed": "Concluída"
-			},
 			"actions": {
 				"label": "Ações",
 				"viewDetails": "Ver detalhes",
-				"recordPayment": "Registrar pagamento",
 				"edit": "Editar",
 				"delete": "Eliminar",
-				"complete": "Concluir financiamento"
+				"complete": "Concluir dívida"
 			}
 		},
 		"empty": {
-			"title": "Você não tem financiamentos registrados",
+			"title": "Você não tem dívidas registradas",
 			"description": "Adicione sua primeira dívida ou empréstimo para começar o acompanhamento",
-			"addButton": "Adicionar Primeira Dívida"
+			"addButton": "Adicionar primeira dívida"
 		}
 	},
 	"notFound": {
@@ -241,50 +219,44 @@
 	},
 	"auth": {
 		"login": {
-			"title": "Bem-vindo!",
-			"subtitle": "Acesse sua conta para gerenciar suas dívidas",
+			"title": "Entrar",
 			"email": "E-mail",
 			"password": "Senha",
 			"submit": "Entrar",
 			"submitting": "Entrando...",
 			"noAccount": "Não tem conta?",
 			"signUpLink": "Cadastre-se aqui",
-			"error": "Erro ao entrar",
+			"error": "Não foi possível entrar. Tente de novo.",
 			"tooManyAttempts": "Demasiadas tentativas falhadas. Aguarda {seconds}s antes de tentar novamente.",
 			"forgotLink": "Esqueceste-te da palavra-passe?",
 			"invalidCredentials": "O e-mail ou a palavra-passe não estão corretos.",
 			"rateLimited": "Demasiadas tentativas. Espera uns minutos e tenta de novo."
 		},
 		"register": {
-			"title": "Criar Conta",
-			"subtitle": "Junte-se para ter controle sobre suas finanças",
+			"title": "Criar conta",
 			"name": "Nome",
 			"nameOptional": "opcional",
 			"email": "E-mail",
 			"password": "Senha",
-			"confirmPassword": "Confirmar Senha",
-			"submit": "Criar Conta",
+			"confirmPassword": "Confirmar senha",
+			"submit": "Criar conta",
 			"submitting": "Criando conta...",
 			"hasAccount": "Já tem conta?",
 			"signInLink": "Entre",
-			"error": "Erro ao cadastrar-se",
+			"error": "Não foi possível criar a conta. Tente de novo.",
 			"passwordMismatch": "As senhas não coincidem"
 		},
 		"logout": "Sair",
 		"loginButton": "Entrar",
-		"loginRegisterButton": "Entrar / Cadastro",
 		"restricted": {
-			"title": "Acesso Restrito",
+			"title": "Acesso restrito",
 			"message": "Você deve entrar para acessar esta página."
 		},
 		"welcome": {
-			"title": "Bem-vindo ao Debt Detox!",
-			"message": "Tenha controle sobre seus compromissos financeiros. Entre para começar a gerenciar suas dívidas e empréstimos."
+			"title": "Bem-vindo ao Debt Detox"
 		},
 		"session": {
 			"expired": "Sua sessão expirou. Por favor, entre novamente.",
-			"checking": "Verificando sessão...",
-			"invalid": "Sessão inválida",
 			"close": "Fechar"
 		},
 		"forgot": {
@@ -312,8 +284,12 @@
 		"hero": {
 			"tagline": "Controle dívidas, empréstimos e parcelas",
 			"subtitle": "Organize as suas dívidas, pagamentos e progresso num só lugar.",
-			"features": "Gratuito • Sem taxas ocultas • Seus dados permanecem privados",
-			"simulate": "Simular um financiamento"
+			"simulate": "Simular um financiamento",
+			"points": {
+				"free": "Gratuito",
+				"noFees": "Sem taxas ocultas",
+				"private": "Seus dados permanecem privados"
+			}
 		},
 		"features": {
 			"heading": "Principais funcionalidades",
@@ -347,8 +323,7 @@
 			"subtitle": "Junte-se a milhares de pessoas tomando controle de seu futuro financeiro"
 		},
 		"demo": {
-			"title": "Visualização Interativa",
-			"subtitle": "Experimente o painel atualizado com dados de exemplo: filtre, ordene e abra uma dívida.",
+			"title": "Visualização interativa",
 			"readOnly": "Esta é uma demonstração. Crie uma conta para gerir as suas dívidas.",
 			"sample": {
 				"laptop": {
@@ -378,26 +353,27 @@
 		"cancel": "Cancelar",
 		"delete": "Eliminar",
 		"edit": "Editar",
-		"back": "Voltar"
+		"back": "Voltar",
+		"close": "Fechar",
+		"noData": "Sem dados"
 	},
 	"debt": {
 		"create": {
-			"title": "Novo Financiamento",
-			"name": "Nome do Produto",
-			"namePlaceholder": "Ex: Empréstimo Hipotecário",
-			"entity": "Entidade Financeira",
+			"title": "Nova dívida",
+			"name": "Nome do produto",
+			"namePlaceholder": "Ex: Empréstimo hipotecário",
+			"entity": "Entidade financeira",
 			"entityPlaceholder": "Ex: Banco Santander",
-			"downPayment": "Entrada/Pagamento Inicial (opcional)",
-			"firstPaymentDate": "Data da Primeira Prestação",
-			"finalPaymentDate": "Data da Última Prestação",
-			"monthlyAmount": "Valor Mensal",
-			"numberOfPayments": "Número de Prestações",
-			"finalPayment": "Valor da Última Prestação (opcional)",
-			"submit": "Criar Financiamento",
+			"downPayment": "Entrada / pagamento inicial (opcional)",
+			"firstPaymentDate": "Data da primeira prestação",
+			"finalPaymentDate": "Data da última prestação",
+			"monthlyAmount": "Valor mensal",
+			"numberOfPayments": "Número de prestações",
+			"finalPayment": "Valor da última prestação (opcional)",
+			"submit": "Criar dívida",
 			"submitting": "Criando...",
-			"success": "Financiamento criado com sucesso!",
-			"error": "Erro ao criar o financiamento",
-			"shared": "Financiamento partilhado",
+			"error": "Não foi possível criar a dívida. Tente de novo.",
+			"shared": "Dívida partilhada",
 			"sharedDescription": "Apenas 50% da prestação será incluída no seu total mensal.",
 			"financing": {
 				"title": "Dados financeiros (opcional)",
@@ -417,43 +393,40 @@
 			"badge": "Partilhado"
 		},
 		"edit": {
-			"title": "Editar Financiamento",
-			"submit": "Guardar Alterações",
+			"title": "Editar dívida",
+			"submit": "Guardar alterações",
 			"submitting": "Guardando...",
-			"success": "Financiamento atualizado com sucesso!",
-			"error": "Erro ao atualizar o financiamento",
+			"error": "Não foi possível guardar as alterações da dívida. Tente de novo.",
 			"correctTotal": "Corrigir também o valor total",
 			"correctTotalDescription": "Deixa marcado se os dados estavam errados. Desmarca se as prestações mudaram mas continuas a dever o mesmo."
 		},
 		"delete": {
-			"title": "Eliminar Financiamento",
-			"confirmation": "Tem certeza de que deseja eliminar este financiamento?",
-			"description": "O financiamento \"{name}\" e todos os seus dados associados serão eliminados permanentemente.",
+			"title": "Eliminar dívida",
+			"description": "A dívida \"{name}\" e todos os seus dados associados serão eliminados permanentemente.",
 			"warning": "Esta ação não pode ser desfeita.",
 			"confirm": "Sim, eliminar",
 			"cancel": "Cancelar",
-			"success": "Financiamento eliminado com sucesso!",
-			"error": "Erro ao eliminar o financiamento"
+			"error": "Não foi possível eliminar a dívida. Tente de novo."
 		},
 		"complete": {
-			"title": "Concluir Financiamento",
-			"confirmMessage": "Tem certeza de que deseja concluir o financiamento de \"{name}\" com {entity}?",
+			"title": "Concluir dívida",
+			"confirmMessage": "Tem certeza de que deseja concluir a dívida \"{name}\" com {entity}?",
 			"remainingAmount": "Valor pendente que será registrado como último pagamento:",
 			"finalPaymentNote": "Será criado automaticamente um pagamento final com este valor e a dívida será marcada como concluída.",
 			"confirm": "Concluir",
-			"success": "Financiamento concluído com sucesso"
+			"error": "Não foi possível concluir a dívida. Tente de novo."
 		},
 		"extraPayment": {
-			"title": "Adicionar Pagamento Personalizado",
+			"title": "Adicionar pagamento extra",
 			"amountLabel": "Valor do pagamento extra",
 			"amountPlaceholder": "0.00",
 			"description": "Reduz o saldo pendente sem marcar prestações como pagas",
 			"maxAmount": "Máximo: {amount}",
 			"exceedsMaxAmount": "O valor não pode exceder o saldo pendente ({maxAmount})",
 			"noRemainingAmount": "Não há saldo pendente. A dívida já está completamente paga.",
-			"confirm": "Adicionar Pagamento",
+			"confirm": "Adicionar pagamento",
 			"invalidAmount": "Por favor, insira um valor válido",
-			"error": "Erro ao adicionar o pagamento extra",
+			"error": "Não foi possível adicionar o pagamento extra. Tente de novo.",
 			"success": "Pagamento extra adicionado com sucesso",
 			"strategyLabel": "O que pretende fazer com as prestações?",
 			"strategyNone": "Apenas registar o pagamento",
@@ -467,13 +440,14 @@
 		},
 		"historicalPayments": {
 			"title": "Prestações anteriores",
-			"description": "Este financiamento tem {count} {count, plural, =1 {prestação} other {prestações}} de meses anteriores num total de {amount}. Deseja marcá-las como pagas?",
+			"description": "Esta dívida tem {count} {count, plural, =1 {prestação} other {prestações}} de meses anteriores num total de {amount}. Deseja marcá-las como pagas?",
 			"confirm": "Marcar {count} {count, plural, =1 {prestação} other {prestações}} como pagas",
-			"skip": "Não, vou marcá-las eu"
+			"skip": "Não, vou marcá-las eu",
+			"error": "Não foi possível marcar as prestações anteriores. Tente de novo."
 		},
 		"reactivate": {
-			"title": "Reativar financiamento",
-			"description": "Este financiamento está marcado como concluído. Se desmarcar um pagamento, voltará a estar em progresso. Deseja continuar?",
+			"title": "Reativar dívida",
+			"description": "Esta dívida está marcada como concluída. Se desmarcar um pagamento, voltará a estar em progresso. Deseja continuar?",
 			"confirm": "Sim, reativar",
 			"cancel": "Cancelar"
 		},
@@ -481,43 +455,29 @@
 	},
 	"profile": {
 		"groups": {
-			"personal": "Dados pessoais",
 			"preferences": "Preferências",
 			"security": "Segurança",
 			"account": "Dados e conta"
 		},
 		"edit": "Editar",
-		"title": "Perfil de Utilizador",
-		"subtitle": "Gerencie as configurações da sua conta",
-		"profileInfo": "Informações do Perfil",
+		"title": "Perfil de utilizador",
 		"name": "Nome",
 		"email": "E-mail",
 		"password": "Senha",
 		"currency": "Moeda",
-		"editCurrency": "Editar Moeda",
-		"noName": "Sem nome definido",
-		"editProfile": "Editar Perfil",
 		"namePlaceholder": "Insira seu nome",
 		"emailPlaceholder": "Insira seu e-mail",
 		"save": "Guardar",
 		"cancel": "Cancelar",
-		"changePassword": "Alterar Senha",
-		"resetPassword": "Redefinir Senha",
-		"currentPassword": "Senha Atual",
-		"newPassword": "Nova Senha",
-		"confirmPassword": "Confirmar Nova Senha",
-		"passwordDescription": "Altere sua senha atual",
-		"profileUpdated": "Perfil atualizado com sucesso!",
-		"updateError": "Erro ao atualizar o perfil",
-		"passwordChanged": "Senha alterada com sucesso!",
+		"changePassword": "Alterar senha",
+		"currentPassword": "Senha atual",
+		"newPassword": "Nova senha",
+		"confirmPassword": "Confirmar nova senha",
+		"updateError": "Não foi possível guardar as alterações do perfil. Tente de novo.",
+		"passwordChanged": "Senha alterada com sucesso",
 		"passwordError": "Erro ao alterar a senha",
 		"passwordMismatch": "As senhas não coincidem",
-		"currencyUpdated": "Moeda atualizada com sucesso!",
-		"currencyError": "Erro ao atualizar a moeda",
-		"amountFormat": "Formato dos valores",
-		"editAmountFormat": "Editar formato",
-		"amountFormatUpdated": "Formato dos valores atualizado!",
-		"amountFormatError": "Erro ao atualizar o formato dos valores",
+		"amountFormat": "Mostrar casas decimais",
 		"numberFormat": "Separadores",
 		"amountFormatPreview": "Pré-visualização",
 		"numberFormatOptions": {
@@ -525,18 +485,7 @@
 			"comma_decimal": "1.234,56",
 			"dot_decimal": "1,234.56"
 		},
-		"amountFormatOptions": {
-			"automatic": "Casas decimais automáticas",
-			"two_decimals": "Sempre duas casas decimais",
-			"no_decimals": "Sem casas decimais"
-		},
-		"editName": "Editar Nome",
-		"notLoggedIn": "Você não entrou",
-		"loginRequired": "Por favor, entre para ver seu perfil",
-		"memberSince": "Membro desde {date}",
 		"shareProfile": "Partilhar",
-		"saved": "Guardado",
-		"autosaveHint": "guardado automaticamente",
 		"numberFormatShort": "Idioma",
 		"change": "Alterar",
 		"changeEmail": "Alterar email",
@@ -547,13 +496,13 @@
 		"exportData": "Exportar as minhas dívidas",
 		"exportDescription": "Descarrega as tuas dívidas e pagamentos",
 		"exportError": "Não foi possível exportar os teus dados",
-		"signOut": "Sair",
 		"delete": "Eliminar",
 		"deleteAccount": "Eliminar conta",
 		"deleteAccountDescription": "Apaga permanentemente as tuas dívidas, pagamentos e dados",
 		"deleteAccountConfirmTitle": "Eliminar a tua conta?",
 		"deleteAccountConfirmText": "Não pode ser desfeito. Escreve {email} para confirmar.",
-		"deleteAccountError": "Não foi possível eliminar a conta"
+		"deleteAccountError": "Não foi possível eliminar a conta",
+		"session": "Sessão"
 	},
 	"theme": {
 		"light": "Claro",
@@ -565,30 +514,21 @@
 		"completed": "Concluída",
 		"pendingStart": "Pendente de início",
 		"monthlyPaid": "Mensalidade paga",
-		"payInstallment": "Pagar prestação",
 		"markAsPaid": "Marcar como paga",
 		"nextPayment": "Próxima prestação",
 		"overdue": "{count, plural, =1 {# vencida} other {# vencidas}}",
-		"nothingDue": "Nada a pagar este mês"
+		"nothingDue": "Nada a pagar este mês",
+		"dueOn": "Vence em {date}"
 	},
 	"debtDetail": {
-		"title": "Detalhe da Dívida",
 		"fullyPaidAlert": {
-			"title": "Financiamento completamente pago!",
-			"description": "Você pagou o valor total. Marque o financiamento como concluído para finalizar.",
-			"completeButton": "Concluir Agora"
+			"title": "Dívida completamente paga",
+			"description": "Você pagou o valor total. Marque a dívida como concluída para finalizar.",
+			"completeButton": "Concluir agora"
 		},
 		"notFound": {
-			"title": "Financiamento não encontrado",
-			"description": "Não foi possível encontrar o financiamento solicitado.",
-			"backButton": "Voltar"
-		},
-		"navigation": {
-			"back": "Voltar"
-		},
-		"actions": {
-			"edit": "Editar",
-			"delete": "Eliminar"
+			"title": "Dívida não encontrada",
+			"description": "Não foi possível encontrar a dívida solicitada."
 		},
 		"status": {
 			"completed": "Concluído"
@@ -606,8 +546,8 @@
 			"months": "meses"
 		},
 		"dates": {
-			"firstPayment": "Primeira Prestação",
-			"lastPayment": "Última Prestação"
+			"firstPayment": "Primeira prestação",
+			"lastPayment": "Última prestação"
 		},
 		"simulator": {
 			"title": "Simulador «e se…?»",
@@ -616,7 +556,7 @@
 			"reduceInstallments": "Menos prestações",
 			"reduceAmount": "Prestação mais baixa",
 			"installmentsLeft": "{count, plural, =1 {# prestação restante} other {# prestações restantes}}",
-			"perMonth": "/mês",
+			"perMonth": " / mês",
 			"monthlyExtra": "Extra todos os meses",
 			"payoffIn": "Liquidada em {count, plural, =1 {# mês} other {# meses}} ({date})",
 			"monthsSaved": "{count, plural, =1 {# mês} other {# meses}} antes do previsto",
@@ -632,7 +572,7 @@
 			"saved": "Poupado",
 			"targetDate": "Data objetivo",
 			"progress": "Progresso",
-			"reached": "Objetivo alcançado!",
+			"reached": "Objetivo alcançado",
 			"monthlyNeeded": "Poupança mensal necessária",
 			"stillToSave": "Falta poupar",
 			"monthsLeft": "{count, plural, =0 {Vence este mês} =1 {Falta # mês} other {Faltam # meses}}"
@@ -660,24 +600,23 @@
 		}
 	},
 	"paymentsList": {
-		"title": "Listagem de Pagamentos",
+		"title": "Listagem de pagamentos",
 		"extraPaymentsTitle": "Pagamentos extra",
-		"extraPaymentsTotalLabel": "Total pagamentos extras",
-		"extraPayment": "pagamento extra",
-		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagamento extra)} other {(+ # pagamentos extras)}}",
+		"hasExtraPayments": "{count, plural, =1 {1 pagamento extra} other {# pagamentos extras}}",
 		"headers": {
 			"period": "Período",
 			"status": "Estado",
-			"plannedAmount": "Valor Planeado",
-			"actualAmount": "Valor Real",
-			"paymentDate": "Data de Pagamento",
-			"actions": "Ações"
+			"plannedAmount": "Valor planeado",
+			"actualAmount": "Valor real",
+			"paymentDate": "Data de pagamento",
+			"actions": "Ações",
+			"amount": "Valor"
 		},
 		"statusPaid": "Pago",
 		"statusOverdue": "Vencido",
 		"statusPending": "Pendente",
 		"totalLabel": "Total",
-		"noPayments": "Não há pagamentos registrados para este financiamento.",
+		"noPayments": "Não há pagamentos registrados para esta dívida.",
 		"actions": {
 			"editAmount": "Editar valor",
 			"deleteExtra": "Eliminar pagamento extra",
@@ -688,26 +627,25 @@
 		},
 		"statusSettled": "Saldada",
 		"finalPayment": "Prestação final",
-		"planNotRestored": "Pagamento extra eliminado. O plano tinha sido editado depois, por isso as prestações atuais mantêm-se."
+		"planNotRestored": "Pagamento extra eliminado. O plano tinha sido editado depois, por isso as prestações atuais mantêm-se.",
+		"showAll": "Ver as {count} prestações",
+		"showLess": "Ver menos"
 	},
 	"debtProgress": {
-		"paymentsLabel": "Prestações"
+		"installments": "{paid} de {total} prestações"
 	},
 	"error": {
 		"title": "Algo correu mal",
 		"description": "Ocorreu um erro inesperado.",
 		"retry": "Tentar novamente",
 		"backHome": "Voltar ao início",
-		"debtNotLoaded": "Não foi possível carregar o financiamento.",
+		"debtNotLoaded": "Não foi possível carregar a dívida.",
 		"back": "Voltar"
 	},
 	"share": {
 		"title": "Partilhar",
-		"description": "Gere um link temporário para partilhar o progresso deste financiamento.",
 		"visibleFields": "Campos visíveis",
 		"fields": {
-			"name": "Nome do produto",
-			"progress": "Progresso (sempre visível)",
 			"entity": "Entidade financeira",
 			"amounts": "Valores e quantidades",
 			"dates": "Datas de pagamento"
@@ -720,15 +658,13 @@
 			"never": "Nunca"
 		},
 		"generate": "Gerar link",
-		"error": "Erro ao gerar o link",
 		"activeLinks": "Links ativos",
 		"expiresAt": "Expira:",
 		"neverExpires": "Nunca expira",
 		"revoke": "Revogar",
 		"metaTitle": "Vista partilhada",
-		"ogDebtTitle": "Partilharam um financiamento consigo",
-		"ogProfileTitle": "Partilharam um resumo de financiamentos consigo",
-		"sharedWithBrand": "Partilhado com Debt Detox",
+		"ogDebtTitle": "Partilharam uma dívida consigo",
+		"ogProfileTitle": "Partilharam um resumo de dívidas consigo",
 		"expired": {
 			"title": "Link expirado",
 			"description": "Este link expirou ou já não é válido. Peça ao proprietário para gerar um novo."
@@ -739,7 +675,7 @@
 		},
 		"debt": {
 			"remainingToPay": "Por pagar",
-			"installmentsProgress": "Prestações: {paid}/{total}",
+			"installmentsProgress": "{paid} de {total} prestações",
 			"paid": "Pago",
 			"structure": "Condições",
 			"downPayment": "Entrada",
@@ -755,74 +691,56 @@
 			"overdueShort": "Vencido",
 			"pendingShort": "Pendente",
 			"customPayments": "Pagamentos extra",
-			"totalExtraPayments": "Total de pagamentos extra: {amount}",
 			"period": "Período",
 			"status": "Estado",
 			"plannedAmount": "Montante planeado",
 			"actualAmount": "Montante real",
 			"paymentDate": "Data de pagamento",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamentos extra}})",
-			"settledShort": "Saldada"
+			"settledShort": "Saldada",
+			"progress": "Progresso",
+			"showAll": "Ver as {count} prestações",
+			"showLess": "Ver menos"
 		},
 		"profile": {
 			"titleFallback": "Resumo financeiro",
-			"activeSummary": "{count, plural, =0 {Sem financiamentos ativos} =1 {# financiamento ativo} other {# financiamentos ativos}}",
+			"activeSummary": "{count, plural, =0 {Sem dívidas ativas} =1 {# dívida ativa} other {# dívidas ativas}}",
 			"completedSummary": "{count, plural, =1 {# concluído} other {# concluídos}}",
 			"globalProgress": "Progresso global",
-			"averageProgressDescription": "Progresso médio de todos os financiamentos ativos",
 			"pendingDebt": "Dívida pendente",
 			"monthlyPayment": "Pagamento mensal",
 			"totalPaid": "Total pago",
 			"originalDebt": "Dívida original",
 			"active": "Ativos",
 			"completed": "Concluídos",
-			"completedBannerTitle": "{count, plural, =1 {# financiamento concluído} other {# financiamentos concluídos}}",
+			"completedBannerTitle": "{count, plural, =1 {# dívida concluída} other {# dívidas concluídas}}",
 			"totalLiquidated": "Total liquidado: {amount}",
-			"activeFinancing": "Financiamentos ativos",
-			"completedFinancing": "Concluídos",
+			"activeFinancing": "Dívidas ativas",
+			"completedFinancing": "Concluídas",
 			"pendingShort": "pendente",
 			"perMonth": "{amount}/mês",
-			"installmentsProgress": "{paid}/{total} prestações"
-		}
+			"installmentsProgress": "{paid} de {total} prestações"
+		},
+		"copy": "Copiar",
+		"copied": "Copiado",
+		"alwaysVisible": "O nome e o progresso estão sempre visíveis."
 	},
 	"shareProfile": {
-		"title": "Compartilhar Resumo",
+		"title": "Compartilhar resumo",
 		"button": "Compartilhar",
-		"description": "Gere um link temporário para compartilhar seu resumo financeiro global.",
-		"visibleFields": "Campos visíveis",
 		"fields": {
-			"stats": "Estatísticas gerais (sempre visível)",
-			"progress": "Progresso global (sempre visível)",
-			"debtList": "Lista de financiamentos",
+			"debtList": "Lista de dívidas",
 			"amounts": "Valores e quantidades",
-			"completed": "Financiamentos concluídos"
+			"completed": "Dívidas concluídas"
 		},
-		"error": "Erro ao gerar o link"
+		"alwaysVisible": "O número de dívidas e o progresso global estão sempre visíveis."
 	},
 	"toast": {
-		"debtCreated": "Financiamento criado com sucesso",
-		"debtUpdated": "Financiamento atualizado com sucesso",
-		"debtDeleted": "Financiamento eliminado com sucesso",
-		"debtCompleted": "Financiamento concluído com sucesso",
-		"debtReactivated": "Financiamento reativado com sucesso",
-		"extraPaymentAdded": "Pagamento extra adicionado com sucesso",
 		"extraPaymentDeleteOrder": "Elimine primeiro os pagamentos extra mais recentes que alteraram o plano",
-		"historicalPaymentsMarked": "Prestações históricas marcadas como pagas",
-		"linkGenerated": "Link de partilha gerado",
-		"linkCopied": "Link copiado para a área de transferência",
-		"linkRevoked": "Link revogado",
-		"profileUpdated": "Perfil atualizado com sucesso",
-		"passwordChanged": "Senha alterada com sucesso",
-		"currencyUpdated": "Moeda atualizada com sucesso",
-		"loginSuccess": "Bem-vindo de volta!",
-		"registerSuccess": "Conta criada com sucesso!",
-		"logoutSuccess": "Sessão terminada com sucesso",
-		"sessionExpired": "Sua sessão expirou. Por favor, entre novamente.",
-		"paymentMarkedPaid": "Pagamento marcado como pago",
-		"paymentMarkedUnpaid": "Pagamento desmarcado",
-		"genericError": "Algo correu mal. Por favor, tente novamente.",
-		"networkError": "Erro de conexão. Verifique sua internet.",
-		"clipboardError": "Não foi possível copiar para a área de transferência"
+		"clipboardError": "Não foi possível copiar para a área de transferência",
+		"markPaidError": "Não foi possível marcar a prestação como paga. Tente de novo.",
+		"paymentUpdateError": "Não foi possível guardar a alteração do pagamento. Tente de novo.",
+		"shareLinkError": "Não foi possível criar o link. Tente de novo.",
+		"revokeLinkError": "Não foi possível revogar o link. Continua ativo."
 	},
 	"validation": {
 		"required": "Este campo é obrigatório",
@@ -839,13 +757,13 @@
 	},
 	"emptyStates": {
 		"active": {
-			"title": "Você não tem financiamentos ativos",
-			"description": "Todos os seus financiamentos estão concluídos ou você não tem nenhum registrado",
-			"buttonText": "Adicionar Financiamento"
+			"title": "Você não tem dívidas ativas",
+			"description": "Todas as suas dívidas estão concluídas ou você não tem nenhuma registrada",
+			"buttonText": "Adicionar dívida"
 		},
 		"completed": {
-			"title": "Você não tem financiamentos concluídos",
-			"description": "Ainda não concluiu nenhum financiamento"
+			"title": "Você não tem dívidas concluídas",
+			"description": "Ainda não concluiu nenhuma dívida"
 		}
 	},
 	"export": {
@@ -898,21 +816,19 @@
 		},
 		"evolution": {
 			"title": "Evolução da dívida",
-			"subtitle": "Saldo pendente no fim de cada mês, real e projetado segundo o plano",
 			"actual": "Real",
 			"projected": "Projetado",
 			"showTable": "Ver como tabela",
 			"month": "Mês",
 			"remaining": "Pendente",
 			"newDebt": "Nova dívida",
-			"range1y": "1A",
-			"range3y": "3A",
+			"range1y": "1 ano",
+			"range3y": "3 anos",
 			"rangeAll": "Tudo",
 			"newDebtNames": "Nova: {names}"
 		},
 		"load": {
 			"title": "Próximos pagamentos",
-			"subtitle": "O que vais pagar em cada mês segundo o plano",
 			"relief": "A partir de {date} pagas menos {amount} por mês",
 			"empty": "Sem pagamentos próximos.",
 			"showTable": "Ver como tabela",
@@ -921,7 +837,6 @@
 		},
 		"breakdown": {
 			"title": "Onde está a tua dívida",
-			"subtitle": "Saldo em dívida e peso no total",
 			"debt": "Dívida",
 			"entity": "Entidade",
 			"noEntity": "Sem entidade",
@@ -940,7 +855,6 @@
 		"metaTitle": "Simulador de créditos e financiamentos",
 		"subtitle": "Compare ofertas de crédito antes de assinar: prestação, juros, TAEG e custo real.",
 		"addScenario": "Adicionar cenário",
-		"maxScenarios": "Máximo de {max} cenários",
 		"defaultName": "Cenário {number}",
 		"name": "Nome do cenário",
 		"duplicate": "Duplicar",
@@ -958,7 +872,7 @@
 		"invalid": "Revê os dados: o montante financiado e o prazo devem ser maiores que 0.",
 		"results": {
 			"monthly": "Prestação mensal",
-			"monthlyDetail": "{months} prestações · {total} no total",
+			"monthlyDetail": "{months} prestações, {total} no total",
 			"financed": "Montante financiado",
 			"months": "Nº de prestações",
 			"interest": "Juros",
@@ -970,21 +884,18 @@
 		},
 		"comparison": {
 			"title": "Comparação",
-			"subtitle": "A melhor opção de cada linha aparece destacada.",
 			"best": "Melhor opção"
 		},
 		"charts": {
 			"balanceTitle": "Capital em dívida",
-			"balanceSubtitle": "Como a dívida desce mês a mês em cada cenário.",
 			"monthTick": "M{month}",
 			"monthLabel": "Mês {month}",
 			"costTitle": "Quanto pagas realmente?",
-			"costSubtitle": "Decomposição do total: entrada, capital, juros e comissões.",
 			"downPayment": "Entrada",
 			"capital": "Capital",
 			"interest": "Juros",
 			"fee": "Comissões",
-			"interestShare": "Custa-te {amount} ({percent} % do financiado)"
+			"interestShare": "Custa-te {amount} ({percent} do financiado)"
 		},
 		"schedule": {
 			"title": "Plano de amortização"
@@ -999,7 +910,7 @@
 				"balance": "Em dívida"
 			}
 		},
-		"createDebt": "Criar financiamento com estes dados",
+		"createDebt": "Criar dívida com estes dados",
 		"disclaimer": "Simulação indicativa com amortização francesa a taxa fixa. As condições reais são definidas por cada entidade."
 	},
 	"upcoming": {
@@ -1015,17 +926,18 @@
 		"cancel": "Cancelar",
 		"markOne": "Marcar como pago: {name}",
 		"showAll": "Ver os {count}",
-		"showLess": "Ver menos"
+		"showLess": "Ver menos",
+		"markPaid": "Marcar como paga"
 	},
 	"strategy": {
 		"title": "Plano para sair das dívidas",
-		"subtitle": "Compara a ordem em que liquidar os teus financiamentos e quando acabarias.",
-		"empty": "Não tens financiamentos com pagamentos pendentes.",
-		"backToDashboard": "Voltar ao dashboard",
+		"subtitle": "Compara a ordem em que liquidar as tuas dívidas e quando acabarias.",
+		"empty": "Não tens dívidas com pagamentos pendentes.",
+		"backToDashboard": "Voltar ao painel",
 		"extra": "Extra que podes pagar por mês",
-		"rollover": "Ao liquidar um financiamento, a sua prestação passa a pagar o seguinte.",
+		"rollover": "Ao liquidar uma dívida, a sua prestação passa a pagar a seguinte.",
 		"baseline": "Com as prestações atuais, acabas em {date}",
-		"interest": "juros por pagar",
+		"interest": "Juros por pagar",
 		"monthsSaved": "{count, plural, =0 {Mesmo prazo que agora} =1 {1 mês antes} other {# meses antes}}",
 		"interestSaved": "Poupança em juros",
 		"order": "Ordem em que são liquidados",
@@ -1037,13 +949,13 @@
 			"title": "Avalanche",
 			"description": "Primeiro a de juro mais alto: pagas menos juros."
 		},
-		"withoutRate": "{count, plural, =1 {# financiamento sem taxa nem montante financiado é calculado sem juros.} other {# financiamentos sem taxa nem montante financiado são calculados sem juros.}}",
+		"withoutRate": "{count, plural, =1 {# dívida sem taxa nem montante financiado é calculada sem juros.} other {# dívidas sem taxa nem montante financiado são calculadas sem juros.}}",
 		"disclaimer": "Estimativa com taxa fixa e sem comissões de amortização antecipada."
 	},
 	"importDebts": {
 		"button": "Importar",
-		"title": "Importar financiamentos de CSV",
-		"description": "Um financiamento por linha. Descarrega o modelo, preenche-o na folha de cálculo e guarda-o como CSV. Datas: AAAA-MM-DD ou DD/MM/AAAA.",
+		"title": "Importar dívidas de CSV",
+		"description": "Uma dívida por linha. Descarrega o modelo, preenche-o na folha de cálculo e guarda-o como CSV. Datas: AAAA-MM-DD ou DD/MM/AAAA.",
 		"template": "Descarregar modelo",
 		"templateName": "modelo-debt-detox",
 		"file": "Ficheiro CSV",
@@ -1056,10 +968,10 @@
 		"markHistory": "Marcar como pagas as prestações de meses anteriores",
 		"cancel": "Cancelar",
 		"submit": "Importar ({count})",
-		"done": "{count, plural, =1 {# financiamento importado} other {# financiamentos importados}}",
+		"done": "{count, plural, =1 {# dívida importada} other {# dívidas importadas}}",
 		"errors": {
 			"unreadable": "Não foi possível ler o ficheiro. Tem de ser um CSV com menos de 1 MB.",
-			"empty": "O ficheiro não tem nenhum financiamento.",
+			"empty": "O ficheiro não tem nenhuma dívida.",
 			"tooMany": "Podem importar-se no máximo {max} linhas de cada vez.",
 			"missingColumns": "Faltam colunas: {columns}",
 			"failed": "A importação falhou e nada foi guardado. Tenta de novo."

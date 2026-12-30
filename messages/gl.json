@@ -1,26 +1,21 @@
 {
 	"collaboration": {
 		"title": "Compartir cunha persoa",
-		"invitations": "Invitacións a financiamentos",
-		"acceptHelp": "Ao aceptar verás o financiamento e todo o seu historial. Todos poderedes rexistrar e corrixir cotas; o creador xestionará as condicións, o reparto e o acceso.",
-		"from": "Invitación de {name} · a túa parte: {percent} %",
+		"invitations": "Invitacións a débedas",
+		"acceptHelp": "Ao aceptar verás a débeda e todo o seu historial. Todos poderedes rexistrar e corrixir cotas; o creador xestionará as condicións, o reparto e o acceso.",
+		"from": "Invitación de {name}. A túa parte: {percent} %",
 		"accept": "Aceptar",
 		"reject": "Rexeitar",
-		"accepted": "Invitación aceptada",
-		"rejected": "Invitación rexeitada",
 		"with": "Compartido con {name}",
 		"member": "Participante",
-		"paymentHelp": "Os importes do detalle son os totais do financiamento. Marcar unha cota rexistra o pagamento completo á entidade para todos; non rexistra transferencias entre vós.",
+		"paymentHelp": "Os importes do detalle son os totais da débeda. Marcar unha cota rexistra o pagamento completo á entidade para todos; non rexistra transferencias entre vós.",
 		"removeHelp": "Esta persoa perderá o acceso e a súa porcentaxe pasará a ti. Conservaranse os pagamentos e quen os rexistrou.",
 		"remove": "Retirar o acceso",
 		"cancel": "Cancelar",
-		"pending": "Invitación pendente para {name} · caduca o {date}",
+		"pending": "Invitación pendente para {name}. Caduca o {date}",
 		"cancelInvitation": "Cancelar a invitación",
 		"email": "Correo da outra persoa",
 		"optionalEmail": "Invitar outra persoa (opcional)",
-		"invite": "Invitar ao 50 %",
-		"sent": "Invitación enviada",
-		"inviteError": "Non se puido invitar. Comproba que o correo non é o teu e que non hai unha invitación pendente.",
 		"actionError": "Non se puido realizar a acción. Actualiza e téntao de novo.",
 		"loadError": "Non se puideron cargar as invitacións.",
 		"yourRemaining": "O teu importe pendente",
@@ -39,8 +34,8 @@
 				"amount_changed": "corrixiu o importe da cota de {period}",
 				"extra_added": "engadiu un pagamento extra",
 				"extra_deleted": "eliminou un pagamento extra",
-				"debt_completed": "completou o financiamento",
-				"debt_reactivated": "reactivou o financiamento",
+				"debt_completed": "completou a débeda",
+				"debt_reactivated": "reactivou a débeda",
 				"debt_edited": "editou as condicións",
 				"historical_confirmed": "confirmou as cotas anteriores",
 				"split_changed": "cambiou o reparto da cota",
@@ -65,9 +60,9 @@
 			"incomesPrivate": "Os soldos non se gardan.",
 			"save": "Gardar o reparto",
 			"cancel": "Cancelar",
-			"saved": "Reparto gardado",
 			"error": "Non se puido gardar o reparto. Actualiza e téntao de novo."
-		}
+		},
+		"ofTotal": "de <amount></amount>"
 	},
 	"debtSort": {
 		"label": "Ordenar por",
@@ -109,17 +104,16 @@
 				"desc": "De maior a menor"
 			},
 			"name": {
-				"asc": "A–Z",
-				"desc": "Z–A"
+				"asc": "A a Z",
+				"desc": "Z a A"
 			}
 		}
 	},
 	"privacy": {
-		"title": "Privacidade dos importes",
 		"hide": "Ocultar os importes",
 		"show": "Amosar os importes",
 		"hiddenAmount": "Importe oculto",
-		"description": "Oculta os importes con puntos no resumo, nas débedas e nos pagamentos. Gárdase na túa conta e mantense entre dispositivos. Os campos de edición seguen visibles para poder revisalos.",
+		"description": "Vense puntos no canto de cifras en todos os teus dispositivos.",
 		"saveError": "Non se puido gardar a preferencia. Téntao de novo."
 	},
 	"nav": {
@@ -130,17 +124,7 @@
 		"strategy": "Plan de pagamento"
 	},
 	"dashboard": {
-		"title": "Os teus financiamentos",
-		"stats": {
-			"totalDebt": "Débeda total",
-			"monthlyPayment": "Pagamento mensual",
-			"completed": "Completados",
-			"averageProgress": "Progreso medio",
-			"activeDebts": "{count, plural, =0 {Sen débedas activas} =1 {# débeda activa} other {# débedas activas}}",
-			"monthlyTotal": "Total mensual",
-			"paidOff": "Débedas saldadas",
-			"ofAllDebts": "De todas as débedas"
-		},
+		"title": "As túas débedas",
 		"customize": {
 			"button": "Personalizar o resumo",
 			"addWidgets": "Engadir widgets",
@@ -154,7 +138,6 @@
 			"cancel": "Cancelar",
 			"save": "Gardar",
 			"close": "Pechar",
-			"saved": "Resumo actualizado",
 			"saveError": "Non se puido gardar a configuración",
 			"moveUp": "Subir {name}",
 			"moveDown": "Baixar {name}",
@@ -172,7 +155,7 @@
 			},
 			"completedDebts": {
 				"title": "Completados",
-				"catalogDescription": "Número de financiamentos rematados."
+				"catalogDescription": "Número de débedas rematadas."
 			},
 			"averageProgress": {
 				"title": "Progreso medio",
@@ -180,7 +163,7 @@
 			},
 			"originalDebt": {
 				"title": "Total financiado",
-				"catalogDescription": "Valor orixinal de todos os financiamentos."
+				"catalogDescription": "Valor orixinal de todas as débedas."
 			},
 			"totalPaid": {
 				"title": "Total pagado",
@@ -188,7 +171,7 @@
 			},
 			"activeDebts": {
 				"title": "Activos",
-				"catalogDescription": "Número de financiamentos aínda activos."
+				"catalogDescription": "Número de débedas aínda activas."
 			},
 			"paidThisMonth": {
 				"title": "Pagado este mes",
@@ -201,7 +184,7 @@
 			"nextCompletion": {
 				"title": "Próximo en completarse",
 				"empty": "Ningún",
-				"catalogDescription": "Financiamento que rematará primeiro."
+				"catalogDescription": "Débeda que rematará primeiro."
 			}
 		},
 		"tabs": {
@@ -215,21 +198,16 @@
 			"monthlyAmount": "Cota mensual",
 			"finalPayment": "Cota final",
 			"progress": "Progreso",
-			"status": {
-				"active": "Activo",
-				"completed": "Completado"
-			},
 			"actions": {
 				"label": "Accións",
 				"viewDetails": "Ver os detalles",
-				"recordPayment": "Rexistrar un pagamento",
 				"edit": "Editar",
 				"delete": "Eliminar",
-				"complete": "Completar o financiamento"
+				"complete": "Completar a débeda"
 			}
 		},
 		"empty": {
-			"title": "Non tes financiamentos rexistrados",
+			"title": "Non tes débedas rexistradas",
 			"description": "Engade a túa primeira débeda ou préstamo para comezar a facer o seguimento",
 			"addButton": "Engadir a primeira débeda"
 		}
@@ -241,15 +219,14 @@
 	},
 	"auth": {
 		"login": {
-			"title": "Benvido!",
-			"subtitle": "Accede á túa conta para xestionar as túas débedas",
+			"title": "Iniciar sesión",
 			"email": "Correo electrónico",
 			"password": "Contrasinal",
 			"submit": "Iniciar sesión",
 			"submitting": "Iniciando sesión...",
 			"noAccount": "Non tes conta?",
 			"signUpLink": "Rexístrate aquí",
-			"error": "Erro ao iniciar sesión",
+			"error": "Non se puido iniciar sesión. Téntao de novo.",
 			"tooManyAttempts": "Demasiados intentos fallidos. Agarda {seconds}s antes de tentalo de novo.",
 			"forgotLink": "Esqueciches o contrasinal?",
 			"invalidCredentials": "O correo ou o contrasinal non son correctos.",
@@ -257,7 +234,6 @@
 		},
 		"register": {
 			"title": "Crear unha conta",
-			"subtitle": "Únete para tomar o control das túas finanzas",
 			"name": "Nome",
 			"nameOptional": "opcional",
 			"email": "Correo electrónico",
@@ -267,24 +243,20 @@
 			"submitting": "Creando a conta...",
 			"hasAccount": "Xa tes conta?",
 			"signInLink": "Inicia sesión",
-			"error": "Erro ao rexistrarse",
+			"error": "Non se puido crear a conta. Téntao de novo.",
 			"passwordMismatch": "Os contrasinais non coinciden"
 		},
 		"logout": "Pechar sesión",
 		"loginButton": "Iniciar sesión",
-		"loginRegisterButton": "Iniciar sesión / Rexistro",
 		"restricted": {
 			"title": "Acceso restrinxido",
 			"message": "Debes iniciar sesión para acceder a esta páxina."
 		},
 		"welcome": {
-			"title": "Benvido a Debt Detox!",
-			"message": "Toma o control dos teus compromisos financeiros. Inicia sesión para comezar a xestionar as túas débedas e préstamos."
+			"title": "Benvido a Debt Detox"
 		},
 		"session": {
 			"expired": "A túa sesión caducou. Inicia sesión de novo.",
-			"checking": "Verificando a sesión...",
-			"invalid": "Sesión non válida",
 			"close": "Pechar"
 		},
 		"forgot": {
@@ -311,9 +283,13 @@
 	"landing": {
 		"hero": {
 			"tagline": "Controla débedas, préstamos e cotas",
-			"subtitle": "Organiza os teus financiamentos, pagamentos e progreso nun só lugar.",
-			"features": "Gratuíto • Sen tarifas ocultas • Os teus datos son privados",
-			"simulate": "Simular un financiamento"
+			"subtitle": "Organiza as túas débedas, pagamentos e progreso nun só lugar.",
+			"simulate": "Simular un financiamento",
+			"points": {
+				"free": "Gratuíto",
+				"noFees": "Sen tarifas ocultas",
+				"private": "Os teus datos son privados"
+			}
 		},
 		"features": {
 			"heading": "Características principais",
@@ -330,12 +306,12 @@
 				"description": "Adianta diñeiro e decide se reduces cotas ou o importe mensual."
 			},
 			"sortFilter": {
-				"title": "Atopa cada financiamento",
+				"title": "Atopa cada débeda",
 				"description": "Filtra por estado e ordena por pagamento pendente, importe, data ou progreso."
 			},
 			"monthlyPayments": {
 				"title": "Cotas ao día",
-				"description": "Marca a cota do mes e revisa o historial de pagamentos de cada financiamento."
+				"description": "Marca a cota do mes e revisa o historial de pagamentos de cada débeda."
 			},
 			"privacy": {
 				"title": "Privacidade nun toque",
@@ -344,12 +320,11 @@
 		},
 		"cta": {
 			"title": "Comezar gratis",
-			"subtitle": "Crea a túa conta gratuíta e comeza a organizar os teus financiamentos."
+			"subtitle": "Crea a túa conta gratuíta e comeza a organizar as túas débedas."
 		},
 		"demo": {
 			"title": "Vista previa interactiva",
-			"subtitle": "Proba o panel actualizado con datos de exemplo: filtra, ordena e abre un financiamento.",
-			"readOnly": "Isto é unha demo. Crea unha conta para xestionar os teus propios financiamentos.",
+			"readOnly": "Isto é unha demo. Crea unha conta para xestionar as túas propias débedas.",
 			"sample": {
 				"laptop": {
 					"name": "Portátil",
@@ -378,11 +353,13 @@
 		"cancel": "Cancelar",
 		"delete": "Eliminar",
 		"edit": "Editar",
-		"back": "Volver"
+		"back": "Volver",
+		"close": "Pechar",
+		"noData": "Sen datos"
 	},
 	"debt": {
 		"create": {
-			"title": "Novo financiamento",
+			"title": "Nova débeda",
 			"name": "Nome do produto",
 			"namePlaceholder": "Ex.: Préstamo hipotecario",
 			"entity": "Entidade financeira",
@@ -393,11 +370,10 @@
 			"monthlyAmount": "Importe mensual",
 			"numberOfPayments": "Número de cotas",
 			"finalPayment": "Importe da última cota (opcional)",
-			"submit": "Crear o financiamento",
+			"submit": "Crear a débeda",
 			"submitting": "Creando...",
-			"success": "Financiamento creado correctamente!",
-			"error": "Erro ao crear o financiamento",
-			"shared": "Financiamento compartido",
+			"error": "Non se puido crear a débeda. Téntao de novo.",
+			"shared": "Débeda compartida",
 			"sharedDescription": "Só se sumará o 50 % da cota ao total mensual que pagas.",
 			"financing": {
 				"title": "Datos financeiros (opcional)",
@@ -417,34 +393,31 @@
 			"badge": "Compartido"
 		},
 		"edit": {
-			"title": "Editar o financiamento",
+			"title": "Editar a débeda",
 			"submit": "Gardar os cambios",
 			"submitting": "Gardando...",
-			"success": "Financiamento actualizado correctamente!",
-			"error": "Erro ao actualizar o financiamento",
+			"error": "Non se puideron gardar os cambios da débeda. Téntao de novo.",
 			"correctTotal": "Corrixir tamén o importe total",
 			"correctTotalDescription": "Déixao marcado se os datos estaban mal. Desmárcao se cambiaron as cotas pero segues debendo o mesmo."
 		},
 		"delete": {
-			"title": "Eliminar o financiamento",
-			"confirmation": "Seguro que queres eliminar este financiamento?",
-			"description": "Eliminarase permanentemente o financiamento \"{name}\" e todos os seus datos asociados.",
+			"title": "Eliminar a débeda",
+			"description": "Eliminarase permanentemente a débeda \"{name}\" e todos os seus datos asociados.",
 			"warning": "Esta acción non se pode desfacer.",
 			"confirm": "Si, eliminar",
 			"cancel": "Cancelar",
-			"success": "Financiamento eliminado correctamente!",
-			"error": "Erro ao eliminar o financiamento"
+			"error": "Non se puido eliminar a débeda. Téntao de novo."
 		},
 		"complete": {
-			"title": "Completar o financiamento",
-			"confirmMessage": "Seguro que queres completar o financiamento de \"{name}\" con {entity}?",
+			"title": "Completar a débeda",
+			"confirmMessage": "Seguro que queres completar a débeda \"{name}\" con {entity}?",
 			"remainingAmount": "Importe pendente que se rexistrará como último pagamento:",
 			"finalPaymentNote": "Crearase automaticamente un pagamento final con este importe e a débeda marcarase como completada.",
 			"confirm": "Completar",
-			"success": "Financiamento completado correctamente"
+			"error": "Non se puido completar a débeda. Téntao de novo."
 		},
 		"extraPayment": {
-			"title": "Engadir un pagamento personalizado",
+			"title": "Engadir un pagamento extra",
 			"amountLabel": "Importe do pagamento extra",
 			"amountPlaceholder": "0.00",
 			"description": "Reduce o saldo pendente sen marcar cotas como pagadas",
@@ -453,7 +426,7 @@
 			"noRemainingAmount": "Non hai saldo pendente. A débeda xa está completamente pagada.",
 			"confirm": "Engadir o pagamento",
 			"invalidAmount": "Introduce un importe válido",
-			"error": "Erro ao engadir o pagamento extra",
+			"error": "Non se puido engadir o pagamento extra. Téntao de novo.",
 			"success": "Pagamento extra engadido correctamente",
 			"strategyLabel": "Que queres facer coas cotas?",
 			"strategyNone": "Só rexistrar a achega",
@@ -467,13 +440,14 @@
 		},
 		"historicalPayments": {
 			"title": "Cotas anteriores",
-			"description": "Este financiamento ten {count} {count, plural, =1 {cota} other {cotas}} de meses anteriores por un total de {amount}. Queres marcalas como pagadas?",
+			"description": "Esta débeda ten {count} {count, plural, =1 {cota} other {cotas}} de meses anteriores por un total de {amount}. Queres marcalas como pagadas?",
 			"confirm": "Marcar {count} {count, plural, =1 {cota} other {cotas}} como pagadas",
-			"skip": "Non, marcareinas eu"
+			"skip": "Non, marcareinas eu",
+			"error": "Non se puideron marcar as cotas anteriores. Téntao de novo."
 		},
 		"reactivate": {
-			"title": "Reactivar o financiamento",
-			"description": "Este financiamento está marcado como completado. Se desmarcas un pagamento, volverá estar en curso. Queres continuar?",
+			"title": "Reactivar a débeda",
+			"description": "Esta débeda está marcada como completada. Se desmarcas un pagamento, volverá estar en curso. Queres continuar?",
 			"confirm": "Si, reactivar",
 			"cancel": "Cancelar"
 		},
@@ -481,43 +455,29 @@
 	},
 	"profile": {
 		"groups": {
-			"personal": "Datos persoais",
 			"preferences": "Preferencias",
 			"security": "Seguridade",
 			"account": "Datos e conta"
 		},
 		"edit": "Editar",
 		"title": "Perfil de usuario",
-		"subtitle": "Xestiona a configuración da túa conta",
-		"profileInfo": "Información do perfil",
 		"name": "Nome",
 		"email": "Correo electrónico",
 		"password": "Contrasinal",
 		"currency": "Moeda",
-		"editCurrency": "Editar a moeda",
-		"noName": "Sen nome establecido",
-		"editProfile": "Editar o perfil",
 		"namePlaceholder": "Introduce o teu nome",
 		"emailPlaceholder": "Introduce o teu correo electrónico",
 		"save": "Gardar",
 		"cancel": "Cancelar",
 		"changePassword": "Cambiar o contrasinal",
-		"resetPassword": "Restablecer o contrasinal",
 		"currentPassword": "Contrasinal actual",
 		"newPassword": "Novo contrasinal",
 		"confirmPassword": "Confirmar o novo contrasinal",
-		"passwordDescription": "Cambia o teu contrasinal actual",
-		"profileUpdated": "Perfil actualizado correctamente!",
-		"updateError": "Erro ao actualizar o perfil",
-		"passwordChanged": "Contrasinal cambiado correctamente!",
+		"updateError": "Non se puideron gardar os cambios do perfil. Téntao de novo.",
+		"passwordChanged": "Contrasinal cambiado correctamente",
 		"passwordError": "Erro ao cambiar o contrasinal",
 		"passwordMismatch": "Os contrasinais non coinciden",
-		"currencyUpdated": "Moeda actualizada correctamente!",
-		"currencyError": "Erro ao actualizar a moeda",
-		"amountFormat": "Formato dos importes",
-		"editAmountFormat": "Editar o formato",
-		"amountFormatUpdated": "Formato dos importes actualizado!",
-		"amountFormatError": "Erro ao actualizar o formato dos importes",
+		"amountFormat": "Mostrar decimais",
 		"numberFormat": "Separadores",
 		"amountFormatPreview": "Vista previa",
 		"numberFormatOptions": {
@@ -525,18 +485,7 @@
 			"comma_decimal": "1.234,56",
 			"dot_decimal": "1,234.56"
 		},
-		"amountFormatOptions": {
-			"automatic": "Decimais automáticos",
-			"two_decimals": "Sempre dous decimais",
-			"no_decimals": "Sen decimais"
-		},
-		"editName": "Editar o nome",
-		"notLoggedIn": "Non iniciaches sesión",
-		"loginRequired": "Inicia sesión para ver o teu perfil",
-		"memberSince": "Membro desde {date}",
 		"shareProfile": "Compartir",
-		"saved": "Gardado",
-		"autosaveHint": "gárdase ao cambiar",
 		"numberFormatShort": "Idioma",
 		"change": "Cambiar",
 		"changeEmail": "Cambiar o correo electrónico",
@@ -547,13 +496,13 @@
 		"exportData": "Exportar as miñas débedas",
 		"exportDescription": "Descarga as túas débedas e pagamentos",
 		"exportError": "Non se puideron exportar os teus datos",
-		"signOut": "Saír",
 		"delete": "Eliminar",
 		"deleteAccount": "Eliminar a conta",
 		"deleteAccountDescription": "Borra permanentemente as túas débedas, pagamentos e datos",
 		"deleteAccountConfirmTitle": "Eliminar a túa conta?",
 		"deleteAccountConfirmText": "Non se pode desfacer. Escribe {email} para confirmar.",
-		"deleteAccountError": "Non se puido eliminar a conta"
+		"deleteAccountError": "Non se puido eliminar a conta",
+		"session": "Sesión"
 	},
 	"theme": {
 		"light": "Claro",
@@ -565,30 +514,21 @@
 		"completed": "Completado",
 		"pendingStart": "Pendente de inicio",
 		"monthlyPaid": "Mensualidade pagada",
-		"payInstallment": "Pagar a cota",
 		"markAsPaid": "Marcar como pagada",
 		"nextPayment": "Próxima cota",
 		"overdue": "{count, plural, =1 {# vencida} other {# vencidas}}",
-		"nothingDue": "Sen cota este mes"
+		"nothingDue": "Sen cota este mes",
+		"dueOn": "Vence o {date}"
 	},
 	"debtDetail": {
-		"title": "Detalle da débeda",
 		"fullyPaidAlert": {
-			"title": "Financiamento completamente pagado!",
-			"description": "Pagaches o importe total. Marca o financiamento como completado para rematalo.",
+			"title": "Débeda completamente pagada",
+			"description": "Pagaches o importe total. Marca a débeda como completada para rematala.",
 			"completeButton": "Completar agora"
 		},
 		"notFound": {
-			"title": "Financiamento non atopado",
-			"description": "Non se puido atopar o financiamento solicitado.",
-			"backButton": "Volver"
-		},
-		"navigation": {
-			"back": "Volver"
-		},
-		"actions": {
-			"edit": "Editar",
-			"delete": "Eliminar"
+			"title": "Débeda non atopada",
+			"description": "Non se puido atopar a débeda solicitada."
 		},
 		"status": {
 			"completed": "Completado"
@@ -632,7 +572,7 @@
 			"saved": "Aforrado",
 			"targetDate": "Data obxectivo",
 			"progress": "Progreso",
-			"reached": "Obxectivo acadado!",
+			"reached": "Obxectivo acadado",
 			"monthlyNeeded": "Aforro mensual necesario",
 			"stillToSave": "Falta por aforrar",
 			"monthsLeft": "{count, plural, =0 {Vence este mes} =1 {Queda # mes} other {Quedan # meses}}"
@@ -662,22 +602,21 @@
 	"paymentsList": {
 		"title": "Listaxe de pagamentos",
 		"extraPaymentsTitle": "Pagamentos extra",
-		"extraPaymentsTotalLabel": "Total de pagamentos extra",
-		"extraPayment": "pagamento extra",
-		"hasExtraPayments": "{count, plural, =1 {(+ 1 pagamento extra)} other {(+ # pagamentos extra)}}",
+		"hasExtraPayments": "{count, plural, =1 {1 pagamento extra} other {# pagamentos extra}}",
 		"headers": {
 			"period": "Período",
 			"status": "Estado",
 			"plannedAmount": "Importe previsto",
 			"actualAmount": "Importe real",
 			"paymentDate": "Data de pagamento",
-			"actions": "Accións"
+			"actions": "Accións",
+			"amount": "Importe"
 		},
 		"statusPaid": "Pagado",
 		"statusOverdue": "Vencido",
 		"statusPending": "Pendente",
 		"totalLabel": "Total",
-		"noPayments": "Non hai pagamentos rexistrados para este financiamento.",
+		"noPayments": "Non hai pagamentos rexistrados para esta débeda.",
 		"actions": {
 			"editAmount": "Editar importe",
 			"deleteExtra": "Eliminar pagamento extra",
@@ -688,26 +627,25 @@
 		},
 		"statusSettled": "Saldada",
 		"finalPayment": "Cota final",
-		"planNotRestored": "Pagamento extra eliminado. O plan editárase despois, así que se manteñen as cotas actuais."
+		"planNotRestored": "Pagamento extra eliminado. O plan editárase despois, así que se manteñen as cotas actuais.",
+		"showAll": "Ver as {count} cotas",
+		"showLess": "Ver menos"
 	},
 	"debtProgress": {
-		"paymentsLabel": "Cotas"
+		"installments": "{paid} de {total} cotas"
 	},
 	"error": {
 		"title": "Algo foi mal",
 		"description": "Produciuse un erro inesperado.",
 		"retry": "Tentar de novo",
 		"backHome": "Volver ao inicio",
-		"debtNotLoaded": "Non se puido cargar o financiamento.",
+		"debtNotLoaded": "Non se puido cargar a débeda.",
 		"back": "Volver"
 	},
 	"share": {
 		"title": "Compartir",
-		"description": "Xera unha ligazón temporal para compartir o progreso deste financiamento.",
 		"visibleFields": "Campos visibles",
 		"fields": {
-			"name": "Nome do produto",
-			"progress": "Progreso (sempre visible)",
 			"entity": "Entidade financeira",
 			"amounts": "Importes e cantidades",
 			"dates": "Datas de pagamento"
@@ -720,15 +658,13 @@
 			"never": "Nunca"
 		},
 		"generate": "Xerar a ligazón",
-		"error": "Erro ao xerar a ligazón",
 		"activeLinks": "Ligazóns activas",
 		"expiresAt": "Caduca:",
 		"neverExpires": "Non caduca",
 		"revoke": "Revogar",
 		"metaTitle": "Vista compartida",
-		"ogDebtTitle": "Compartiron contigo un financiamento",
-		"ogProfileTitle": "Compartiron contigo un resumo de financiamentos",
-		"sharedWithBrand": "Compartido con Debt Detox",
+		"ogDebtTitle": "Compartiron contigo unha débeda",
+		"ogProfileTitle": "Compartiron contigo un resumo de débedas",
 		"expired": {
 			"title": "Ligazón caducada",
 			"description": "Esta ligazón caducou ou non é válida. Pídelle ao propietario que xere unha nova."
@@ -739,7 +675,7 @@
 		},
 		"debt": {
 			"remainingToPay": "Pendente de pagamento",
-			"installmentsProgress": "Cotas: {paid}/{total}",
+			"installmentsProgress": "{paid} de {total} cotas",
 			"paid": "Pagado",
 			"structure": "Condicións",
 			"downPayment": "Entrada",
@@ -755,74 +691,56 @@
 			"overdueShort": "Vencido",
 			"pendingShort": "Pendente",
 			"customPayments": "Pagamentos extra",
-			"totalExtraPayments": "Total de pagamentos extra: {amount}",
 			"period": "Período",
 			"status": "Estado",
 			"plannedAmount": "Importe previsto",
 			"actualAmount": "Importe real",
 			"paymentDate": "Data de pagamento",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# pagamento extra} other {# pagamentos extra}})",
-			"settledShort": "Saldada"
+			"settledShort": "Saldada",
+			"progress": "Progreso",
+			"showAll": "Ver as {count} cotas",
+			"showLess": "Ver menos"
 		},
 		"profile": {
 			"titleFallback": "Resumo financeiro",
-			"activeSummary": "{count, plural, =0 {Sen financiamentos activos} =1 {# financiamento activo} other {# financiamentos activos}}",
+			"activeSummary": "{count, plural, =0 {Sen débedas activas} =1 {# débeda activa} other {# débedas activas}}",
 			"completedSummary": "{count, plural, =1 {# completado} other {# completados}}",
 			"globalProgress": "Progreso global",
-			"averageProgressDescription": "Progreso medio de todos os financiamentos activos",
 			"pendingDebt": "Débeda pendente",
 			"monthlyPayment": "Pagamento mensual",
 			"totalPaid": "Total pagado",
 			"originalDebt": "Débeda orixinal",
 			"active": "Activos",
 			"completed": "Completados",
-			"completedBannerTitle": "{count, plural, =1 {# financiamento completado} other {# financiamentos completados}}",
+			"completedBannerTitle": "{count, plural, =1 {# débeda completada} other {# débedas completadas}}",
 			"totalLiquidated": "Total liquidado: {amount}",
-			"activeFinancing": "Financiamentos activos",
-			"completedFinancing": "Completados",
+			"activeFinancing": "Débedas activas",
+			"completedFinancing": "Completadas",
 			"pendingShort": "pendente",
 			"perMonth": "{amount}/mes",
-			"installmentsProgress": "{paid}/{total} cotas"
-		}
+			"installmentsProgress": "{paid} de {total} cotas"
+		},
+		"copy": "Copiar",
+		"copied": "Copiado",
+		"alwaysVisible": "O nome e o progreso vense sempre."
 	},
 	"shareProfile": {
 		"title": "Compartir o resumo",
 		"button": "Compartir",
-		"description": "Xera unha ligazón temporal para compartir o teu resumo financeiro global.",
-		"visibleFields": "Campos visibles",
 		"fields": {
-			"stats": "Estatísticas xerais (sempre visible)",
-			"progress": "Progreso global (sempre visible)",
-			"debtList": "Lista de financiamentos",
+			"debtList": "Lista de débedas",
 			"amounts": "Importes e cantidades",
-			"completed": "Financiamentos completados"
+			"completed": "Débedas completadas"
 		},
-		"error": "Erro ao xerar a ligazón"
+		"alwaysVisible": "O número de débedas e o progreso global vense sempre."
 	},
 	"toast": {
-		"debtCreated": "Financiamento creado correctamente",
-		"debtUpdated": "Financiamento actualizado correctamente",
-		"debtDeleted": "Financiamento eliminado correctamente",
-		"debtCompleted": "Financiamento completado correctamente",
-		"debtReactivated": "Financiamento reactivado correctamente",
-		"extraPaymentAdded": "Pagamento extra engadido correctamente",
 		"extraPaymentDeleteOrder": "Elimina primeiro os pagamentos extra máis recentes que modificaron o plan",
-		"historicalPaymentsMarked": "Cotas históricas marcadas como pagadas",
-		"linkGenerated": "Ligazón para compartir xerada",
-		"linkCopied": "Ligazón copiada no portapapeis",
-		"linkRevoked": "Ligazón revogada",
-		"profileUpdated": "Perfil actualizado correctamente",
-		"passwordChanged": "Contrasinal cambiado correctamente",
-		"currencyUpdated": "Moeda actualizada correctamente",
-		"loginSuccess": "Benvido de novo!",
-		"registerSuccess": "Conta creada correctamente!",
-		"logoutSuccess": "Sesión pechada correctamente",
-		"sessionExpired": "A túa sesión caducou. Inicia sesión de novo.",
-		"paymentMarkedPaid": "Pagamento marcado como pagado",
-		"paymentMarkedUnpaid": "Pagamento desmarcado",
-		"genericError": "Algo saíu mal. Téntao de novo.",
-		"networkError": "Erro de conexión. Comproba a túa conexión a internet.",
-		"clipboardError": "Non se puido copiar no portapapeis"
+		"clipboardError": "Non se puido copiar no portapapeis",
+		"markPaidError": "Non se puido marcar a cota como pagada. Téntao de novo.",
+		"paymentUpdateError": "Non se puido gardar o cambio no pagamento. Téntao de novo.",
+		"shareLinkError": "Non se puido crear a ligazón. Téntao de novo.",
+		"revokeLinkError": "Non se puido revogar a ligazón. Segue activa."
 	},
 	"validation": {
 		"required": "Este campo é obrigatorio",
@@ -839,13 +757,13 @@
 	},
 	"emptyStates": {
 		"active": {
-			"title": "Non tes financiamentos activos",
-			"description": "Todos os teus financiamentos están completados ou non tes ningún rexistrado",
-			"buttonText": "Engadir un financiamento"
+			"title": "Non tes débedas activas",
+			"description": "Todas as túas débedas están completadas ou non tes ningunha rexistrada",
+			"buttonText": "Engadir unha débeda"
 		},
 		"completed": {
-			"title": "Non tes financiamentos completados",
-			"description": "Aínda non completaches ningún financiamento"
+			"title": "Non tes débedas completadas",
+			"description": "Aínda non completaches ningunha débeda"
 		}
 	},
 	"export": {
@@ -898,21 +816,19 @@
 		},
 		"evolution": {
 			"title": "Evolución da débeda",
-			"subtitle": "Débeda pendente ao final de cada mes, real e proxectada segundo o plan",
 			"actual": "Real",
 			"projected": "Proxectado",
 			"showTable": "Ver como táboa",
 			"month": "Mes",
 			"remaining": "Pendente",
 			"newDebt": "Débeda nova",
-			"range1y": "1A",
-			"range3y": "3A",
+			"range1y": "1 ano",
+			"range3y": "3 anos",
 			"rangeAll": "Todo",
 			"newDebtNames": "Nova: {names}"
 		},
 		"load": {
 			"title": "Próximos pagamentos",
-			"subtitle": "O que pagarás cada mes segundo o plan",
 			"relief": "Desde o {date} pagas {amount} menos ao mes",
 			"empty": "Non hai pagamentos próximos.",
 			"showTable": "Ver como táboa",
@@ -921,7 +837,6 @@
 		},
 		"breakdown": {
 			"title": "Onde está a túa débeda",
-			"subtitle": "Saldo pendente e peso sobre o total",
 			"debt": "Débeda",
 			"entity": "Entidade",
 			"noEntity": "Sen entidade",
@@ -940,7 +855,6 @@
 		"metaTitle": "Simulador de financiamentos e préstamos",
 		"subtitle": "Compara ofertas de préstamo antes de asinar: cota, xuros, TAE e custo real.",
 		"addScenario": "Engadir un escenario",
-		"maxScenarios": "Máximo {max} escenarios",
 		"defaultName": "Escenario {number}",
 		"name": "Nome do escenario",
 		"duplicate": "Duplicar",
@@ -958,7 +872,7 @@
 		"invalid": "Revisa os datos: o importe financiado e o prazo deben ser maiores ca 0.",
 		"results": {
 			"monthly": "Cota mensual",
-			"monthlyDetail": "{months} cotas · {total} en total",
+			"monthlyDetail": "{months} cotas, {total} en total",
 			"financed": "Importe financiado",
 			"months": "N.º de cotas",
 			"interest": "Xuros",
@@ -970,21 +884,18 @@
 		},
 		"comparison": {
 			"title": "Comparativa",
-			"subtitle": "A mellor opción de cada fila aparece destacada.",
 			"best": "Mellor opción"
 		},
 		"charts": {
 			"balanceTitle": "Capital pendente",
-			"balanceSubtitle": "Como baixa a débeda mes a mes en cada escenario.",
 			"monthTick": "M{month}",
 			"monthLabel": "Mes {month}",
 			"costTitle": "Canto pagas en realidade?",
-			"costSubtitle": "Desagregación do total: entrada, capital, xuros e comisións.",
 			"downPayment": "Entrada",
 			"capital": "Capital",
 			"interest": "Xuros",
 			"fee": "Comisións",
-			"interestShare": "Cóstache {amount} ({percent} % do financiado)"
+			"interestShare": "Cóstache {amount} ({percent} do financiado)"
 		},
 		"schedule": {
 			"title": "Cadro de amortización"
@@ -999,7 +910,7 @@
 				"balance": "Pendente"
 			}
 		},
-		"createDebt": "Crear un financiamento con estes datos",
+		"createDebt": "Crear unha débeda con estes datos",
 		"disclaimer": "Simulación orientativa con sistema de amortización francés a tipo fixo. As condicións reais fíxaas cada entidade."
 	},
 	"upcoming": {
@@ -1015,17 +926,18 @@
 		"cancel": "Cancelar",
 		"markOne": "Marcar como pagado: {name}",
 		"showAll": "Ver os {count}",
-		"showLess": "Ver menos"
+		"showLess": "Ver menos",
+		"markPaid": "Marcar como pagada"
 	},
 	"strategy": {
 		"title": "Plan para saír de débedas",
-		"subtitle": "Compara en que orde liquidar os teus financiamentos e cando rematarías.",
-		"empty": "Non tes financiamentos con pagamentos pendentes.",
+		"subtitle": "Compara en que orde liquidar as túas débedas e cando rematarías.",
+		"empty": "Non tes débedas con pagamentos pendentes.",
 		"backToDashboard": "Volver ao panel",
 		"extra": "Extra que podes pagar cada mes",
-		"rollover": "Ao liquidar un financiamento, a súa cota pasa a pagar o seguinte.",
+		"rollover": "Ao liquidar unha débeda, a súa cota pasa a pagar a seguinte.",
 		"baseline": "Coas cotas actuais rematas en {date}",
-		"interest": "xuros pendentes",
+		"interest": "Xuros pendentes",
 		"monthsSaved": "{count, plural, =0 {Mesmo prazo ca agora} =1 {1 mes antes} other {# meses antes}}",
 		"interestSaved": "Aforro en xuros",
 		"order": "Orde en que se liquidan",
@@ -1037,13 +949,13 @@
 			"title": "Avalancha",
 			"description": "Primeiro a de xuro máis alto: pagas menos xuros."
 		},
-		"withoutRate": "{count, plural, =1 {# financiamento sen TIN nin importe financiado calcúlase sen xuros.} other {# financiamentos sen TIN nin importe financiado calcúlanse sen xuros.}}",
+		"withoutRate": "{count, plural, =1 {# débeda sen TIN nin importe financiado calcúlase sen xuros.} other {# débedas sen TIN nin importe financiado calcúlanse sen xuros.}}",
 		"disclaimer": "Estimación con tipo fixo e sen comisións por amortización anticipada."
 	},
 	"importDebts": {
 		"button": "Importar",
-		"title": "Importar financiamentos desde CSV",
-		"description": "Un financiamento por fila. Descarga o modelo, énchao na túa folla de cálculo e gárdao como CSV. As datas poden ser AAAA-MM-DD ou DD/MM/AAAA.",
+		"title": "Importar débedas desde CSV",
+		"description": "Unha débeda por fila. Descarga o modelo, énchao na túa folla de cálculo e gárdao como CSV. As datas poden ser AAAA-MM-DD ou DD/MM/AAAA.",
 		"template": "Descargar modelo",
 		"templateName": "modelo-debt-detox",
 		"file": "Ficheiro CSV",
@@ -1056,10 +968,10 @@
 		"markHistory": "Marcar como pagadas as cotas de meses anteriores",
 		"cancel": "Cancelar",
 		"submit": "Importar ({count})",
-		"done": "{count, plural, =1 {# financiamento importado} other {# financiamentos importados}}",
+		"done": "{count, plural, =1 {# débeda importada} other {# débedas importadas}}",
 		"errors": {
 			"unreadable": "Non se puido ler o ficheiro. Ten que ser un CSV de menos de 1 MB.",
-			"empty": "O ficheiro non ten ningún financiamento.",
+			"empty": "O ficheiro non ten ningunha débeda.",
 			"tooMany": "Pódense importar {max} filas como máximo dunha vez.",
 			"missingColumns": "Faltan columnas: {columns}",
 			"failed": "Non se puido importar e non se gardou nada. Inténtao de novo."

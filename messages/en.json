@@ -1,26 +1,21 @@
 {
 	"collaboration": {
 		"title": "Share with another person",
-		"invitations": "Financing invitations",
-		"acceptHelp": "Once you accept you will see the financing and its full history. Everyone can record and correct installments; the creator manages the terms, the split and access.",
-		"from": "Invitation from {name} · your share: {percent}%",
+		"invitations": "Debt invitations",
+		"acceptHelp": "Once you accept you will see the debt and its full history. Everyone can record and correct installments; the creator manages the terms, the split and access.",
+		"from": "Invitation from {name}. Your share: {percent}%",
 		"accept": "Accept",
 		"reject": "Decline",
-		"accepted": "Invitation accepted",
-		"rejected": "Invitation declined",
 		"with": "Shared with {name}",
 		"member": "Participant",
-		"paymentHelp": "Amounts in the detail are the financing totals. Marking an installment records the full payment to the lender for everyone; it does not record transfers between you.",
+		"paymentHelp": "Amounts in the detail are the debt totals. Marking an installment records the full payment to the lender for everyone; it does not record transfers between you.",
 		"removeHelp": "This person will lose access and their percentage will move to you. Payments and who recorded them are kept.",
 		"remove": "Remove access",
 		"cancel": "Cancel",
-		"pending": "Invitation pending for {name} · expires {date}",
+		"pending": "Invitation pending for {name}. Expires {date}",
 		"cancelInvitation": "Cancel invitation",
 		"email": "The other person’s email",
 		"optionalEmail": "Invite someone else (optional)",
-		"invite": "Invite with a 50% share",
-		"sent": "Invitation sent",
-		"inviteError": "Could not invite. Check that the email isn’t your own and that there is no pending invitation.",
 		"actionError": "Could not complete the action. Refresh and try again.",
 		"loadError": "Could not load invitations.",
 		"yourRemaining": "Your remaining amount",
@@ -39,8 +34,8 @@
 				"amount_changed": "corrected the {period} installment amount",
 				"extra_added": "added an extra payment",
 				"extra_deleted": "deleted an extra payment",
-				"debt_completed": "completed the financing",
-				"debt_reactivated": "reactivated the financing",
+				"debt_completed": "completed the debt",
+				"debt_reactivated": "reactivated the debt",
 				"debt_edited": "edited the terms",
 				"historical_confirmed": "confirmed past installments",
 				"split_changed": "changed the installment split",
@@ -65,9 +60,9 @@
 			"incomesPrivate": "Salaries are not saved.",
 			"save": "Save split",
 			"cancel": "Cancel",
-			"saved": "Split saved",
 			"error": "Could not save the split. Refresh and try again."
-		}
+		},
+		"ofTotal": "of <amount></amount>"
 	},
 	"debtSort": {
 		"label": "Sort by",
@@ -109,38 +104,27 @@
 				"desc": "High to low"
 			},
 			"name": {
-				"asc": "A–Z",
-				"desc": "Z–A"
+				"asc": "A to Z",
+				"desc": "Z to A"
 			}
 		}
 	},
 	"privacy": {
-		"title": "Amount privacy",
 		"hide": "Hide amounts",
 		"show": "Show amounts",
 		"hiddenAmount": "Hidden amount",
-		"description": "Hide amounts with dots in your summary, debts and payments. Saved to your account across devices. Editing fields remain visible so you can review them.",
+		"description": "Dots replace the figures on all your devices.",
 		"saveError": "Could not save your preference. Please try again."
 	},
 	"nav": {
-		"addDebt": "Add Debt",
+		"addDebt": "Add debt",
 		"profile": "Profile",
 		"metrics": "Metrics",
 		"simulator": "Simulator",
 		"strategy": "Payoff plan"
 	},
 	"dashboard": {
-		"title": "Your Financing",
-		"stats": {
-			"totalDebt": "Total Debt",
-			"monthlyPayment": "Monthly Payment",
-			"completed": "Completed",
-			"averageProgress": "Average Progress",
-			"activeDebts": "{count, plural, =0 {No active debts} =1 {# active debt} other {# active debts}}",
-			"monthlyTotal": "Monthly total",
-			"paidOff": "Debts paid off",
-			"ofAllDebts": "Of all debts"
-		},
+		"title": "Your debts",
 		"customize": {
 			"button": "Customize summary",
 			"addWidgets": "Add widgets",
@@ -154,7 +138,6 @@
 			"cancel": "Cancel",
 			"save": "Save",
 			"close": "Close",
-			"saved": "Summary updated",
 			"saveError": "The configuration could not be saved",
 			"moveUp": "Move {name} up",
 			"moveDown": "Move {name} down",
@@ -172,7 +155,7 @@
 			},
 			"completedDebts": {
 				"title": "Completed",
-				"catalogDescription": "Number of completed financing plans."
+				"catalogDescription": "Number of completed debts."
 			},
 			"averageProgress": {
 				"title": "Average progress",
@@ -180,7 +163,7 @@
 			},
 			"originalDebt": {
 				"title": "Total financed",
-				"catalogDescription": "Original value of all financing plans."
+				"catalogDescription": "Original value of all debts."
 			},
 			"totalPaid": {
 				"title": "Total paid",
@@ -188,7 +171,7 @@
 			},
 			"activeDebts": {
 				"title": "Active",
-				"catalogDescription": "Number of financing plans still active."
+				"catalogDescription": "Number of debts still active."
 			},
 			"paidThisMonth": {
 				"title": "Paid this month",
@@ -201,7 +184,7 @@
 			"nextCompletion": {
 				"title": "Next to complete",
 				"empty": "None",
-				"catalogDescription": "Financing plan due to finish first."
+				"catalogDescription": "Debt due to finish first."
 			}
 		},
 		"tabs": {
@@ -215,23 +198,18 @@
 			"monthlyAmount": "Monthly payment",
 			"finalPayment": "Final payment",
 			"progress": "Progress",
-			"status": {
-				"active": "Active",
-				"completed": "Completed"
-			},
 			"actions": {
 				"label": "Actions",
 				"viewDetails": "View details",
-				"recordPayment": "Record payment",
 				"edit": "Edit",
 				"delete": "Delete",
-				"complete": "Complete financing"
+				"complete": "Complete debt"
 			}
 		},
 		"empty": {
-			"title": "You don't have any registered financing",
+			"title": "You don't have any debts yet",
 			"description": "Add your first debt or loan to start tracking",
-			"addButton": "Add First Debt"
+			"addButton": "Add first debt"
 		}
 	},
 	"notFound": {
@@ -241,50 +219,44 @@
 	},
 	"auth": {
 		"login": {
-			"title": "Welcome!",
-			"subtitle": "Sign in to your account to manage your debts",
+			"title": "Sign in",
 			"email": "Email",
 			"password": "Password",
-			"submit": "Sign In",
+			"submit": "Sign in",
 			"submitting": "Signing in...",
 			"noAccount": "Don't have an account?",
 			"signUpLink": "Sign up here",
-			"error": "Error signing in",
+			"error": "You could not be signed in. Try again.",
 			"tooManyAttempts": "Too many failed attempts. Wait {seconds}s before trying again.",
 			"forgotLink": "Forgot your password?",
 			"invalidCredentials": "The email or password is incorrect.",
 			"rateLimited": "Too many attempts. Wait a few minutes and try again."
 		},
 		"register": {
-			"title": "Create Account",
-			"subtitle": "Join to take control of your finances",
+			"title": "Create account",
 			"name": "Name",
 			"nameOptional": "optional",
 			"email": "Email",
 			"password": "Password",
-			"confirmPassword": "Confirm Password",
-			"submit": "Create Account",
+			"confirmPassword": "Confirm password",
+			"submit": "Create account",
 			"submitting": "Creating account...",
 			"hasAccount": "Already have an account?",
 			"signInLink": "Sign in",
-			"error": "Error creating account",
+			"error": "The account could not be created. Try again.",
 			"passwordMismatch": "Passwords don't match"
 		},
-		"logout": "Sign Out",
-		"loginButton": "Sign In",
-		"loginRegisterButton": "Sign In / Register",
+		"logout": "Sign out",
+		"loginButton": "Sign in",
 		"restricted": {
-			"title": "Access Restricted",
+			"title": "Access restricted",
 			"message": "You must sign in to access this page."
 		},
 		"welcome": {
-			"title": "Welcome to Debt Detox!",
-			"message": "Take control of your financial commitments. Sign in to start managing your debts and loans."
+			"title": "Welcome to Debt Detox"
 		},
 		"session": {
 			"expired": "Your session has expired. Please sign in again.",
-			"checking": "Checking session...",
-			"invalid": "Invalid session",
 			"close": "Close"
 		},
 		"forgot": {
@@ -312,8 +284,12 @@
 		"hero": {
 			"tagline": "Track debts, loans and monthly payments",
 			"subtitle": "Keep your debts, payments, and progress in one place.",
-			"features": "Free to use • No hidden fees • Your data stays private",
-			"simulate": "Simulate a loan"
+			"simulate": "Simulate a loan",
+			"points": {
+				"free": "Free to use",
+				"noFees": "No hidden fees",
+				"private": "Your data stays private"
+			}
 		},
 		"features": {
 			"heading": "Key features",
@@ -347,8 +323,7 @@
 			"subtitle": "Create your free account and start organizing your debts."
 		},
 		"demo": {
-			"title": "Interactive Preview",
-			"subtitle": "Try the updated dashboard with sample data: filter, sort, and open a debt.",
+			"title": "Interactive preview",
 			"readOnly": "This is a demo. Create an account to manage your own debts.",
 			"sample": {
 				"laptop": {
@@ -372,22 +347,21 @@
 	},
 	"debt": {
 		"create": {
-			"title": "New Financing",
-			"name": "Product Name",
-			"namePlaceholder": "e.g.: Mortgage Loan",
-			"entity": "Financial Institution",
-			"entityPlaceholder": "e.g.: Santander Bank",
-			"downPayment": "Down Payment/Initial Payment (optional)",
-			"firstPaymentDate": "First Payment Date",
-			"finalPaymentDate": "Final Payment Date",
-			"monthlyAmount": "Monthly Amount",
-			"numberOfPayments": "Number of Payments",
-			"finalPayment": "Final Payment Amount (optional)",
-			"submit": "Create Financing",
+			"title": "New debt",
+			"name": "Product name",
+			"namePlaceholder": "e.g. Mortgage loan",
+			"entity": "Financial institution",
+			"entityPlaceholder": "e.g. Santander Bank",
+			"downPayment": "Down payment or initial payment (optional)",
+			"firstPaymentDate": "First payment date",
+			"finalPaymentDate": "Final payment date",
+			"monthlyAmount": "Monthly amount",
+			"numberOfPayments": "Number of payments",
+			"finalPayment": "Final payment amount (optional)",
+			"submit": "Create debt",
 			"submitting": "Creating...",
-			"success": "Financing created successfully!",
-			"error": "Error creating financing",
-			"shared": "Shared financing",
+			"error": "The debt could not be created. Try again.",
+			"shared": "Shared debt",
 			"sharedDescription": "Only 50% of the payment will count toward your monthly total.",
 			"financing": {
 				"title": "Financial details (optional)",
@@ -407,43 +381,40 @@
 			"badge": "Shared"
 		},
 		"edit": {
-			"title": "Edit Financing",
-			"submit": "Save Changes",
+			"title": "Edit debt",
+			"submit": "Save changes",
 			"submitting": "Saving...",
-			"success": "Financing updated successfully!",
-			"error": "Error updating financing",
+			"error": "The changes to the debt could not be saved. Try again.",
 			"correctTotal": "Also correct the total amount",
 			"correctTotalDescription": "Keep it checked if the figures were wrong. Uncheck it if the installments changed but you still owe the same."
 		},
 		"delete": {
-			"title": "Delete Financing",
-			"confirmation": "Are you sure you want to delete this financing?",
-			"description": "The financing \"{name}\" and all its associated data will be permanently deleted.",
+			"title": "Delete debt",
+			"description": "The debt \"{name}\" and all its associated data will be permanently deleted.",
 			"warning": "This action cannot be undone.",
 			"confirm": "Yes, delete",
 			"cancel": "Cancel",
-			"success": "Financing deleted successfully!",
-			"error": "Error deleting financing"
+			"error": "The debt could not be deleted. Try again."
 		},
 		"complete": {
-			"title": "Complete Financing",
-			"confirmMessage": "Are you sure you want to complete the financing of \"{name}\" with {entity}?",
+			"title": "Complete debt",
+			"confirmMessage": "Are you sure you want to complete the debt \"{name}\" with {entity}?",
 			"remainingAmount": "Remaining amount that will be registered as final payment:",
 			"finalPaymentNote": "A final payment with this amount will be automatically created and the debt will be marked as completed.",
 			"confirm": "Complete",
-			"success": "Financing completed successfully"
+			"error": "The debt could not be completed. Try again."
 		},
 		"extraPayment": {
-			"title": "Add Custom Payment",
+			"title": "Add extra payment",
 			"amountLabel": "Extra payment amount",
 			"amountPlaceholder": "0.00",
 			"description": "Reduces remaining balance without marking installments as paid",
 			"maxAmount": "Maximum: {amount}",
 			"exceedsMaxAmount": "Amount cannot exceed the remaining balance ({maxAmount})",
 			"noRemainingAmount": "No remaining balance. The debt is already fully paid.",
-			"confirm": "Add Payment",
+			"confirm": "Add payment",
 			"invalidAmount": "Please enter a valid amount",
-			"error": "Error adding extra payment",
+			"error": "The extra payment could not be added. Try again.",
 			"success": "Extra payment added successfully",
 			"strategyLabel": "What do you want to do with installments?",
 			"strategyNone": "Just record the payment",
@@ -457,13 +428,14 @@
 		},
 		"historicalPayments": {
 			"title": "Previous installments",
-			"description": "This financing has {count} {count, plural, =1 {installment} other {installments}} from previous months totaling {amount}. Do you want to mark them as paid?",
+			"description": "This debt has {count} {count, plural, =1 {installment} other {installments}} from previous months totaling {amount}. Do you want to mark them as paid?",
 			"confirm": "Mark {count} {count, plural, =1 {installment} other {installments}} as paid",
-			"skip": "No, I'll mark them myself"
+			"skip": "No, I'll mark them myself",
+			"error": "The earlier installments could not be marked as paid. Try again."
 		},
 		"reactivate": {
-			"title": "Reactivate financing",
-			"description": "This financing is marked as completed. If you unmark a payment, it will return to in progress. Do you want to continue?",
+			"title": "Reactivate debt",
+			"description": "This debt is marked as completed. If you unmark a payment, it will return to in progress. Do you want to continue?",
 			"confirm": "Yes, reactivate",
 			"cancel": "Cancel"
 		},
@@ -477,47 +449,35 @@
 		"cancel": "Cancel",
 		"delete": "Delete",
 		"edit": "Edit",
-		"back": "Back"
+		"back": "Back",
+		"close": "Close",
+		"noData": "No data"
 	},
 	"profile": {
 		"groups": {
-			"personal": "Personal details",
 			"preferences": "Preferences",
 			"security": "Security",
 			"account": "Data & account"
 		},
 		"edit": "Edit",
-		"title": "User Profile",
-		"subtitle": "Manage your account settings",
-		"profileInfo": "Profile Information",
+		"title": "User profile",
 		"name": "Name",
 		"email": "Email",
 		"password": "Password",
 		"currency": "Currency",
-		"editCurrency": "Edit Currency",
-		"noName": "No name set",
-		"editProfile": "Edit Profile",
 		"namePlaceholder": "Enter your name",
 		"emailPlaceholder": "Enter your email",
 		"save": "Save",
 		"cancel": "Cancel",
-		"changePassword": "Change Password",
-		"resetPassword": "Reset Password",
-		"currentPassword": "Current Password",
-		"newPassword": "New Password",
-		"confirmPassword": "Confirm New Password",
-		"passwordDescription": "Change your current password",
-		"profileUpdated": "Profile updated successfully!",
-		"updateError": "Failed to update profile",
-		"passwordChanged": "Password changed successfully!",
+		"changePassword": "Change password",
+		"currentPassword": "Current password",
+		"newPassword": "New password",
+		"confirmPassword": "Confirm new password",
+		"updateError": "The changes to your profile could not be saved. Try again.",
+		"passwordChanged": "Password changed successfully",
 		"passwordError": "Failed to change password",
 		"passwordMismatch": "Passwords don't match",
-		"currencyUpdated": "Currency updated successfully!",
-		"currencyError": "Failed to update currency",
-		"amountFormat": "Amount format",
-		"editAmountFormat": "Edit format",
-		"amountFormatUpdated": "Amount format updated!",
-		"amountFormatError": "Failed to update amount format",
+		"amountFormat": "Show decimals",
 		"numberFormat": "Separators",
 		"amountFormatPreview": "Preview",
 		"numberFormatOptions": {
@@ -525,18 +485,7 @@
 			"comma_decimal": "1.234,56",
 			"dot_decimal": "1,234.56"
 		},
-		"amountFormatOptions": {
-			"automatic": "Automatic decimals",
-			"two_decimals": "Always two decimals",
-			"no_decimals": "No decimals"
-		},
-		"editName": "Edit Name",
-		"notLoggedIn": "Not logged in",
-		"loginRequired": "Please log in to view your profile",
-		"memberSince": "Member since {date}",
 		"shareProfile": "Share",
-		"saved": "Saved",
-		"autosaveHint": "saves automatically",
 		"numberFormatShort": "Language",
 		"change": "Change",
 		"changeEmail": "Change email",
@@ -547,13 +496,13 @@
 		"exportData": "Export my debts",
 		"exportDescription": "Download your debts and payments",
 		"exportError": "Failed to export your data",
-		"signOut": "Sign out",
 		"delete": "Delete",
 		"deleteAccount": "Delete account",
 		"deleteAccountDescription": "Permanently removes your debts, payments and data",
 		"deleteAccountConfirmTitle": "Delete your account?",
 		"deleteAccountConfirmText": "This can't be undone. Type {email} to confirm.",
-		"deleteAccountError": "Failed to delete account"
+		"deleteAccountError": "Failed to delete account",
+		"session": "Session"
 	},
 	"theme": {
 		"light": "Light",
@@ -565,30 +514,21 @@
 		"completed": "Completed",
 		"pendingStart": "Pending start",
 		"monthlyPaid": "Monthly payment paid",
-		"payInstallment": "Pay installment",
 		"markAsPaid": "Mark as paid",
 		"nextPayment": "Next payment",
 		"overdue": "{count, plural, =1 {# overdue} other {# overdue}}",
-		"nothingDue": "Nothing due this month"
+		"nothingDue": "Nothing due this month",
+		"dueOn": "Due {date}"
 	},
 	"debtDetail": {
-		"title": "Debt Detail",
 		"fullyPaidAlert": {
-			"title": "Financing fully paid!",
-			"description": "You've paid the total amount. Mark the financing as completed to finalize.",
-			"completeButton": "Complete Now"
+			"title": "Debt fully paid",
+			"description": "You've paid the total amount. Mark the debt as completed to finalize.",
+			"completeButton": "Complete now"
 		},
 		"notFound": {
-			"title": "Financing not found",
-			"description": "The requested financing could not be found.",
-			"backButton": "Back"
-		},
-		"navigation": {
-			"back": "Back"
-		},
-		"actions": {
-			"edit": "Edit",
-			"delete": "Delete"
+			"title": "Debt not found",
+			"description": "The requested debt could not be found."
 		},
 		"status": {
 			"completed": "Completed"
@@ -598,16 +538,16 @@
 			"product": "Product"
 		},
 		"structure": {
-			"downPayment": "Down Payment",
-			"monthlyPayment": "Monthly Payment",
+			"downPayment": "Down payment",
+			"monthlyPayment": "Monthly payment",
 			"duration": "Duration",
-			"finalPayment": "Final Payment",
+			"finalPayment": "Final payment",
 			"total": "Total",
 			"months": "months"
 		},
 		"dates": {
-			"firstPayment": "First Payment",
-			"lastPayment": "Last Payment"
+			"firstPayment": "First payment",
+			"lastPayment": "Last payment"
 		},
 		"simulator": {
 			"title": "What-if simulator",
@@ -616,7 +556,7 @@
 			"reduceInstallments": "Fewer installments",
 			"reduceAmount": "Lower amount",
 			"installmentsLeft": "{count, plural, =1 {# installment left} other {# installments left}}",
-			"perMonth": "/mo",
+			"perMonth": " / mo",
 			"monthlyExtra": "Extra every month",
 			"payoffIn": "Paid off in {count, plural, =1 {# month} other {# months}} ({date})",
 			"monthsSaved": "{count, plural, =1 {# month} other {# months}} earlier than planned",
@@ -632,7 +572,7 @@
 			"saved": "Saved",
 			"targetDate": "Target date",
 			"progress": "Progress",
-			"reached": "Goal reached!",
+			"reached": "Goal reached",
 			"monthlyNeeded": "Monthly savings needed",
 			"stillToSave": "Still to save",
 			"monthsLeft": "{count, plural, =0 {Due this month} =1 {# month left} other {# months left}}"
@@ -660,24 +600,23 @@
 		}
 	},
 	"paymentsList": {
-		"title": "Payment List",
+		"title": "Payment list",
 		"extraPaymentsTitle": "Extra payments",
-		"extraPaymentsTotalLabel": "Total extra payments",
-		"extraPayment": "extra payment",
-		"hasExtraPayments": "{count, plural, =1 {(+ 1 extra payment)} other {(+ # extra payments)}}",
+		"hasExtraPayments": "{count, plural, =1 {1 extra payment} other {# extra payments}}",
 		"headers": {
 			"period": "Period",
 			"status": "Status",
-			"plannedAmount": "Planned Amount",
-			"actualAmount": "Actual Amount",
-			"paymentDate": "Payment Date",
-			"actions": "Actions"
+			"plannedAmount": "Planned amount",
+			"actualAmount": "Actual amount",
+			"paymentDate": "Payment date",
+			"actions": "Actions",
+			"amount": "Amount"
 		},
 		"statusPaid": "Paid",
 		"statusOverdue": "Overdue",
 		"statusPending": "Pending",
 		"totalLabel": "Total",
-		"noPayments": "No payments recorded for this financing.",
+		"noPayments": "No payments recorded for this debt.",
 		"actions": {
 			"editAmount": "Edit amount",
 			"deleteExtra": "Delete extra payment",
@@ -688,26 +627,25 @@
 		},
 		"statusSettled": "Settled",
 		"finalPayment": "Final payment",
-		"planNotRestored": "Extra payment deleted. The plan had been edited since, so the current installments stay as they are."
+		"planNotRestored": "Extra payment deleted. The plan had been edited since, so the current installments stay as they are.",
+		"showAll": "Show all {count} installments",
+		"showLess": "Show less"
 	},
 	"debtProgress": {
-		"paymentsLabel": "Payments"
+		"installments": "{paid} of {total} installments"
 	},
 	"error": {
 		"title": "Something went wrong",
 		"description": "An unexpected error has occurred.",
 		"retry": "Try again",
 		"backHome": "Back to home",
-		"debtNotLoaded": "Could not load the financing.",
+		"debtNotLoaded": "Could not load the debt.",
 		"back": "Go back"
 	},
 	"share": {
 		"title": "Share",
-		"description": "Generate a temporary link to share the progress of this financing.",
 		"visibleFields": "Visible fields",
 		"fields": {
-			"name": "Product name",
-			"progress": "Progress (always visible)",
 			"entity": "Financial institution",
 			"amounts": "Amounts and quantities",
 			"dates": "Payment dates"
@@ -720,15 +658,13 @@
 			"never": "Never"
 		},
 		"generate": "Generate link",
-		"error": "Error generating link",
 		"activeLinks": "Active links",
 		"expiresAt": "Expires:",
 		"neverExpires": "Never expires",
 		"revoke": "Revoke",
-		"metaTitle": "Shared View",
+		"metaTitle": "Shared view",
 		"ogDebtTitle": "A loan has been shared with you",
 		"ogProfileTitle": "A debt overview has been shared with you",
-		"sharedWithBrand": "Shared with Debt Detox",
 		"expired": {
 			"title": "Link expired",
 			"description": "This link has expired or is no longer valid. Ask the owner to generate a new one."
@@ -739,7 +675,7 @@
 		},
 		"debt": {
 			"remainingToPay": "Remaining to pay",
-			"installmentsProgress": "Installments: {paid}/{total}",
+			"installmentsProgress": "{paid} of {total} installments",
 			"paid": "Paid",
 			"structure": "Terms",
 			"downPayment": "Down payment",
@@ -755,74 +691,56 @@
 			"overdueShort": "Overdue",
 			"pendingShort": "Pending",
 			"customPayments": "Extra payments",
-			"totalExtraPayments": "Total extra payments: {amount}",
 			"period": "Period",
 			"status": "Status",
 			"plannedAmount": "Planned amount",
 			"actualAmount": "Actual amount",
 			"paymentDate": "Payment date",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# extra payment} other {# extra payments}})",
-			"settledShort": "Settled"
+			"settledShort": "Settled",
+			"progress": "Progress",
+			"showAll": "Show all {count} installments",
+			"showLess": "Show less"
 		},
 		"profile": {
 			"titleFallback": "Financial summary",
-			"activeSummary": "{count, plural, =0 {No active financing} =1 {# active financing} other {# active financing}}",
+			"activeSummary": "{count, plural, =0 {No active debts} =1 {# active debt} other {# active debts}}",
 			"completedSummary": "{count, plural, =1 {# completed} other {# completed}}",
 			"globalProgress": "Overall progress",
-			"averageProgressDescription": "Average progress across all active financing",
 			"pendingDebt": "Pending debt",
 			"monthlyPayment": "Monthly payment",
 			"totalPaid": "Total paid",
 			"originalDebt": "Original debt",
 			"active": "Active",
 			"completed": "Completed",
-			"completedBannerTitle": "{count, plural, =1 {# completed financing} other {# completed financing}}",
+			"completedBannerTitle": "{count, plural, =1 {# completed debt} other {# completed debts}}",
 			"totalLiquidated": "Total settled: {amount}",
-			"activeFinancing": "Active financing",
+			"activeFinancing": "Active debts",
 			"completedFinancing": "Completed",
 			"pendingShort": "pending",
 			"perMonth": "{amount}/month",
-			"installmentsProgress": "{paid}/{total} installments"
-		}
+			"installmentsProgress": "{paid} of {total} installments"
+		},
+		"copy": "Copy",
+		"copied": "Copied",
+		"alwaysVisible": "The name and progress are always visible."
 	},
 	"shareProfile": {
-		"title": "Share Summary",
+		"title": "Share summary",
 		"button": "Share",
-		"description": "Generate a temporary link to share your global financial summary.",
-		"visibleFields": "Visible fields",
 		"fields": {
-			"stats": "General statistics (always visible)",
-			"progress": "Global progress (always visible)",
-			"debtList": "Financing list",
+			"debtList": "Debt list",
 			"amounts": "Amounts and quantities",
-			"completed": "Completed financing"
+			"completed": "Completed debts"
 		},
-		"error": "Error generating link"
+		"alwaysVisible": "The number of debts and overall progress are always visible."
 	},
 	"toast": {
-		"debtCreated": "Financing created successfully",
-		"debtUpdated": "Financing updated successfully",
-		"debtDeleted": "Financing deleted successfully",
-		"debtCompleted": "Financing completed successfully",
-		"debtReactivated": "Financing reactivated successfully",
-		"extraPaymentAdded": "Extra payment added successfully",
 		"extraPaymentDeleteOrder": "Delete the newer extra payments that changed the plan first",
-		"historicalPaymentsMarked": "Historical installments marked as paid",
-		"linkGenerated": "Share link generated",
-		"linkCopied": "Link copied to clipboard",
-		"linkRevoked": "Link revoked",
-		"profileUpdated": "Profile updated successfully",
-		"passwordChanged": "Password changed successfully",
-		"currencyUpdated": "Currency updated successfully",
-		"loginSuccess": "Welcome back!",
-		"registerSuccess": "Account created successfully!",
-		"logoutSuccess": "Signed out successfully",
-		"sessionExpired": "Your session has expired. Please sign in again.",
-		"paymentMarkedPaid": "Payment marked as paid",
-		"paymentMarkedUnpaid": "Payment unmarked",
-		"genericError": "Something went wrong. Please try again.",
-		"networkError": "Connection error. Check your internet.",
-		"clipboardError": "Could not copy to clipboard"
+		"clipboardError": "Could not copy to clipboard",
+		"markPaidError": "The installment could not be marked as paid. Try again.",
+		"paymentUpdateError": "The change to the payment could not be saved. Try again.",
+		"shareLinkError": "The link could not be created. Try again.",
+		"revokeLinkError": "The link could not be revoked. It is still active."
 	},
 	"validation": {
 		"required": "This field is required",
@@ -839,13 +757,13 @@
 	},
 	"emptyStates": {
 		"active": {
-			"title": "You have no active financing",
-			"description": "All your financing are completed or you have none registered",
-			"buttonText": "Add Financing"
+			"title": "You have no active debts",
+			"description": "All your debts are completed or you have none yet",
+			"buttonText": "Add debt"
 		},
 		"completed": {
-			"title": "You have no completed financing",
-			"description": "You haven't completed any financing yet"
+			"title": "You have no completed debts",
+			"description": "You haven't completed any debts yet"
 		}
 	},
 	"export": {
@@ -898,21 +816,19 @@
 		},
 		"evolution": {
 			"title": "Debt over time",
-			"subtitle": "Outstanding balance at the end of each month, actual and projected from the plan",
 			"actual": "Actual",
 			"projected": "Projected",
 			"showTable": "Show as table",
 			"month": "Month",
 			"remaining": "Outstanding",
 			"newDebt": "New debt",
-			"range1y": "1Y",
-			"range3y": "3Y",
+			"range1y": "1 year",
+			"range3y": "3 years",
 			"rangeAll": "All",
 			"newDebtNames": "New: {names}"
 		},
 		"load": {
 			"title": "Upcoming payments",
-			"subtitle": "What you will owe each month according to the plan",
 			"relief": "From {date} you pay {amount} less each month",
 			"empty": "No upcoming payments.",
 			"showTable": "Show as table",
@@ -921,7 +837,6 @@
 		},
 		"breakdown": {
 			"title": "Where your debt is",
-			"subtitle": "Outstanding balance by share of the total",
 			"debt": "Debt",
 			"entity": "Entity",
 			"noEntity": "No entity",
@@ -940,7 +855,6 @@
 		"metaTitle": "Loan and financing simulator",
 		"subtitle": "Compare loan offers before you sign: installment, interest, APR and real cost.",
 		"addScenario": "Add scenario",
-		"maxScenarios": "Up to {max} scenarios",
 		"defaultName": "Scenario {number}",
 		"name": "Scenario name",
 		"duplicate": "Duplicate",
@@ -958,7 +872,7 @@
 		"invalid": "Check the inputs: the financed amount and the term must be greater than 0.",
 		"results": {
 			"monthly": "Monthly payment",
-			"monthlyDetail": "{months} payments · {total} in total",
+			"monthlyDetail": "{months} payments, {total} in total",
 			"financed": "Financed amount",
 			"months": "Payments",
 			"interest": "Interest",
@@ -970,21 +884,18 @@
 		},
 		"comparison": {
 			"title": "Comparison",
-			"subtitle": "The best option in each row is highlighted.",
 			"best": "Best option"
 		},
 		"charts": {
 			"balanceTitle": "Outstanding capital",
-			"balanceSubtitle": "How the debt goes down month by month in each scenario.",
 			"monthTick": "M{month}",
 			"monthLabel": "Month {month}",
 			"costTitle": "What do you really pay?",
-			"costSubtitle": "Breakdown of the total: down payment, capital, interest and fees.",
 			"downPayment": "Down payment",
 			"capital": "Capital",
 			"interest": "Interest",
 			"fee": "Fees",
-			"interestShare": "Costs you {amount} ({percent}% of the financed amount)"
+			"interestShare": "Costs you {amount} ({percent} of the financed amount)"
 		},
 		"schedule": {
 			"title": "Amortization schedule"
@@ -999,7 +910,7 @@
 				"balance": "Balance"
 			}
 		},
-		"createDebt": "Create financing with these figures",
+		"createDebt": "Create debt with these figures",
 		"disclaimer": "Indicative simulation using fixed-rate French amortization. Actual terms are set by each lender."
 	},
 	"upcoming": {
@@ -1015,7 +926,8 @@
 		"cancel": "Cancel",
 		"markOne": "Mark as paid: {name}",
 		"showAll": "Show all {count}",
-		"showLess": "Show less"
+		"showLess": "Show less",
+		"markPaid": "Mark as paid"
 	},
 	"strategy": {
 		"title": "Debt payoff plan",
@@ -1025,7 +937,7 @@
 		"extra": "Extra you can pay each month",
 		"rollover": "When a debt is settled, its installment goes towards the next one.",
 		"baseline": "With your current installments you finish in {date}",
-		"interest": "interest still to pay",
+		"interest": "Interest still to pay",
 		"monthsSaved": "{count, plural, =0 {Same end date as now} =1 {1 month earlier} other {# months earlier}}",
 		"interestSaved": "Interest saved",
 		"order": "Order in which they are settled",

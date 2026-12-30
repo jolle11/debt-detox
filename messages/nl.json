@@ -1,26 +1,21 @@
 {
 	"collaboration": {
 		"title": "Met iemand delen",
-		"invitations": "Uitnodigingen voor financieringen",
-		"acceptHelp": "Na het accepteren zie je de financiering en de volledige historie. Iedereen kan termijnen registreren en corrigeren; de maker beheert de voorwaarden, de verdeling en de toegang.",
-		"from": "Uitnodiging van {name} · jouw deel: {percent}%",
+		"invitations": "Uitnodigingen voor schulden",
+		"acceptHelp": "Na het accepteren zie je de schuld en de volledige historie. Iedereen kan termijnen registreren en corrigeren; de maker beheert de voorwaarden, de verdeling en de toegang.",
+		"from": "Uitnodiging van {name}. Jouw deel: {percent}%",
 		"accept": "Accepteren",
 		"reject": "Afwijzen",
-		"accepted": "Uitnodiging geaccepteerd",
-		"rejected": "Uitnodiging afgewezen",
 		"with": "Gedeeld met {name}",
 		"member": "Deelnemer",
-		"paymentHelp": "De bedragen in het detail zijn de totalen van de financiering. Een termijn markeren registreert de volledige betaling aan de instelling voor iedereen; overboekingen onderling worden niet geregistreerd.",
+		"paymentHelp": "De bedragen in het detail zijn de totalen van de schuld. Een termijn markeren registreert de volledige betaling aan de instelling voor iedereen; overboekingen onderling worden niet geregistreerd.",
 		"removeHelp": "Deze persoon verliest de toegang en het percentage gaat naar jou. Betalingen en wie ze registreerde blijven bewaard.",
 		"remove": "Toegang intrekken",
 		"cancel": "Annuleren",
-		"pending": "Uitnodiging voor {name} in afwachting · verloopt op {date}",
+		"pending": "Uitnodiging voor {name} in afwachting. Verloopt op {date}",
 		"cancelInvitation": "Uitnodiging annuleren",
 		"email": "E-mail van de andere persoon",
 		"optionalEmail": "Iemand anders uitnodigen (optioneel)",
-		"invite": "Uitnodigen voor 50%",
-		"sent": "Uitnodiging verzonden",
-		"inviteError": "Uitnodigen mislukt. Controleer of het niet je eigen e-mailadres is en er geen uitnodiging openstaat.",
 		"actionError": "Actie mislukt. Vernieuw de pagina en probeer opnieuw.",
 		"loadError": "Uitnodigingen konden niet worden geladen.",
 		"yourRemaining": "Jouw resterende bedrag",
@@ -39,8 +34,8 @@
 				"amount_changed": "corrigeerde het bedrag van de termijn van {period}",
 				"extra_added": "voegde een extra betaling toe",
 				"extra_deleted": "verwijderde een extra betaling",
-				"debt_completed": "rondde de financiering af",
-				"debt_reactivated": "heropende de financiering",
+				"debt_completed": "rondde de schuld af",
+				"debt_reactivated": "heropende de schuld",
 				"debt_edited": "bewerkte de voorwaarden",
 				"historical_confirmed": "bevestigde eerdere termijnen",
 				"split_changed": "heeft de verdeling van de termijn gewijzigd",
@@ -65,9 +60,9 @@
 			"incomesPrivate": "Salarissen worden niet opgeslagen.",
 			"save": "Verdeling opslaan",
 			"cancel": "Annuleren",
-			"saved": "Verdeling opgeslagen",
 			"error": "De verdeling kon niet worden opgeslagen. Vernieuw en probeer het opnieuw."
-		}
+		},
+		"ofTotal": "van <amount></amount>"
 	},
 	"debtSort": {
 		"label": "Sorteren op",
@@ -109,38 +104,27 @@
 				"desc": "Hoog naar laag"
 			},
 			"name": {
-				"asc": "A–Z",
-				"desc": "Z–A"
+				"asc": "A tot Z",
+				"desc": "Z tot A"
 			}
 		}
 	},
 	"privacy": {
-		"title": "Privacy van bedragen",
 		"hide": "Bedragen verbergen",
 		"show": "Bedragen tonen",
 		"hiddenAmount": "Verborgen bedrag",
-		"description": "Verberg bedragen met stippen in je overzicht, schulden en betalingen. Deze voorkeur wordt voor al je apparaten in je account opgeslagen. Invoervelden blijven zichtbaar om te controleren.",
+		"description": "Op al je apparaten zie je stippen in plaats van cijfers.",
 		"saveError": "Je voorkeur kon niet worden opgeslagen. Probeer het opnieuw."
 	},
 	"nav": {
-		"addDebt": "Schuld Toevoegen",
+		"addDebt": "Schuld toevoegen",
 		"profile": "Profiel",
 		"metrics": "Statistieken",
 		"simulator": "Simulator",
 		"strategy": "Aflosplan"
 	},
 	"dashboard": {
-		"title": "Uw Financieringen",
-		"stats": {
-			"totalDebt": "Totale Schuld",
-			"monthlyPayment": "Maandelijkse Betaling",
-			"completed": "Voltooid",
-			"averageProgress": "Gemiddelde Voortgang",
-			"activeDebts": "{count, plural, =0 {Geen actieve schulden} =1 {# actieve schuld} other {# actieve schulden}}",
-			"monthlyTotal": "Maandelijks totaal",
-			"paidOff": "Afgeloste schulden",
-			"ofAllDebts": "Van alle schulden"
-		},
+		"title": "Uw schulden",
 		"customize": {
 			"button": "Overzicht aanpassen",
 			"addWidgets": "Widgets toevoegen",
@@ -154,7 +138,6 @@
 			"cancel": "Annuleren",
 			"save": "Opslaan",
 			"close": "Sluiten",
-			"saved": "Overzicht bijgewerkt",
 			"saveError": "De configuratie kon niet worden opgeslagen",
 			"moveUp": "{name} omhoog",
 			"moveDown": "{name} omlaag",
@@ -172,7 +155,7 @@
 			},
 			"completedDebts": {
 				"title": "Voltooid",
-				"catalogDescription": "Aantal afgeronde financieringen."
+				"catalogDescription": "Aantal afgeronde schulden."
 			},
 			"averageProgress": {
 				"title": "Gemiddelde voortgang",
@@ -180,7 +163,7 @@
 			},
 			"originalDebt": {
 				"title": "Totaal gefinancierd",
-				"catalogDescription": "Oorspronkelijke waarde van alle financieringen."
+				"catalogDescription": "Oorspronkelijke waarde van alle schulden."
 			},
 			"totalPaid": {
 				"title": "Totaal betaald",
@@ -188,7 +171,7 @@
 			},
 			"activeDebts": {
 				"title": "Actief",
-				"catalogDescription": "Aantal nog actieve financieringen."
+				"catalogDescription": "Aantal nog actieve schulden."
 			},
 			"paidThisMonth": {
 				"title": "Deze maand betaald",
@@ -201,7 +184,7 @@
 			"nextCompletion": {
 				"title": "Eerstvolgende afronding",
 				"empty": "Geen",
-				"catalogDescription": "Financiering die als eerste eindigt."
+				"catalogDescription": "Schuld die als eerste eindigt."
 			}
 		},
 		"tabs": {
@@ -215,23 +198,18 @@
 			"monthlyAmount": "Maandelijkse termijn",
 			"finalPayment": "Eindtermijn",
 			"progress": "Voortgang",
-			"status": {
-				"active": "Actief",
-				"completed": "Voltooid"
-			},
 			"actions": {
 				"label": "Acties",
 				"viewDetails": "Details bekijken",
-				"recordPayment": "Betaling registreren",
 				"edit": "Bewerken",
 				"delete": "Verwijderen",
-				"complete": "Financiering voltooien"
+				"complete": "Schuld voltooien"
 			}
 		},
 		"empty": {
-			"title": "U heeft geen geregistreerde financieringen",
+			"title": "U heeft geen geregistreerde schulden",
 			"description": "Voeg uw eerste schuld of lening toe om te beginnen met bijhouden",
-			"addButton": "Eerste Schuld Toevoegen"
+			"addButton": "Eerste schuld toevoegen"
 		}
 	},
 	"notFound": {
@@ -241,50 +219,44 @@
 	},
 	"auth": {
 		"login": {
-			"title": "Welkom!",
-			"subtitle": "Log in op uw account om uw schulden te beheren",
+			"title": "Inloggen",
 			"email": "E-mail",
 			"password": "Wachtwoord",
 			"submit": "Inloggen",
 			"submitting": "Inloggen...",
 			"noAccount": "Heeft u geen account?",
 			"signUpLink": "Registreer hier",
-			"error": "Fout bij inloggen",
+			"error": "Inloggen is niet gelukt. Probeer het opnieuw.",
 			"tooManyAttempts": "Te veel mislukte pogingen. Wacht {seconds}s voordat u het opnieuw probeert.",
 			"forgotLink": "Wachtwoord vergeten?",
 			"invalidCredentials": "Het e-mailadres of wachtwoord klopt niet.",
 			"rateLimited": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw."
 		},
 		"register": {
-			"title": "Account Aanmaken",
-			"subtitle": "Word lid om controle over uw financiën te krijgen",
+			"title": "Account aanmaken",
 			"name": "Naam",
 			"nameOptional": "optioneel",
 			"email": "E-mail",
 			"password": "Wachtwoord",
-			"confirmPassword": "Wachtwoord Bevestigen",
-			"submit": "Account Aanmaken",
+			"confirmPassword": "Wachtwoord bevestigen",
+			"submit": "Account aanmaken",
 			"submitting": "Account aanmaken...",
 			"hasAccount": "Heeft u al een account?",
 			"signInLink": "Log in",
-			"error": "Fout bij registreren",
+			"error": "Het account kon niet worden aangemaakt. Probeer het opnieuw.",
 			"passwordMismatch": "Wachtwoorden komen niet overeen"
 		},
 		"logout": "Uitloggen",
 		"loginButton": "Inloggen",
-		"loginRegisterButton": "Inloggen / Registreren",
 		"restricted": {
-			"title": "Beperkte Toegang",
+			"title": "Beperkte toegang",
 			"message": "U moet inloggen om deze pagina te bekijken."
 		},
 		"welcome": {
-			"title": "Welkom bij Debt Detox!",
-			"message": "Neem controle over uw financiële verplichtingen. Log in om uw schulden en leningen te beheren."
+			"title": "Welkom bij Debt Detox"
 		},
 		"session": {
 			"expired": "Uw sessie is verlopen. Log opnieuw in.",
-			"checking": "Sessie controleren...",
-			"invalid": "Ongeldige sessie",
 			"close": "Sluiten"
 		},
 		"forgot": {
@@ -312,8 +284,12 @@
 		"hero": {
 			"tagline": "Beheer schulden, leningen en maandlasten",
 			"subtitle": "Beheer schulden, betalingen en voortgang op één plek.",
-			"features": "Gratis • Geen verborgen kosten • Uw gegevens blijven privé",
-			"simulate": "Financiering simuleren"
+			"simulate": "Financiering simuleren",
+			"points": {
+				"free": "Gratis",
+				"noFees": "Geen verborgen kosten",
+				"private": "Uw gegevens blijven privé"
+			}
 		},
 		"features": {
 			"heading": "Belangrijkste functies",
@@ -347,8 +323,7 @@
 			"subtitle": "Sluit u aan bij duizenden mensen die controle over hun financiële toekomst nemen"
 		},
 		"demo": {
-			"title": "Interactief Voorbeeld",
-			"subtitle": "Probeer het actuele dashboard met voorbeeldgegevens: filter, sorteer en open een schuld.",
+			"title": "Interactief voorbeeld",
 			"readOnly": "Dit is een demo. Maak een account aan om je eigen schulden te beheren.",
 			"sample": {
 				"laptop": {
@@ -378,26 +353,27 @@
 		"cancel": "Annuleren",
 		"delete": "Verwijderen",
 		"edit": "Bewerken",
-		"back": "Terug"
+		"back": "Terug",
+		"close": "Sluiten",
+		"noData": "Geen gegevens"
 	},
 	"debt": {
 		"create": {
-			"title": "Nieuwe Financiering",
+			"title": "Nieuwe schuld",
 			"name": "Productnaam",
-			"namePlaceholder": "bijv: Hypothecaire Lening",
-			"entity": "Financiële Instelling",
+			"namePlaceholder": "bijv: Hypothecaire lening",
+			"entity": "Financiële instelling",
 			"entityPlaceholder": "bijv: ING Bank",
 			"downPayment": "Aanbetaling (optioneel)",
-			"firstPaymentDate": "Datum Eerste Termijn",
-			"finalPaymentDate": "Datum Laatste Termijn",
-			"monthlyAmount": "Maandelijks Bedrag",
-			"numberOfPayments": "Aantal Termijnen",
-			"finalPayment": "Bedrag Laatste Termijn (optioneel)",
-			"submit": "Financiering Aanmaken",
+			"firstPaymentDate": "Datum eerste termijn",
+			"finalPaymentDate": "Datum laatste termijn",
+			"monthlyAmount": "Maandelijks bedrag",
+			"numberOfPayments": "Aantal termijnen",
+			"finalPayment": "Bedrag laatste termijn (optioneel)",
+			"submit": "Schuld aanmaken",
 			"submitting": "Aanmaken...",
-			"success": "Financiering succesvol aangemaakt!",
-			"error": "Fout bij aanmaken van financiering",
-			"shared": "Gedeelde financiering",
+			"error": "De schuld kon niet worden aangemaakt. Probeer het opnieuw.",
+			"shared": "Gedeelde schuld",
 			"sharedDescription": "Slechts 50% van de termijn telt mee in je maandtotaal.",
 			"financing": {
 				"title": "Financiële gegevens (optioneel)",
@@ -417,43 +393,40 @@
 			"badge": "Gedeeld"
 		},
 		"edit": {
-			"title": "Financiering Bewerken",
-			"submit": "Wijzigingen Opslaan",
+			"title": "Schuld bewerken",
+			"submit": "Wijzigingen opslaan",
 			"submitting": "Opslaan...",
-			"success": "Financiering succesvol bijgewerkt!",
-			"error": "Fout bij bijwerken van financiering",
+			"error": "De wijzigingen van de schuld konden niet worden opgeslagen. Probeer het opnieuw.",
 			"correctTotal": "Ook het totaalbedrag corrigeren",
 			"correctTotalDescription": "Laat aangevinkt als de gegevens fout waren. Vink uit als de termijnen zijn veranderd maar je evenveel verschuldigd bent."
 		},
 		"delete": {
-			"title": "Financiering Verwijderen",
-			"confirmation": "Weet u zeker dat u deze financiering wilt verwijderen?",
-			"description": "De financiering \"{name}\" en alle bijbehorende gegevens worden permanent verwijderd.",
+			"title": "Schuld verwijderen",
+			"description": "De schuld \"{name}\" en alle bijbehorende gegevens worden permanent verwijderd.",
 			"warning": "Deze actie kan niet ongedaan worden gemaakt.",
 			"confirm": "Ja, verwijderen",
 			"cancel": "Annuleren",
-			"success": "Financiering succesvol verwijderd!",
-			"error": "Fout bij verwijderen van financiering"
+			"error": "De schuld kon niet worden verwijderd. Probeer het opnieuw."
 		},
 		"complete": {
-			"title": "Financiering Voltooien",
-			"confirmMessage": "Weet u zeker dat u de financiering van \"{name}\" met {entity} wilt voltooien?",
+			"title": "Schuld voltooien",
+			"confirmMessage": "Weet u zeker dat u de schuld \"{name}\" met {entity} wilt voltooien?",
 			"remainingAmount": "Resterend bedrag dat als laatste betaling wordt geregistreerd:",
 			"finalPaymentNote": "Er wordt automatisch een laatste betaling met dit bedrag aangemaakt en de schuld wordt als voltooid gemarkeerd.",
 			"confirm": "Voltooien",
-			"success": "Financiering succesvol voltooid"
+			"error": "De schuld kon niet worden voltooid. Probeer het opnieuw."
 		},
 		"extraPayment": {
-			"title": "Aangepaste Betaling Toevoegen",
+			"title": "Extra betaling toevoegen",
 			"amountLabel": "Bedrag van extra betaling",
 			"amountPlaceholder": "0.00",
 			"description": "Vermindert het resterende saldo zonder termijnen als betaald te markeren",
 			"maxAmount": "Maximum: {amount}",
 			"exceedsMaxAmount": "Het bedrag mag het resterende saldo niet overschrijden ({maxAmount})",
 			"noRemainingAmount": "Er is geen resterend saldo. De schuld is volledig afbetaald.",
-			"confirm": "Betaling Toevoegen",
+			"confirm": "Betaling toevoegen",
 			"invalidAmount": "Voer een geldig bedrag in",
-			"error": "Fout bij toevoegen van extra betaling",
+			"error": "De extra betaling kon niet worden toegevoegd. Probeer het opnieuw.",
 			"success": "Extra betaling succesvol toegevoegd",
 			"strategyLabel": "Wat wilt u doen met de termijnen?",
 			"strategyNone": "Alleen de betaling registreren",
@@ -467,13 +440,14 @@
 		},
 		"historicalPayments": {
 			"title": "Vorige termijnen",
-			"description": "Deze financiering heeft {count} {count, plural, =1 {termijn} other {termijnen}} uit vorige maanden met een totaal van {amount}. Wilt u deze als betaald markeren?",
+			"description": "Deze schuld heeft {count} {count, plural, =1 {termijn} other {termijnen}} uit vorige maanden met een totaal van {amount}. Wilt u deze als betaald markeren?",
 			"confirm": "{count} {count, plural, =1 {termijn} other {termijnen}} als betaald markeren",
-			"skip": "Nee, ik markeer ze zelf"
+			"skip": "Nee, ik markeer ze zelf",
+			"error": "De eerdere termijnen konden niet worden gemarkeerd. Probeer het opnieuw."
 		},
 		"reactivate": {
-			"title": "Financiering heractiveren",
-			"description": "Deze financiering is gemarkeerd als voltooid. Als u een betaling uitvinkt, wordt deze weer als lopend weergegeven. Wilt u doorgaan?",
+			"title": "Schuld heractiveren",
+			"description": "Deze schuld is gemarkeerd als voltooid. Als u een betaling uitvinkt, wordt deze weer als lopend weergegeven. Wilt u doorgaan?",
 			"confirm": "Ja, heractiveren",
 			"cancel": "Annuleren"
 		},
@@ -481,43 +455,29 @@
 	},
 	"profile": {
 		"groups": {
-			"personal": "Persoonlijke gegevens",
 			"preferences": "Voorkeuren",
 			"security": "Beveiliging",
 			"account": "Gegevens & account"
 		},
 		"edit": "Bewerken",
 		"title": "Gebruikersprofiel",
-		"subtitle": "Beheer uw accountinstellingen",
-		"profileInfo": "Profielinformatie",
 		"name": "Naam",
 		"email": "E-mail",
 		"password": "Wachtwoord",
 		"currency": "Valuta",
-		"editCurrency": "Valuta Bewerken",
-		"noName": "Geen naam ingesteld",
-		"editProfile": "Profiel Bewerken",
 		"namePlaceholder": "Voer uw naam in",
 		"emailPlaceholder": "Voer uw e-mail in",
 		"save": "Opslaan",
 		"cancel": "Annuleren",
-		"changePassword": "Wachtwoord Wijzigen",
-		"resetPassword": "Wachtwoord Resetten",
-		"currentPassword": "Huidig Wachtwoord",
-		"newPassword": "Nieuw Wachtwoord",
-		"confirmPassword": "Nieuw Wachtwoord Bevestigen",
-		"passwordDescription": "Wijzig uw huidige wachtwoord",
-		"profileUpdated": "Profiel succesvol bijgewerkt!",
-		"updateError": "Fout bij bijwerken van profiel",
-		"passwordChanged": "Wachtwoord succesvol gewijzigd!",
+		"changePassword": "Wachtwoord wijzigen",
+		"currentPassword": "Huidig wachtwoord",
+		"newPassword": "Nieuw wachtwoord",
+		"confirmPassword": "Nieuw wachtwoord bevestigen",
+		"updateError": "De profielwijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
+		"passwordChanged": "Wachtwoord succesvol gewijzigd",
 		"passwordError": "Fout bij wijzigen van wachtwoord",
 		"passwordMismatch": "Wachtwoorden komen niet overeen",
-		"currencyUpdated": "Valuta succesvol bijgewerkt!",
-		"currencyError": "Fout bij bijwerken van valuta",
-		"amountFormat": "Bedragnotatie",
-		"editAmountFormat": "Notatie bewerken",
-		"amountFormatUpdated": "Bedragnotatie bijgewerkt!",
-		"amountFormatError": "Bedragnotatie kon niet worden bijgewerkt",
+		"amountFormat": "Decimalen tonen",
 		"numberFormat": "Scheidingstekens",
 		"amountFormatPreview": "Voorbeeld",
 		"numberFormatOptions": {
@@ -525,18 +485,7 @@
 			"comma_decimal": "1.234,56",
 			"dot_decimal": "1,234.56"
 		},
-		"amountFormatOptions": {
-			"automatic": "Automatische decimalen",
-			"two_decimals": "Altijd twee decimalen",
-			"no_decimals": "Geen decimalen"
-		},
-		"editName": "Naam Bewerken",
-		"notLoggedIn": "U bent niet ingelogd",
-		"loginRequired": "Log in om uw profiel te bekijken",
-		"memberSince": "Lid sinds {date}",
 		"shareProfile": "Delen",
-		"saved": "Opgeslagen",
-		"autosaveHint": "wordt automatisch opgeslagen",
 		"numberFormatShort": "Taal",
 		"change": "Wijzigen",
 		"changeEmail": "E-mail wijzigen",
@@ -547,13 +496,13 @@
 		"exportData": "Mijn schulden exporteren",
 		"exportDescription": "Download je schulden en betalingen",
 		"exportError": "Kan je gegevens niet exporteren",
-		"signOut": "Uitloggen",
 		"delete": "Verwijderen",
 		"deleteAccount": "Account verwijderen",
 		"deleteAccountDescription": "Verwijdert je schulden, betalingen en gegevens permanent",
 		"deleteAccountConfirmTitle": "Je account verwijderen?",
 		"deleteAccountConfirmText": "Dit kan niet ongedaan worden gemaakt. Typ {email} om te bevestigen.",
-		"deleteAccountError": "Kan account niet verwijderen"
+		"deleteAccountError": "Kan account niet verwijderen",
+		"session": "Sessie"
 	},
 	"theme": {
 		"light": "Licht",
@@ -565,30 +514,21 @@
 		"completed": "Voltooid",
 		"pendingStart": "In afwachting van start",
 		"monthlyPaid": "Maandelijkse betaling gedaan",
-		"payInstallment": "Termijn betalen",
 		"markAsPaid": "Markeren als betaald",
 		"nextPayment": "Volgende termijn",
 		"overdue": "{count, plural, =1 {# achterstallig} other {# achterstallig}}",
-		"nothingDue": "Deze maand niets te betalen"
+		"nothingDue": "Deze maand niets te betalen",
+		"dueOn": "Vervalt op {date}"
 	},
 	"debtDetail": {
-		"title": "Schulddetail",
 		"fullyPaidAlert": {
-			"title": "Financiering volledig betaald!",
-			"description": "U heeft het totale bedrag betaald. Markeer de financiering als voltooid om af te ronden.",
-			"completeButton": "Nu Voltooien"
+			"title": "Schuld volledig betaald",
+			"description": "U heeft het totale bedrag betaald. Markeer de schuld als voltooid om af te ronden.",
+			"completeButton": "Nu voltooien"
 		},
 		"notFound": {
-			"title": "Financiering niet gevonden",
-			"description": "De gevraagde financiering kon niet worden gevonden.",
-			"backButton": "Terug"
-		},
-		"navigation": {
-			"back": "Terug"
-		},
-		"actions": {
-			"edit": "Bewerken",
-			"delete": "Verwijderen"
+			"title": "Schuld niet gevonden",
+			"description": "De gevraagde schuld kon niet worden gevonden."
 		},
 		"status": {
 			"completed": "Voltooid"
@@ -606,8 +546,8 @@
 			"months": "maanden"
 		},
 		"dates": {
-			"firstPayment": "Eerste Termijn",
-			"lastPayment": "Laatste Termijn"
+			"firstPayment": "Eerste termijn",
+			"lastPayment": "Laatste termijn"
 		},
 		"simulator": {
 			"title": "Wat-als-simulator",
@@ -616,7 +556,7 @@
 			"reduceInstallments": "Minder termijnen",
 			"reduceAmount": "Lager bedrag",
 			"installmentsLeft": "{count, plural, =1 {# termijn over} other {# termijnen over}}",
-			"perMonth": "/mnd",
+			"perMonth": " / mnd",
 			"monthlyExtra": "Extra per maand",
 			"payoffIn": "Afbetaald in {count, plural, =1 {# maand} other {# maanden}} ({date})",
 			"monthsSaved": "{count, plural, =1 {# maand} other {# maanden}} eerder dan gepland",
@@ -632,7 +572,7 @@
 			"saved": "Gespaard",
 			"targetDate": "Streefdatum",
 			"progress": "Voortgang",
-			"reached": "Doel bereikt!",
+			"reached": "Doel bereikt",
 			"monthlyNeeded": "Benodigd maandelijks sparen",
 			"stillToSave": "Nog te sparen",
 			"monthsLeft": "{count, plural, =0 {Deze maand verschuldigd} =1 {Nog # maand} other {Nog # maanden}}"
@@ -662,22 +602,21 @@
 	"paymentsList": {
 		"title": "Betalingsoverzicht",
 		"extraPaymentsTitle": "Extra betalingen",
-		"extraPaymentsTotalLabel": "Totaal extra betalingen",
-		"extraPayment": "extra betaling",
-		"hasExtraPayments": "{count, plural, =1 {(+ 1 extra betaling)} other {(+ # extra betalingen)}}",
+		"hasExtraPayments": "{count, plural, =1 {1 extra betaling} other {# extra betalingen}}",
 		"headers": {
 			"period": "Periode",
 			"status": "Status",
-			"plannedAmount": "Gepland Bedrag",
-			"actualAmount": "Werkelijk Bedrag",
+			"plannedAmount": "Gepland bedrag",
+			"actualAmount": "Werkelijk bedrag",
 			"paymentDate": "Betalingsdatum",
-			"actions": "Acties"
+			"actions": "Acties",
+			"amount": "Bedrag"
 		},
 		"statusPaid": "Betaald",
 		"statusOverdue": "Achterstallig",
 		"statusPending": "In afwachting",
 		"totalLabel": "Totaal",
-		"noPayments": "Er zijn geen betalingen geregistreerd voor deze financiering.",
+		"noPayments": "Er zijn geen betalingen geregistreerd voor deze schuld.",
 		"actions": {
 			"editAmount": "Bedrag bewerken",
 			"deleteExtra": "Extra betaling verwijderen",
@@ -688,26 +627,25 @@
 		},
 		"statusSettled": "Voldaan",
 		"finalPayment": "Eindtermijn",
-		"planNotRestored": "Extra betaling verwijderd. Het plan was daarna bewerkt, dus de huidige termijnen blijven staan."
+		"planNotRestored": "Extra betaling verwijderd. Het plan was daarna bewerkt, dus de huidige termijnen blijven staan.",
+		"showAll": "Alle {count} termijnen tonen",
+		"showLess": "Minder tonen"
 	},
 	"debtProgress": {
-		"paymentsLabel": "Termijnen"
+		"installments": "{paid} van {total} termijnen"
 	},
 	"error": {
 		"title": "Er is iets misgegaan",
 		"description": "Er is een onverwachte fout opgetreden.",
 		"retry": "Opnieuw proberen",
 		"backHome": "Terug naar home",
-		"debtNotLoaded": "De financiering kon niet worden geladen.",
+		"debtNotLoaded": "De schuld kon niet worden geladen.",
 		"back": "Terug"
 	},
 	"share": {
 		"title": "Delen",
-		"description": "Genereer een tijdelijke link om de voortgang van deze financiering te delen.",
 		"visibleFields": "Zichtbare velden",
 		"fields": {
-			"name": "Productnaam",
-			"progress": "Voortgang (altijd zichtbaar)",
 			"entity": "Financiële instelling",
 			"amounts": "Bedragen en hoeveelheden",
 			"dates": "Betalingsdata"
@@ -720,15 +658,13 @@
 			"never": "Nooit"
 		},
 		"generate": "Link genereren",
-		"error": "Fout bij het genereren van de link",
 		"activeLinks": "Actieve links",
 		"expiresAt": "Verloopt:",
 		"neverExpires": "Verloopt nooit",
 		"revoke": "Intrekken",
 		"metaTitle": "Gedeeld overzicht",
-		"ogDebtTitle": "Er is een financiering met je gedeeld",
-		"ogProfileTitle": "Er zijn financieringen met je gedeeld",
-		"sharedWithBrand": "Gedeeld met Debt Detox",
+		"ogDebtTitle": "Er is een schuld met je gedeeld",
+		"ogProfileTitle": "Er zijn schulden met je gedeeld",
 		"expired": {
 			"title": "Link verlopen",
 			"description": "Deze link is verlopen of niet meer geldig. Vraag de eigenaar om een nieuwe link te genereren."
@@ -739,7 +675,7 @@
 		},
 		"debt": {
 			"remainingToPay": "Nog te betalen",
-			"installmentsProgress": "Termijnen: {paid}/{total}",
+			"installmentsProgress": "{paid} van {total} termijnen",
 			"paid": "Betaald",
 			"structure": "Voorwaarden",
 			"downPayment": "Aanbetaling",
@@ -755,74 +691,56 @@
 			"overdueShort": "Achterstallig",
 			"pendingShort": "In afwachting",
 			"customPayments": "Extra betalingen",
-			"totalExtraPayments": "Totaal extra betalingen: {amount}",
 			"period": "Periode",
 			"status": "Status",
 			"plannedAmount": "Gepland bedrag",
 			"actualAmount": "Werkelijk bedrag",
 			"paymentDate": "Betaaldatum",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# extra betaling} other {# extra betalingen}})",
-			"settledShort": "Voldaan"
+			"settledShort": "Voldaan",
+			"progress": "Voortgang",
+			"showAll": "Alle {count} termijnen tonen",
+			"showLess": "Minder tonen"
 		},
 		"profile": {
 			"titleFallback": "Financieel overzicht",
-			"activeSummary": "{count, plural, =0 {Geen actieve financieringen} =1 {# actieve financiering} other {# actieve financieringen}}",
+			"activeSummary": "{count, plural, =0 {Geen actieve schulden} =1 {# actieve schuld} other {# actieve schulden}}",
 			"completedSummary": "{count, plural, =1 {# voltooid} other {# voltooid}}",
 			"globalProgress": "Totale voortgang",
-			"averageProgressDescription": "Gemiddelde voortgang van alle actieve financieringen",
 			"pendingDebt": "Openstaande schuld",
 			"monthlyPayment": "Maandbedrag",
 			"totalPaid": "Totaal betaald",
 			"originalDebt": "Oorspronkelijke schuld",
 			"active": "Actief",
 			"completed": "Voltooid",
-			"completedBannerTitle": "{count, plural, =1 {# voltooide financiering} other {# voltooide financieringen}}",
+			"completedBannerTitle": "{count, plural, =1 {# voltooide schuld} other {# voltooide schulden}}",
 			"totalLiquidated": "Totaal afgelost: {amount}",
-			"activeFinancing": "Actieve financieringen",
+			"activeFinancing": "Actieve schulden",
 			"completedFinancing": "Voltooid",
 			"pendingShort": "openstaand",
 			"perMonth": "{amount}/maand",
-			"installmentsProgress": "{paid}/{total} termijnen"
-		}
+			"installmentsProgress": "{paid} van {total} termijnen"
+		},
+		"copy": "Kopiëren",
+		"copied": "Gekopieerd",
+		"alwaysVisible": "De naam en voortgang zijn altijd zichtbaar."
 	},
 	"shareProfile": {
 		"title": "Samenvatting delen",
 		"button": "Delen",
-		"description": "Genereer een tijdelijke link om uw financieel overzicht te delen.",
-		"visibleFields": "Zichtbare velden",
 		"fields": {
-			"stats": "Algemene statistieken (altijd zichtbaar)",
-			"progress": "Globale voortgang (altijd zichtbaar)",
-			"debtList": "Financieringslijst",
+			"debtList": "Schuldenlijst",
 			"amounts": "Bedragen en hoeveelheden",
-			"completed": "Voltooide financieringen"
+			"completed": "Voltooide schulden"
 		},
-		"error": "Fout bij het genereren van de link"
+		"alwaysVisible": "Het aantal schulden en de totale voortgang zijn altijd zichtbaar."
 	},
 	"toast": {
-		"debtCreated": "Financiering succesvol aangemaakt",
-		"debtUpdated": "Financiering succesvol bijgewerkt",
-		"debtDeleted": "Financiering succesvol verwijderd",
-		"debtCompleted": "Financiering succesvol voltooid",
-		"debtReactivated": "Financiering succesvol geheractiveerd",
-		"extraPaymentAdded": "Extra betaling succesvol toegevoegd",
 		"extraPaymentDeleteOrder": "Verwijder eerst de nieuwere extra betalingen die het plan hebben gewijzigd",
-		"historicalPaymentsMarked": "Historische termijnen als betaald gemarkeerd",
-		"linkGenerated": "Deellink gegenereerd",
-		"linkCopied": "Link naar klembord gekopieerd",
-		"linkRevoked": "Link ingetrokken",
-		"profileUpdated": "Profiel succesvol bijgewerkt",
-		"passwordChanged": "Wachtwoord succesvol gewijzigd",
-		"currencyUpdated": "Valuta succesvol bijgewerkt",
-		"loginSuccess": "Welkom terug!",
-		"registerSuccess": "Account succesvol aangemaakt!",
-		"logoutSuccess": "Succesvol uitgelogd",
-		"sessionExpired": "Uw sessie is verlopen. Log opnieuw in.",
-		"paymentMarkedPaid": "Betaling als betaald gemarkeerd",
-		"paymentMarkedUnpaid": "Betaling gedeselecteerd",
-		"genericError": "Er is iets misgegaan. Probeer het opnieuw.",
-		"networkError": "Verbindingsfout. Controleer uw internet.",
-		"clipboardError": "Kon niet naar klembord kopiëren"
+		"clipboardError": "Kon niet naar klembord kopiëren",
+		"markPaidError": "De termijn kon niet als betaald worden gemarkeerd. Probeer het opnieuw.",
+		"paymentUpdateError": "De wijziging van de betaling kon niet worden opgeslagen. Probeer het opnieuw.",
+		"shareLinkError": "De link kon niet worden aangemaakt. Probeer het opnieuw.",
+		"revokeLinkError": "De link kon niet worden ingetrokken. Hij is nog actief."
 	},
 	"validation": {
 		"required": "Dit veld is verplicht",
@@ -839,13 +757,13 @@
 	},
 	"emptyStates": {
 		"active": {
-			"title": "U heeft geen actieve financieringen",
-			"description": "Al uw financieringen zijn voltooid of u heeft er geen geregistreerd",
-			"buttonText": "Financiering Toevoegen"
+			"title": "U heeft geen actieve schulden",
+			"description": "Al uw schulden zijn voltooid of u heeft er geen geregistreerd",
+			"buttonText": "Schuld toevoegen"
 		},
 		"completed": {
-			"title": "U heeft geen voltooide financieringen",
-			"description": "U heeft nog geen enkele financiering voltooid"
+			"title": "U heeft geen voltooide schulden",
+			"description": "U heeft nog geen enkele schuld voltooid"
 		}
 	},
 	"export": {
@@ -898,21 +816,19 @@
 		},
 		"evolution": {
 			"title": "Verloop van de schuld",
-			"subtitle": "Openstaand saldo aan het eind van elke maand, werkelijk en volgens plan geprojecteerd",
 			"actual": "Werkelijk",
 			"projected": "Prognose",
 			"showTable": "Als tabel tonen",
 			"month": "Maand",
 			"remaining": "Openstaand",
 			"newDebt": "Nieuwe schuld",
-			"range1y": "1J",
-			"range3y": "3J",
+			"range1y": "1 jaar",
+			"range3y": "3 jaar",
 			"rangeAll": "Alles",
 			"newDebtNames": "Nieuw: {names}"
 		},
 		"load": {
 			"title": "Komende betalingen",
-			"subtitle": "Wat je volgens het plan elke maand betaalt",
 			"relief": "Vanaf {date} betaal je {amount} minder per maand",
 			"empty": "Geen komende betalingen.",
 			"showTable": "Als tabel tonen",
@@ -921,7 +837,6 @@
 		},
 		"breakdown": {
 			"title": "Waar je schuld zit",
-			"subtitle": "Openstaand saldo en aandeel in het totaal",
 			"debt": "Schuld",
 			"entity": "Instelling",
 			"noEntity": "Geen instelling",
@@ -940,7 +855,6 @@
 		"metaTitle": "Lening- en financieringssimulator",
 		"subtitle": "Vergelijk leningaanbiedingen voordat je tekent: termijn, rente, JKP en echte kosten.",
 		"addScenario": "Scenario toevoegen",
-		"maxScenarios": "Maximaal {max} scenario's",
 		"defaultName": "Scenario {number}",
 		"name": "Naam van het scenario",
 		"duplicate": "Dupliceren",
@@ -958,7 +872,7 @@
 		"invalid": "Controleer de gegevens: het gefinancierde bedrag en de looptijd moeten groter dan 0 zijn.",
 		"results": {
 			"monthly": "Maandtermijn",
-			"monthlyDetail": "{months} termijnen · {total} in totaal",
+			"monthlyDetail": "{months} termijnen, {total} in totaal",
 			"financed": "Gefinancierd bedrag",
 			"months": "Aantal termijnen",
 			"interest": "Rente",
@@ -970,21 +884,18 @@
 		},
 		"comparison": {
 			"title": "Vergelijking",
-			"subtitle": "De beste optie per rij is gemarkeerd.",
 			"best": "Beste optie"
 		},
 		"charts": {
 			"balanceTitle": "Openstaand kapitaal",
-			"balanceSubtitle": "Hoe de schuld per scenario maand na maand daalt.",
 			"monthTick": "M{month}",
 			"monthLabel": "Maand {month}",
 			"costTitle": "Wat betaal je echt?",
-			"costSubtitle": "Opbouw van het totaal: aanbetaling, kapitaal, rente en kosten.",
 			"downPayment": "Aanbetaling",
 			"capital": "Kapitaal",
 			"interest": "Rente",
 			"fee": "Kosten",
-			"interestShare": "Kost je {amount} ({percent}% van het gefinancierde bedrag)"
+			"interestShare": "Kost je {amount} ({percent} van het gefinancierde bedrag)"
 		},
 		"schedule": {
 			"title": "Aflossingsschema"
@@ -999,7 +910,7 @@
 				"balance": "Openstaand"
 			}
 		},
-		"createDebt": "Financiering met deze gegevens aanmaken",
+		"createDebt": "Schuld met deze gegevens aanmaken",
 		"disclaimer": "Indicatieve simulatie met annuïteitenaflossing tegen vaste rente. De werkelijke voorwaarden bepaalt elke kredietverstrekker."
 	},
 	"upcoming": {
@@ -1015,17 +926,18 @@
 		"cancel": "Annuleren",
 		"markOne": "Als betaald markeren: {name}",
 		"showAll": "Alle {count} tonen",
-		"showLess": "Minder tonen"
+		"showLess": "Minder tonen",
+		"markPaid": "Markeren als betaald"
 	},
 	"strategy": {
 		"title": "Plan om schuldenvrij te worden",
 		"subtitle": "Vergelijk in welke volgorde je aflost en wanneer je klaar zou zijn.",
-		"empty": "Je hebt geen financieringen met openstaande betalingen.",
+		"empty": "Je hebt geen schulden met openstaande betalingen.",
 		"backToDashboard": "Terug naar dashboard",
 		"extra": "Extra bedrag dat je per maand kunt betalen",
-		"rollover": "Zodra een financiering is afgelost, gaat de termijn naar de volgende.",
+		"rollover": "Zodra een schuld is afgelost, gaat de termijn naar de volgende.",
 		"baseline": "Met je huidige termijnen ben je klaar in {date}",
-		"interest": "nog te betalen rente",
+		"interest": "Nog te betalen rente",
 		"monthsSaved": "{count, plural, =0 {Zelfde einddatum als nu} =1 {1 maand eerder} other {# maanden eerder}}",
 		"interestSaved": "Bespaarde rente",
 		"order": "Volgorde van aflossing",
@@ -1037,13 +949,13 @@
 			"title": "Lawine",
 			"description": "Hoogste rente eerst: je betaalt minder rente."
 		},
-		"withoutRate": "{count, plural, =1 {# financiering zonder rente of gefinancierd bedrag telt als rentevrij.} other {# financieringen zonder rente of gefinancierd bedrag tellen als rentevrij.}}",
+		"withoutRate": "{count, plural, =1 {# schuld zonder rente of gefinancierd bedrag telt als rentevrij.} other {# schulden zonder rente of gefinancierd bedrag tellen als rentevrij.}}",
 		"disclaimer": "Schatting met vaste rente, zonder kosten voor vervroegd aflossen."
 	},
 	"importDebts": {
 		"button": "Importeren",
-		"title": "Financieringen importeren uit CSV",
-		"description": "Eén financiering per rij. Download het sjabloon, vul het in met je spreadsheet en sla op als CSV. Datums: JJJJ-MM-DD of DD/MM/JJJJ.",
+		"title": "Schulden importeren uit CSV",
+		"description": "Eén schuld per rij. Download het sjabloon, vul het in met je spreadsheet en sla op als CSV. Datums: JJJJ-MM-DD of DD/MM/JJJJ.",
 		"template": "Sjabloon downloaden",
 		"templateName": "debt-detox-sjabloon",
 		"file": "CSV-bestand",
@@ -1056,10 +968,10 @@
 		"markHistory": "Termijnen van eerdere maanden als betaald markeren",
 		"cancel": "Annuleren",
 		"submit": "Importeren ({count})",
-		"done": "{count, plural, =1 {# financiering geïmporteerd} other {# financieringen geïmporteerd}}",
+		"done": "{count, plural, =1 {# schuld geïmporteerd} other {# schulden geïmporteerd}}",
 		"errors": {
 			"unreadable": "Bestand niet leesbaar. Het moet een CSV kleiner dan 1 MB zijn.",
-			"empty": "Het bestand bevat geen financieringen.",
+			"empty": "Het bestand bevat geen schulden.",
 			"tooMany": "Maximaal {max} rijen per keer.",
 			"missingColumns": "Ontbrekende kolommen: {columns}",
 			"failed": "Importeren mislukt, er is niets opgeslagen. Probeer het opnieuw."

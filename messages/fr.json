@@ -1,26 +1,21 @@
 {
 	"collaboration": {
 		"title": "Partager avec une personne",
-		"invitations": "Invitations à des financements",
-		"acceptHelp": "En acceptant, vous verrez le financement et tout son historique. Chacun peut enregistrer et corriger les échéances ; le créateur gère les conditions, la répartition et l'accès.",
-		"from": "Invitation de {name} · votre part : {percent} %",
+		"invitations": "Invitations à des dettes",
+		"acceptHelp": "En acceptant, vous verrez la dette et tout son historique. Chacun peut enregistrer et corriger les échéances ; le créateur gère les conditions, la répartition et l'accès.",
+		"from": "Invitation de {name}. Votre part : {percent} %",
 		"accept": "Accepter",
 		"reject": "Refuser",
-		"accepted": "Invitation acceptée",
-		"rejected": "Invitation refusée",
 		"with": "Partagé avec {name}",
 		"member": "Participant",
-		"paymentHelp": "Les montants du détail sont les totaux du financement. Marquer une échéance enregistre le paiement complet à l'organisme pour tous ; cela n'enregistre pas les virements entre vous.",
+		"paymentHelp": "Les montants du détail sont les totaux de la dette. Marquer une échéance enregistre le paiement complet à l'organisme pour tous ; cela n'enregistre pas les virements entre vous.",
 		"removeHelp": "Cette personne perdra l'accès et son pourcentage vous reviendra. Les paiements et leurs auteurs sont conservés.",
 		"remove": "Retirer l’accès",
 		"cancel": "Annuler",
-		"pending": "Invitation en attente pour {name} · expire le {date}",
+		"pending": "Invitation en attente pour {name}. Expire le {date}",
 		"cancelInvitation": "Annuler l’invitation",
 		"email": "E-mail de l’autre personne",
 		"optionalEmail": "Inviter une autre personne (facultatif)",
-		"invite": "Inviter à 50 %",
-		"sent": "Invitation envoyée",
-		"inviteError": "Invitation impossible. Vérifiez que l’e-mail n’est pas le vôtre et qu’aucune invitation n’est en attente.",
 		"actionError": "Action impossible. Actualisez et réessayez.",
 		"loadError": "Impossible de charger les invitations.",
 		"yourRemaining": "Votre montant restant",
@@ -39,8 +34,8 @@
 				"amount_changed": "a corrigé le montant de l'échéance de {period}",
 				"extra_added": "a ajouté un paiement supplémentaire",
 				"extra_deleted": "a supprimé un paiement supplémentaire",
-				"debt_completed": "a terminé le financement",
-				"debt_reactivated": "a réactivé le financement",
+				"debt_completed": "a terminé la dette",
+				"debt_reactivated": "a réactivé la dette",
 				"debt_edited": "a modifié les conditions",
 				"historical_confirmed": "a confirmé les échéances passées",
 				"split_changed": "a modifié la répartition de l'échéance",
@@ -65,9 +60,9 @@
 			"incomesPrivate": "Les salaires ne sont pas enregistrés.",
 			"save": "Enregistrer la répartition",
 			"cancel": "Annuler",
-			"saved": "Répartition enregistrée",
 			"error": "Impossible d'enregistrer la répartition. Actualisez et réessayez."
-		}
+		},
+		"ofTotal": "sur <amount></amount>"
 	},
 	"debtSort": {
 		"label": "Trier par",
@@ -109,38 +104,27 @@
 				"desc": "Décroissant"
 			},
 			"name": {
-				"asc": "A–Z",
-				"desc": "Z–A"
+				"asc": "A à Z",
+				"desc": "Z à A"
 			}
 		}
 	},
 	"privacy": {
-		"title": "Confidentialité des montants",
 		"hide": "Masquer les montants",
 		"show": "Afficher les montants",
 		"hiddenAmount": "Montant masqué",
-		"description": "Masque les montants du résumé, des dettes et des paiements avec des points. Ce choix est enregistré dans votre compte sur tous vos appareils. Les champs de modification restent visibles pour vérification.",
+		"description": "Des points remplacent les chiffres sur tous vos appareils.",
 		"saveError": "Impossible d’enregistrer votre préférence. Réessayez."
 	},
 	"nav": {
-		"addDebt": "Ajouter Dette",
+		"addDebt": "Ajouter une dette",
 		"profile": "Profil",
 		"metrics": "Statistiques",
 		"simulator": "Simulateur",
 		"strategy": "Plan de remboursement"
 	},
 	"dashboard": {
-		"title": "Vos Financements",
-		"stats": {
-			"totalDebt": "Dette Totale",
-			"monthlyPayment": "Paiement Mensuel",
-			"completed": "Terminées",
-			"averageProgress": "Progrès Moyen",
-			"activeDebts": "{count, plural, =0 {Aucune dette active} =1 {# dette active} other {# dettes actives}}",
-			"monthlyTotal": "Total mensuel",
-			"paidOff": "Dettes remboursées",
-			"ofAllDebts": "De toutes les dettes"
-		},
+		"title": "Vos dettes",
 		"customize": {
 			"button": "Personnaliser le résumé",
 			"addWidgets": "Ajouter des widgets",
@@ -154,7 +138,6 @@
 			"cancel": "Annuler",
 			"save": "Enregistrer",
 			"close": "Fermer",
-			"saved": "Résumé mis à jour",
 			"saveError": "Impossible d’enregistrer la configuration",
 			"moveUp": "Monter {name}",
 			"moveDown": "Descendre {name}",
@@ -172,7 +155,7 @@
 			},
 			"completedDebts": {
 				"title": "Terminées",
-				"catalogDescription": "Nombre de financements terminés."
+				"catalogDescription": "Nombre de dettes terminées."
 			},
 			"averageProgress": {
 				"title": "Progression moyenne",
@@ -180,7 +163,7 @@
 			},
 			"originalDebt": {
 				"title": "Total financé",
-				"catalogDescription": "Valeur initiale de tous les financements."
+				"catalogDescription": "Valeur initiale de toutes les dettes."
 			},
 			"totalPaid": {
 				"title": "Total payé",
@@ -188,7 +171,7 @@
 			},
 			"activeDebts": {
 				"title": "Actives",
-				"catalogDescription": "Nombre de financements encore actifs."
+				"catalogDescription": "Nombre de dettes encore actives."
 			},
 			"paidThisMonth": {
 				"title": "Payé ce mois-ci",
@@ -201,7 +184,7 @@
 			"nextCompletion": {
 				"title": "Prochaine à terminer",
 				"empty": "Aucune",
-				"catalogDescription": "Financement qui se terminera en premier."
+				"catalogDescription": "Dette qui se terminera en premier."
 			}
 		},
 		"tabs": {
@@ -215,23 +198,18 @@
 			"monthlyAmount": "Paiement mensuel",
 			"finalPayment": "Paiement final",
 			"progress": "Progrès",
-			"status": {
-				"active": "Active",
-				"completed": "Terminée"
-			},
 			"actions": {
 				"label": "Actions",
 				"viewDetails": "Voir détails",
-				"recordPayment": "Enregistrer paiement",
 				"edit": "Modifier",
 				"delete": "Supprimer",
-				"complete": "Terminer le financement"
+				"complete": "Terminer la dette"
 			}
 		},
 		"empty": {
-			"title": "Vous n'avez aucun financement enregistré",
+			"title": "Vous n'avez aucune dette enregistrée",
 			"description": "Ajoutez votre première dette ou prêt pour commencer le suivi",
-			"addButton": "Ajouter Première Dette"
+			"addButton": "Ajouter la première dette"
 		}
 	},
 	"notFound": {
@@ -241,15 +219,14 @@
 	},
 	"auth": {
 		"login": {
-			"title": "Bienvenue !",
-			"subtitle": "Connectez-vous à votre compte pour gérer vos dettes",
+			"title": "Se connecter",
 			"email": "Email",
 			"password": "Mot de passe",
 			"submit": "Se connecter",
 			"submitting": "Connexion...",
 			"noAccount": "Pas de compte ?",
 			"signUpLink": "Inscrivez-vous ici",
-			"error": "Erreur de connexion",
+			"error": "Connexion impossible. Réessayez.",
 			"tooManyAttempts": "Trop de tentatives échouées. Attendez {seconds}s avant de réessayer.",
 			"forgotLink": "Mot de passe oublié ?",
 			"invalidCredentials": "L’e-mail ou le mot de passe est incorrect.",
@@ -257,7 +234,6 @@
 		},
 		"register": {
 			"title": "Créer un compte",
-			"subtitle": "Rejoignez-nous pour prendre le contrôle de vos finances",
 			"name": "Nom",
 			"nameOptional": "optionnel",
 			"email": "Email",
@@ -267,24 +243,20 @@
 			"submitting": "Création du compte...",
 			"hasAccount": "Vous avez déjà un compte ?",
 			"signInLink": "Se connecter",
-			"error": "Erreur lors de la création du compte",
+			"error": "Impossible de créer le compte. Réessayez.",
 			"passwordMismatch": "Les mots de passe ne correspondent pas"
 		},
 		"logout": "Se déconnecter",
 		"loginButton": "Se connecter",
-		"loginRegisterButton": "Se connecter / S'inscrire",
 		"restricted": {
 			"title": "Accès restreint",
 			"message": "Vous devez vous connecter pour accéder à cette page."
 		},
 		"welcome": {
-			"title": "Bienvenue sur Debt Detox !",
-			"message": "Prenez le contrôle de vos engagements financiers. Connectez-vous pour commencer à gérer vos dettes et prêts."
+			"title": "Bienvenue sur Debt Detox"
 		},
 		"session": {
 			"expired": "Votre session a expiré. Veuillez vous reconnecter.",
-			"checking": "Vérification de la session...",
-			"invalid": "Session invalide",
 			"close": "Fermer"
 		},
 		"forgot": {
@@ -312,8 +284,12 @@
 		"hero": {
 			"tagline": "Suivez vos dettes, prêts et mensualités",
 			"subtitle": "Retrouvez vos dettes, paiements et progrès au même endroit.",
-			"features": "Gratuit • Aucuns frais cachés • Vos données restent privées",
-			"simulate": "Simuler un financement"
+			"simulate": "Simuler un financement",
+			"points": {
+				"free": "Gratuit",
+				"noFees": "Aucuns frais cachés",
+				"private": "Vos données restent privées"
+			}
 		},
 		"features": {
 			"heading": "Fonctionnalités principales",
@@ -347,8 +323,7 @@
 			"subtitle": "Rejoignez des milliers de personnes prenant le contrôle de leur avenir financier"
 		},
 		"demo": {
-			"title": "Aperçu Interactif",
-			"subtitle": "Essayez le tableau de bord avec des données fictives : filtrez, triez et ouvrez une dette.",
+			"title": "Aperçu interactif",
 			"readOnly": "Ceci est une démo. Créez un compte pour gérer vos propres dettes.",
 			"sample": {
 				"laptop": {
@@ -372,22 +347,21 @@
 	},
 	"debt": {
 		"create": {
-			"title": "Nouveau Financement",
-			"name": "Nom du Produit",
-			"namePlaceholder": "ex: Prêt Hypothécaire",
-			"entity": "Institution Financière",
+			"title": "Nouvelle dette",
+			"name": "Nom du produit",
+			"namePlaceholder": "ex: Prêt hypothécaire",
+			"entity": "Institution financière",
 			"entityPlaceholder": "ex: Banque Santander",
-			"downPayment": "Acompte/Paiement Initial (optionnel)",
-			"firstPaymentDate": "Date du Premier Paiement",
-			"finalPaymentDate": "Date du Dernier Paiement",
-			"monthlyAmount": "Montant Mensuel",
-			"numberOfPayments": "Nombre de Paiements",
-			"finalPayment": "Montant du Dernier Paiement (optionnel)",
-			"submit": "Créer le Financement",
+			"downPayment": "Acompte / paiement initial (optionnel)",
+			"firstPaymentDate": "Date du premier paiement",
+			"finalPaymentDate": "Date du dernier paiement",
+			"monthlyAmount": "Montant mensuel",
+			"numberOfPayments": "Nombre de paiements",
+			"finalPayment": "Montant du dernier paiement (optionnel)",
+			"submit": "Créer la dette",
 			"submitting": "Création...",
-			"success": "Financement créé avec succès !",
-			"error": "Erreur lors de la création du financement",
-			"shared": "Financement partagé",
+			"error": "Impossible de créer la dette. Réessayez.",
+			"shared": "Dette partagée",
 			"sharedDescription": "Seuls 50 % de la mensualité seront ajoutés à votre total mensuel.",
 			"financing": {
 				"title": "Données financières (facultatif)",
@@ -407,43 +381,40 @@
 			"badge": "Partagé"
 		},
 		"edit": {
-			"title": "Modifier le Financement",
-			"submit": "Enregistrer les Modifications",
+			"title": "Modifier la dette",
+			"submit": "Enregistrer les modifications",
 			"submitting": "Enregistrement...",
-			"success": "Financement mis à jour avec succès !",
-			"error": "Erreur lors de la mise à jour du financement",
+			"error": "Impossible d'enregistrer les modifications de la dette. Réessayez.",
 			"correctTotal": "Corriger aussi le montant total",
 			"correctTotalDescription": "Laissez coché si les données étaient erronées. Décochez si les échéances ont changé mais que vous devez toujours autant."
 		},
 		"delete": {
-			"title": "Supprimer le Financement",
-			"confirmation": "Êtes-vous sûr de vouloir supprimer ce financement ?",
-			"description": "Le financement \"{name}\" et toutes ses données associées seront supprimés définitivement.",
+			"title": "Supprimer la dette",
+			"description": "La dette \"{name}\" et toutes ses données associées seront supprimées définitivement.",
 			"warning": "Cette action ne peut pas être annulée.",
 			"confirm": "Oui, supprimer",
 			"cancel": "Annuler",
-			"success": "Financement supprimé avec succès !",
-			"error": "Erreur lors de la suppression du financement"
+			"error": "Impossible de supprimer la dette. Réessayez."
 		},
 		"complete": {
-			"title": "Terminer le Financement",
-			"confirmMessage": "Êtes-vous sûr de vouloir terminer le financement de \"{name}\" avec {entity} ?",
+			"title": "Terminer la dette",
+			"confirmMessage": "Êtes-vous sûr de vouloir terminer la dette \"{name}\" avec {entity} ?",
 			"remainingAmount": "Montant restant qui sera enregistré comme paiement final :",
 			"finalPaymentNote": "Un paiement final avec ce montant sera automatiquement créé et la dette sera marquée comme terminée.",
 			"confirm": "Terminer",
-			"success": "Financement terminé avec succès"
+			"error": "Impossible de terminer la dette. Réessayez."
 		},
 		"extraPayment": {
-			"title": "Ajouter un Paiement Personnalisé",
+			"title": "Ajouter un paiement supplémentaire",
 			"amountLabel": "Montant du paiement supplémentaire",
 			"amountPlaceholder": "0.00",
 			"description": "Réduit le solde sans marquer les mensualités comme payées",
 			"maxAmount": "Maximum : {amount}",
 			"exceedsMaxAmount": "Le montant ne peut pas dépasser le solde restant ({maxAmount})",
 			"noRemainingAmount": "Aucun solde restant. La dette est entièrement payée.",
-			"confirm": "Ajouter le Paiement",
+			"confirm": "Ajouter le paiement",
 			"invalidAmount": "Veuillez entrer un montant valide",
-			"error": "Erreur lors de l'ajout du paiement supplémentaire",
+			"error": "Impossible d'ajouter le paiement supplémentaire. Réessayez.",
 			"success": "Paiement supplémentaire ajouté avec succès",
 			"strategyLabel": "Que voulez-vous faire avec les mensualités ?",
 			"strategyNone": "Enregistrer le paiement uniquement",
@@ -457,13 +428,14 @@
 		},
 		"historicalPayments": {
 			"title": "Mensualités précédentes",
-			"description": "Ce financement a {count} {count, plural, =1 {mensualité} other {mensualités}} des mois précédents pour un total de {amount}. Voulez-vous les marquer comme payées ?",
+			"description": "Cette dette a {count} {count, plural, =1 {mensualité} other {mensualités}} des mois précédents pour un total de {amount}. Voulez-vous les marquer comme payées ?",
 			"confirm": "Marquer {count} {count, plural, =1 {mensualité} other {mensualités}} comme payées",
-			"skip": "Non, je les marquerai moi-même"
+			"skip": "Non, je les marquerai moi-même",
+			"error": "Impossible de marquer les échéances précédentes. Réessayez."
 		},
 		"reactivate": {
-			"title": "Réactiver le financement",
-			"description": "Ce financement est marqué comme terminé. Si vous décochez un paiement, il reviendra en cours. Voulez-vous continuer ?",
+			"title": "Réactiver la dette",
+			"description": "Cette dette est marquée comme terminée. Si vous décochez un paiement, elle reviendra en cours. Voulez-vous continuer ?",
 			"confirm": "Oui, réactiver",
 			"cancel": "Annuler"
 		},
@@ -477,47 +449,35 @@
 		"cancel": "Annuler",
 		"delete": "Supprimer",
 		"edit": "Modifier",
-		"back": "Retour"
+		"back": "Retour",
+		"close": "Fermer",
+		"noData": "Aucune donnée"
 	},
 	"profile": {
 		"groups": {
-			"personal": "Informations personnelles",
 			"preferences": "Préférences",
 			"security": "Sécurité",
 			"account": "Données et compte"
 		},
 		"edit": "Modifier",
-		"title": "Profil Utilisateur",
-		"subtitle": "Gérez les paramètres de votre compte",
-		"profileInfo": "Informations du Profil",
+		"title": "Profil utilisateur",
 		"name": "Nom",
 		"email": "Email",
 		"password": "Mot de passe",
 		"currency": "Devise",
-		"editCurrency": "Modifier la Devise",
-		"noName": "Aucun nom défini",
-		"editProfile": "Modifier le Profil",
 		"namePlaceholder": "Entrez votre nom",
 		"emailPlaceholder": "Entrez votre email",
 		"save": "Enregistrer",
 		"cancel": "Annuler",
-		"changePassword": "Changer le Mot de Passe",
-		"resetPassword": "Réinitialiser le Mot de Passe",
-		"currentPassword": "Mot de Passe Actuel",
-		"newPassword": "Nouveau Mot de Passe",
-		"confirmPassword": "Confirmer le Nouveau Mot de Passe",
-		"passwordDescription": "Changez votre mot de passe actuel",
-		"profileUpdated": "Profil mis à jour avec succès !",
-		"updateError": "Échec de la mise à jour du profil",
-		"passwordChanged": "Mot de passe changé avec succès !",
+		"changePassword": "Changer le mot de passe",
+		"currentPassword": "Mot de passe actuel",
+		"newPassword": "Nouveau mot de passe",
+		"confirmPassword": "Confirmer le nouveau mot de passe",
+		"updateError": "Impossible d'enregistrer les modifications du profil. Réessayez.",
+		"passwordChanged": "Mot de passe changé avec succès",
 		"passwordError": "Échec du changement de mot de passe",
 		"passwordMismatch": "Les mots de passe ne correspondent pas",
-		"currencyUpdated": "Devise mise à jour avec succès !",
-		"currencyError": "Échec de la mise à jour de la devise",
-		"amountFormat": "Format des montants",
-		"editAmountFormat": "Modifier le format",
-		"amountFormatUpdated": "Format des montants mis à jour !",
-		"amountFormatError": "Échec de la mise à jour du format",
+		"amountFormat": "Afficher les décimales",
 		"numberFormat": "Séparateurs",
 		"amountFormatPreview": "Aperçu",
 		"numberFormatOptions": {
@@ -525,18 +485,7 @@
 			"comma_decimal": "1.234,56",
 			"dot_decimal": "1,234.56"
 		},
-		"amountFormatOptions": {
-			"automatic": "Décimales automatiques",
-			"two_decimals": "Toujours deux décimales",
-			"no_decimals": "Sans décimales"
-		},
-		"editName": "Modifier le Nom",
-		"notLoggedIn": "Non connecté",
-		"loginRequired": "Veuillez vous connecter pour voir votre profil",
-		"memberSince": "Membre depuis {date}",
 		"shareProfile": "Partager",
-		"saved": "Enregistré",
-		"autosaveHint": "enregistré automatiquement",
 		"numberFormatShort": "Langue",
 		"change": "Modifier",
 		"changeEmail": "Changer d'email",
@@ -547,13 +496,13 @@
 		"exportData": "Exporter mes dettes",
 		"exportDescription": "Téléchargez vos dettes et paiements",
 		"exportError": "Impossible d'exporter vos données",
-		"signOut": "Se déconnecter",
 		"delete": "Supprimer",
 		"deleteAccount": "Supprimer le compte",
 		"deleteAccountDescription": "Supprime définitivement vos dettes, paiements et données",
 		"deleteAccountConfirmTitle": "Supprimer votre compte ?",
 		"deleteAccountConfirmText": "Action irréversible. Saisissez {email} pour confirmer.",
-		"deleteAccountError": "Impossible de supprimer le compte"
+		"deleteAccountError": "Impossible de supprimer le compte",
+		"session": "Session"
 	},
 	"theme": {
 		"light": "Clair",
@@ -565,30 +514,21 @@
 		"completed": "Terminée",
 		"pendingStart": "En attente de début",
 		"monthlyPaid": "Paiement mensuel payé",
-		"payInstallment": "Payer la mensualité",
 		"markAsPaid": "Marquer comme payé",
 		"nextPayment": "Prochain paiement",
 		"overdue": "{count, plural, =1 {# en retard} other {# en retard}}",
-		"nothingDue": "Rien à payer ce mois-ci"
+		"nothingDue": "Rien à payer ce mois-ci",
+		"dueOn": "Échéance le {date}"
 	},
 	"debtDetail": {
-		"title": "Détail de la Dette",
 		"fullyPaidAlert": {
-			"title": "Financement entièrement payé !",
-			"description": "Vous avez payé le montant total. Marquez le financement comme terminé pour finaliser.",
-			"completeButton": "Terminer Maintenant"
+			"title": "Dette entièrement payée",
+			"description": "Vous avez payé le montant total. Marquez la dette comme terminée pour finaliser.",
+			"completeButton": "Terminer maintenant"
 		},
 		"notFound": {
-			"title": "Financement introuvable",
-			"description": "Le financement demandé n'a pas pu être trouvé.",
-			"backButton": "Retour"
-		},
-		"navigation": {
-			"back": "Retour"
-		},
-		"actions": {
-			"edit": "Modifier",
-			"delete": "Supprimer"
+			"title": "Dette introuvable",
+			"description": "La dette demandée n'a pas pu être trouvée."
 		},
 		"status": {
 			"completed": "Terminé"
@@ -599,15 +539,15 @@
 		},
 		"structure": {
 			"downPayment": "Acompte",
-			"monthlyPayment": "Paiement Mensuel",
+			"monthlyPayment": "Paiement mensuel",
 			"duration": "Durée",
-			"finalPayment": "Paiement Final",
+			"finalPayment": "Paiement final",
 			"total": "Total",
 			"months": "mois"
 		},
 		"dates": {
-			"firstPayment": "Premier Paiement",
-			"lastPayment": "Dernier Paiement"
+			"firstPayment": "Premier paiement",
+			"lastPayment": "Dernier paiement"
 		},
 		"simulator": {
 			"title": "Simulateur « et si… ? »",
@@ -616,7 +556,7 @@
 			"reduceInstallments": "Moins d'échéances",
 			"reduceAmount": "Mensualité réduite",
 			"installmentsLeft": "{count, plural, =1 {# échéance restante} other {# échéances restantes}}",
-			"perMonth": "/mois",
+			"perMonth": " / mois",
 			"monthlyExtra": "Supplément chaque mois",
 			"payoffIn": "Remboursée en {count, plural, =1 {# mois} other {# mois}} ({date})",
 			"monthsSaved": "{count, plural, =1 {# mois} other {# mois}} plus tôt que prévu",
@@ -632,7 +572,7 @@
 			"saved": "Épargné",
 			"targetDate": "Date cible",
 			"progress": "Progression",
-			"reached": "Objectif atteint !",
+			"reached": "Objectif atteint",
 			"monthlyNeeded": "Épargne mensuelle nécessaire",
 			"stillToSave": "Reste à épargner",
 			"monthsLeft": "{count, plural, =0 {Échéance ce mois-ci} =1 {Il reste # mois} other {Il reste # mois}}"
@@ -660,24 +600,23 @@
 		}
 	},
 	"paymentsList": {
-		"title": "Liste des Paiements",
+		"title": "Liste des paiements",
 		"extraPaymentsTitle": "Paiements supplémentaires",
-		"extraPaymentsTotalLabel": "Total paiements supplémentaires",
-		"extraPayment": "paiement supplémentaire",
-		"hasExtraPayments": "{count, plural, =1 {(+ 1 paiement supplémentaire)} other {(+ # paiements supplémentaires)}}",
+		"hasExtraPayments": "{count, plural, =1 {1 paiement supplémentaire} other {# paiements supplémentaires}}",
 		"headers": {
 			"period": "Période",
 			"status": "Statut",
-			"plannedAmount": "Montant Prévu",
-			"actualAmount": "Montant Réel",
-			"paymentDate": "Date de Paiement",
-			"actions": "Actions"
+			"plannedAmount": "Montant prévu",
+			"actualAmount": "Montant réel",
+			"paymentDate": "Date de paiement",
+			"actions": "Actions",
+			"amount": "Montant"
 		},
 		"statusPaid": "Payé",
 		"statusOverdue": "En retard",
 		"statusPending": "En attente",
 		"totalLabel": "Total",
-		"noPayments": "Aucun paiement enregistré pour ce financement.",
+		"noPayments": "Aucun paiement enregistré pour cette dette.",
 		"actions": {
 			"editAmount": "Modifier le montant",
 			"deleteExtra": "Supprimer le paiement supplémentaire",
@@ -688,26 +627,25 @@
 		},
 		"statusSettled": "Soldée",
 		"finalPayment": "Paiement final",
-		"planNotRestored": "Paiement supplémentaire supprimé. Le plan avait été modifié depuis : les échéances actuelles sont conservées."
+		"planNotRestored": "Paiement supplémentaire supprimé. Le plan avait été modifié depuis : les échéances actuelles sont conservées.",
+		"showAll": "Voir les {count} échéances",
+		"showLess": "Afficher moins"
 	},
 	"debtProgress": {
-		"paymentsLabel": "Paiements"
+		"installments": "{paid} échéances sur {total}"
 	},
 	"error": {
 		"title": "Quelque chose s'est mal passé",
 		"description": "Une erreur inattendue s'est produite.",
 		"retry": "Réessayer",
 		"backHome": "Retour à l'accueil",
-		"debtNotLoaded": "Impossible de charger le financement.",
+		"debtNotLoaded": "Impossible de charger la dette.",
 		"back": "Retour"
 	},
 	"share": {
 		"title": "Partager",
-		"description": "Générez un lien temporaire pour partager la progression de ce financement.",
 		"visibleFields": "Champs visibles",
 		"fields": {
-			"name": "Nom du produit",
-			"progress": "Progression (toujours visible)",
 			"entity": "Institution financière",
 			"amounts": "Montants et quantités",
 			"dates": "Dates de paiement"
@@ -720,15 +658,13 @@
 			"never": "Jamais"
 		},
 		"generate": "Générer le lien",
-		"error": "Erreur lors de la génération du lien",
 		"activeLinks": "Liens actifs",
 		"expiresAt": "Expire :",
 		"neverExpires": "N'expire jamais",
 		"revoke": "Révoquer",
 		"metaTitle": "Vue partagée",
-		"ogDebtTitle": "On a partagé un financement avec vous",
-		"ogProfileTitle": "On a partagé un bilan de financements avec vous",
-		"sharedWithBrand": "Partagé avec Debt Detox",
+		"ogDebtTitle": "On a partagé une dette avec vous",
+		"ogProfileTitle": "On a partagé un bilan de dettes avec vous",
 		"expired": {
 			"title": "Lien expiré",
 			"description": "Ce lien a expiré ou n'est plus valide. Demandez au propriétaire d'en générer un nouveau."
@@ -739,7 +675,7 @@
 		},
 		"debt": {
 			"remainingToPay": "Reste à payer",
-			"installmentsProgress": "Échéances : {paid}/{total}",
+			"installmentsProgress": "{paid} échéances sur {total}",
 			"paid": "Payé",
 			"structure": "Conditions",
 			"downPayment": "Acompte",
@@ -755,74 +691,56 @@
 			"overdueShort": "En retard",
 			"pendingShort": "En attente",
 			"customPayments": "Paiements supplémentaires",
-			"totalExtraPayments": "Total des paiements supplémentaires : {amount}",
 			"period": "Période",
 			"status": "Statut",
 			"plannedAmount": "Montant prévu",
 			"actualAmount": "Montant réel",
 			"paymentDate": "Date de paiement",
-			"extraPaymentsCount": "(+ {count, plural, =1 {# paiement supplémentaire} other {# paiements supplémentaires}})",
-			"settledShort": "Soldée"
+			"settledShort": "Soldée",
+			"progress": "Progression",
+			"showAll": "Voir les {count} échéances",
+			"showLess": "Afficher moins"
 		},
 		"profile": {
 			"titleFallback": "Résumé financier",
-			"activeSummary": "{count, plural, =0 {Aucun financement actif} =1 {# financement actif} other {# financements actifs}}",
+			"activeSummary": "{count, plural, =0 {Aucune dette active} =1 {# dette active} other {# dettes actives}}",
 			"completedSummary": "{count, plural, =1 {# terminé} other {# terminés}}",
 			"globalProgress": "Progression globale",
-			"averageProgressDescription": "Progression moyenne de tous les financements actifs",
 			"pendingDebt": "Dette restante",
 			"monthlyPayment": "Paiement mensuel",
 			"totalPaid": "Total payé",
 			"originalDebt": "Dette initiale",
 			"active": "Actifs",
 			"completed": "Terminés",
-			"completedBannerTitle": "{count, plural, =1 {# financement terminé} other {# financements terminés}}",
+			"completedBannerTitle": "{count, plural, =1 {# dette terminée} other {# dettes terminées}}",
 			"totalLiquidated": "Total soldé : {amount}",
-			"activeFinancing": "Financements actifs",
-			"completedFinancing": "Terminés",
+			"activeFinancing": "Dettes actives",
+			"completedFinancing": "Terminées",
 			"pendingShort": "restant",
 			"perMonth": "{amount}/mois",
-			"installmentsProgress": "{paid}/{total} échéances"
-		}
+			"installmentsProgress": "{paid} échéances sur {total}"
+		},
+		"copy": "Copier",
+		"copied": "Copié",
+		"alwaysVisible": "Le nom et la progression sont toujours visibles."
 	},
 	"shareProfile": {
 		"title": "Partager le résumé",
 		"button": "Partager",
-		"description": "Générez un lien temporaire pour partager votre résumé financier global.",
-		"visibleFields": "Champs visibles",
 		"fields": {
-			"stats": "Statistiques générales (toujours visible)",
-			"progress": "Progrès global (toujours visible)",
-			"debtList": "Liste des financements",
+			"debtList": "Liste des dettes",
 			"amounts": "Montants et quantités",
-			"completed": "Financements terminés"
+			"completed": "Dettes terminées"
 		},
-		"error": "Erreur lors de la génération du lien"
+		"alwaysVisible": "Le nombre de dettes et la progression globale sont toujours visibles."
 	},
 	"toast": {
-		"debtCreated": "Financement créé avec succès",
-		"debtUpdated": "Financement mis à jour avec succès",
-		"debtDeleted": "Financement supprimé avec succès",
-		"debtCompleted": "Financement terminé avec succès",
-		"debtReactivated": "Financement réactivé avec succès",
-		"extraPaymentAdded": "Paiement supplémentaire ajouté avec succès",
 		"extraPaymentDeleteOrder": "Supprimez d'abord les paiements supplémentaires plus récents qui ont modifié le plan",
-		"historicalPaymentsMarked": "Mensualités historiques marquées comme payées",
-		"linkGenerated": "Lien de partage généré",
-		"linkCopied": "Lien copié dans le presse-papiers",
-		"linkRevoked": "Lien révoqué",
-		"profileUpdated": "Profil mis à jour avec succès",
-		"passwordChanged": "Mot de passe changé avec succès",
-		"currencyUpdated": "Devise mise à jour avec succès",
-		"loginSuccess": "Bienvenue !",
-		"registerSuccess": "Compte créé avec succès !",
-		"logoutSuccess": "Déconnexion réussie",
-		"sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
-		"paymentMarkedPaid": "Paiement marqué comme payé",
-		"paymentMarkedUnpaid": "Paiement décoché",
-		"genericError": "Quelque chose s'est mal passé. Veuillez réessayer.",
-		"networkError": "Erreur de connexion. Vérifiez votre internet.",
-		"clipboardError": "Impossible de copier dans le presse-papiers"
+		"clipboardError": "Impossible de copier dans le presse-papiers",
+		"markPaidError": "Impossible de marquer l'échéance comme payée. Réessayez.",
+		"paymentUpdateError": "Impossible d'enregistrer la modification du paiement. Réessayez.",
+		"shareLinkError": "Impossible de créer le lien. Réessayez.",
+		"revokeLinkError": "Impossible de révoquer le lien. Il reste actif."
 	},
 	"validation": {
 		"required": "Ce champ est obligatoire",
@@ -839,13 +757,13 @@
 	},
 	"emptyStates": {
 		"active": {
-			"title": "Vous n'avez aucun financement actif",
-			"description": "Tous vos financements sont terminés ou vous n'en avez aucun enregistré",
-			"buttonText": "Ajouter Financement"
+			"title": "Vous n'avez aucune dette active",
+			"description": "Toutes vos dettes sont terminées ou vous n'en avez aucune enregistrée",
+			"buttonText": "Ajouter une dette"
 		},
 		"completed": {
-			"title": "Vous n'avez aucun financement terminé",
-			"description": "Vous n'avez encore terminé aucun financement"
+			"title": "Vous n'avez aucune dette terminée",
+			"description": "Vous n'avez encore terminé aucune dette"
 		}
 	},
 	"export": {
@@ -898,21 +816,19 @@
 		},
 		"evolution": {
 			"title": "Évolution de la dette",
-			"subtitle": "Solde restant à la fin de chaque mois, réel et projeté selon le plan",
 			"actual": "Réel",
 			"projected": "Projeté",
 			"showTable": "Afficher en tableau",
 			"month": "Mois",
 			"remaining": "Restant",
 			"newDebt": "Nouvelle dette",
-			"range1y": "1A",
-			"range3y": "3A",
+			"range1y": "1 an",
+			"range3y": "3 ans",
 			"rangeAll": "Tout",
 			"newDebtNames": "Nouvelle : {names}"
 		},
 		"load": {
 			"title": "Prochains paiements",
-			"subtitle": "Ce que vous paierez chaque mois selon le plan",
 			"relief": "À partir de {date}, vous payez {amount} de moins par mois",
 			"empty": "Aucun paiement à venir.",
 			"showTable": "Afficher en tableau",
@@ -921,7 +837,6 @@
 		},
 		"breakdown": {
 			"title": "Où se trouve votre dette",
-			"subtitle": "Solde restant et part du total",
 			"debt": "Dette",
 			"entity": "Organisme",
 			"noEntity": "Sans organisme",
@@ -940,7 +855,6 @@
 		"metaTitle": "Simulateur de prêts et de financements",
 		"subtitle": "Comparez les offres de prêt avant de signer : mensualité, intérêts, TAEG et coût réel.",
 		"addScenario": "Ajouter un scénario",
-		"maxScenarios": "{max} scénarios maximum",
 		"defaultName": "Scénario {number}",
 		"name": "Nom du scénario",
 		"duplicate": "Dupliquer",
@@ -958,7 +872,7 @@
 		"invalid": "Vérifiez les données : le montant financé et la durée doivent être supérieurs à 0.",
 		"results": {
 			"monthly": "Mensualité",
-			"monthlyDetail": "{months} échéances · {total} au total",
+			"monthlyDetail": "{months} échéances, {total} au total",
 			"financed": "Montant financé",
 			"months": "Nombre d'échéances",
 			"interest": "Intérêts",
@@ -970,21 +884,18 @@
 		},
 		"comparison": {
 			"title": "Comparatif",
-			"subtitle": "La meilleure option de chaque ligne est mise en avant.",
 			"best": "Meilleure option"
 		},
 		"charts": {
 			"balanceTitle": "Capital restant dû",
-			"balanceSubtitle": "Comment la dette diminue mois après mois dans chaque scénario.",
 			"monthTick": "M{month}",
 			"monthLabel": "Mois {month}",
 			"costTitle": "Combien payez-vous vraiment ?",
-			"costSubtitle": "Répartition du total : apport, capital, intérêts et frais.",
 			"downPayment": "Apport",
 			"capital": "Capital",
 			"interest": "Intérêts",
 			"fee": "Frais",
-			"interestShare": "Vous coûte {amount} ({percent} % du montant financé)"
+			"interestShare": "Vous coûte {amount} ({percent} du montant financé)"
 		},
 		"schedule": {
 			"title": "Tableau d'amortissement"
@@ -999,7 +910,7 @@
 				"balance": "Restant dû"
 			}
 		},
-		"createDebt": "Créer le financement avec ces données",
+		"createDebt": "Créer une dette avec ces données",
 		"disclaimer": "Simulation indicative, amortissement à la française à taux fixe. Les conditions réelles sont fixées par chaque organisme."
 	},
 	"upcoming": {
@@ -1015,17 +926,18 @@
 		"cancel": "Annuler",
 		"markOne": "Marquer comme payé : {name}",
 		"showAll": "Afficher les {count}",
-		"showLess": "Afficher moins"
+		"showLess": "Afficher moins",
+		"markPaid": "Marquer comme payé"
 	},
 	"strategy": {
 		"title": "Plan pour sortir des dettes",
-		"subtitle": "Comparez l’ordre de remboursement de vos financements et la date de fin.",
-		"empty": "Vous n’avez aucun financement avec des paiements en attente.",
+		"subtitle": "Comparez l’ordre de remboursement de vos dettes et la date de fin.",
+		"empty": "Vous n’avez aucune dette avec des paiements en attente.",
 		"backToDashboard": "Retour au tableau de bord",
 		"extra": "Supplément possible chaque mois",
-		"rollover": "Dès qu’un financement est soldé, son échéance sert à payer le suivant.",
+		"rollover": "Dès qu’une dette est soldée, son échéance sert à payer la suivante.",
 		"baseline": "Avec vos échéances actuelles, vous terminez en {date}",
-		"interest": "intérêts restants",
+		"interest": "Intérêts restants",
 		"monthsSaved": "{count, plural, =0 {Même échéance qu’actuellement} =1 {1 mois plus tôt} other {# mois plus tôt}}",
 		"interestSaved": "Intérêts économisés",
 		"order": "Ordre de remboursement",
@@ -1037,13 +949,13 @@
 			"title": "Avalanche",
 			"description": "Le taux le plus élevé d’abord : moins d’intérêts."
 		},
-		"withoutRate": "{count, plural, =1 {# financement sans taux ni montant financé est calculé sans intérêts.} other {# financements sans taux ni montant financé sont calculés sans intérêts.}}",
+		"withoutRate": "{count, plural, =1 {# dette sans taux ni montant financé est calculée sans intérêts.} other {# dettes sans taux ni montant financé sont calculées sans intérêts.}}",
 		"disclaimer": "Estimation à taux fixe, hors frais de remboursement anticipé."
 	},
 	"importDebts": {
 		"button": "Importer",
-		"title": "Importer des financements depuis un CSV",
-		"description": "Un financement par ligne. Téléchargez le modèle, remplissez-le dans votre tableur et enregistrez-le en CSV. Dates : AAAA-MM-JJ ou JJ/MM/AAAA.",
+		"title": "Importer des dettes depuis un CSV",
+		"description": "Une dette par ligne. Téléchargez le modèle, remplissez-le dans votre tableur et enregistrez-le en CSV. Dates : AAAA-MM-JJ ou JJ/MM/AAAA.",
 		"template": "Télécharger le modèle",
 		"templateName": "modele-debt-detox",
 		"file": "Fichier CSV",
@@ -1056,10 +968,10 @@
 		"markHistory": "Marquer comme payées les échéances des mois précédents",
 		"cancel": "Annuler",
 		"submit": "Importer ({count})",
-		"done": "{count, plural, =1 {# financement importé} other {# financements importés}}",
+		"done": "{count, plural, =1 {# dette importée} other {# dettes importées}}",
 		"errors": {
 			"unreadable": "Fichier illisible. Il doit s’agir d’un CSV de moins de 1 Mo.",
-			"empty": "Le fichier ne contient aucun financement.",
+			"empty": "Le fichier ne contient aucune dette.",
 			"tooMany": "{max} lignes maximum par importation.",
 			"missingColumns": "Colonnes manquantes : {columns}",
 			"failed": "L’importation a échoué et rien n’a été enregistré. Réessayez."
