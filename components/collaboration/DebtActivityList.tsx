@@ -15,11 +15,11 @@ export default function DebtActivityList({ debtId }: { debtId: string }) {
 		<div className="space-y-2">
 			<h3 className="font-semibold">{t("title")}</h3>
 			{isLoading ? (
-				<p className="text-sm text-base-content/60">{t("loading")}</p>
+				<p className="text-sm text-base-content/70">{t("loading")}</p>
 			) : isError ? (
 				<p className="text-sm text-error">{t("loadError")}</p>
 			) : activity.length === 0 ? (
-				<p className="text-sm text-base-content/60">{t("empty")}</p>
+				<p className="text-sm text-base-content/70">{t("empty")}</p>
 			) : (
 				<ul className="space-y-2 text-sm">
 					{activity.map((entry) => (
@@ -39,16 +39,15 @@ export default function DebtActivityList({ debtId }: { debtId: string }) {
 											: "",
 								})}
 								{entry.amount ? (
-									<>
-										{" · "}
+									<span className="ml-2">
 										<PrivateAmount>
 											{formatCurrency(entry.amount)}
 										</PrivateAmount>
-									</>
+									</span>
 								) : null}
 							</span>
 							<time
-								className="text-xs text-base-content/60"
+								className="text-xs text-base-content/70"
 								dateTime={entry.created}
 							>
 								{format.dateTime(new Date(entry.created), {

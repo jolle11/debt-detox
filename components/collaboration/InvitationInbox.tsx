@@ -15,8 +15,8 @@ export default function InvitationInbox() {
 		);
 	if (!invitations.length) return null;
 	return (
-		<section className="card bg-base-100 border border-primary/30 p-4 space-y-3">
-			<h2 className="font-semibold">{t("invitations")}</h2>
+		<section className="card panel p-4 sm:p-5 space-y-3">
+			<h2 className="text-lg font-semibold">{t("invitations")}</h2>
 			<p className="text-sm text-base-content/70">{t("acceptHelp")}</p>
 			{invitations.map((invitation) => (
 				<div
@@ -37,14 +37,11 @@ export default function InvitationInbox() {
 							<button
 								type="button"
 								key={action}
-								className={`btn btn-sm ${action === "accept" ? "btn-primary" : "btn-ghost"}`}
+								className={`btn btn-sm ${action === "accept" ? "btn-neutral" : "btn-ghost"}`}
 								disabled={isSaving}
 								onClick={async () => {
 									try {
 										await respond(invitation.id, action);
-										toast.success(
-											t(action === "accept" ? "accepted" : "rejected"),
-										);
 									} catch {
 										toast.error(t("actionError"));
 									}

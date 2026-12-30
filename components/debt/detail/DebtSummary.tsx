@@ -29,7 +29,7 @@ export default function DebtSummary({
 }: DebtSummaryProps) {
 	const t = useTranslations();
 	const locale = useLocale();
-	const { formatCurrency } = useCurrency();
+	const { formatCurrency, formatPercent } = useCurrency();
 	const { paidAmount, pendingAmount, paidPayments, totalPayments } =
 		calculatePaymentStats(debt, payments);
 	const { percentage } = calculatePaymentProgressWithPayments(debt, payments);
@@ -45,18 +45,18 @@ export default function DebtSummary({
 	);
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
+		<section className="card panel">
 			<div className="card-body gap-5 p-4 sm:p-5">
 				<div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
 					<div>
-						<h2 className="text-sm text-base-content/60">
+						<h2 className="text-sm text-base-content/70">
 							{t("dashboard.debt.remainingAmount")}
 						</h2>
-						<p className="text-3xl font-bold tabular-nums">
+						<p className="text-2xl font-bold">
 							{money(Math.max(0, pendingAmount))}
 						</p>
 						{hasParticipants(debt) && (
-							<p className="text-sm text-base-content/60">
+							<p className="text-sm text-base-content/70">
 								{t("collaboration.yourRemaining")}:{" "}
 								{money(Math.max(0, pendingAmount) * debtShare(debt))}
 							</p>
@@ -65,22 +65,17 @@ export default function DebtSummary({
 					<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
 						{next && (
 							<div>
-								<p className="text-sm text-base-content/60">
+								<p className="text-sm text-base-content/70">
 									{t("paymentStatus.nextPayment")}
 								</p>
-								<p className="font-semibold tabular-nums">
-									{displayDateOnly(next.date, locale, {
-										day: "numeric",
-										month: "short",
-										year: "numeric",
-									})}
-									{" · "}
+								<p className="flex gap-3 font-semibold">
+									<span>{displayDateOnly(next.date, locale)}</span>
 									{money(next.amount)}
 								</p>
 							</div>
 						)}
 						{status === "due" && overdueCount > 0 && (
-							<span className="badge badge-error">
+							<span className="badge badge-error badge-sm">
 								{t("paymentStatus.overdue", { count: overdueCount })}
 							</span>
 						)}
@@ -98,10 +93,15 @@ export default function DebtSummary({
 						max={100}
 						aria-label={t("dashboard.debt.progress")}
 					/>
-					<div className="flex flex-wrap justify-between gap-x-4 text-sm text-base-content/60">
+					<div className="flex flex-wrap justify-between gap-x-4 text-sm text-base-content/70">
 						<span>
-							{t("debtProgress.paymentsLabel")}: {paidPayments}/{totalPayments}{" "}
-							({percent}%)
+							<span className="mr-3 font-medium text-base-content">
+								{formatPercent(percent)}
+							</span>
+							{t("debtProgress.installments", {
+								paid: paidPayments,
+								total: totalPayments,
+							})}
 						</span>
 						<span>
 							{t("dashboard.debt.paidAmount")}: {money(paidAmount)}

@@ -73,7 +73,7 @@ export default function DebtDetailPage() {
 	const isCompleted = Boolean(debt.completed_at);
 
 	return (
-		<div className="container mx-auto px-4 py-6">
+		<div>
 			<DebtHeader
 				debt={debt}
 				payments={payments}
@@ -97,31 +97,18 @@ export default function DebtDetailPage() {
 
 			{/* Alert when debt is fully paid but not marked as completed */}
 			{isFullyPaid && !isCompleted && debt.user_id === user.id && (
-				<div className="alert alert-success mb-4 shadow-lg">
-					<svg
-						xmlns="http://www.w3.org/2000/svg"
-						className="stroke-current shrink-0 h-6 w-6"
-						fill="none"
-						viewBox="0 0 24 24"
-						aria-hidden="true"
-					>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth="2"
-							d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-						/>
-					</svg>
+				<div className="card panel mb-4 flex-row flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
 					<div>
-						<h3 className="font-bold">
+						<h2 className="font-semibold">
 							{t("debtDetail.fullyPaidAlert.title")}
-						</h3>
-						<div className="text-sm">
+						</h2>
+						<p className="text-sm text-base-content/70">
 							{t("debtDetail.fullyPaidAlert.description")}
-						</div>
+						</p>
 					</div>
 					<button
-						className="btn btn-sm"
+						type="button"
+						className="btn btn-outline btn-sm"
 						onClick={() => setShowCompleteModal(true)}
 					>
 						{t("debtDetail.fullyPaidAlert.completeButton")}

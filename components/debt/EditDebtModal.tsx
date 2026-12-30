@@ -2,9 +2,9 @@
 
 import { XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import { type EditDebtInput, useEditDebt } from "@/hooks/useEditDebt";
-import { useToast } from "@/hooks/useToast";
 import type { Debt } from "@/lib/types";
 import EditDebtForm from "./EditDebtForm";
 
@@ -22,7 +22,6 @@ export default function EditDebtModal({
 	onSuccess,
 }: EditDebtModalProps) {
 	const t = useTranslations();
-	const toast = useToast();
 	const { editDebt, isLoading } = useEditDebt();
 
 	const handleSubmit = async (debtData: EditDebtInput) => {
@@ -30,11 +29,10 @@ export default function EditDebtModal({
 
 		try {
 			await editDebt(debt.id, debtData);
-			toast.success("debtUpdated");
 			onSuccess?.();
 			onClose();
 		} catch (_err) {
-			toast.error("genericError");
+			toast.error(t("debt.edit.error"));
 		}
 	};
 
@@ -46,9 +44,11 @@ export default function EditDebtModal({
 				<div className="flex justify-between items-center mb-4">
 					<h3 className="text-lg font-bold">{t("debt.edit.title")}</h3>
 					<button
+						type="button"
 						className="btn btn-sm btn-circle btn-ghost"
 						onClick={onClose}
 						disabled={isLoading}
+						aria-label={t("common.close")}
 					>
 						<XIcon size={20} />
 					</button>

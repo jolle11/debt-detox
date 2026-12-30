@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import type { DebtPaymentDetailsProps } from "@/data/debtDetail";
-import { parseDateOnly } from "@/lib/dateOnly";
+import { displayMonth } from "@/lib/dateOnly";
 import {
 	analyzeFinancing,
 	calculateOutstandingCapital,
@@ -70,18 +70,14 @@ export default function DebtSimulator({
 			<PrivateAmount>{formatCurrency(amount)}</PrivateAmount>
 		</span>
 	);
-	const formatMonth = (date: string) =>
-		parseDateOnly(date)?.toLocaleDateString(locale, {
-			month: "long",
-			year: "numeric",
-		}) ?? date;
+	const formatMonth = (date: string) => displayMonth(date, locale);
 
 	return (
-		<div className="card bg-base-100 shadow">
-			<div className="card-body p-5 gap-4">
+		<div className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-4 sm:p-5">
 				<div>
 					<h2 className="card-title text-lg">{t("title")}</h2>
-					<p className="text-sm text-base-content/60">{t("description")}</p>
+					<p className="text-sm text-base-content/70">{t("description")}</p>
 				</div>
 
 				<label className="form-control">
@@ -110,8 +106,8 @@ export default function DebtSimulator({
 								})}
 								{remainingInstallments >
 									strategies.reduce_installments.remainingInstallments && (
-									<span className="badge badge-success badge-sm ml-1">
-										-
+									<span className="ml-1 text-success">
+										−{" "}
 										{remainingInstallments -
 											strategies.reduce_installments.remainingInstallments}
 									</span>
@@ -166,7 +162,7 @@ export default function DebtSimulator({
 					</div>
 				)}
 
-				<p className="text-xs text-base-content/50">
+				<p className="text-xs text-base-content/70">
 					{t(hasInterest ? "disclaimerInterest" : "disclaimer")}
 				</p>
 			</div>

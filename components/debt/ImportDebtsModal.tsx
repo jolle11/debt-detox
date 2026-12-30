@@ -156,9 +156,15 @@ export default function ImportDebtsModal({
 
 				{rows.length > 0 && (
 					<>
-						<p className="text-sm font-medium">
-							{t("summary", { ready: selected.length, total: rows.length })}
-							{wrongCount > 0 && ` · ${t("wrong", { count: wrongCount })}`}
+						<p className="flex flex-wrap gap-x-3 text-sm font-medium">
+							<span>
+								{t("summary", { ready: selected.length, total: rows.length })}
+							</span>
+							{wrongCount > 0 && (
+								<span className="text-error">
+									{t("wrong", { count: wrongCount })}
+								</span>
+							)}
 						</p>
 						<div className="max-h-72 overflow-auto rounded-lg border border-base-300">
 							<table className="table table-sm table-pin-rows">
@@ -195,11 +201,7 @@ export default function ImportDebtsModal({
 											{debt ? (
 												<>
 													<td>
-														{displayDateOnly(debt.first_payment_date, locale, {
-															day: "numeric",
-															month: "short",
-															year: "numeric",
-														})}
+														{displayDateOnly(debt.first_payment_date, locale)}
 													</td>
 													<td className="text-right">
 														<PrivateAmount>

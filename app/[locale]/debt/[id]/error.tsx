@@ -18,12 +18,10 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
 	}, [error]);
 
 	return (
-		<div className="container mx-auto px-4 py-12 flex items-center justify-center">
-			<div className="card bg-base-100 shadow-xl max-w-md w-full">
+		<div className="py-12 flex items-center justify-center">
+			<div className="card panel max-w-md w-full">
 				<div className="card-body text-center gap-4">
-					<h2 className="card-title text-2xl justify-center text-error">
-						{t("title")}
-					</h2>
+					<h2 className="card-title text-lg justify-center">{t("title")}</h2>
 					<p className="text-base-content/70">{t("debtNotLoaded")}</p>
 					<div className="card-actions justify-center gap-2">
 						<button className="btn btn-primary" onClick={reset}>

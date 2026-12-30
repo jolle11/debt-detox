@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import type { DebtPaymentDetailsProps } from "@/data/debtDetail";
+import { useCurrency } from "@/hooks/useCurrency";
 import { normalizeDateOnlyString } from "@/lib/dateOnly";
 import { resolveFinalPaymentDate } from "@/lib/debtDates";
 import { calculateSavingsPlan } from "@/lib/simulator";
@@ -28,6 +29,7 @@ export default function DebtSavingsCalculator({
 	formatCurrency,
 }: DebtPaymentDetailsProps) {
 	const t = useTranslations("debtDetail.savings");
+	const { formatPercent } = useCurrency();
 	const hasFinalPayment = (debt.final_payment ?? 0) > 0;
 	const defaults: StoredSavings = {
 		goal: String(
@@ -73,11 +75,11 @@ export default function DebtSavingsCalculator({
 			setValues((current) => ({ ...current, [field]: event.target.value }));
 
 	return (
-		<div className="card bg-base-100 shadow">
-			<div className="card-body p-5 gap-4">
+		<div className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-4 sm:p-5">
 				<div>
 					<h2 className="card-title text-lg">{t("title")}</h2>
-					<p className="text-sm text-base-content/60">
+					<p className="text-sm text-base-content/70">
 						{hasFinalPayment ? t("descriptionFinal") : t("description")}
 					</p>
 				</div>
@@ -122,10 +124,10 @@ export default function DebtSavingsCalculator({
 				<div>
 					<div className="flex justify-between text-sm mb-1">
 						<span className="text-base-content/70">{t("progress")}</span>
-						<span className="font-medium">{plan.progress}%</span>
+						<span className="font-medium">{formatPercent(plan.progress)}</span>
 					</div>
 					<progress
-						className="progress progress-success w-full"
+						className="progress progress-primary w-full"
 						value={plan.progress}
 						max={100}
 						aria-label={t("progress")}
@@ -155,7 +157,7 @@ export default function DebtSavingsCalculator({
 									</PrivateAmount>
 								</span>
 							</div>
-							<div className="text-base-content/60">
+							<div className="text-base-content/70">
 								{t("monthsLeft", { count: plan.monthsLeft })}
 							</div>
 						</>

@@ -56,7 +56,7 @@ export default function DebtStructure({ debt }: { debt: Debt }) {
 	].filter((item) => item !== false);
 
 	return (
-		<section className="card bg-base-100 border border-base-300">
+		<section className="card panel">
 			<div className="card-body p-4 sm:p-5">
 				<h2 className="card-title text-lg">
 					{t("debtDetail.sections.structure")}
@@ -67,7 +67,7 @@ export default function DebtStructure({ debt }: { debt: Debt }) {
 							key={label}
 							className="flex items-baseline justify-between gap-4 border-b border-base-300 py-2"
 						>
-							<dt className="text-sm text-base-content/60">{label}</dt>
+							<dt className="text-sm text-base-content/70">{label}</dt>
 							<dd className="text-right font-medium tabular-nums">{value}</dd>
 						</div>
 					))}

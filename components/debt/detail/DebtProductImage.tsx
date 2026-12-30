@@ -12,9 +12,9 @@ export default function DebtProductImage({ debt }: DebtProductImageProps) {
 	}
 
 	return (
-		<div className="card bg-base-100 shadow-sm">
-			<div className="card-body p-4">
-				<h2 className="card-title text-lg mb-2">
+		<div className="card panel">
+			<div className="card-body p-4 sm:p-5">
+				<h2 className="card-title text-lg">
 					{t("debtDetail.sections.product")}
 				</h2>
 				{/* biome-ignore lint/performance/noImgElement: user-provided URLs from any host can't go through next/image without a domain allowlist. */}

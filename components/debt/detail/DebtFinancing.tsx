@@ -5,13 +5,15 @@ import type { ReactNode } from "react";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import { useAuth } from "@/contexts/AuthContext";
 import type { DebtDetailProps } from "@/data/debtDetail";
+import { useCurrency } from "@/hooks/useCurrency";
+import { displayMonth } from "@/lib/dateOnly";
 import { analyzeFinancing, calculateOutstandingCapital } from "@/lib/financing";
 
 function Stat({ label, children }: { label: string; children: ReactNode }) {
 	return (
 		<div className="min-w-0">
-			<div className="text-xs text-base-content/60">{label}</div>
-			<div className="font-semibold tabular-nums">{children}</div>
+			<div className="text-xs text-base-content/70">{label}</div>
+			<div className="font-medium tabular-nums">{children}</div>
 		</div>
 	);
 }
@@ -23,6 +25,7 @@ export default function DebtFinancing({
 }: DebtDetailProps) {
 	const t = useTranslations("debtDetail.financing");
 	const locale = useLocale();
+	const { formatPercent } = useCurrency();
 	const { user } = useAuth();
 	const analysis = analyzeFinancing(debt);
 	const { plan, tin, tae } = analysis;
@@ -30,35 +33,27 @@ export default function DebtFinancing({
 	if (!plan && tin === null && tae === null && !analysis.inconsistent) {
 		if (debt.user_id !== user?.id) return null;
 		return (
-			<div className="card bg-base-100 shadow">
-				<div className="card-body p-5">
+			<div className="card panel">
+				<div className="card-body p-4 sm:p-5">
 					<h2 className="card-title text-lg">{t("title")}</h2>
-					<p className="text-sm text-base-content/60">{t("addData")}</p>
+					<p className="text-sm text-base-content/70">{t("addData")}</p>
 				</div>
 			</div>
 		);
 	}
 
-	const percent = (value: number) =>
-		`${new Intl.NumberFormat(locale, {
-			minimumFractionDigits: 2,
-			maximumFractionDigits: 2,
-		}).format(value)} %`;
+	const percent = (value: number) => formatPercent(value, 2);
 	const money = (value: number) => (
 		<PrivateAmount>{formatCurrency(value)}</PrivateAmount>
 	);
-	const monthLabel = (period: string) =>
-		new Date(`${period}-01T00:00:00`).toLocaleDateString(locale, {
-			month: "short",
-			year: "numeric",
-		});
+	const monthLabel = (period: string) => displayMonth(period, locale);
 
 	return (
-		<div className="card bg-base-100 shadow">
-			<div className="card-body p-5 gap-4">
+		<div className="card panel">
+			<div className="card-body p-4 sm:p-5 gap-4 sm:p-5">
 				<div>
 					<h2 className="card-title text-lg">{t("title")}</h2>
-					<p className="text-sm text-base-content/60">{t("assumption")}</p>
+					<p className="text-sm text-base-content/70">{t("assumption")}</p>
 				</div>
 
 				<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -79,7 +74,7 @@ export default function DebtFinancing({
 							{plan.fee > 0 && <Stat label={t("fee")}>{money(plan.fee)}</Stat>}
 							<Stat label={t("totalCost")}>
 								{money(plan.totalCost)}{" "}
-								<span className="font-normal text-base-content/60">
+								<span className="font-normal text-base-content/70">
 									{percent(plan.costPercent)}
 								</span>
 							</Stat>
@@ -91,22 +86,22 @@ export default function DebtFinancing({
 				</div>
 
 				{analysis.ratesDiffer && (
-					<p className="text-sm bg-warning/20 rounded-lg p-3">
+					<p className="text-sm bg-base-200 rounded-lg p-3">
 						{t("ratesDiffer")}
 					</p>
 				)}
 				{analysis.inconsistent && (
-					<p className="text-sm bg-warning/20 rounded-lg p-3">
+					<p className="text-sm bg-base-200 rounded-lg p-3">
 						{t("inconsistent")}
 					</p>
 				)}
 				{!plan && !analysis.inconsistent && (
-					<p className="text-sm text-base-content/60">{t("addData")}</p>
+					<p className="text-sm text-base-content/70">{t("addData")}</p>
 				)}
 
 				{plan && (
 					<details className="text-sm">
-						<summary className="cursor-pointer text-base-content/60">
+						<summary className="cursor-pointer text-base-content/70">
 							{t("showTable")}
 						</summary>
 						<div className="max-h-80 overflow-auto mt-2">

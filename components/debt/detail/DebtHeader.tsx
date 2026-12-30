@@ -39,14 +39,18 @@ export default function DebtHeader({
 	return (
 		<div className="flex items-center justify-between mb-4 gap-3">
 			<div className="flex items-center gap-3 flex-1 min-w-0">
-				<button onClick={onBack} className="btn btn-ghost btn-sm flex-shrink-0">
+				<button
+					onClick={onBack}
+					className="btn btn-ghost btn-sm flex-shrink-0"
+					aria-label={t("common.back")}
+				>
 					<ArrowLeftIcon className="w-4 h-4" />
 					<span className="hidden sm:inline">{t("common.back")}</span>
 				</button>
 				<div className="flex items-center gap-2 min-w-0 flex-1">
 					<div className="min-w-0 flex-1">
-						<h1 className="text-xl font-bold truncate">{debt.name}</h1>
-						<p className="flex flex-wrap items-center gap-x-3 text-sm text-base-content/60">
+						<h1 className="text-2xl font-bold truncate">{debt.name}</h1>
+						<p className="flex flex-wrap items-center gap-x-3 text-sm text-base-content/70">
 							<span className="truncate">{debt.entity}</span>
 							{debt.autopay && !debt.completed_at && (
 								<span className="flex items-center gap-1">
@@ -128,7 +132,7 @@ export default function DebtHeader({
 								>
 									<button
 										onClick={onDelete}
-										className="btn btn-ghost btn-sm text-error hover:bg-error/10"
+										className="btn btn-ghost btn-sm"
 										aria-label={t("common.delete")}
 									>
 										<TrashIcon className="w-4 h-4" />
@@ -141,6 +145,7 @@ export default function DebtHeader({
 								<div
 									tabIndex={0}
 									role="button"
+									aria-label={t("dashboard.debt.actions.label")}
 									className="btn btn-ghost btn-sm"
 								>
 									<DotsThree className="w-5 h-5" weight="bold" />
@@ -150,7 +155,7 @@ export default function DebtHeader({
 									onClick={() =>
 										(document.activeElement as HTMLElement | null)?.blur()
 									}
-									className="dropdown-content z-50 menu p-2 shadow-lg bg-base-100 rounded-box w-52 border border-base-300"
+									className="dropdown-content z-50 menu panel p-2 shadow-md w-56"
 								>
 									{status !== "completed" && (
 										<>

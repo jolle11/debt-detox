@@ -40,7 +40,7 @@ export default function FinancingFields({
 			defaultOpen={defaultOpen}
 			hasError={hasError}
 		>
-			<p className="text-sm text-base-content/60">{t("help")}</p>
+			<p className="text-sm text-base-content/70">{t("help")}</p>
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 				{inputs.map(({ name, label, max }) => (
 					<FormInput

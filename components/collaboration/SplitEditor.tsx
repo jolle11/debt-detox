@@ -81,7 +81,6 @@ export default function SplitEditor({
 					percent: Number(row.percent),
 				})),
 			);
-			toast.success(t("split.saved"));
 			onClose();
 		} catch {
 			toast.error(t("split.error"));
@@ -92,7 +91,7 @@ export default function SplitEditor({
 		<div className="space-y-3">
 			<div>
 				<p className="font-medium">{t("split.title")}</p>
-				<p className="text-sm text-base-content/60">{t("split.help")}</p>
+				<p className="text-sm text-base-content/70">{t("split.help")}</p>
 			</div>
 
 			<ul className="space-y-2">
@@ -139,9 +138,9 @@ export default function SplitEditor({
 									value={row.percent}
 									onChange={(e) => update(row.key, { percent: e.target.value })}
 								/>
-								<span className="text-base-content/50">%</span>
+								<span className="text-base-content/70">%</span>
 							</label>
-							<span className="w-20 text-right text-sm tabular-nums text-base-content/70">
+							<span className="w-24 text-right text-sm text-base-content/70">
 								<PrivateAmount>
 									{formatCurrency(
 										(debt.monthly_amount * (Number(row.percent) || 0)) / 100,
@@ -209,7 +208,7 @@ export default function SplitEditor({
 				</label>
 				{useIncomes && (
 					<div className="flex flex-wrap items-center justify-between gap-2">
-						<span className="text-sm text-base-content/60">
+						<span className="text-sm text-base-content/70">
 							{t("split.incomesPrivate")}
 						</span>
 						<button
@@ -234,7 +233,7 @@ export default function SplitEditor({
 				</button>
 				<button
 					type="button"
-					className="btn btn-primary btn-sm"
+					className="btn btn-neutral btn-sm"
 					disabled={!valid || isSaving}
 					onClick={save}
 				>

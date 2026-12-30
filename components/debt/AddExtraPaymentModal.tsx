@@ -1,15 +1,37 @@
 "use client";
 
-import { PlusCircle, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
-import { useToast } from "@/hooks/useToast";
 import { simulateExtraPayment } from "@/lib/simulator";
 import type { Debt, ExtraPaymentStrategy } from "@/lib/types";
 import { calculatePaymentStats } from "@/utils/debtCalculations";
+
+const STRATEGIES = [
+	{
+		id: "none",
+		title: "strategyNone",
+		description: "strategyNoneDesc",
+	},
+	{
+		id: "reduce_installments",
+		title: "strategyReduceInstallments",
+		description: "strategyReduceInstallmentsDesc",
+	},
+	{
+		id: "reduce_amount",
+		title: "strategyReduceAmount",
+		description: "strategyReduceAmountDesc",
+	},
+] as const satisfies {
+	id: ExtraPaymentStrategy;
+	title: string;
+	description: string;
+}[];
 
 interface AddExtraPaymentModalProps {
 	debt: Debt | null;
@@ -26,7 +48,6 @@ export default function AddExtraPaymentModal({
 }: AddExtraPaymentModalProps) {
 	const t = useTranslations();
 	const locale = useLocale();
-	const toast = useToast();
 	const { addExtraPayment, payments: debtPayments } = usePayments(debt?.id);
 	const { formatCurrency } = useCurrency();
 	const [amount, setAmount] = useState<string>("");
@@ -85,14 +106,10 @@ export default function AddExtraPaymentModal({
 			await addExtraPayment(debt.id ?? "", numAmount, strategy);
 			setAmount("");
 			setStrategy("none");
-			toast.success("extraPaymentAdded");
 			onSuccess?.();
 			onClose();
-		} catch (err) {
-			toast.error(
-				"genericError",
-				err instanceof Error ? err.message : t("debt.extraPayment.error"),
-			);
+		} catch {
+			toast.error(t("debt.extraPayment.error"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -113,14 +130,13 @@ export default function AddExtraPaymentModal({
 		<Modal onClose={handleClose}>
 			<div className="modal-box max-w-lg">
 				<div className="flex justify-between items-center mb-4 gap-2">
-					<h3 className="text-lg font-bold flex items-center gap-2 flex-1 min-w-0">
-						<PlusCircle size={24} className="text-primary flex-shrink-0" />
-						<span className="truncate">{t("debt.extraPayment.title")}</span>
-					</h3>
+					<h3 className="text-lg font-bold">{t("debt.extraPayment.title")}</h3>
 					<button
+						type="button"
 						className="btn btn-sm btn-circle btn-ghost flex-shrink-0"
 						onClick={handleClose}
 						disabled={isLoading}
+						aria-label={t("common.close")}
 					>
 						<XIcon size={20} />
 					</button>
@@ -174,119 +190,48 @@ export default function AddExtraPaymentModal({
 								</span>
 							</div>
 							<div className="space-y-2">
-								{/* Opción 1: Solo registrar */}
-								<label
-									className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-										strategy === "none"
-											? "border-primary bg-primary/5"
-											: "border-base-300 hover:border-base-content/30"
-									}`}
-								>
-									<input
-										type="radio"
-										name="strategy"
-										className="radio radio-primary radio-sm mt-0.5"
-										checked={strategy === "none"}
-										onChange={() => setStrategy("none")}
-										disabled={isLoading}
-									/>
-									<div className="flex-1 min-w-0">
-										<div className="font-medium text-sm">
-											{t("debt.extraPayment.strategyNone")}
-										</div>
-										<div className="text-xs text-base-content/60 mt-0.5">
-											{t("debt.extraPayment.strategyNoneDesc")}
-										</div>
-										{preview && (
-											<div className="text-xs text-base-content/50 mt-1">
-												{t("debt.extraPayment.previewInstallments", {
-													amount: formatCurrency(preview.none.monthlyAmount),
-													count: preview.none.remainingInstallments,
-												})}
+								{STRATEGIES.map(({ id, title, description }) => (
+									<label
+										key={id}
+										className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${
+											strategy === id
+												? "border-base-content"
+												: "border-base-300 hover:bg-base-200"
+										}`}
+									>
+										<input
+											type="radio"
+											name="strategy"
+											className="radio radio-sm mt-0.5"
+											checked={strategy === id}
+											onChange={() => setStrategy(id)}
+											disabled={isLoading}
+										/>
+										<div className="min-w-0 flex-1 text-sm">
+											<div className="font-medium">
+												{t(`debt.extraPayment.${title}`)}
 											</div>
-										)}
-									</div>
-								</label>
-
-								{/* Opción 2: Mantener importe, menos cuotas */}
-								<label
-									className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-										strategy === "reduce_installments"
-											? "border-primary bg-primary/5"
-											: "border-base-300 hover:border-base-content/30"
-									}`}
-								>
-									<input
-										type="radio"
-										name="strategy"
-										className="radio radio-primary radio-sm mt-0.5"
-										checked={strategy === "reduce_installments"}
-										onChange={() => setStrategy("reduce_installments")}
-										disabled={isLoading}
-									/>
-									<div className="flex-1 min-w-0">
-										<div className="font-medium text-sm">
-											{t("debt.extraPayment.strategyReduceInstallments")}
-										</div>
-										<div className="text-xs text-base-content/60 mt-0.5">
-											{t("debt.extraPayment.strategyReduceInstallmentsDesc")}
-										</div>
-										{preview && (
-											<div className="text-xs text-base-content/50 mt-1">
-												{t("debt.extraPayment.previewInstallments", {
-													amount: formatCurrency(
-														preview.reduce_installments.monthlyAmount,
-													),
-													count:
-														preview.reduce_installments.remainingInstallments,
-												})}
+											<div className="text-base-content/70">
+												{t(`debt.extraPayment.${description}`)}
 											</div>
-										)}
-									</div>
-								</label>
-
-								{/* Opción 3: Mantener cuotas, menos importe */}
-								<label
-									className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-										strategy === "reduce_amount"
-											? "border-primary bg-primary/5"
-											: "border-base-300 hover:border-base-content/30"
-									}`}
-								>
-									<input
-										type="radio"
-										name="strategy"
-										className="radio radio-primary radio-sm mt-0.5"
-										checked={strategy === "reduce_amount"}
-										onChange={() => setStrategy("reduce_amount")}
-										disabled={isLoading}
-									/>
-									<div className="flex-1 min-w-0">
-										<div className="font-medium text-sm">
-											{t("debt.extraPayment.strategyReduceAmount")}
+											{preview && (
+												<div className="text-base-content/70">
+													{t("debt.extraPayment.previewInstallments", {
+														amount: formatCurrency(preview[id].monthlyAmount),
+														count: preview[id].remainingInstallments,
+													})}
+												</div>
+											)}
 										</div>
-										<div className="text-xs text-base-content/60 mt-0.5">
-											{t("debt.extraPayment.strategyReduceAmountDesc")}
-										</div>
-										{preview && (
-											<div className="text-xs text-base-content/50 mt-1">
-												{t("debt.extraPayment.previewInstallments", {
-													amount: formatCurrency(
-														preview.reduce_amount.monthlyAmount,
-													),
-													count: preview.reduce_amount.remainingInstallments,
-												})}
-											</div>
-										)}
-									</div>
-								</label>
+									</label>
+								))}
 							</div>
 
 							{/* Info valores originales */}
 							{preview &&
 								(debt.original_monthly_amount ||
 									debt.original_number_of_payments) && (
-									<div className="mt-2 text-xs text-base-content/50 flex items-center gap-1">
+									<div className="mt-2 text-xs text-base-content/70 flex items-center gap-1">
 										<span>
 											{t("debt.extraPayment.originalValues", {
 												amount: formatCurrency(preview.originalMonthly),
@@ -318,10 +263,8 @@ export default function AddExtraPaymentModal({
 							className="btn btn-primary"
 							disabled={isLoading}
 						>
-							{isLoading ? (
+							{isLoading && (
 								<span className="loading loading-spinner loading-sm"></span>
-							) : (
-								<PlusCircle size={20} />
 							)}
 							{t("debt.extraPayment.confirm")}
 						</button>

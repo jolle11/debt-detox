@@ -21,7 +21,7 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 	const t = useTranslations("collaboration");
 	const format = useFormatter();
 	const { user } = useAuth();
-	const { formatCurrency } = useCurrency();
+	const { formatCurrency, formatPercent } = useCurrency();
 	const { invitations, isSaving, respond, remove } = useCollaboration(debt.id);
 	const [removing, setRemoving] = useState<string | null>(null);
 	const [expanded, setExpanded] = useState(false);
@@ -37,7 +37,7 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 	const people = debt.participants ?? [];
 
 	return (
-		<section className="card bg-base-100 border border-base-300 p-4 space-y-3">
+		<section className="card panel p-4 sm:p-5 space-y-3">
 			{editing ? (
 				<SplitEditor debt={debt} onClose={() => setEditing(false)} />
 			) : (
@@ -57,8 +57,7 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 							<span>
 								{t("with", {
 									name: otherParticipantNames(debt, user?.id, t("member")),
-								})}{" "}
-								· {people.map((person) => person.percent).join("/")}
+								})}
 							</span>
 						</button>
 					) : (
@@ -79,7 +78,7 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 			)}
 
 			{shared && expanded && !editing && (
-				<ul className="space-y-2 text-base-content/80">
+				<ul className="space-y-2 text-base-content/70">
 					<li>
 						{t("yourMonthly")}:{" "}
 						<PrivateAmount>
@@ -101,18 +100,22 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 								<span>
 									{person.user_id === user?.id
 										? t("split.you")
-										: person.name || t("member")}{" "}
-									· {person.percent} % ·{" "}
-									<PrivateAmount>
-										{formatCurrency(
-											(debt.monthly_amount * person.percent) / 100,
-										)}
-									</PrivateAmount>
+										: person.name || t("member")}
+									<span className="ml-3">
+										{formatPercent(person.percent, person.percent % 1 ? 2 : 0)}
+									</span>
+									<span className="ml-3">
+										<PrivateAmount>
+											{formatCurrency(
+												(debt.monthly_amount * person.percent) / 100,
+											)}
+										</PrivateAmount>
+									</span>
 								</span>
 								{removable && removing !== person.user_id && (
 									<button
 										type="button"
-										className="btn btn-error btn-xs"
+										className="btn btn-ghost btn-sm"
 										onClick={() => setRemoving(person.user_id ?? null)}
 									>
 										{t("remove")}
@@ -150,7 +153,7 @@ export default function DebtCollaboration({ debt }: { debt: Debt }) {
 							</li>
 						);
 					})}
-					<li className="text-sm text-base-content/60">{t("paymentHelp")}</li>
+					<li className="text-sm text-base-content/70">{t("paymentHelp")}</li>
 				</ul>
 			)}
 			{shared && expanded && !editing && debt.id && (

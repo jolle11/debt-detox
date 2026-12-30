@@ -1,15 +1,15 @@
 "use client";
 
-import { ClockCounterClockwise, XIcon } from "@phosphor-icons/react";
+import { XIcon } from "@phosphor-icons/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import PrivateAmount from "@/components/ui/PrivateAmount";
 import type { HistoricalPaymentInfo } from "@/hooks/useCreateDebt";
 import { useCurrency } from "@/hooks/useCurrency";
 import { usePayments } from "@/hooks/usePayments";
-import { useToast } from "@/hooks/useToast";
-import { addMonthsToDateOnly, displayDateOnly } from "@/lib/dateOnly";
+import { addMonthsToDateOnly, displayMonth } from "@/lib/dateOnly";
 
 interface ConfirmHistoricalPaymentsModalProps {
 	info: HistoricalPaymentInfo | null;
@@ -24,7 +24,6 @@ export default function ConfirmHistoricalPaymentsModal({
 }: ConfirmHistoricalPaymentsModalProps) {
 	const t = useTranslations();
 	const locale = useLocale();
-	const toast = useToast();
 	const { confirmHistoricalPayments } = usePayments(info?.debtId);
 	const { formatCurrency } = useCurrency();
 	const [isLoading, setIsLoading] = useState(false);
@@ -45,10 +44,9 @@ export default function ConfirmHistoricalPaymentsModal({
 		setIsLoading(true);
 		try {
 			await confirmHistoricalPayments(info.debtId);
-			toast.success("historicalPaymentsMarked");
 			onClose();
 		} catch (_error) {
-			toast.error("genericError");
+			toast.error(t("debt.historicalPayments.error"));
 		} finally {
 			setIsLoading(false);
 		}
@@ -62,25 +60,21 @@ export default function ConfirmHistoricalPaymentsModal({
 		<Modal onClose={handleSkip}>
 			<div className="modal-box max-w-md">
 				<div className="flex justify-between items-center mb-4 gap-2">
-					<h3 className="text-lg font-bold flex items-center gap-2 flex-1 min-w-0">
-						<ClockCounterClockwise
-							size={24}
-							className="text-info flex-shrink-0"
-						/>
-						<span className="truncate">
-							{t("debt.historicalPayments.title")}
-						</span>
+					<h3 className="text-lg font-bold">
+						{t("debt.historicalPayments.title")}
 					</h3>
 					<button
+						type="button"
 						className="btn btn-sm btn-circle btn-ghost flex-shrink-0"
 						onClick={handleSkip}
 						disabled={isLoading}
+						aria-label={t("common.close")}
 					>
 						<XIcon size={20} />
 					</button>
 				</div>
 
-				<p className="text-base-content/80 mb-4">
+				<p className="text-base-content/70 mb-4">
 					{t("debt.historicalPayments.description", {
 						count: total,
 						amount: formatCurrency(totalAmount),
@@ -93,12 +87,12 @@ export default function ConfirmHistoricalPaymentsModal({
 						{rows.map(({ date, amount }, index) => (
 							<div key={date} className="flex justify-between text-sm">
 								<span className="first-letter:uppercase">
-									{displayDateOnly(date, locale, {
-										month: "long",
-										year: "numeric",
-									})}
-									{index >= info.count &&
-										` · ${t("dashboard.debt.finalPayment")}`}
+									{displayMonth(date, locale)}
+									{index >= info.count && (
+										<span className="ml-2 text-base-content/70">
+											{t("dashboard.debt.finalPayment")}
+										</span>
+									)}
 								</span>
 								<span className="font-mono text-base-content/70">
 									<PrivateAmount>{formatCurrency(amount)}</PrivateAmount>
@@ -123,10 +117,8 @@ export default function ConfirmHistoricalPaymentsModal({
 						onClick={handleConfirm}
 						disabled={isLoading}
 					>
-						{isLoading ? (
+						{isLoading && (
 							<span className="loading loading-spinner loading-sm"></span>
-						) : (
-							<ClockCounterClockwise size={20} />
 						)}
 						{t("debt.historicalPayments.confirm", {
 							count: total,

@@ -310,7 +310,7 @@ export default function EditDebtForm({
 						registration={register("invite_email")}
 						error={errors.invite_email ? tv("email") : undefined}
 					/>
-					<p className="text-sm text-base-content/60">{tc("inviteFormHelp")}</p>
+					<p className="text-sm text-base-content/70">{tc("inviteFormHelp")}</p>
 				</div>
 			</Disclosure>
 

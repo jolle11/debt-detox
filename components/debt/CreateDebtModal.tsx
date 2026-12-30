@@ -3,12 +3,12 @@
 import { XIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { toast } from "sonner";
 import Modal from "@/components/ui/Modal";
 import {
 	type HistoricalPaymentInfo,
 	useCreateDebt,
 } from "@/hooks/useCreateDebt";
-import { useToast } from "@/hooks/useToast";
 import type { CreateDebtFormData } from "@/lib/schemas";
 import type { Debt } from "@/lib/types";
 import ConfirmHistoricalPaymentsModal from "./ConfirmHistoricalPaymentsModal";
@@ -28,7 +28,6 @@ export default function CreateDebtModal({
 	initialValues,
 }: CreateDebtModalProps) {
 	const t = useTranslations();
-	const toast = useToast();
 	const { createDebt, isLoading } = useCreateDebt();
 	const [historicalInfo, setHistoricalInfo] =
 		useState<HistoricalPaymentInfo | null>(null);
@@ -45,19 +44,17 @@ export default function CreateDebtModal({
 				setShowHistoricalModal(true);
 			} else {
 				// No hay cuotas históricas, cerrar directamente
-				toast.success("debtCreated");
 				onSuccess?.();
 				onClose();
 			}
 		} catch (_err) {
-			toast.error("genericError");
+			toast.error(t("debt.create.error"));
 		}
 	};
 
 	const handleHistoricalClose = () => {
 		setShowHistoricalModal(false);
 		setHistoricalInfo(null);
-		toast.success("debtCreated");
 		onSuccess?.();
 		onClose();
 	};
@@ -72,9 +69,11 @@ export default function CreateDebtModal({
 						<div className="flex justify-between items-center mb-4">
 							<h3 className="text-lg font-bold">{t("debt.create.title")}</h3>
 							<button
+								type="button"
 								className="btn btn-sm btn-circle btn-ghost"
 								onClick={onClose}
 								disabled={isLoading}
+								aria-label={t("common.close")}
 							>
 								<XIcon size={20} />
 							</button>
