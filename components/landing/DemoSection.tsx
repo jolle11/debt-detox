@@ -8,15 +8,12 @@ export default function DemoSection() {
 	const tLanding = useTranslations("landing");
 
 	return (
-		<section className="py-20" aria-labelledby="demo-title">
+		<section className="py-16" aria-labelledby="demo-title">
 			<div className="container mx-auto px-4">
-				<header className="text-center mb-16">
-					<h2 id="demo-title" className="text-4xl font-bold mb-4">
+				<header className="text-center mb-8">
+					<h2 id="demo-title" className="text-2xl font-bold">
 						{tLanding("demo.title")}
 					</h2>
-					<p className="text-xl text-base-content/70">
-						{tLanding("demo.subtitle")}
-					</p>
 				</header>
 
 				<div className="max-w-6xl mx-auto">

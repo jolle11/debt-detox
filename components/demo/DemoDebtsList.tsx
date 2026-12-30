@@ -3,7 +3,7 @@ import { useState } from "react";
 import DebtFilterTabs from "@/components/dashboard/DebtFilterTabs";
 import DebtSortControl from "@/components/dashboard/DebtSortControl";
 import EmptyState from "@/components/dashboard/EmptyState";
-import { useDebtFilter } from "@/hooks/useDebtFilter";
+import { type DebtFilterType, useDebtFilter } from "@/hooks/useDebtFilter";
 import {
 	DEFAULT_SORT_DIRECTIONS,
 	type DebtSortPreference,
@@ -31,18 +31,16 @@ export default function DemoDebtsList({
 		by: "pending",
 		direction: "asc",
 	});
-	const { activeFilter, setActiveFilter, filteredDebts, counts } =
-		useDebtFilter(debts);
+	const [activeFilter, setActiveFilter] = useState<DebtFilterType>("active");
+	const { filteredDebts, counts } = useDebtFilter(debts, activeFilter);
 	const sortedDebts = sortDebts(filteredDebts, payments, preference, locale);
 
 	return (
-		<div className="card bg-base-100 shadow">
-			<div className="card-body p-3 sm:p-5">
-				<h2 className="card-title text-lg sm:text-xl mb-3 sm:mb-4">
-					{t("dashboard.title")}
-				</h2>
+		<div className="card panel">
+			<div className="card-body gap-4 sm:p-5 p-4 sm:p-5">
+				<h2 className="card-title text-lg">{t("dashboard.title")}</h2>
 
-				<div className="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+				<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 					<DebtFilterTabs
 						activeFilter={activeFilter}
 						onFilterChange={setActiveFilter}

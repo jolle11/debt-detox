@@ -1,6 +1,6 @@
 "use client";
 
-import { PencilIcon, TrashIcon } from "@phosphor-icons/react";
+import { DotsThreeIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import DebtPaymentStatus from "@/components/dashboard/DebtPaymentStatus";
 import DebtRow, { ROW_TARGET } from "@/components/dashboard/DebtRow";
@@ -43,33 +43,16 @@ export default function DemoDebtCard({
 					{debt.name}
 				</button>
 			}
-			status={
-				<DebtPaymentStatus
-					debt={debt}
-					payments={debtPayments}
-					onMarkPaymentAsPaid={async () => onReadOnly()}
-					compact
-				/>
-			}
+			status={<DebtPaymentStatus debt={debt} payments={debtPayments} />}
 			actions={
-				<div className="flex">
-					<button
-						type="button"
-						className="btn btn-ghost btn-sm btn-square"
-						aria-label={`${t("edit")}: ${debt.name}`}
-						onClick={onReadOnly}
-					>
-						<PencilIcon size={16} />
-					</button>
-					<button
-						type="button"
-						className="btn btn-ghost btn-sm btn-square"
-						aria-label={`${t("delete")}: ${debt.name}`}
-						onClick={onReadOnly}
-					>
-						<TrashIcon size={16} />
-					</button>
-				</div>
+				<button
+					type="button"
+					className="btn btn-ghost btn-sm btn-square"
+					aria-label={`${t("label")}: ${debt.name}`}
+					onClick={onReadOnly}
+				>
+					<DotsThreeIcon size={16} />
+				</button>
 			}
 		/>
 	);

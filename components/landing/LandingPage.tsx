@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import AuthModal from "@/components/auth/AuthModal";
 import LanguageSelector from "@/components/LanguageSelector";
@@ -13,7 +14,13 @@ import Footer from "./Footer";
 import HeroSection from "./HeroSection";
 
 export default function LandingPage() {
+	const t = useTranslations("auth");
 	const [showAuthModal, setShowAuthModal] = useState(false);
+	const [authMode, setAuthMode] = useState<"login" | "register">("login");
+	const openAuth = (mode: "login" | "register") => {
+		setAuthMode(mode);
+		setShowAuthModal(true);
+	};
 	const { user, loading } = useAuth();
 	const router = useRouter();
 
@@ -30,21 +37,29 @@ export default function LandingPage() {
 	return (
 		<main className="min-h-screen bg-base-200">
 			{/* Header with Language and Theme Selectors */}
-			<div className="absolute top-4 left-4 z-10">
+			<div className="absolute top-4 left-4 z-10 flex h-10 items-center">
 				<LanguageSelector />
 			</div>
-			<div className="absolute top-4 right-4 z-10">
+			<div className="absolute top-4 right-4 z-10 flex items-center gap-1">
+				<button
+					type="button"
+					className="btn btn-ghost btn-sm"
+					onClick={() => openAuth("login")}
+				>
+					{t("loginButton")}
+				</button>
 				<ThemeToggle />
 			</div>
 
-			<HeroSection onLoginClick={() => setShowAuthModal(true)} />
+			<HeroSection onRegisterClick={() => openAuth("register")} />
 			<DetailsSection />
 			<DemoSection />
-			<CTASection onLoginClick={() => setShowAuthModal(true)} />
+			<CTASection onRegisterClick={() => openAuth("register")} />
 			<Footer />
 
 			<AuthModal
 				isOpen={showAuthModal}
+				initialMode={authMode}
 				onClose={() => setShowAuthModal(false)}
 			/>
 		</main>

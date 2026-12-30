@@ -20,5 +20,5 @@ export const features: LandingFeature[] = [
 export const hero = {
 	taglineKey: "hero.tagline",
 	subtitleKey: "hero.subtitle",
-	featuresKey: "hero.features",
+	pointKeys: ["hero.points.free", "hero.points.noFees", "hero.points.private"],
 };

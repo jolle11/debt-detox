@@ -10,7 +10,7 @@ export default function Footer() {
 		<footer className="border-t border-base-300">
 			<div className="container mx-auto px-4 py-8">
 				<div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-					<p className="text-sm text-base-content/60">
+					<p className="text-sm text-base-content/70">
 						© {currentYear} Debt Detox. {t("rights")}
 					</p>
 
@@ -20,7 +20,7 @@ export default function Footer() {
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label={t("website")}
-							className="btn btn-ghost btn-sm btn-circle text-base-content/60 hover:text-primary"
+							className="btn btn-ghost btn-sm btn-circle text-base-content/70"
 						>
 							<svg
 								role="img"
@@ -45,7 +45,7 @@ export default function Footer() {
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label="X (Twitter)"
-							className="btn btn-ghost btn-sm btn-circle text-base-content/60 hover:text-primary"
+							className="btn btn-ghost btn-sm btn-circle text-base-content/70"
 						>
 							<svg
 								role="img"

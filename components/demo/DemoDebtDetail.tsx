@@ -26,8 +26,8 @@ export default function DemoDebtDetail({ debt, onBack }: DemoDebtDetailProps) {
 					{t("common.back")}
 				</button>
 				<div className="min-w-0">
-					<h3 className="truncate text-xl font-bold">{debt.name}</h3>
-					<p className="truncate text-sm text-base-content/60">{debt.entity}</p>
+					<h3 className="truncate text-lg font-bold">{debt.name}</h3>
+					<p className="truncate text-sm text-base-content/70">{debt.entity}</p>
 				</div>
 			</div>
 			<DebtSummary
